@@ -3,12 +3,19 @@
 current-limiting synchronous buck (non-ideal + thermal + fixes model).
 
 Cost J per evaluation (3 scenario sims, shortened T_END):
-    J = sum_scen sum_phases [5*overshoot + settle/1e-3 + 2*IAE]
-        + 50  if classification/state-sequence wrong in any scenario
-        + 50  per phase with limit-cycle (pp of iL_avg in last 2 ms of W_k
-              > 0.10 * I_k)
+    per phase: t_reach = first |iL_avg-I|<=5%I time (C_short s1: >= t_k0+0.3ms);
+      ovs/uns = max over/undershoot fraction AFTER t_reach;
+      settle = time from t_reach until |iL_avg-I|<=2%I holds for rest of W_k;
+      sse = |mean(iL_avg last 1ms)-I|/I.
+    J = sum_scen sum_phases [5*(ovs+uns) + 3*(t_reach-t_k0)/1e-3
+        + settle/1e-3 + 20*sse]
+        + 50 if classification/state-sequence wrong
+        + 50 per phase with limit-cycle (pp of iL_avg in last 1 ms of W_k
+          > 0.10*I_k, checked only if W_k extends >=2 ms beyond t_reach)
+        + 20 per phase never reaching the 5% band.
 iL_avg = 10 us moving average of iL on a uniform 1 us grid.
-Phase window W_k = [t_k0, t_k0 + min(T_k, 10 ms)] intersected with sim end.
+Phase window W_k = [t_k0, min(t_k0+10ms, phase end, sim end)].
+C_short peak iL is reported separately (not part of J).
 
 Search: 5x5 log grid then Nelder-Mead on (log Kp, log fz), clipped to bounds.
 Robustness: chosen point must have no penalties at Vin 18/30 and
@@ -46,7 +53,7 @@ OPT_DIR = PROJECT_DIR / "plots" / "opt"
 LOG_DIR = PROJECT_DIR / "logs"
 
 # ---- optimization problem definition -------------------------------------
-SCEN_TEND    = {"C_short": 52e-3, "B_80A": 40e-3, "A_40A": 16e-3}
+SCEN_TEND    = {"C_short": 55e-3, "B_80A": 40e-3, "A_40A": 16e-3}
 SCEN_PHASES  = {"C_short": (1, 2, 3), "B_80A": (2, 3), "A_40A": (3,)}
 PHASE_LIMIT  = {1: 120.0, 2: 60.0, 3: 30.0}
 EXPECT_CLASS = {"C_short": 1, "B_80A": 2, "A_40A": 3}
@@ -55,6 +62,7 @@ GRID_DT      = 1e-6                   # uniform resample grid for iL_avg
 KP_LO, KP_HI = 0.001, 0.05
 FZ_LO, FZ_HI = 100.0, 5000.0
 BASELINE     = (0.006, 1000.0)
+PASS1        = (0.001647, 345.7)
 GRID_KP      = [0.002, 0.004, 0.008, 0.016, 0.032]
 GRID_FZ      = [200.0, 500.0, 1000.0, 2000.0, 4000.0]
 
@@ -158,31 +166,48 @@ def sim_scen(args):
             if not pr:
                 ph_res[ph] = {"missing": True}
                 continue
-            t0k, t1k = pr[0][1], pr[-1][2]
-            w0 = t0k
-            w1 = min(t0k + min(t1k - t0k, MAXWIN), t_end)
-            m = (tg >= w0) & (tg <= w1)
+            t_k0, t_k1 = pr[0][1], pr[-1][2]
+            w1 = min(t_k0 + MAXWIN, t_k1, t_end)
+            m = (tg >= t_k0) & (tg <= w1)
             if m.sum() < 3:
                 ph_res[ph] = {"missing": True}
                 continue
             seg, tt = ila[m], tg[m]
             err = np.abs(seg - lim)
-            viol = np.nonzero(err > 0.05 * lim)[0]
-            settle = float(tt[viol[-1]] - t0k) if len(viol) else 0.0
-            m2 = (tg >= w1 - 2e-3) & (tg <= w1)
-            pp = float(ila[m2].max() - ila[m2].min()) if m2.any() else 0.0
+            # t_reach: first entry into the +-5% band (C_short s1: after the
+            # physical Cout-ringing peak -> start looking at t_k0 + 0.3 ms)
+            t_start = t_k0 + (3e-4 if (scen == "C_short" and ph == 1) else 0.0)
+            ok5 = (err <= 0.05 * lim) & (tt >= t_start)
+            ri = int(np.argmax(ok5)) if ok5.any() else None
+            if ri is None:
+                t_reach, no_reach, post = w1, True, seg[-1:]
+            else:
+                t_reach, no_reach, post = tt[ri], False, seg[ri:]
+            ovs = float(max(0.0, post.max() - lim) / lim)
+            uns = float(max(0.0, lim - post.min()) / lim)
+            v2 = np.nonzero(err[ri:] > 0.02 * lim)[0] if ri is not None else None
+            if ri is None:
+                settle = w1 - t_reach
+            elif len(v2):
+                settle = float(tt[ri + v2[-1]] - t_reach)
+            else:
+                settle = 0.0
+            m1 = (tg >= w1 - 1e-3) & (tg <= w1)
+            sse = float(abs(ila[m1].mean() - lim) / lim) if m1.any() else 1.0
+            pp1 = float(ila[m1].max() - ila[m1].min()) if m1.any() else 0.0
+            lc = bool(pp1 > 0.10 * lim and (w1 - t_reach) >= 2e-3)
             ph_res[ph] = {
-                "t0": t0k, "w": [w0, w1],
-                "overshoot": float(max(0.0, seg.max() - lim) / lim),
-                "settle_s": settle,
-                "iae": float(np.trapezoid(err, tt) / (lim * (w1 - w0))),
-                "pp": pp,
-                "limit_cycle": bool(pp > 0.10 * lim),
+                "t0": t_k0, "w": [t_k0, w1],
+                "t_reach": float(t_reach), "no_reach": no_reach,
+                "ovs": ovs, "uns": uns,
+                "settle_s": settle, "sse": sse, "pp1": pp1,
+                "limit_cycle": lc,
             }
 
         out.update({
             "trip_t": trip_t, "classif": classif, "seq_ok": seq_ok,
             "phases": ph_res, "t_end": t_end,
+            "ipeak": float(il.max()),
             # light trace for the compare plots (downsampled to ~5k pts)
             "trace_t": tg[::20].tolist(), "trace_ila": ila[::20].tolist(),
         })
@@ -201,7 +226,8 @@ def eval_gains(kp, fz, vin=24.0, pool=None):
         results = [sim_scen(t) for t in tasks]
 
     res = {"kp": kp, "fz": fz, "ki": ki, "vin": vin,
-           "J": 0.0, "pen_wrong": 0, "pen_lc": 0, "scen": {}, "wall_s": 0.0}
+           "J": 0.0, "pen_wrong": 0, "pen_lc": 0, "pen_reach": 0,
+           "scen": {}, "wall_s": 0.0}
     for r in results:
         res["wall_s"] += r.get("wall_s") or 0.0
         if r.get("error"):
@@ -213,7 +239,12 @@ def eval_gains(kp, fz, vin=24.0, pool=None):
             if m.get("missing"):
                 res["pen_wrong"] += 1
                 continue
-            J_scen += 5.0 * m["overshoot"] + m["settle_s"] / 1e-3 + 2.0 * m["iae"]
+            J_scen += (5.0 * (m["ovs"] + m["uns"])
+                       + 3.0 * (m["t_reach"] - m["t0"]) / 1e-3
+                       + m["settle_s"] / 1e-3
+                       + 20.0 * m["sse"]
+                       + (20.0 if m["no_reach"] else 0.0))
+            res["pen_reach"] += int(m["no_reach"])
             if m["limit_cycle"]:
                 res["pen_lc"] += 1
         if r["classif"] != EXPECT_CLASS[r["scen"]] or not r["seq_ok"]:
@@ -221,7 +252,7 @@ def eval_gains(kp, fz, vin=24.0, pool=None):
         res["J"] += J_scen
         res["scen"][r["scen"]] = r
     res["J"] += 50.0 * res["pen_wrong"] + 50.0 * res["pen_lc"]
-    res["n_pen"] = res["pen_wrong"] + res["pen_lc"]
+    res["n_pen"] = res["pen_wrong"] + res["pen_lc"] + res["pen_reach"]
     return res
 
 
@@ -229,22 +260,23 @@ def clip(kp, fz):
     return min(max(kp, KP_LO), KP_HI), min(max(fz, FZ_LO), FZ_HI)
 
 
-LOG_FIELDS = ["eval_id", "method", "kp", "fz", "ki", "vin", "J", "pen_wrong",
-              "pen_lc", "wall_s",
-              "C_short_s1_ov", "C_short_s1_settle", "C_short_s1_iae", "C_short_s1_lc",
-              "C_short_s2_ov", "C_short_s2_settle", "C_short_s2_iae", "C_short_s2_lc",
-              "C_short_s3_ov", "C_short_s3_settle", "C_short_s3_iae", "C_short_s3_lc",
-              "B_80A_s2_ov", "B_80A_s2_settle", "B_80A_s2_iae", "B_80A_s2_lc",
-              "B_80A_s3_ov", "B_80A_s3_settle", "B_80A_s3_iae", "B_80A_s3_lc",
-              "A_40A_s3_ov", "A_40A_s3_settle", "A_40A_s3_iae", "A_40A_s3_lc",
-              "note"]
+LOG_FIELDS = ["eval_id", "method", "kp", "fz", "ki", "vin", "J",
+              "pen_wrong", "pen_lc", "pen_reach", "ipeak_C_short", "wall_s"]
+for _sc in SCEN_TEND:
+    for _ph in SCEN_PHASES[_sc]:
+        for _mm in ("treach", "ovs", "uns", "settle", "sse", "lc"):
+            LOG_FIELDS.append(f"{_sc}_s{_ph}_{_mm}")
+LOG_FIELDS.append("note")
 
 
 def log_row(w, eval_id, method, res, note=""):
     row = {"eval_id": eval_id, "method": method, "kp": res["kp"], "fz": res["fz"],
            "ki": res["ki"], "vin": res["vin"], "J": res["J"],
            "pen_wrong": res["pen_wrong"], "pen_lc": res["pen_lc"],
-           "wall_s": res["wall_s"], "note": note}
+           "pen_reach": res["pen_reach"], "wall_s": res["wall_s"],
+           "note": note}
+    cs = res["scen"].get("C_short", {})
+    row["ipeak_C_short"] = cs.get("ipeak")
     for scen, sr in res["scen"].items():
         if "phases" not in sr:
             continue
@@ -252,12 +284,13 @@ def log_row(w, eval_id, method, res, note=""):
             if m.get("missing"):
                 continue
             p = f"{scen}_s{ph}"
-            row[f"{p}_ov"] = m["overshoot"]
+            row[f"{p}_treach"] = m["t_reach"] - m["t0"]
+            row[f"{p}_ovs"] = m["ovs"]
+            row[f"{p}_uns"] = m["uns"]
             row[f"{p}_settle"] = m["settle_s"]
-            row[f"{p}_iae"] = m["iae"]
+            row[f"{p}_sse"] = m["sse"]
             row[f"{p}_lc"] = int(m["limit_cycle"])
     w.writerow(row)
-    w.flush() if hasattr(w, "flush") else None
 
 
 def loop_gain(kp, fz):
@@ -301,12 +334,15 @@ def heatmap(grid_results, path):
     fig.tight_layout(); fig.savefig(path, dpi=110); plt.close(fig)
 
 
-def compare_plot(scen, base_tr, opt_tr, base_ph, opt_ph, path):
+def compare_plot(scen, entries, path):
+    """entries: list of (label, (t, ila), phases_dict)"""
     n = len(SCEN_PHASES[scen])
     fig, axes = plt.subplots(n, 1, figsize=(9, 3.2 * n), squeeze=False)
     for ax, ph in zip(axes.ravel(), SCEN_PHASES[scen]):
         lim = PHASE_LIMIT[ph]
-        for tr, m, lab in ((base_tr, base_ph, "baseline"), (opt_tr, opt_ph, "optimized")):
+        for lab, tr, m in entries:
+            if tr[0] is None:
+                continue
             t = np.asarray(tr[0]); y = np.asarray(tr[1])
             pm = (m or {}).get(ph) or {}
             w0 = pm.get("t0", 0.0); w1 = (pm.get("w") or [w0, w0 + MAXWIN])[1]
@@ -318,7 +354,7 @@ def compare_plot(scen, base_tr, opt_tr, base_ph, opt_ph, path):
         ax.set_ylabel(f"iL_avg [A]  s{ph}")
         ax.grid(True, alpha=0.3); ax.legend(fontsize=7)
     axes.ravel()[-1].set_xlabel("t [ms]")
-    axes.ravel()[0].set_title(f"{scen}: baseline vs optimized")
+    axes.ravel()[0].set_title(f"{scen}: phase transitions")
     fig.tight_layout(); fig.savefig(path, dpi=110); plt.close(fig)
 
 
@@ -372,8 +408,9 @@ def main():
         logw = csv.DictWriter(f, fieldnames=LOG_FIELDS, extrasaction="ignore")
         logw.writeheader()
 
-        # ---- baseline (evaluated point) ----
+        # ---- baseline + pass-1 optimum (evaluated points) ----
         base = do_eval(*BASELINE, method="base", note="baseline")
+        p1 = do_eval(*PASS1, method="p1", note="pass-1 optimum")
 
         # ---- coarse grid ----
         grid_res = []
@@ -404,7 +441,8 @@ def main():
             f"(success={opt.success})")
 
         # ---- robustness at Vin 18 / 30 ----
-        all_pts = {"optimum": (kp_o, fz_o), "baseline": BASELINE}
+        all_pts = {"optimum": (kp_o, fz_o), "baseline": BASELINE,
+                   "pass1": PASS1}
         top5 = sorted(grid_res, key=keyJ)[:5]
         for i, r in enumerate(top5):
             all_pts[f"grid{i+1}"] = (r["kp"], r["fz"])
@@ -468,9 +506,9 @@ def main():
         def tr(res):
             sr = res["scen"].get(scen, {})
             return (sr.get("trace_t"), sr.get("trace_ila")), sr.get("phases")
-        bt, bp = tr(r24 if chosen == BASELINE else base)
-        ot, op = tr(r24)
-        compare_plot(scen, bt, ot, bp, op, str(OPT_DIR / f"compare_{scen}.png"))
+        entries = [("baseline", *tr(base)), ("pass1", *tr(p1)),
+                   ("chosen", *tr(r24))]
+        compare_plot(scen, entries, str(OPT_DIR / f"compare_{scen}.png"))
 
     # ---- opt_result.json ----
     def slim(res):

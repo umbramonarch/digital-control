@@ -61,8 +61,8 @@ PARAMS = dict(
     I_TRIP=30.0, I_REC=27.0, I_PEAK=145.0, D_MAX=0.98,
     T_DETECT=100e-6, T_PH120=15e-3, T_PH60=30e-3, T_PH30=500e-3, T_REC=1e-3,
     # digital PI (current-limit loop): d = Vout/Vin + PI(iref - iL)
-    KP=0.001647,                 # duty / A  (Stage C optimum)
-    KI=0.001647 * 2 * math.pi * 345.7,  # PI zero at ~346 Hz -> ~3.58 duty/(A*s)
+    KP=0.005747,                 # duty / A  (Stage C pass-2 optimum)
+    KI=0.005747 * 2 * math.pi * 1625.3,  # PI zero at ~1.6 kHz -> ~58.7 duty/(A*s)
     # simulation
     T_END=560e-3, MIN_STEP=1e-9,
 )
@@ -457,10 +457,17 @@ def build_design(p, scen_name, scen, td=None):
     cc.SamplingTime = p["TS"]
     cc.Code.UserValue = controller_code(p)   # UserValue: raw store, no expr-escaping
 
-    kfsw = mk(c, "Constant", "K_fsw", 40, 56);               kfsw.Value = p["FSW"]
-    kps  = mk(c, "Constant", "K_ps", 44, 56);                kps.Value = "0"
-    pwm  = mk(c, "Controlled PWM Generator", "PWM1", 62, 52)
-    pwm.RiseTime = "0"; pwm.FallTime = "0"
+    # Center-aligned PWM: symmetric triangle carrier 0->1->0, valley at
+    # t = k*Ts -> on-pulse centered at the sample instant -> the C code
+    # samples iL at mid-on-time = exact period average (was: sawtooth,
+    # sampled at the ripple valley -> ~ripple/2 low).
+    tri  = mk(c, "Triangular Wave", "TRI1", 56, 52)
+    tri.Amplitude = "1"; tri.Offset = "0"; tri.Frequency = p["FSW"]
+    tri.DutyCycle = "0.5"; tri.SamplingTime = "0"; tri.PhaseShift = "0"
+    pwm  = mk(c, "Comparator", "PWM1", 62, 50);              pwm.SamplingTime = "0"
+    kfull = mk(c, "Constant", "K_full", 56, 58);             kfull.Value = "0.999"
+    cdf  = mk(c, "Comparator", "FULL1", 62, 56);             cdf.SamplingTime = "0"
+    or1  = mk(c, "OR", "OR1", 66, 50);                       or1.SamplingTime = "0"
     dt1  = mk(c, "Dead time", "DT1", 76, 52)
     dt2  = mk(c, "Dead time", "DT2", 92, 60)
     for dt in (dt1, dt2):
@@ -494,17 +501,19 @@ def build_design(p, scen_name, scen, td=None):
     wire(c, am1.Out, pin(cc, "inputs[0]"), cs_il.In)     # iL -> ctrl + scope
     wire(c, vpv.Out, pin(cc, "inputs[1]"), cs_vin.In)    # Vin bus
     wire(c, vpo.Out, pin(cc, "inputs[2]"), cs_vout.In)   # Vout
-    wire(c, pin(cc, "outputs[0]"), pwm.DutyCycle, cs_duty.In)
+    wire(c, pin(cc, "outputs[0]"), pwm.In1, cdf.In1, cs_duty.In)
     wire(c, pin(cc, "outputs[1]"), cs_state.In)
     wire(c, pin(cc, "outputs[2]"), cs_iref.In)
-    wire(c, kfsw.Out, pwm.Frequency)
-    wire(c, kps.Out, pwm.PhaseShift)
+    wire(c, tri.Out, pwm.In2)
+    wire(c, kfull.Out, cdf.In2)
+    wire(c, pwm.Out, or1.In1)
+    wire(c, cdf.Out, or1.In2)
     # enable (outputs[3]) ANDs into both gates; HW OC blanks Q1 only
     wire(c, pin(cc, "outputs[3]"), and1.In2, and3.In2, cs_en.In)
     wire(c, am1.Out, oc.In1)                       # raw iL -> continuous OC cmp
     wire(c, koc.Out, oc.In2)
     wire(c, oc.Out, noc.In)
-    wire(c, pwm.Out, and1.In1, nt.In)
+    wire(c, or1.Out, and1.In1, nt.In)        # pwm OR(duty~1 -> cont. ON)
     wire(c, and1.Out, and2.In1)
     wire(c, noc.Out, and2.In2)
     wire(c, and2.Out, dt1.In, cs_gate.In)          # Q1 = pwm AND en AND ~OC
