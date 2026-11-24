@@ -88,7 +88,7 @@ def get_il_state(sigs, ts):
     """Return (t_il, iL, t_state, state). Sampled CS outputs have no time
     vector -> synthesize a uniform grid at Ts."""
     il_t, il_y = None, None
-    for frag in ("L1 - Current", "L1 - Instantaneous Current", "CS_iL"):
+    for frag in ("L1 - Current", "L1 - Instantaneous Current", "CS_iL", "iL - Value"):
         for n, s in sigs.items():
             if frag in n:
                 il_t, il_y = _arr(s.TimePoints), _arr(s.DataPoints)
@@ -97,7 +97,7 @@ def get_il_state(sigs, ts):
             break
     st_t, st_y = None, None
     for n, s in sigs.items():
-        if "CS_state" in n:
+        if "CS_state" in n or "state - Value" in n:
             st_t, st_y = _arr(s.TimePoints), _arr(s.DataPoints)
             break
     if st_y is not None and len(st_t) == 0:
@@ -118,13 +118,63 @@ def state_runs(t, s):
     return runs
 
 
+def compute_phase_metrics(runs, scen, tg, ila, t_end):
+    """Pass-2 per-phase metrics on the uniform-grid 10 us MA iL signal.
+    W_k = [t_k0, min(t_k0+10ms, phase end, sim end)]. Returns {phase: {...}}."""
+    ph_res = {}
+    for ph in SCEN_PHASES[scen]:
+        lim = PHASE_LIMIT[ph]
+        pr = [r for r in runs if r[0] == ph]
+        if not pr:
+            ph_res[ph] = {"missing": True}
+            continue
+        t_k0, t_k1 = pr[0][1], pr[-1][2]
+        w1 = min(t_k0 + MAXWIN, t_k1, t_end)
+        m = (tg >= t_k0) & (tg <= w1)
+        if m.sum() < 3:
+            ph_res[ph] = {"missing": True}
+            continue
+        seg, tt = ila[m], tg[m]
+        err = np.abs(seg - lim)
+        # t_reach: first entry into the +-5% band (C_short s1: after the
+        # physical Cout-ringing peak -> start looking at t_k0 + 0.3 ms)
+        t_start = t_k0 + (3e-4 if (scen == "C_short" and ph == 1) else 0.0)
+        ok5 = (err <= 0.05 * lim) & (tt >= t_start)
+        ri = int(np.argmax(ok5)) if ok5.any() else None
+        if ri is None:
+            t_reach, no_reach, post = w1, True, seg[-1:]
+        else:
+            t_reach, no_reach, post = tt[ri], False, seg[ri:]
+        ovs = float(max(0.0, post.max() - lim) / lim)
+        uns = float(max(0.0, lim - post.min()) / lim)
+        v2 = np.nonzero(err[ri:] > 0.02 * lim)[0] if ri is not None else None
+        if ri is None:
+            settle = w1 - t_reach
+        elif len(v2):
+            settle = float(tt[ri + v2[-1]] - t_reach)
+        else:
+            settle = 0.0
+        m1 = (tg >= w1 - 1e-3) & (tg <= w1)
+        sse = float(abs(ila[m1].mean() - lim) / lim) if m1.any() else 1.0
+        pp1 = float(ila[m1].max() - ila[m1].min()) if m1.any() else 0.0
+        lc = bool(pp1 > 0.10 * lim and (w1 - t_reach) >= 2e-3)
+        ph_res[ph] = {
+            "t0": t_k0, "w": [t_k0, w1],
+            "t_reach": float(t_reach), "no_reach": no_reach,
+            "ovs": ovs, "uns": uns,
+            "settle_s": settle, "sse": sse, "pp1": pp1,
+            "limit_cycle": lc,
+        }
+    return ph_res
+
+
 def sim_scen(args):
     """Worker: build + run one scenario. Returns metrics dict (picklable)."""
-    scen, kp, ki, fz, vin, tend = args
+    scen, kp, ki, fz, vin, tend, norm = args
     out = {"scen": scen, "error": None}
     try:
         p = model_params("nonideal")
-        p["KP"], p["KI"], p["VIN"], p["T_END"] = kp, ki, vin, tend
+        p["KP"], p["KI"], p["VIN"], p["T_END"], p["VIN_NORM"] =             kp, ki, vin, tend, norm
         td = make_thermal_data(p)
         d = build_design(p, scen, SCENARIOS[scen], td)
         job = d.TransientAnalysis.NewJob()
@@ -159,50 +209,7 @@ def sim_scen(args):
             if s_ != 0:
                 last = s_
 
-        ph_res = {}
-        for ph in SCEN_PHASES[scen]:
-            lim = PHASE_LIMIT[ph]
-            pr = [r for r in runs if r[0] == ph]
-            if not pr:
-                ph_res[ph] = {"missing": True}
-                continue
-            t_k0, t_k1 = pr[0][1], pr[-1][2]
-            w1 = min(t_k0 + MAXWIN, t_k1, t_end)
-            m = (tg >= t_k0) & (tg <= w1)
-            if m.sum() < 3:
-                ph_res[ph] = {"missing": True}
-                continue
-            seg, tt = ila[m], tg[m]
-            err = np.abs(seg - lim)
-            # t_reach: first entry into the +-5% band (C_short s1: after the
-            # physical Cout-ringing peak -> start looking at t_k0 + 0.3 ms)
-            t_start = t_k0 + (3e-4 if (scen == "C_short" and ph == 1) else 0.0)
-            ok5 = (err <= 0.05 * lim) & (tt >= t_start)
-            ri = int(np.argmax(ok5)) if ok5.any() else None
-            if ri is None:
-                t_reach, no_reach, post = w1, True, seg[-1:]
-            else:
-                t_reach, no_reach, post = tt[ri], False, seg[ri:]
-            ovs = float(max(0.0, post.max() - lim) / lim)
-            uns = float(max(0.0, lim - post.min()) / lim)
-            v2 = np.nonzero(err[ri:] > 0.02 * lim)[0] if ri is not None else None
-            if ri is None:
-                settle = w1 - t_reach
-            elif len(v2):
-                settle = float(tt[ri + v2[-1]] - t_reach)
-            else:
-                settle = 0.0
-            m1 = (tg >= w1 - 1e-3) & (tg <= w1)
-            sse = float(abs(ila[m1].mean() - lim) / lim) if m1.any() else 1.0
-            pp1 = float(ila[m1].max() - ila[m1].min()) if m1.any() else 0.0
-            lc = bool(pp1 > 0.10 * lim and (w1 - t_reach) >= 2e-3)
-            ph_res[ph] = {
-                "t0": t_k0, "w": [t_k0, w1],
-                "t_reach": float(t_reach), "no_reach": no_reach,
-                "ovs": ovs, "uns": uns,
-                "settle_s": settle, "sse": sse, "pp1": pp1,
-                "limit_cycle": lc,
-            }
+        ph_res = compute_phase_metrics(runs, scen, tg, ila, t_end)
 
         out.update({
             "trip_t": trip_t, "classif": classif, "seq_ok": seq_ok,
@@ -216,10 +223,11 @@ def sim_scen(args):
     return out
 
 
-def eval_gains(kp, fz, vin=24.0, pool=None):
+def eval_gains(kp, fz, vin=24.0, pool=None, norm=1):
     """Evaluate one (kp, fz) point: 3 scenario sims + J."""
     ki = kp * 2.0 * math.pi * fz
-    tasks = [(scen, kp, ki, fz, vin, SCEN_TEND[scen]) for scen in SCEN_TEND]
+    tasks = [(scen, kp, ki, fz, vin, SCEN_TEND[scen], norm)
+            for scen in SCEN_TEND]
     if pool is not None:
         results = list(pool.map(sim_scen, tasks))
     else:
@@ -252,6 +260,7 @@ def eval_gains(kp, fz, vin=24.0, pool=None):
         res["J"] += J_scen
         res["scen"][r["scen"]] = r
     res["J"] += 50.0 * res["pen_wrong"] + 50.0 * res["pen_lc"]
+    res["norm"] = norm
     res["n_pen"] = res["pen_wrong"] + res["pen_lc"] + res["pen_reach"]
     return res
 
@@ -293,17 +302,19 @@ def log_row(w, eval_id, method, res, note=""):
     w.writerow(row)
 
 
-def loop_gain(kp, fz):
+def loop_gain(kp, fz, vin=24.0, norm=0):
     """Loop gain for the short-circuit plant:
     L(s) = C(s) * Vin / (s*L_tot + R_tot) * e^{-1.5*Ts*s}  (Pade-3).
-    Returns (wc_crossover_Hz, phase_margin_deg)."""
+    With Vin normalisation C_eff = C*(24/vnc), vnc=clamp(vin,15,35), so the
+    product C_eff*Vin is Vin-independent. Returns (wc_Hz, PM_deg)."""
     import control
     s = control.tf('s')
     ki = kp * 2.0 * math.pi * fz
-    C = kp + ki / s
+    vnc = min(max(vin, 15.0), 35.0)
+    C = (kp + ki / s) * (24.0 / vnc if norm else 1.0)
     L_tot = 4.7e-6 + 1e-6                     # L_out + short wiring L
     R_tot = 0.8e-3 + 0.25e-3 + 0.5e-3 + 10e-3  # DCR + shunt + Ron + short R
-    P = 24.0 / (s * L_tot + R_tot)
+    P = vin / (s * L_tot + R_tot)
     num, den = control.pade(1.5 * 10e-6, 3)
     L = C * P * control.tf(num, den)
     gm, pm, wcg, wcp = control.margin(L)
@@ -358,12 +369,95 @@ def compare_plot(scen, entries, path):
     fig.tight_layout(); fig.savefig(path, dpi=110); plt.close(fig)
 
 
+def norm_check(workers):
+    """Stage D step 1: pass-2 J at Vin 18/24/30 with VIN_NORM 0 vs 1
+    (two runs each -> noise estimate) + loop-gain margins. Appends evals to
+    opt_log.csv and writes the decision into opt_result.json."""
+    global _logf
+    LOG_DIR.mkdir(exist_ok=True)
+    _logf = open(LOG_DIR / "opt.log", "a")
+    if not simba.License.IsLicenseValid(False):
+        log("SIMBA license not valid - cannot run.")
+        return 2
+    try:
+        n_par = simba.License.NumberOfAvailableParallelSimulationLicense()
+    except Exception:
+        n_par = 1
+    nw = workers if workers else max(1, min(4, n_par))
+    if workers == -1:
+        nw = 0
+    log(f"norm-check: {n_par} licenses -> workers={nw or 'sequential'}")
+    pool = ProcessPoolExecutor(max_workers=nw) if nw else None
+
+    kp, fz = BASELINE
+    logf_path = PROJECT_DIR / "opt_log.csv"
+    eid = [0]
+    res = {0: {v: [] for v in (18.0, 24.0, 30.0)},
+           1: {v: [] for v in (18.0, 24.0, 30.0)}}
+    t0 = time.time()
+    with open(logf_path, "a", newline="") as f:
+        logw = csv.DictWriter(f, fieldnames=LOG_FIELDS, extrasaction="ignore")
+        for norm in (0, 1):
+            for vin in (18.0, 24.0, 30.0):
+                for rep in (1, 2):
+                    eid[0] += 1
+                    r = eval_gains(kp, fz, vin=vin, pool=pool, norm=norm)
+                    log_row(logw, eid[0], f"norm{norm}", r,
+                            note=f"rep{rep}")
+                    res[norm][vin].append(r)
+                    log(f"#{eid[0]:02d} norm={norm} vin={vin} rep{rep}: "
+                        f"J={r['J']:.2f} pen={r['n_pen']} "
+                        f"({time.time()-t0:.0f}s)")
+    if pool is not None:
+        pool.shutdown()
+
+    Js = {n: {v: [r["J"] for r in res[n][v]] for v in res[n]} for n in res}
+    pens = {n: sum(r["n_pen"] for v in res[n] for r in res[n][v]) for n in res}
+    meanJ = {n: {v: sum(Js[n][v]) / len(Js[n][v]) for v in Js[n]} for n in Js}
+    jmax = {n: max(meanJ[n].values()) for n in meanJ}
+    noise = max(abs(a - b)
+                for n in Js for v in Js[n] for a, b in [Js[n][v]])
+    keep = (pens[1] == 0) and (jmax[1] < jmax[0] - noise)
+    log(f"mean J: norm0={meanJ[0]}  norm1={meanJ[1]}")
+    log(f"jmax: norm0={jmax[0]:.2f} norm1={jmax[1]:.2f} noise=+/-{noise:.2f} "
+        f"pen0={pens[0]} pen1={pens[1]} -> VIN_NORM {'KEEP' if keep else 'DROP'}")
+
+    margins = {}
+    for n in (0, 1):
+        margins[f"norm{n}"] = {}
+        for v in (18.0, 24.0, 30.0):
+            wc, pm = loop_gain(kp, fz, vin=v, norm=n)
+            margins[f"norm{n}"][f"{v:g}V"] = {"crossover_Hz": wc,
+                                             "phase_margin_deg": pm}
+            log(f"  norm{n} vin={v:g}: wc={wc:.0f}Hz PM={pm:.1f}deg")
+
+    rj = {}
+    rp = PROJECT_DIR / "opt_result.json"
+    if rp.exists():
+        rj = json.load(open(rp))
+    rj["vin_norm_decision"] = {
+        "kept": bool(keep),
+        "J_nonnormalised": Js[0], "J_normalised": Js[1],
+        "mean_J_nonnorm": meanJ[0], "mean_J_norm": meanJ[1],
+        "jmax_nonnorm": jmax[0], "jmax_norm": jmax[1],
+        "noise_abs": noise, "pen_nonnorm": pens[0], "pen_norm": pens[1],
+        "margins": margins,
+        "gains": {"kp": kp, "fz": fz, "ki": kp * 2 * math.pi * fz}}
+    json.dump(rj, open(rp, "w"), indent=2, default=float)
+    log(f"decision -> opt_result.json ; evals appended to {logf_path}")
+    return 0
+
+
 def main():
     global _logf
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--workers", type=int, default=0,
                     help="process pool size (0 = auto from license count, -1 = sequential)")
+    ap.add_argument("--norm-check", action="store_true",
+                    help="run the Vin-normalisation A/B only")
     args = ap.parse_args()
+    if args.norm_check:
+        return norm_check(args.workers)
 
     LOG_DIR.mkdir(exist_ok=True)
     OPT_DIR.mkdir(parents=True, exist_ok=True)
@@ -495,8 +589,8 @@ def main():
     kp_c, fz_c = chosen
     r18, r24, r30 = chosen_r
     # loop gain for baseline and chosen
-    wc_b, pm_b = loop_gain(*BASELINE)
-    wc_o, pm_o = loop_gain(kp_c, fz_c)
+    wc_b, pm_b = loop_gain(*BASELINE, vin=24.0, norm=0)
+    wc_o, pm_o = loop_gain(kp_c, fz_c, vin=24.0, norm=0)
     log(f"loop gain: baseline wc={wc_b:.0f}Hz PM={pm_b:.1f}deg ; "
         f"chosen wc={wc_o:.0f}Hz PM={pm_o:.1f}deg")
 

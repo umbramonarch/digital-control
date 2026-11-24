@@ -61,8 +61,10 @@ PARAMS = dict(
     I_TRIP=30.0, I_REC=27.0, I_PEAK=145.0, D_MAX=0.98,
     T_DETECT=100e-6, T_PH120=15e-3, T_PH60=30e-3, T_PH30=500e-3, T_REC=1e-3,
     # digital PI (current-limit loop): d = Vout/Vin + PI(iref - iL)
-    KP=0.005747,                 # duty / A  (Stage C pass-2 optimum)
-    KI=0.005747 * 2 * math.pi * 1625.3,  # PI zero at ~1.6 kHz -> ~58.7 duty/(A*s)
+    KP=0.006,                    # duty / A  (final: tied with opt within noise,
+    KI=0.006 * 2 * math.pi * 1000,  # PI zero at 1 kHz -> ~37.7 duty/(A*s)
+    VIN_NORM=1,                  # 1: scale PI gains by 24/vin (const. crossover)
+    VIN_NOM=24.0,                # normalization reference voltage
     # simulation
     T_END=560e-3, MIN_STEP=1e-9,
 )
@@ -165,6 +167,8 @@ C_HEADER = """
 #define D_MAX    {D_MAX}
 #define KP       {KP}
 #define KI       {KI}
+#define VIN_NORM {VIN_NORM}
+#define VIN_NOM  {VIN_NOM}
 #define T_DET    {T_DETECT}
 #define T_PH120  {T_PH120}
 #define T_PH60   {T_PH60}
@@ -258,9 +262,20 @@ void calculate_outputs(double* outputs, double* inputs, double time, double time
         }
 
         /* ----- PI + Vout/Vin feed-forward, conditional anti-windup ----- */
+#if VIN_NORM
+        {   /* plant gain ~ Vin -> normalize loop gain to VIN_NOM */
+            double vnc = vin;
+            if (vnc < 15.0) vnc = 15.0; else if (vnc > 35.0) vnc = 35.0;
+            e      = data.iref - iL;
+            u_cand = data.ui + (KI * VIN_NOM / vnc) * TS * e;
+            d_pre  = (vin > 1e-6 ? vout / vin : 0.0)
+                     + (KP * VIN_NOM / vnc) * e + u_cand;
+        }
+#else
         e      = data.iref - iL;
         u_cand = data.ui + KI * TS * e;
         d_pre  = (vin > 1e-6 ? vout / vin : 0.0) + KP * e + u_cand;
+#endif
         if (d_pre > D_MAX)     d = D_MAX;
         else if (d_pre < 0.0)  d = 0.0;
         else                 { d = d_pre; data.ui = u_cand; }  /* freeze if clamped */
@@ -488,14 +503,14 @@ def build_design(p, scen_name, scen, td=None):
     stp.InitialValue = "0"; stp.StepTime = p["T_OVERLOAD"]
     stp.FinalValue = "0" if scen["R_OV"] is None else "1"
 
-    cs_duty  = mk(c, "Control Scope", "CS_duty", 60, 42)
-    cs_state = mk(c, "Control Scope", "CS_state", 60, 46)
-    cs_iref  = mk(c, "Control Scope", "CS_iref", 60, 50)
-    cs_il    = mk(c, "Control Scope", "CS_iL", 66, 34)
-    cs_vout  = mk(c, "Control Scope", "CS_vout", 70, 38)
-    cs_vin   = mk(c, "Control Scope", "CS_vin", 56, 34)
-    cs_gate  = mk(c, "Control Scope", "CS_gate", 88, 48)
-    cs_en    = mk(c, "Control Scope", "CS_enable", 50, 38)
+    cs_duty  = mk(c, "Control Scope", "duty", 60, 42)
+    cs_state = mk(c, "Control Scope", "state", 60, 46)
+    cs_iref  = mk(c, "Control Scope", "iref", 60, 50)
+    cs_il    = mk(c, "Control Scope", "iL", 66, 34)
+    cs_vout  = mk(c, "Control Scope", "Vout", 70, 38)
+    cs_vin   = mk(c, "Control Scope", "Vin", 56, 34)
+    cs_gate  = mk(c, "Control Scope", "gate_Q1", 88, 48)
+    cs_en    = mk(c, "Control Scope", "enable", 50, 38)
 
     # control wiring
     wire(c, am1.Out, pin(cc, "inputs[0]"), cs_il.In)     # iL -> ctrl + scope
@@ -578,6 +593,9 @@ DESIGN_TD = {}    # design name -> ThermalData created in build_design
 
 
 def save_project(designs, path):
+    # JsonProjectRepository appends to an existing file (design history),
+    # so delete first: the saved project must contain only this generation.
+    Path(path).unlink(missing_ok=True)
     repo = simba.JsonProjectRepository(path)
     seen = set()
     for d in designs:
