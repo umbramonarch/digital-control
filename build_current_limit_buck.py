@@ -111,8 +111,12 @@ def make_thermal_data(p):
     return td
 
 
-def attach_thermal(c, mk, pin, wire, dev, td, p, x, y):
+def attach_thermal(c, mk, pin, wire, dev, td, p, x, y, labx, laby):
     """Attach loss model to a MOSFET: ThermalData + case->heatsink R (R_CH).
+    The case net is joined by two same-named Thermal Connector Labels with
+    only short straight hops - NOT by a wire: SIMBA's auto-router ran the
+    case wire straight down the tsp column and merged BOTH devices' case
+    nets (R_CHs ended up in parallel, flow split 50/50).
     Returns the case-node pin (heatsink side of R_CH)."""
     dev.ThermalData = td
     dev.InitialTemperature = p["T_INIT"]
@@ -120,7 +124,11 @@ def attach_thermal(c, mk, pin, wire, dev, td, p, x, y):
     tsp = pin(dev, "semiconductor_losses_source")
     trc = mk(c, "Thermal Resistor", dev.GetName() + "_Rch", x, y)
     trc.Value = p["R_CH"]
-    wire(c, tsp, trc.P)
+    net = "TH_CASE_" + dev.GetName()
+    la = mk(c, "Thermal Connector Label", net, labx, laby)   # next to tsp
+    lb = mk(c, "Thermal Connector Label", net, x, y + 6)     # below trc.P
+    wire(c, tsp, pin(la, "P"))
+    wire(c, pin(lb, "P"), trc.P)
     return trc.N
 
 
@@ -525,10 +533,14 @@ def build_design(p, scen_name, scen, td=None):
     if p.get("THERMAL"):
         if td is None:
             td = make_thermal_data(p)
-        hs_q1 = attach_thermal(c, mk, pin, wire, q1, td, p, 38, 118)
-        hs_q2 = attach_thermal(c, mk, pin, wire, q2, td, p, 48, 118)
+        # tsp pins sit at (52,9)/(52,17): labels to the right keep the case
+        # hops horizontal so they cannot cross the other device's tsp pin.
+        hs_q1 = attach_thermal(c, mk, pin, wire, q1, td, p, 38, 118, 56, 8)
+        hs_q2 = attach_thermal(c, mk, pin, wire, q2, td, p, 48, 118, 56, 16)
         rhs  = mk(c, "Thermal Resistor", "R_heatsink", 60, 118); rhs.Value = p["R_HA"]
         chs  = mk(c, "Thermal Capacitor", "C_heatsink", 70, 118); chs.Value = p["C_HS"]
+        chs.Vinit = p["T_AMB"]    # thermal caps start at 0 K(deg) otherwise ->
+                                # the 60 C junction discharges into a cold sink
         tamb = mk(c, "Constant Temperature", "T_amb", 80, 118)
         tamb.Temperature = p["T_AMB"]
         tg   = mk(c, "Ground (Thermal)", "GND_th", 80, 128)
@@ -540,6 +552,8 @@ def build_design(p, scen_name, scen, td=None):
     # exist once dev.ThermalData is set.
     enable_scopes(q1)
     enable_scopes(q2)
+    if p.get("THERMAL"):
+        enable_scopes(chs, ["Temperature"])   # heatsink node temperature
 
     # ---- transient settings: predictive step, min step MIN_STEP ----
     ta = d.TransientAnalysis

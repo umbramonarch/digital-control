@@ -175,3 +175,23 @@ void* snapshot(snapshot_mode mode, void* ptr);            // DO NOT MODIFY —
   heatsink mass. Q1 avg loss over the fault event: 9.4 W (A_40A),
   14.9 W (B_80A), 9.0 W (C_short); Q2 << Q1 (sync FET rarely conducts:
   pass-through is Q1-only, limiting phases are short).
+
+## Thermal wiring gotchas (fixed 2026-05, stage B)
+- Thermal Connector Labels join by DEVICE NAME (SetName) - no wire needed
+  between same-named labels, but each label needs a wire to its device pin.
+- COINCIDENT thermal pins do NOT merge (unlike schematic intuition) - a wire
+  or same-named labels are required.
+- Auto-routed thermal wires pass THROUGH pins on their path and merge them:
+  a vertical drop from Q1.semiconductor_losses_source (52,9) merged Q2's pin
+  at (52,17), shorting both case nets (both R_CH in parallel = 0.15 K/W,
+  Tj-Check ratio ~0.7). Fix: TH_CASE_<Q> label nets, horizontal-only hops.
+- Thermal device "Temperature" scope = drop across the device (like voltage);
+  "Heat Flow" = through it (like current). C_heatsink - Temperature = the
+  heatsink node temp above thermal ground (absolute degC when Tamb=60 source).
+- Thermal Capacitor.Vinit initializes the node temp; default 0 -> junction
+  initial temp discharges into a cold network. Always Vinit = T_AMB.
+- "Junction Temperature" = true junction: Tj = T_case + P*R_JC verified to
+  4 decimals (Tj - T_hs = P*(R_JC+R_CH), ratio 1.00 in all scenarios).
+- Losses: switching dominates during current limiting (E~V*I with switch-node
+  ringing making V > Vin); Q1 >> Q2 losses (Q2 rarely conducts, only during
+  freewheel/blanking).

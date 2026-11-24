@@ -49,6 +49,11 @@ SIGNAL_HINTS = {
     "q2_ploss": ["Q2 - Average Total Losses", "Q2 - Total Losses"],
     "q1_pcond": ["Q1 - Instantaneous Conduction Losses", "Q1 - Cond Losses"],
     "q2_pcond": ["Q2 - Instantaneous Conduction Losses", "Q2 - Cond Losses"],
+    "q1_pcond_avg": ["Q1 - Average Conduction Losses"],
+    "q2_pcond_avg": ["Q2 - Average Conduction Losses"],
+    "q1_psw_avg": ["Q1 - Average Switching Losses"],
+    "q2_psw_avg": ["Q2 - Average Switching Losses"],
+    "t_hs": ["C_heatsink - Temperature"],
     "q1_esw":  ["Q1 - Instantaneous Switching Energy", "Q1 - Switching Energy"],
     "q2_esw":  ["Q2 - Instantaneous Switching Energy", "Q2 - Switching Energy"],
     "vout":   ["CS_vout", "C_out - Instantaneous Voltage", "C_out - Voltage", "C_out"],
@@ -64,6 +69,7 @@ PHASE_LIMIT = {1: 120.0, 2: 60.0, 3: 30.0}
 
 # conduction path resistance seen in pass-through (Q1 + filter DCR + shunt + cable)
 R_PATH_Q1   = 0.5e-3
+R_JC, R_CH  = 0.2, 0.3            # thermal: junction->case, case->heatsink [K/W]
 R_PATH_REST = 5e-3 + 0.8e-3 + 0.25e-3   # cable + L DCR + shunt
 
 
@@ -196,28 +202,81 @@ def analyze(name, job, sigs, p_fault=5e-3, ts=1e-5):
             res["il_min_post_off_A"] = float(il[mo].min())
             res["il_end_A"] = float(il[mo][-1])
 
-    # --- thermal metrics: avg/peak loss over the fault event, peak Tj ---
+    # --- thermal metrics: avg/peak loss over the fault event, per-phase
+    # averages, conduction/switching split, peak Tj + time of peak ---
+    ph_runs = {st_: [(t0, t1) for s_, t0, t1 in state_runs(ts, st) if s_ == st_]
+               for st_ in (1, 2, 3)} if (ts is not None and st is not None) else {}
+    ths, yhs, _ = get_sig_wrap(sigs, "t_hs")
+    if yhs is not None and len(yhs):
+        res["t_hs_max_C"] = float(yhs.max())
+        res["t_hs_end_C"] = float(yhs[-1])
     for qn in ("q1", "q2"):
         tp_, ytj, _ = get_sig_wrap(sigs, qn + "_tj")
         if ytj is not None and len(ytj):
-            res[qn + "_tj_max_C"] = float(ytj.max())
+            i = int(np.argmax(ytj))
+            res[qn + "_tj_max_C"] = float(ytj[i])
+            res[qn + "_tj_max_ms"] = float(tp_[i]) * 1e3
+            res[qn + "_tj_end_C"] = float(ytj[-1])
         tpl, ypl, _ = get_sig_wrap(sigs, qn + "_ploss")
         if ypl is not None and len(ypl):
             t0w = trip_t if trip_t is not None else p_fault
             m = tpl >= t0w
             res[qn + "_ploss_avg_W"] = float(ypl[m].mean()) if m.any() else float(ypl.mean())
             res[qn + "_ploss_peak_W"] = float(ypl.max())
+            for k, rlist in ph_runs.items():
+                if not rlist:
+                    continue
+                t0p, t1p = rlist[0][0], rlist[-1][1]
+                mp = (tpl >= t0p) & (tpl <= t1p)
+                if mp.any():
+                    res[f"{qn}_ploss_s{k}_W"] = float(ypl[mp].mean())
+        for hint, key in (("pcond_avg", "pcond_avg_W"), ("psw_avg", "psw_avg_W")):
+            tps, yps, _ = get_sig_wrap(sigs, qn + "_" + hint)
+            if yps is not None and len(yps):
+                t0w = trip_t if trip_t is not None else p_fault
+                m = tps >= t0w
+                res[qn + "_" + key] = float(yps[m].mean()) if m.any() else float(yps.mean())
         tpc, ypc, _ = get_sig_wrap(sigs, qn + "_pcond")
         tpe, yes, _ = get_sig_wrap(sigs, qn + "_esw")
         if ypc is not None and len(ypc):
             # instantaneous loss ~ inst conduction + per-event sw energy / period
             res[qn + "_ploss_inst_W"] = float(ypc.max()) +                 (float(yes.max()) * 1e5 if yes is not None and len(yes) else 0.0)
 
-    # thermal-adjusted pass-through efficiency: Pout / (Pout + Q losses)
-    if name == "N_20A" and res.get("q1_ploss_avg_W") is not None:
-        pth = res["q1_ploss_avg_W"] + (res.get("q2_ploss_avg_W") or 0.0)
-        if res.get("pout_w"):
-            res["eff_th_pct"] = 100.0 * res["pout_w"] / (res["pout_w"] + pth)
+    # sanity: in the 30 A phase tail, Tj - T_heatsink ~ P_avg*(R_JC+R_CH)
+    r3 = ph_runs.get(3) or []
+    if r3 and res.get("q1_tj_max_C") is not None and yhs is not None and len(yhs):
+        t0c = r3[-1][0] + 0.6 * (r3[-1][1] - r3[-1][0])   # last 40% of the run
+        t1c = r3[-1][1]
+        tp1, yt1, _ = get_sig_wrap(sigs, "q1_tj")
+        tpl, ypl, _ = get_sig_wrap(sigs, "q1_ploss")
+        mc = (tp1 >= t0c) & (tp1 <= t1c)
+        ml = (tpl >= t0c) & (tpl <= t1c)
+        # heatsink signal is sparse (few pts) -> interpolate, don't mask it
+        if mc.any() and ml.any() and len(ths) >= 2 and ths[-1] >= t1c - 1e-3:
+            d_t = float((yt1[mc] - np.interp(tp1[mc], ths, yhs)).mean())
+            p_avg = float(ypl[ml].mean())
+            pred = p_avg * (R_JC + R_CH)
+            res["tj_hs_delta_C"] = d_t
+            res["tj_hs_pred_C"] = pred
+            res["tj_hs_ratio"] = d_t / pred if pred > 1e-6 else None
+
+    # pass-through efficiency incl. thermal-model losses:
+    # Pin already contains the electrical Ron loss; replace it by the
+    # thermal-model estimate  ->  eff = Pout / (Pin - P_Q_elec + P_Q_th)
+    if name == "N_20A" and res.get("pout_w"):
+        tpl, ypl, _ = get_sig_wrap(sigs, "q1_ploss")
+        tp2, yp2, _ = get_sig_wrap(sigs, "q2_ploss")
+        p_qth = 0.0
+        if ypl is not None and len(ypl):
+            m = (tpl >= w0) & (tpl <= w1)
+            p_qth += float(ypl[m].mean()) if m.any() else float(ypl.mean())
+        if yp2 is not None and len(yp2):
+            m = (tp2 >= w0) & (tp2 <= w1)
+            p_qth += float(yp2[m].mean()) if m.any() else float(yp2.mean())
+        i2 = float(np.mean(il ** 2)) if il is not None and len(il) else 0.0
+        p_qelec = i2 * R_PATH_Q1      # electrical Ron loss baked into Pin
+        res["eff_th_pct"] = 100.0 * res["pout_w"] /             (res["pin_w"] - p_qelec + p_qth) if res.get("pin_w") else None
+        res["p_qth_passthrough_W"] = p_qth
 
     # Q1 gate check in pass-through window (gate should never go low for d=1)
     tg2, gg, _ = get_sig_wrap(sigs, "gate")
@@ -238,12 +297,29 @@ def analyze(name, job, sigs, p_fault=5e-3, ts=1e-5):
 def plot_scenario(name, sigs, t_window=None, fname=None, ts=1e-5):
     def get_sig(s_, k):
         return globals()["get_sig"](s_, k, ts)
-    fig, axes = plt.subplots(7, 1, figsize=(11, 15), sharex=True)
+    fig, axes = plt.subplots(8, 1, figsize=(11, 17), sharex=True)
     for ax, key, ylab in zip(
         axes,
-        ["il", "iload_tot", "vout", "duty", "state", "iref", "enable"],
-        ["iL [A]", "i_load tot [A]", "Vout [V]", "duty", "state", "iref [A]", "enable"],
+        ["il", "iload_tot", "vout", "duty", "state", "iref", "enable", "tj"],
+        ["iL [A]", "i_load tot [A]", "Vout [V]", "duty", "state", "iref [A]",
+         "enable", "T [C]"],
     ):
+        if key == "tj":
+            drew = False
+            for k2, lab in (("q1_tj", "Tj Q1"), ("q2_tj", "Tj Q2"), ("t_hs", "T heatsink")):
+                tt, yy, _ = get_sig(sigs, k2)
+                if yy is None or not len(yy):
+                    continue
+                if t_window is not None:
+                    mm = (tt >= t_window[0]) & (tt <= t_window[1])
+                    tt, yy = tt[mm], yy[mm]
+                ax.plot(tt * 1e3, yy, lw=0.8, label=lab); drew = True
+            if drew:
+                ax.legend(loc="best", fontsize=7)
+            else:
+                ax.text(0.5, 0.5, "no thermal signals", ha="center", transform=ax.transAxes)
+            ax.set_ylabel(ylab); ax.grid(True, alpha=0.3)
+            continue
         if key == "iload_tot":
             tb, yb, _ = get_sig(sigs, "iload")
             tv, yv, _ = get_sig(sigs, "iov")
@@ -412,10 +488,21 @@ def main():
         if r.get("il_min_post_off_A") is not None:
             extra.append(f"il_min_off={r['il_min_post_off_A']:.2f}A il_end={r['il_end_A']:.2f}A")
         if r.get("q1_ploss_avg_W") is not None:
-            extra.append(f"Q1loss={r['q1_ploss_avg_W']:.2f}W Q2loss={r.get('q2_ploss_avg_W',0):.2f}W"
-                         f" Tj1={r.get('q1_tj_max_C',0):.1f}C Tj2={r.get('q2_tj_max_C',0):.1f}C")
+            ph1 = " ".join(f"s{k}:{r[f'q1_ploss_s{k}_W']:.2f}"
+                           for k in (1, 2, 3) if r.get(f"q1_ploss_s{k}_W") is not None)
+            extra.append(f"Q1loss={r['q1_ploss_avg_W']:.2f}W(cond {r.get('q1_pcond_avg_W',0):.2f}/sw {r.get('q1_psw_avg_W',0):.2f})[{ph1}]"
+                         f" pk={r.get('q1_ploss_peak_W',0):.1f}W inst~{r.get('q1_ploss_inst_W',0):.1f}W")
+            extra.append(f"Tj1={r.get('q1_tj_max_C',0):.2f}C@{r.get('q1_tj_max_ms',0):.1f}ms")
+        if r.get("q2_ploss_avg_W") is not None:
+            extra.append(f"Q2loss={r['q2_ploss_avg_W']:.2f}W(cond {r.get('q2_pcond_avg_W',0):.2f}/sw {r.get('q2_psw_avg_W',0):.2f})"
+                         f" Tj2={r.get('q2_tj_max_C',0):.2f}C@{r.get('q2_tj_max_ms',0):.1f}ms")
+        if r.get("t_hs_max_C") is not None:
+            extra.append(f"Ths={r['t_hs_max_C']:.2f}C")
+        if r.get("tj_hs_ratio") is not None:
+            extra.append(f"Tj-check dT={r['tj_hs_delta_C']:.2f}C vs pred {r['tj_hs_pred_C']:.2f}C"
+                         f" (x{r['tj_hs_ratio']:.2f})")
         if r.get("eff_th_pct") is not None:
-            extra.append(f"eff_th={r['eff_th_pct']:.2f}%")
+            extra.append(f"eff_th={r['eff_th_pct']:.2f}% (Qth={r.get('p_qth_passthrough_W',0):.3f}W)")
         if extra:
             print(f"  {r['scenario']}: " + "; ".join(extra))
     for r in rows:
@@ -441,7 +528,21 @@ def main():
         w.writeheader()
         for r in rows:
             w.writerow(r)
-    print(f"\nplots -> {plots_dir}/ ; summary -> {csv_path}")
+    th_cols = ["scenario"]
+    for qn in ("q1", "q2"):
+        th_cols += [f"{qn}_ploss_avg_W", f"{qn}_pcond_avg_W", f"{qn}_psw_avg_W",
+                    f"{qn}_ploss_s1_W", f"{qn}_ploss_s2_W", f"{qn}_ploss_s3_W",
+                    f"{qn}_ploss_peak_W", f"{qn}_ploss_inst_W",
+                    f"{qn}_tj_max_C", f"{qn}_tj_max_ms", f"{qn}_tj_end_C"]
+    th_cols += ["t_hs_max_C", "t_hs_end_C", "tj_hs_delta_C", "tj_hs_pred_C",
+                "tj_hs_ratio", "eff_th_pct", "p_qth_passthrough_W", "runtime_s"]
+    th_path = plots_dir / f"summary_thermal_{args.model}.csv"
+    with open(th_path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=th_cols, extrasaction="ignore")
+        w.writeheader()
+        for r in rows:
+            w.writerow(r)
+    print(f"\nplots -> {plots_dir}/ ; summary -> {csv_path} ; thermal -> {th_path}")
     return 0
 
 
