@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.png
+results/
+.env
+
+# scratch / run artifacts
+*.log
+probe_*.py
+test_*.py
+scratch/
+.api_names.txt
