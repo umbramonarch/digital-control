@@ -61,8 +61,8 @@ PARAMS = dict(
     I_TRIP=30.0, I_REC=27.0, I_PEAK=145.0, D_MAX=0.98,
     T_DETECT=100e-6, T_PH120=15e-3, T_PH60=30e-3, T_PH30=500e-3, T_REC=1e-3,
     # digital PI (current-limit loop): d = Vout/Vin + PI(iref - iL)
-    KP=0.006,                    # duty / A
-    KI=0.006 * 2 * math.pi * 1000,  # PI zero at 1 kHz -> ~37.7 duty/(A*s)
+    KP=0.001647,                 # duty / A  (Stage C optimum)
+    KI=0.001647 * 2 * math.pi * 345.7,  # PI zero at ~346 Hz -> ~3.58 duty/(A*s)
     # simulation
     T_END=560e-3, MIN_STEP=1e-9,
 )
