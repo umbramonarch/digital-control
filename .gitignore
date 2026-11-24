@@ -10,3 +10,4 @@ probe_*.py
 test_*.py
 scratch/
 .api_names.txt
+logs/

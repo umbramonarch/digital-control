@@ -4,3 +4,7 @@
 - License: run `~/venvs/simba/bin/python activate_license.py` once (stores the deployment key). Never commit the key.
 - Generated `.jsimba` files can be opened in SIMBA Desktop on Windows.
 - Spec source: Phoenix Contact QUINT4-UPS/24DC/24DC/20 (battery features ignored).
+- All simulation uses the SIMBA solver (aesim.simba); Python builds the designs, runs jobs and does analysis. No custom Python circuit solvers. python-control is only for loop-gain/design math.
+- Python build scripts are the source of truth; `.jsimba` files are written at the end of a stage for SIMBA Desktop.
+- Layout: production code at the top level (build_current_limit_buck.py, run_scenarios.py, optimize_controller.py, common/); probe/debug scripts in scratch/, logs in logs/ (both gitignored).
+- Git: one commit per completed stage.

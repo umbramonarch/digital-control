@@ -158,3 +158,20 @@ void* snapshot(snapshot_mode mode, void* ptr);            // DO NOT MODIFY —
 - **Runtime**: nonideal 560 ms/scenario ~12-41 s; ideal ~6-130 s (B/C slower, long switching
   phases). Two run_scenarios processes can run in parallel on the trial license.
 - **np.float64 leaks into phase_durations_ms CSV cells** (cosmetic).
+
+## ThermalData persistence (fixed 2026-05)
+- repo.AddThermalData(td) dedups by td.Name. If each design gets its own
+  ThermalData object with the same name, only the FIRST is persisted and
+  every other design loses dev.ThermalData (and the thermal scope entries)
+  on reload. Fix: share ONE ThermalData object across all designs.
+- Reloading a device whose ThermalData was dropped: qd.ThermalData = td
+  restores the semiconductor_losses_source pin, but the thermal scope
+  selections were lost at load time -> re-enable qd.Scopes manually.
+- run_scenarios.py now builds designs in memory (single source of truth);
+  --from-jsimba keeps the old load path incl. C-code re-injection + this
+  thermal re-attach repair.
+- Thermal results: heatsink C=50 J/K with R_HA=1.5 K/W gives tau~75 s, so
+  Tj stays ~ambient (60 C) within a 560 ms sim - losses average into the
+  heatsink mass. Q1 avg loss over the fault event: 9.4 W (A_40A),
+  14.9 W (B_80A), 9.0 W (C_short); Q2 << Q1 (sync FET rarely conducts:
+  pass-through is Q1-only, limiting phases are short).

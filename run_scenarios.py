@@ -135,7 +135,7 @@ def analyze(name, job, sigs, p_fault=5e-3, ts=1e-5):
 
     # phase dwell times
     res["phase_durations_ms"] = {
-        st_: float(sum(t1 - t0 for s_, t0, t1 in state_runs(ts, st) if s_ == st_)) * 1e3
+        st_: round(float(sum(t1 - t0 for s_, t0, t1 in state_runs(ts, st) if s_ == st_)) * 1e3, 3)
         for st_ in (1, 2, 3)
     }
 
@@ -269,38 +269,23 @@ def plot_scenario(name, sigs, t_window=None, fname=None, ts=1e-5):
     plt.close(fig)
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--scenarios", nargs="*", default=None)
-    ap.add_argument("--model", choices=["nonideal", "ideal"], default="nonideal")
-    args = ap.parse_args()
-
-    jsimba_path = jsimba_for(args.model)
-    plots_dir = PLOTS_ROOT / args.model
-    p = model_params(args.model)
-
-    if not simba.License.IsLicenseValid(False):
-        print("SIMBA license not valid yet - cannot run. Build artifacts are ready.")
-        return 2
+def load_designs_jsimba(jsimba_path, p, wanted):
+    """Load designs from a saved .jsimba and repair what the format drops:
+    C Code source ("excluding C code ... data" per API docstring) and, for
+    files saved before the shared-ThermalData fix, the loss model + scopes."""
     if not jsimba_path.exists():
-        print(f"missing {jsimba_path}; run build_current_limit_buck.py --model {args.model} first")
-        return 2
-
-    plots_dir.mkdir(parents=True, exist_ok=True)
+        raise SystemExit(f"missing {jsimba_path}; build it first or drop --from-jsimba")
     repo = simba.JsonProjectRepository(str(jsimba_path))
     designs = {d.GetName(): d for d in repo.GetDesigns()}
     print("designs in repo:", list(designs))
-
-    wanted = args.scenarios or SCEN_ORDER
-    # .jsimba JSON may not persist C Code source ("excluding C code ... data"
-    # per API docstring): re-inject it if the block came back empty/missing.
-    for name in list(designs):
-        if name not in SCENARIOS:
-            continue                      # e.g. default "Design 1" in the file
-        d = designs[name]
+    for name in wanted:
+        d = designs.get(name)
+        if d is None:
+            print(f"[{name}] not in project; will rebuild in memory")
+            designs[name] = build_design(p, name, SCENARIOS[name])
+            continue
         dev = d.Circuit.GetDeviceByName("CC1")
         if dev is None:
-            # block missing entirely -> rebuild the scenario in-process
             designs[name] = build_design(p, name, SCENARIOS[name])
             print(f"[{name}] C Code device missing in jsimba; rebuilt design in memory")
         elif not str(dev.Code).strip():
@@ -332,6 +317,40 @@ def main():
                             s.Enabled = True
             except Exception as e:
                 print(f"[{name}] thermal re-attach skipped: {e}")
+    return designs
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--scenarios", nargs="*", default=None)
+    ap.add_argument("--model", choices=["nonideal", "ideal"], default="nonideal")
+    ap.add_argument("--from-jsimba", action="store_true",
+                    help="load designs from the saved .jsimba instead of building in memory")
+    ap.add_argument("--vin", type=float, default=None, help="override VIN [V]")
+    ap.add_argument("--tend", type=float, default=None, help="override T_END [s]")
+    args = ap.parse_args()
+
+    jsimba_path = jsimba_for(args.model)
+    plots_dir = PLOTS_ROOT / args.model
+    p = model_params(args.model)
+    if args.vin is not None:
+        p["VIN"] = args.vin
+    if args.tend is not None:
+        p["T_END"] = args.tend
+
+    if not simba.License.IsLicenseValid(False):
+        print("SIMBA license not valid yet - cannot run. Build artifacts are ready.")
+        return 2
+
+    plots_dir.mkdir(parents=True, exist_ok=True)
+    wanted = args.scenarios or SCEN_ORDER
+    if args.from_jsimba:
+        designs = load_designs_jsimba(jsimba_path, p, wanted)
+    else:
+        # in-memory build: the build script is the single source of truth
+        shared_td = make_thermal_data(p) if p.get("THERMAL") else None
+        designs = {name: build_design(p, name, SCENARIOS[name], shared_td)
+                   for name in wanted}
 
     rows = []
     for name in wanted:
