@@ -173,11 +173,12 @@ def open_loop_control(system: dict[str, Any], scenario: dict[str, Any], end_s: f
     return devices, nets, signals
 
 
-def closed_loop_control(system: dict[str, Any]) -> tuple[list[DeviceSpec], list[NetSpec], tuple[SignalBinding, ...]]:
+def closed_loop_control(system: dict[str, Any], initial_output_v: float) -> tuple[list[DeviceSpec], list[NetSpec], tuple[SignalBinding, ...]]:
     control = system["control"]
     electrical = system["electrical"]
     protection = system["protection"]
     tuning = control["tuning"]
+    cout = system["plant"]["output_capacitance_f"]
     ts = 1.0 / float(electrical["control_update_frequency_hz"])
     fsw = float(electrical["switching_frequency_hz"])
     sampling_zero = control["continuous_sampling_time"]
@@ -186,6 +187,12 @@ def closed_loop_control(system: dict[str, Any]) -> tuple[list[DeviceSpec], list[
     severe = protection["severe_classification_current_a"]
     medium = protection["medium_classification_current_a"]
     tdet = protection["detection_window_s"]
+    tdet_eval = max(tdet - ts, 0.0)
+    min_load_i = protection["classification_minimum_load_current_a"]
+    min_load_r = protection["classification_minimum_resistance_ohm"]
+    collapsed_v = protection["classification_collapsed_voltage_v"]
+    collapsed_i = protection["classification_collapsed_current_a"]
+    severe_ratio = protection["classification_severe_override_voltage_ratio"]
     tph1 = protection["phase_one_duration_s"]
     tph2 = protection["phase_two_duration_s"]
     tph3 = protection["phase_three_duration_s"]
@@ -237,11 +244,18 @@ def closed_loop_control(system: dict[str, Any]) -> tuple[list[DeviceSpec], list[
         memory_device("M_rec_t", 0.0, ts),
         memory_device("M_integ", 0.0, ts),
         memory_device("M_duty", 1.0, ts),
+        memory_device("M_vout_prev", initial_output_v, ts),
+        memory_device("M_peak", 0.0, ts),
         expression_device("X_trip", 1, "i1>=" + fmt(trip), ts),
         expression_device("X_fresh", 2, "((i1==0)+(i1==6))*i2", ts),
         expression_device("X_active", 1, "((i1==1)+(i1==2)+(i1==3)+(i1==5))", ts),
         expression_device("X_limiting", 1, "((i1==1)+(i1==2)+(i1==3))", ts),
-        expression_device("X_classify_now", 3, "(i1==1)*(i2==0)*(i3>=" + fmt(tdet) + ")", ts),
+        expression_device("X_classify_now", 3, "(i1==1)*(i2==0)*(i3>=" + fmt(tdet_eval) + ")", ts),
+        expression_device("X_vout_slope", 2, "(i1-i2)/" + fmt(ts), ts),
+        expression_device("X_est_load_current", 2, "i1-" + fmt(cout) + "*i2", ts),
+        expression_device("X_rload", 2, "i1/max(i2," + fmt(min_load_i) + ")", ts),
+        expression_device("X_peak_next", 4, "if(i1>0,i4,if(i2>0,max(i3,i4),i3))", ts),
+        expression_device("X_iattain", 4, "if(i2<" + fmt(collapsed_v) + "," + fmt(collapsed_i) + ",if((i4>=" + fmt(severe) + ")*(i2<" + fmt(severe_ratio) + "*i1)," + fmt(severe) + ",i1/max(i3," + fmt(min_load_r) + ")))", ts),
         expression_device("X_class_meas", 1, "if(i1>=" + fmt(severe) + ",1,if(i1>=" + fmt(medium) + ",2,3))", ts),
         expression_device("X_class_next", 4, "if(i4>0,0,if(i2>0,i3,i1))", ts),
         expression_device("X_class_eff", 3, "if(i2>0,i3,i1)", ts),
@@ -289,9 +303,16 @@ def closed_loop_control(system: dict[str, Any]) -> tuple[list[DeviceSpec], list[
         NetSpec("avg_current", (endpoint("AVG_iL", "Out"), endpoint("ZOH_iL", "In"))),
         NetSpec("avg_vin", (endpoint("AVG_vin", "Out"), endpoint("ZOH_vin", "In"))),
         NetSpec("avg_vout", (endpoint("AVG_vout", "Out"), endpoint("ZOH_vout", "In"))),
-        NetSpec("sampled_current", (endpoint("ZOH_iL", "Out"), endpoint("X_trip", "i1"), endpoint("X_class_meas", "i1"), endpoint("X_error", "i2"), endpoint("X_rec_t_next", "i3"), endpoint("SCOPE_iL", "In"))),
-        NetSpec("sampled_vin", (endpoint("ZOH_vin", "Out"), endpoint("X_ff", "i2"), endpoint("X_unsat", "i4"), endpoint("SCOPE_vin", "In"))),
-        NetSpec("sampled_vout", (endpoint("ZOH_vout", "Out"), endpoint("X_ff", "i1"), endpoint("SCOPE_vout", "In"))),
+        NetSpec("sampled_current", (endpoint("ZOH_iL", "Out"), endpoint("X_trip", "i1"), endpoint("X_error", "i2"), endpoint("X_rec_t_next", "i3"), endpoint("X_est_load_current", "i1"), endpoint("X_peak_next", "i4"), endpoint("SCOPE_iL", "In"))),
+        NetSpec("sampled_vin", (endpoint("ZOH_vin", "Out"), endpoint("X_ff", "i2"), endpoint("X_unsat", "i4"), endpoint("X_iattain", "i1"), endpoint("SCOPE_vin", "In"))),
+        NetSpec("sampled_vout", (endpoint("ZOH_vout", "Out"), endpoint("X_ff", "i1"), endpoint("X_vout_slope", "i1"), endpoint("X_rload", "i1"), endpoint("X_iattain", "i2"), endpoint("M_vout_prev", "In"), endpoint("SCOPE_vout", "In"))),
+        NetSpec("previous_vout", (endpoint("M_vout_prev", "Out"), endpoint("X_vout_slope", "i2"))),
+        NetSpec("vout_slope", (endpoint("X_vout_slope", "Out"), endpoint("X_est_load_current", "i2"))),
+        NetSpec("estimated_load_current", (endpoint("X_est_load_current", "Out"), endpoint("X_rload", "i2"))),
+        NetSpec("estimated_load_resistance", (endpoint("X_rload", "Out"), endpoint("X_iattain", "i3"))),
+        NetSpec("attainable_current", (endpoint("X_iattain", "Out"), endpoint("X_class_meas", "i1"))),
+        NetSpec("peak_memory", (endpoint("M_peak", "Out"), endpoint("X_peak_next", "i3"), endpoint("X_iattain", "i4"))),
+        NetSpec("peak_next", (endpoint("X_peak_next", "Out"), endpoint("M_peak", "In"))),
         NetSpec("state_memory", (endpoint("M_state", "Out"), endpoint("X_fresh", "i1"), endpoint("X_active", "i1"), endpoint("X_limiting", "i1"), endpoint("X_state_next", "i1"), endpoint("X_state_t_next", "i1"), endpoint("X_duty_target", "i1"), endpoint("X_enable", "i1"), endpoint("X_phase_calc", "i4"), endpoint("X_classify_now", "i1"), endpoint("X_iref", "i2"), endpoint("SCOPE_state", "In"))),
         NetSpec("phase_memory", (endpoint("M_phase", "Out"), endpoint("X_iref", "i1"), endpoint("SCOPE_phase", "In"))),
         NetSpec("class_memory", (endpoint("M_class", "Out"), endpoint("X_classify_now", "i2"), endpoint("X_class_next", "i1"), endpoint("X_class_eff", "i1"))),
@@ -301,8 +322,8 @@ def closed_loop_control(system: dict[str, Any]) -> tuple[list[DeviceSpec], list[
         NetSpec("integrator_memory", (endpoint("M_integ", "Out"), endpoint("X_unsat", "i3"), endpoint("X_integ_next", "i1"))),
         NetSpec("duty_memory", (endpoint("M_duty", "Out"), endpoint("X_rec_t_next", "i2"), endpoint("CMP_pwm", "In1"), endpoint("SCOPE_duty", "In"))),
         NetSpec("trip_condition", (endpoint("X_trip", "Out"), endpoint("X_fresh", "i2"), endpoint("X_state_next", "i4"))),
-        NetSpec("fresh_trip", (endpoint("X_fresh", "Out"), endpoint("X_class_next", "i4"), endpoint("X_trip_t_next", "i1"), endpoint("X_state_next", "i5"))),
-        NetSpec("active_state", (endpoint("X_active", "Out"), endpoint("X_phase_calc", "i3"), endpoint("X_trip_t_next", "i2"), endpoint("X_state_next", "i6"))),
+        NetSpec("fresh_trip", (endpoint("X_fresh", "Out"), endpoint("X_class_next", "i4"), endpoint("X_trip_t_next", "i1"), endpoint("X_state_next", "i5"), endpoint("X_peak_next", "i1"))),
+        NetSpec("active_state", (endpoint("X_active", "Out"), endpoint("X_phase_calc", "i3"), endpoint("X_trip_t_next", "i2"), endpoint("X_state_next", "i6"), endpoint("X_peak_next", "i2"))),
         NetSpec("limiting_state", (endpoint("X_limiting", "Out"), endpoint("X_state_next", "i7"), endpoint("X_rec_t_next", "i1"), endpoint("X_integ_next", "i4"))),
         NetSpec("classify_now", (endpoint("X_classify_now", "Out"), endpoint("X_class_next", "i2"), endpoint("X_class_eff", "i2"), endpoint("X_state_next", "i11"))),
         NetSpec("class_measured", (endpoint("X_class_meas", "Out"), endpoint("X_class_next", "i3"), endpoint("X_class_eff", "i3"))),
@@ -355,7 +376,7 @@ class BuckOcpSystem:
         if mode == "open_loop":
             control_devices, control_nets, control_signals = open_loop_control(system, scenario, end_s)
         elif mode == "mil_closed_loop":
-            control_devices, control_nets, control_signals = closed_loop_control(system)
+            control_devices, control_nets, control_signals = closed_loop_control(system, values["initial_output_v"])
         else:
             raise ValueError("unsupported control mode " + mode)
         solver = dict(system["solver"])
