@@ -1,0 +1,93 @@
+schema_version = 1
+id = "ideal_closed_loop_recovery"
+system_config = "configs/systems/buck_ocp/system.toml"
+backend_catalog = "configs/backends/simba_devices.toml"
+artifact_root = "artifacts"
+max_workers = 2
+
+[stage]
+id = "ideal_closed_loop_recovery"
+component_profile = "ideal_numeric"
+control_mode = "mil_closed_loop"
+
+[system_overrides.protection]
+phase_one_duration_s = 0.005
+phase_two_duration_s = 0.01
+phase_three_duration_s = 0.02
+recovery_release_time_s = 0.001
+recovery_off_duration_s = 0.02
+
+[[scenarios]]
+id = "short_fault_cleared_recovery"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.12
+fault_resistance_ohm = 0.01
+fault_inductance_h = 0.000001
+fault_events = [{ time_s = 0.005, value = 1.0 }, { time_s = 0.05, value = 0.0 }]
+
+[[scenarios.metrics]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 0.11
+end_s = 0.12
+
+[[scenarios.metrics]]
+id = "max_state"
+type = "max"
+signal = "state"
+start_s = 0.0
+end_s = 0.12
+
+[[scenarios.checks]]
+id = "off_state_entered"
+metric = "max_state"
+op = "eq"
+value = 6.0
+
+[[scenarios.checks]]
+id = "cleared_fault_recovers"
+metric = "final_state"
+op = "eq"
+value = 0.0
+
+[[scenarios]]
+id = "short_fault_persistent_latch"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.12
+fault_resistance_ohm = 0.01
+fault_inductance_h = 0.000001
+fault_events = [{ time_s = 0.005, value = 1.0 }]
+
+[[scenarios.metrics]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 0.11
+end_s = 0.12
+
+[[scenarios.metrics]]
+id = "max_state"
+type = "max"
+signal = "state"
+start_s = 0.0
+end_s = 0.12
+
+[[scenarios.checks]]
+id = "off_state_entered"
+metric = "max_state"
+op = "eq"
+value = 6.0
+
+[[scenarios.checks]]
+id = "persistent_fault_latches"
+metric = "final_state"
+op = "between"
+min = 1.0
+max = 4.0

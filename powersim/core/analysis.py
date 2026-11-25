@@ -42,6 +42,15 @@ def window_grid(signal: dict[str, Any], start: float | None, end: float | None, 
     return grid, np.interp(grid, time, values)
 
 
+def raw_window_values(signal: dict[str, Any], start: float | None, end: float | None) -> np.ndarray:
+    time = np.asarray(signal["time"], dtype=float)
+    values = np.asarray(signal["values"], dtype=float)
+    mask = window_mask(time, start, end)
+    if not np.any(mask):
+        raise ValueError("empty analysis window")
+    return values[mask]
+
+
 def extract_metric(spec: dict[str, Any], signals: dict[str, dict[str, Any]]) -> float:
     signal = signals[spec["signal"]]
     time, values = window_grid(signal, spec.get("start_s"), spec.get("end_s"), spec.get("samples"))
@@ -49,11 +58,12 @@ def extract_metric(spec: dict[str, Any], signals: dict[str, dict[str, Any]]) -> 
     if kind == "mean":
         return float(np.mean(values))
     if kind == "min":
-        return float(np.min(values))
+        return float(np.min(raw_window_values(signal, spec.get("start_s"), spec.get("end_s"))))
     if kind == "max":
-        return float(np.max(values))
+        return float(np.max(raw_window_values(signal, spec.get("start_s"), spec.get("end_s"))))
     if kind == "peak_to_peak":
-        return float(np.max(values) - np.min(values))
+        raw = raw_window_values(signal, spec.get("start_s"), spec.get("end_s"))
+        return float(np.max(raw) - np.min(raw))
     if kind == "final":
         return float(values[-1])
     if kind == "rms":
@@ -67,9 +77,11 @@ def extract_metric(spec: dict[str, Any], signals: dict[str, dict[str, Any]]) -> 
         matches = time[values == spec["value"]]
         return float(matches[0]) if len(matches) else float(spec.get("missing_value", time[-1]))
     if kind == "duration_eq":
-        return float(np.mean(values == spec["value"]) * (time[-1] - time[0]))
+        raw = raw_window_values(signal, spec.get("start_s"), spec.get("end_s"))
+        return float(np.mean(raw == spec["value"]) * (time[-1] - time[0]))
     if kind == "duration_gte":
-        return float(np.mean(values >= spec["value"]) * (time[-1] - time[0]))
+        raw = raw_window_values(signal, spec.get("start_s"), spec.get("end_s"))
+        return float(np.mean(raw >= spec["value"]) * (time[-1] - time[0]))
     if kind == "transition_count":
         target = spec["value"]
         entered = (values[:-1] != target) & (values[1:] == target)
