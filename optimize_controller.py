@@ -46,7 +46,7 @@ import numpy as np
 import aesim.simba as simba
 
 from build_current_limit_buck import (
-    SCENARIOS, build_design, model_params, make_thermal_data)
+    SCENARIOS, build_design, model_params, make_thermal_data, control_dt)
 
 PROJECT_DIR = Path(__file__).resolve().parent
 OPT_DIR = PROJECT_DIR / "plots" / "opt"
@@ -183,7 +183,7 @@ def sim_scen(args):
         out["wall_s"] = round(time.time() - t0, 2)
 
         sigs = signals_by_name(job)
-        tl, il, ts_, st = get_il_state(sigs, p["TS"])
+        tl, il, ts_, st = get_il_state(sigs, control_dt(p))
         if il is None or st is None:
             out["error"] = "missing il/state signals"
             return out
@@ -197,7 +197,7 @@ def sim_scen(args):
 
         runs = state_runs(ts_, st)
         trip_t = next((t0 for s_, t0, _ in runs if s_ != 0), None)
-        j = int(round(((trip_t or 0) + 150e-6) / p["TS"]))
+        j = int(round(((trip_t or 0) + 150e-6) / control_dt(p)))
         classif = int(round(st[min(j, len(st) - 1)])) if len(st) else -1
 
         # state sequence must be non-decreasing once the fault starts

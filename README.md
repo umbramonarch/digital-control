@@ -13,10 +13,11 @@ files are written once from it and open in SIMBA Desktop.
 
 - Vin 18–30 V DC (nominal 24 V), nominal output 20 A.
 - Normal mode: high-side FET 100 % on (Vout ≈ Vin).
-- Trip at iL ≥ 30 A, 100 µs detection window classifies the demand:
-  - demand ≥ 120 A → 120 A for 15 ms → 60 A for 30 ms → 30 A for 500 ms
-  - 60 ≤ demand < 120 A → 60 A for 30 ms → 30 A for 500 ms
-  - 30 ≤ demand < 60 A → 30 A for 500 ms
+- Trip at the period-averaged iL ≥ 30 A, then use a 100 µs detection window
+  to classify the measured attainable fault current:
+  - ≥ 115 A → 120 A for 15 ms → 60 A for 30 ms → 30 A for 500 ms
+  - 55–115 A → 60 A for 30 ms → 30 A for 500 ms
+  - < 55 A → 30 A for 500 ms
 - After the 500 ms phase with the overload still present → latch off (both
   FETs off, iL freewheels through the low-side body diode and decays to 0).
 - Return to pass-through if duty saturates at max and iL < 27 A for 1 ms.
@@ -27,6 +28,12 @@ files are written once from it and open in SIMBA Desktop.
 ## Design (non-ideal model)
 
 - Source 24 V + 5 mΩ / 100 nH cable; Cin 940 µF + 5 mΩ + 3 nH.
+- Local bridge decoupling/damping: 10 µF + 2 mΩ + 0.1 nH directly at the
+  half-bridge input, plus a 0.25 Ω + 4.7 nF series-RC snubber across each
+  MOSFET (no extra ESL element in the ideal-switch model; explicit sub-nH
+  snubber ESL made the solver collapse to its minimum step).  The snubbers are connected with explicit electrical connector
+  labels because SIMBA's auto-router merged long direct wires into the wrong
+  power net in the experiment scaffold.
 - Q1/Q2 = "Ideal MOSFET with Diode", 2× IPT007N06N-class in parallel:
   Ron 0.5 mΩ (hot), Vf 0.8 V, Rd 2 mΩ; fsw 100 kHz, dead time 100 ns.
 - L 4.7 µH (DCR 0.8 mΩ) + 0.25 mΩ shunt; Cout 440 µF + 2.5 mΩ.
@@ -34,13 +41,25 @@ files are written once from it and open in SIMBA Desktop.
   shared heatsink 1.5 K/W + 50 J/K to 60 °C ambient. Formula losses:
   conduction i²·0.375 mΩ·(1+0.006·ΔT), Eon 15 nJ/(V·A), Eoff 10 nJ/(V·A),
   Err 37.5 nJ/V.
-- Controller = SIMBA "C Code" block, sampled at 100 kHz, one-sample
-  computation delay. Average-mode PI: d = Vout/Vin + PI(iref − iL),
-  Kp = 0.006 duty/A, Ki = 37.7 duty/(A·s) (PI zero 1 kHz), clamp [0, 0.98]
-  with conditional anti-windup. Gains normalised by 24/vin (vin clamped to
-  [15, 35] V) → constant ~4.1 kHz crossover, PM ≈ 59°, over 18–30 V.
-- PWM: centre-aligned triangle carrier + comparator; the C block samples iL
-  at mid-on-time = exact period average. duty ≥ 0.999 forces continuous ON.
+- Controller = SIMBA "C Code" block. Acquisition/protection runs at 1 MHz;
+  the PI update remains at 100 kHz with a one-control-period computation
+  delay. Current feedback is the causal average of the last ten 1 µs samples
+  (exactly one switching period), not a single point sample. Average-mode PI:
+  d = Vout/Vin + PI(iref − iL_avg), Kp = 0.006 duty/A,
+  Ki = 37.7 duty/(A·s) (PI zero 1 kHz), clamp [0, 0.98] with conditional
+  anti-windup. Gains normalised by 24/vin (vin clamped to [15, 35] V) →
+  constant ~4.1 kHz crossover, PM ≈ 59°, over 18–30 V.
+- Fault classification uses measured attainable current rather than the raw
+  restart inrush peak: over the last 40 µs of the detection window the
+  controller estimates i_load ≈ iL_avg − Cout·dVout/dt, infers
+  Rload ≈ Vout/i_load, and classifies Vin/Rload into the bands above. A
+  high measured peak with Vout still collapsed (< 45 % of Vin) remains an
+  unambiguous severe-short override.
+- PWM: centre-aligned triangle carrier + comparator. With the production
+  carrier (amplitude 1, offset 0, duty cycle 0.5, phase shift 0) SIMBA
+  numerically gives triangle = 0 at every kTs and the comparator pulse
+  centres exactly at kTs (phase 0 probe: centers 10, 20, 30 µs at 100 kHz).
+  duty ≥ 0.999 forces continuous ON.
 
 ## File layout
 
@@ -53,6 +72,9 @@ files are written once from it and open in SIMBA Desktop.
 - `optimize_controller.py`: PI grid + Nelder-Mead optimiser (`--norm-check`
   runs the Vin-normalisation A/B); writes `opt_log.csv`, `opt_result.json`,
   `plots/opt/`.
+- `run_protection_scenarios.py`: protection state-machine scenarios P1–P7
+  (P1/P2 full 60 s recovery; P3–P7 use a scaled 0.2 s recovery for practical
+  iteration) → `plots/protection/`.
 - `final_validation.py`: final sweep, 4 scenarios × Vin {18, 24, 30} at
   560 ms → `plots/final/` and `plots/final/summary_final.csv`.
 - `common/simba_env.py`: loads `.env` (SIMBA key) before `import aesim.simba`.
@@ -109,6 +131,17 @@ every case.
 
 ## Known limitations / next steps
 
+- Input-bus ringing amplitude is solver-/switch-model sensitive because the
+  MOSFETs are ideal instantaneous switches. The production predictive min-step
+  is 5 ns: 5 ns and 10 ns give consistent bus waveforms (~27/26 V maxima in
+  the persistent-short probe), whereas 1/2 ns produce non-converged sparse
+  numerical spikes at ideal switching discontinuities. At 1 ns the production
+  snubber network still limits persistent ringing to about 38 V (isolated
+  fault-entry peak < 48 V), versus >120 V without the snubber. Absolute
+  overshoot should therefore be read as a model-quality
+  metric, not a hardware-accurate prediction without a detailed MOSFET/gate
+  model. The added local decoupling and RC snubbers are the physical damping
+  mechanism; they are not merely a solver tuning change.
 - The C_short iL peak (149–225 A, rising with Vin) comes from the output
   capacitor ringing with the short-circuit wiring inductance (Vout swings
   negative), not from the control loop. Options: smaller or split Cout, a

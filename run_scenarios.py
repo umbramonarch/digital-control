@@ -25,7 +25,7 @@ import aesim.simba as simba
 
 from build_current_limit_buck import (
     PARAMS, SCENARIOS, controller_code, build_design, model_params,
-    jsimba_for, make_thermal_data)
+    jsimba_for, make_thermal_data, control_dt)
 
 PROJECT_DIR = Path(__file__).resolve().parent
 PLOTS_ROOT = PROJECT_DIR / "plots"
@@ -43,6 +43,7 @@ SIGNAL_HINTS = {
     "iload":  ["R_base - Instantaneous Current", "R_base - Current", "R_base"],
     "iov":    ["R_ov - Instantaneous Current", "R_ov - Current", "R_ov"],
     "enable": ["CS_enable", "enable"],
+    "phase":  ["CS_phase", "phase"],
     "q1_tj":  ["Q1 - Junction Temperature", "Q1 - Tj"],
     "q2_tj":  ["Q2 - Junction Temperature", "Q2 - Tj"],
     "q1_ploss": ["Q1 - Average Total Losses", "Q1 - Total Losses"],
@@ -85,9 +86,11 @@ def _as_np(seq, step):
         return np.asarray(seq, dtype=float)
     return np.asarray([seq[i] for i in range(0, n, step)], dtype=float)
 
-def get_sig(sigs, logical, ts=None):
+def get_sig(sigs, logical, ts=None, t_end=None):
     """Return (time, data, name). Sampled signals (e.g. C Code outputs) carry no
-    time vector -> synthesize a uniform grid at Ts starting at 0."""
+    time vector -> synthesize a uniform grid. SIMBA caps stored points per
+    signal (~650k) and decimates uniformly on long runs, so use linspace to
+    t_end when given; SamplingTime stays at the nominal rate."""
     for frag in SIGNAL_HINTS[logical]:
         for name, s in sigs.items():
             if frag in name:
@@ -96,7 +99,12 @@ def get_sig(sigs, logical, ts=None):
                 t = _as_np(s.TimePoints, step)
                 y = _as_np(s.DataPoints, step)
                 if len(t) == 0 and len(y):
-                    t = np.arange(len(y)) * (ts if ts else 1e-5)
+                    if t_end is not None:
+                        t = np.linspace(0.0, t_end, len(y))
+                    else:
+                        s_ts = getattr(s, "SamplingTime", None) or (ts or 1e-5)
+                        t0 = getattr(s, "FirstSampleTime", None) or 0.0
+                        t = t0 + np.arange(len(y)) * s_ts
                 return t, y, name
     return None, None, None
 
@@ -115,11 +123,11 @@ def state_runs(t, s):
     return runs
 
 
-def analyze(name, job, sigs, p_fault=5e-3, ts=1e-5):
+def analyze(name, job, sigs, p_fault=5e-3, ts=1e-5, t_end=None):
     res = {"scenario": name}
     _sig_ts = ts
     def get_sig_wrap(s_, k):
-        return get_sig(s_, k, _sig_ts)
+        return get_sig(s_, k, _sig_ts, t_end=t_end)
     ts, st, _ = get_sig_wrap(sigs, "state")
     tl, il, il_name = get_sig_wrap(sigs, "il")
     to, vo, _ = get_sig_wrap(sigs, "vout")
@@ -365,8 +373,8 @@ def load_designs_jsimba(jsimba_path, p, wanted):
             designs[name] = build_design(p, name, SCENARIOS[name])
             print(f"[{name}] C Code device missing in jsimba; rebuilt design in memory")
         elif not str(dev.Code).strip():
-            dev.NumberOfInputs = "3"; dev.NumberOfOutputs = "4"
-            dev.SamplingTime = p["TS"]
+            dev.NumberOfInputs = "3"; dev.NumberOfOutputs = "5"
+            dev.SamplingTime = control_dt(p)
             dev.Code.UserValue = controller_code(p)
             print(f"[{name}] C Code re-injected (jsimba did not persist it)")
         # thermal: re-attach the (ESTIMATE) loss data if the jsimba lacks it
@@ -446,14 +454,14 @@ def main():
         if name == wanted[0]:
             print("available signals:")
             for s in sorted(sigs): print("   ", s)
-        res = analyze(name, job, sigs, ts=p["TS"])
+        res = analyze(name, job, sigs, ts=control_dt(p), t_end=p["T_END"])
         res["runtime_s"] = round(wall, 1)
         rows.append(res)
 
         t_fault = 5e-3
-        plot_scenario(name, sigs, None, str(plots_dir / f"{name}_full.png"), ts=p["TS"])
+        plot_scenario(name, sigs, None, str(plots_dir / f"{name}_full.png"), ts=control_dt(p))
         plot_scenario(name, sigs, (t_fault - 50e-6, t_fault + 1e-3),
-                      str(plots_dir / f"{name}_zoom.png"), ts=p["TS"])
+                      str(plots_dir / f"{name}_zoom.png"), ts=control_dt(p))
 
     # ---- summary table ----
     hdr = ["scenario", "trip_ms", "classif", "dur120_ms", "dur60_ms", "dur30_ms",

@@ -1,10 +1,14 @@
 # SIMBA digital-control project
-- Windows venv: `.venv\Scripts\python.exe` (Python 3.13, from requirements.txt). WSL venv: `~/venvs/simba` (python 3.12, aesim.simba, numpy, scipy, matplotlib, control, pandas, pypdf).
-- Run scripts from WSL: `~/venvs/simba/bin/python <script>.py` in `/mnt/d/projects/digital-control/simba`.
-- License: run `~/venvs/simba/bin/python activate_license.py` once (stores the deployment key). Never commit the key.
+- Windows venv: `.venv\Scripts\python.exe` (Python 3.13, from requirements.txt). WSL venv: `~/venvs/simba` (python 3.12).
+- LICENSE: only the WINDOWS venv is licensed (IsLicenseValid=True, 4 parallel seats). The WSL venv is NOT licensed. All SIMBA jobs MUST run with `.venv\Scripts\python.exe` through the **powershell shell flavor** — WSL bash cannot execute Windows binaries (interop broken). Run python from the repo root or `import common` fails.
+- License activation (if ever needed): `activate_license.py` stores the deployment key. Never commit the key.
 - Generated `.jsimba` files can be opened in SIMBA Desktop on Windows.
 - Spec source: Phoenix Contact QUINT4-UPS/24DC/24DC/20 (battery features ignored).
 - All simulation uses the SIMBA solver (aesim.simba); Python builds the designs, runs jobs and does analysis. No custom Python circuit solvers. python-control is only for loop-gain/design math.
 - Python build scripts are the source of truth; `.jsimba` files are written at the end of a stage for SIMBA Desktop.
-- Layout: production code at the top level (build_current_limit_buck.py, run_scenarios.py, optimize_controller.py, common/); probe/debug scripts in scratch/, logs in logs/ (both gitignored).
-- Git: one commit per completed stage.
+- Layout: production code at the top level (build_current_limit_buck.py, run_scenarios.py, run_protection_scenarios.py, optimize_controller.py, common/); probe/debug scripts in scratch/, logs in logs/ (both gitignored).
+- Git: one commit per completed stage. Never commit scratch/logs. Generated artifacts under plots/ and docs/*.svg are committed references — do not overwrite them with partial/smoke runs; verification evidence of works-in-progress goes to logs/ and gitignored plot dirs.
+- SIMBA auto-router is geometry-fragile: adding outputs to the C Code block or long direct wires can silently miswire or fail (AddConnection failed). Prefer explicit connector labels for non-trivial wiring.
+- SIMBA caps stored points per signal (~650k) and decimates uniformly on long runs — analysis must synthesize time axes with linspace(0, t_end, n), not n*Ts.
+- Machine memory is 16 GB; heavy 560 ms+ runs peak 1.7-3.5+ GB per worker. Max 3 parallel workers, 2 for >1 s sims; paging otherwise dominates wall time.
+- Solver cost is dominated by the controller acquisition clock (1 us) and switching events; thermal loss calculation roughly quadruples cost. Thermal OFF for logic/protection screening, ON for thermal validation.

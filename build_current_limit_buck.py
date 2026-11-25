@@ -34,9 +34,19 @@ PARAMS = dict(
     VIN=24.0, R_CABLE=5e-3, L_CABLE=100e-9,
     # input cap (ESR/ESL as explicit series devices)
     C_IN=940e-6, C_IN_ESR=5e-3, C_IN_ESL=3e-9,
+    # local half-bridge decoupling: low-ESL film/ceramic equivalent directly
+    # across the bridge input (series R/ESL/C branch, parallel to bulk Cin)
+    C_DEC=10e-6, C_DEC_ESR=2e-3, C_DEC_ESL=0.1e-9,
+    # local series-RC snubber across each half-bridge MOSFET.  These are
+    # intentional layout-level damping components (not parasitics).  No
+    # additional series inductor is instantiated: the ideal-switch model
+    # otherwise sees a sub-ns/100-MHz snubber-loop resonance and the predictive
+    # solver collapses to its minimum step for the whole run.  SN_ESL is kept
+    # as documentation/what-if parameter; zero means the branch is ideal RC.
+    SN_R=0.25, SN_C=4.7e-9, SN_ESL=0.0,
     # MOSFETs: 2x IPT007N06N-class in parallel -> single equivalent
     F_RON=0.5e-3, F_RDON=2e-3, F_VDF=0.8,
-    FSW=100e3, TS=10e-6, DEADTIME=100e-9,
+    FSW=100e3, TS=10e-6, N_AVG=10, DEADTIME=100e-9,
 
     # --- thermal model (ESTIMATES for 2x parallel 60 V 0.75 mOhm-class FETs,
     #     Infineon IPT007N06N class; no datasheet fitting) ---
@@ -58,15 +68,25 @@ PARAMS = dict(
     # load
     R_BASE=1.18, T_OVERLOAD=5e-3,
     # protection profile
-    I_TRIP=30.0, I_REC=27.0, I_PEAK=145.0, D_MAX=0.98,
-    T_DETECT=100e-6, T_PH120=15e-3, T_PH60=30e-3, T_PH30=500e-3, T_REC=1e-3,
+    I_TRIP=30.0, I_REC=27.0, I_PEAK=145.0, D_MAX=0.98, DIAG_OUT=0,
+    # classify on the measured period-averaged attainable current [A]
+    I_CLS120=115.0, I_CLS60=55.0,
+    T_DETECT=100e-6, T_CLS_SPAN=40e-6,
+    T_PH120=15e-3, T_PH60=30e-3, T_PH30=500e-3, T_REC=1e-3,
+    T_RECOVERY=60.0,               # OFF dwell after phase 3 expires [s]
+    T_SS=3e-3,                     # post-recovery open-loop soft-start ramp [s]
     # digital PI (current-limit loop): d = Vout/Vin + PI(iref - iL)
     KP=0.006,                    # duty / A  (final: tied with opt within noise,
     KI=0.006 * 2 * math.pi * 1000,  # PI zero at 1 kHz -> ~37.7 duty/(A*s)
     VIN_NORM=1,                  # 1: scale PI gains by 24/vin (const. crossover)
     VIN_NOM=24.0,                # normalization reference voltage
     # simulation
-    T_END=560e-3, MIN_STEP=1e-9,
+    # 5 ns is the production numerical floor for the instantaneous-switch
+    # model.  It is still 20x below the 100 ns dead time and 2000x below the
+    # switching period, but avoids the non-converged 1-2 ns solver artifacts
+    # seen at ideal switching discontinuities; 5 ns and 10 ns sweeps gave
+    # consistent input-bus waveforms, unlike 1/2 ns.
+    T_END=560e-3, MIN_STEP=5e-9,
 )
 
 # ideal-model overlay: strip all parasitics (probe kept, dead time = 0).
@@ -78,6 +98,8 @@ PARAMS = dict(
 IDEAL_OVERLAY = dict(
     R_CABLE=1e-4, L_CABLE=1e-9,
     C_IN_ESR=1e-4, C_IN_ESL=1e-9,
+    C_DEC_ESR=1e-4, C_DEC_ESL=1e-9,
+    SN_C=0.0,                        # ideal comparison: no lossy snubber branch
     L_DCR=1e-4, R_SHUNT=1e-5, C_OUT_ESR=1e-4,
     F_RON=1e-4, F_RDON=1e-4, F_VDF=0,
     DEADTIME=0,
@@ -141,39 +163,79 @@ def model_params(model):
     return p
 
 
+def control_dt(p):
+    """C-block acquisition period [s] (control update period is p['TS'])."""
+    return p["TS"] / p.get("N_AVG", 1)
+
+
 def jsimba_for(model):
     name = "current_limit_buck_ideal.jsimba" if model == "ideal" else "current_limit_buck.jsimba"
     return PROJECT_DIR / name
 
 
-# overload branch per scenario: parallel R closed at T_OVERLOAD; C adds 1 uH.
+# overload branch per scenario: parallel R closed per FAULT; C adds 1 uH.
+# FAULT = [(t_on, t_off), ...] overload on/off intervals (t_off=None: stays on);
+# default (key absent, branch present) = [(T_OVERLOAD, None)] - the old single
+# Step edge.  N_20A gets an empty list: the switch drive stays 0.
 SCENARIOS = {
-    "N_20A":   dict(R_OV=None,    L_OV=None),   # no fault (baseline 20 A)
+    "N_20A":   dict(R_OV=None,    L_OV=None, FAULT=[]),
     "A_40A":   dict(R_OV=1.18,    L_OV=None),   # 1.18||1.18  = 0.59 Ohm
     "B_80A":   dict(R_OV=0.3933,  L_OV=None),   # 1.18||0.3933= 0.295 Ohm
     "C_short": dict(R_OV=10e-3,   L_OV=1e-6),   # hard short
 }
 
+FAULT_EDGE = 1e-9   # near-vertical edges on the overload switch drive [s]
+
+
+def fault_matrix(scen, p):
+    """Piecewise-linear (time, value) table driving SW_ov from scen["FAULT"]
+    on/off intervals; absent key + real branch -> single step at T_OVERLOAD."""
+    fault = scen.get("FAULT")
+    if fault is None:
+        fault = [(p["T_OVERLOAD"], None)] if scen.get("R_OV") is not None else []
+    seg = [[0.0, 0.0]]
+    for on, off in fault:
+        seg += [[on, 0.0], [on + FAULT_EDGE, 1.0]]
+        if off is not None:
+            seg += [[off, 1.0], [off + FAULT_EDGE, 0.0]]
+    if len(seg) == 1:
+        seg.append([1.0, 0.0])       # constant 0 (N_20A: never closes)
+    seg.append([1e9, seg[-1][1]])    # hold the last level explicitly
+    return seg
+
 # ----------------------------------------------------------------------------
-# Digital controller — SIMBA "C Code" block (sampled at TS, 1-sample delay).
+# Digital controller — SIMBA "C Code" block.  The block is clocked at TS/N_AVG
+# for acquisition/protection; the PI control update remains once per TS with a
+# one-control-period computational delay.  iL feedback is the causal moving
+# average of the last N_AVG fast samples (exactly one switching period).
 # inputs[0]=iL, inputs[1]=Vin, inputs[2]=Vout
-# outputs[0]=duty, outputs[1]=state, outputs[2]=iref, outputs[3]=enable(0->both FETs off)
+# outputs[0]=duty, outputs[1]=state, outputs[2]=iref,
+# outputs[3]=enable(0->both FETs off), outputs[4]=phase (0 none,1-3,4 recovery)
 # ----------------------------------------------------------------------------
 C_HEADER = """
 #define TS       {TS}
+#define N_AVG    {N_AVG}
+#define TCS      (TS / N_AVG)
 #define I_TRIP   {I_TRIP}
 #define I_REC    {I_REC}
 #define I_PEAK   {I_PEAK}
+#define I_CLS120 {I_CLS120}
+#define I_CLS60  {I_CLS60}
 #define D_MAX    {D_MAX}
 #define KP       {KP}
 #define KI       {KI}
 #define VIN_NORM {VIN_NORM}
 #define VIN_NOM  {VIN_NOM}
 #define T_DET    {T_DETECT}
+#define T_CLS_SPAN {T_CLS_SPAN}
+#define C_OUT_EST {C_OUT}
 #define T_PH120  {T_PH120}
 #define T_PH60   {T_PH60}
 #define T_PH30   {T_PH30}
 #define T_REC    {T_REC}
+#define T_RECOVERY {T_RECOVERY}
+#define T_SS     {T_SS}
+#define DIAG_OUT {DIAG_OUT}
 
 /* states */
 #define ST_NORMAL 0
@@ -181,117 +243,266 @@ C_HEADER = """
 #define ST_LIM60  2
 #define ST_LIM30  3
 #define ST_OFF    4
+#define ST_PASS   5
+#define ST_SS     6
 """
 
 C_BODY = """
 typedef struct{
-    double d_app;    /* duty applied at the current sample (computed 1 Ts ago) */
+    double d_app;    /* duty currently applied to the PWM */
+    double d_pipe;   /* duty computed one control period ago, applied next tick */
     double ui;       /* PI integrator state */
+    double e_last;   /* last PI error (diagnostic) */
     double iref;     /* active current reference [A] */
-    int    state;    /* 0 normal, 1 120A, 2 60A, 3 30A, 4 latched off */
+    int    state;    /* 0 normal, 1/2/3 limit 120/60/30 A, 4 off, 5 pass, 6 ss */
+    int    phase;    /* active protection phase: 0 none, 1 120A, 2 60A, 3 30A */
+    int    det_done; /* demand classification completed */
     double t_trip;   /* time of the trip event */
     double t_phase;  /* start time of the current phase */
+    double t_off;    /* start of the T_RECOVERY off window */
+    double t_ss;     /* soft-start entry time */
     double det_end;  /* end of the 100 us demand-classification window */
-    double peak;     /* peak sampled iL inside the detection window */
-    double t_rec;    /* recovery timer (duty saturated + iL < I_REC) */
+    double peak;     /* peak averaged iL inside the detection window (diagnostic) */
+    double vout_cls; /* vout at the start of the classification slope span */
+    double vin_sum;  /* vin accumulator over the detection window */
+    int    vin_n;    /* number of vin samples in vin_sum */
+    int    cls_ref;  /* vout_cls captured */
+    double t_rec;    /* fault-clear timer (duty saturated + iL < I_REC) */
+    /* acquisition at TS/N_AVG: causal one-switching-period moving average */
+    double ma_buf[N_AVG];
+    double ma_sum;
+    double il_avg;
+    int    ma_i;
+    int    ma_n;
+    int    ctrl_div; /* 0 at a control tick, then 1..N_AVG-1 on fast ticks */
 } model_data;
 
 model_data data;
 
+/* limit current of an active phase */
+#define PH_IREF(ph) ((ph) == 1 ? 120.0 : ((ph) == 2 ? 60.0 : 30.0))
+
+/* trip entry (NORMAL and SOFT-START): full 120 A phase + detection window */
+#define TRIP_ENTER() do {                                            \\
+    data.state = ST_LIM120; data.phase = 1; data.iref = 120.0;       \\
+    data.t_trip = time; data.t_phase = time;                         \\
+    data.det_end = time + T_DET; data.det_done = 0; data.peak = data.il_avg; \\
+    data.vout_cls = vout; data.cls_ref = 0;                          \\
+    data.vin_sum = vin; data.vin_n = 1;                              \\
+    data.ui = 0.0; data.t_rec = 0.0;                                 \\
+} while (0)
+
+/* phase-3 window end -> OFF for T_RECOVERY (fault present or not) */
+#define ENTER_OFF() do {                                             \\
+    data.state = ST_OFF; data.iref = 0.0; data.t_off = time;         \\
+} while (0)
+
 void initialize() {
+    int i;
     data.d_app = 1.0;   /* start in pass-through */
+    data.d_pipe = 1.0;
     data.ui = 0.0; data.iref = 0.0; data.state = ST_NORMAL;
-    data.t_trip = 0.0; data.t_phase = 0.0; data.det_end = 0.0;
-    data.peak = 0.0; data.t_rec = 0.0;
+    data.e_last = 0.0;
+    data.phase = 0; data.det_done = 0;
+    data.t_trip = 0.0; data.t_phase = 0.0; data.t_off = 0.0;
+    data.t_ss = 0.0; data.det_end = 0.0; data.peak = 0.0;
+    data.vout_cls = 0.0; data.vin_sum = 0.0; data.vin_n = 0; data.cls_ref = 0;
+    data.t_rec = 0.0;
+    for (i = 0; i < N_AVG; i++) data.ma_buf[i] = 0.0;
+    data.ma_sum = 0.0; data.il_avg = 0.0;
+    data.ma_i = 0; data.ma_n = 0; data.ctrl_div = 0;
 }
 
 void calculate_outputs(double* outputs, double* inputs, double time, double time_step) {
     double iL   = inputs[0];
     double vin  = inputs[1];
     double vout = inputs[2];
-    double e, u_cand, d_pre, d, en;
+    double e = 0.0, u_cand = 0.0, d_pre = 0.0, d, en;
+    int    ph3_expired;
+    int    ctrl_tick;
 
-    /* apply the duty computed one sample ago (1-period computation delay) */
+    /* ----- acquisition tick (TS/N_AVG): update the causal moving average
+       over exactly one switching period.  Until the first N_AVG samples are
+       available it is a partial-period average, which keeps fault detection
+       fast while making the steady measurement phase-immune. ----- */
+    if (data.ma_n < N_AVG) {
+        data.ma_n++;
+    } else {
+        data.ma_sum -= data.ma_buf[data.ma_i];
+    }
+    data.ma_buf[data.ma_i] = iL;
+    data.ma_sum += iL;
+    data.ma_i++;
+    if (data.ma_i >= N_AVG) data.ma_i = 0;
+    data.il_avg = data.ma_sum / data.ma_n;
+
+    /* Control computations remain once per switching period.  ctrl_div is 0
+       at t = k*TS; the other nine calls are acquisition/protection ticks. */
+    ctrl_tick = (data.ctrl_div == 0);
+    data.ctrl_div++;
+    if (data.ctrl_div >= N_AVG) data.ctrl_div = 0;
+
+    /* At a control tick, apply the duty computed during the previous control
+       period.  d_pipe is not committed on the fast acquisition ticks, so the
+       PI retains the intended one-period computational delay. */
+    if (ctrl_tick) data.d_app = data.d_pipe;
     outputs[0] = data.d_app;
 
+    /* ----- wall-clock phase scheduler: the active phase advances on its
+       own deadlines whether or not the fault is still present ----- */
+    if (data.phase == 1 && time - data.t_trip >= T_PH120) {
+        data.phase = 2; data.t_phase = time;
+    }
+    if (data.phase == 2 && time - data.t_phase >= T_PH60) {
+        data.phase = 3; data.t_phase = time;
+    }
+    ph3_expired = (data.phase == 3 && time - data.t_phase >= T_PH30);
+    if (ph3_expired && data.state != ST_OFF &&
+        data.state != ST_NORMAL && data.state != ST_SS) {
+        ENTER_OFF();
+    }
+
+    d = data.d_pipe;
     switch (data.state) {
     case ST_NORMAL:
-        d = 1.0;                       /* pass-through: Q1 100% on */
-        if (iL >= I_TRIP) {            /* trip: enter 120 A phase + detect window */
-            data.state   = ST_LIM120;
-            data.iref    = 120.0;
-            data.t_trip  = time;
-            data.t_phase = time;
-            data.det_end = time + T_DET;
-            data.peak    = iL;
-            data.ui      = 0.0;
-            data.t_rec   = 0.0;
-            d = (vin > 1e-6 ? vout / vin : 0.0);  /* start from feed-forward, not 100% */
+        if (ctrl_tick) d = 1.0;          /* pass-through: Q1 100% on */
+        if (data.il_avg >= I_TRIP) {     /* trip: enter 120 A phase + detect window */
+            TRIP_ENTER();
+            d = (vin > 1e-6 ? vout / vin : 0.0);  /* feed-forward, not 100% */
+            data.d_pipe = d;             /* protection command: use next control tick */
         }
         break;
 
     case ST_OFF:
-        d = 0.0;                       /* latched off: both FETs off */
+        if (ctrl_tick) d = 0.0;          /* both FETs off for T_RECOVERY */
+        if (time - data.t_off >= T_RECOVERY) {
+            data.state = ST_SS;
+            data.phase = 0;
+            data.t_ss  = time;
+        }
+        break;
+
+    case ST_PASS:
+        if (ctrl_tick) d = 1.0;          /* pass-through; phase timer keeps running */
+        if (data.il_avg >= I_TRIP) {     /* straight back into the active phase:
+                                            no detect window / re-classification */
+            data.state = data.phase;
+            data.iref  = PH_IREF(data.phase);
+            data.ui    = 0.0;
+            data.t_rec = 0.0;
+            d = (vin > 1e-6 ? vout / vin : 0.0);
+            data.d_pipe = d;
+        }
+        break;
+
+    case ST_SS:
+        if (data.il_avg >= I_TRIP) {     /* restart into a persisting fault:
+                                            full trip + classification again */
+            TRIP_ENTER();
+            d = (vin > 1e-6 ? vout / vin : 0.0);
+            data.d_pipe = d;
+        } else if (ctrl_tick) {
+            d = D_MAX * (time - data.t_ss) / T_SS;   /* open-loop duty ramp */
+            if (d >= D_MAX) {
+                d = 1.0;
+                data.state = ST_NORMAL;
+                data.phase = 0;
+            }
+        }
         break;
 
     default: {                         /* ST_LIM120 / ST_LIM60 / ST_LIM30 */
-        /* ----- sequential profile ----- */
-        if (data.state == ST_LIM120) {
-            if (iL > data.peak) data.peak = iL;
-            if (time >= data.det_end) {   /* classify on window peak */
-                if (data.peak < 60.0) {
-                    data.state = ST_LIM30; data.iref = 30.0; data.t_phase = time;
-                } else if (data.peak < 120.0) {
-                    data.state = ST_LIM60; data.iref = 60.0; data.t_phase = time;
+        /* ----- measured-attainable-current classification, once at the
+           detect-window end.  During a restart much of the measured inductor
+           current is transient output-capacitor charging current rather than
+           fault/load current.  Estimate the resistive branch current as
+             i_load ~= iL_avg - C_OUT * dvout/dt
+           over the last T_CLS_SPAN of the window, infer Rload ~= vout/i_load,
+           and scale that measured resistance to the attainable full-input
+           current vin/Rload.  Thus the class is based on measured attainable
+           current, not on the narrow/soft-start inrush peak.  Bands:
+           >=115 severe, 55..115 -> 60 A, below -> 30 A. ----- */
+        if (data.state == ST_LIM120 && !data.det_done) {
+            double vin_avg, i_cap, i_load, r_est, i_attain;
+            if (data.il_avg > data.peak) data.peak = data.il_avg;
+            data.vin_sum += vin;
+            data.vin_n++;
+            if (!data.cls_ref && time >= data.det_end - T_CLS_SPAN) {
+                data.vout_cls = vout;
+                data.cls_ref = 1;
+            }
+            if (time >= data.det_end) {
+                data.det_done = 1;
+                vin_avg = data.vin_sum / (data.vin_n > 0 ? data.vin_n : 1);
+                i_cap = C_OUT_EST * (vout - data.vout_cls) / T_CLS_SPAN;
+                i_load = data.il_avg - i_cap;
+                if (vout < 0.5) {
+                    i_attain = 999.0;      /* collapsed output: severe short */
+                } else {
+                    if (i_load < 1.0) i_load = 1.0;
+                    r_est = vout / i_load;
+                    if (r_est < 1e-3) r_est = 1e-3;
+                    i_attain = vin_avg / r_est;
+                }
+                /* A very low output voltage while the measured peak is in
+                   the severe band is unambiguous evidence of a hard short,
+                   even when output-capacitor ring-back makes the slope
+                   correction conservative.  Do not use peak alone: the 80 A
+                   restart transient can peak above 115 A while vout is high. */
+                if (i_attain >= I_CLS120 ||
+                    (data.peak >= I_CLS120 && vout < 0.45 * vin_avg)) {
+                    /* stay in class 1 */
+                } else if (i_attain >= I_CLS60) {
+                    data.phase = 2; data.t_phase = time;
+                } else {
+                    data.phase = 3; data.t_phase = time;
                 }
             }
-            if (data.state == ST_LIM120 && time - data.t_trip >= T_PH120) {
-                data.state = ST_LIM60; data.iref = 60.0; data.t_phase = time;
-            }
         }
-        else if (data.state == ST_LIM60 && time - data.t_phase >= T_PH60) {
-            data.state = ST_LIM30; data.iref = 30.0; data.t_phase = time;
-        }
-        else if (data.state == ST_LIM30 && time - data.t_phase >= T_PH30) {
-            data.state = ST_OFF; data.iref = 0.0;
-            data.d_app = 0.0;
-            outputs[1] = (double)data.state;
-            outputs[2] = data.iref;
-            outputs[3] = 0.0;             /* enable=0: both FETs off */
-            return;
-        }
+        /* the limit state follows the wall-clock scheduler */
+        data.state = data.phase;
+        data.iref  = PH_IREF(data.phase);
 
-        /* ----- PI + Vout/Vin feed-forward, conditional anti-windup ----- */
+        if (ctrl_tick) {
+            /* ----- PI + Vout/Vin feed-forward, conditional anti-windup -----
+               The feedback is the true one-period average computed above. */
 #if VIN_NORM
-        {   /* plant gain ~ Vin -> normalize loop gain to VIN_NOM */
-            double vnc = vin;
-            if (vnc < 15.0) vnc = 15.0; else if (vnc > 35.0) vnc = 35.0;
-            e      = data.iref - iL;
-            u_cand = data.ui + (KI * VIN_NOM / vnc) * TS * e;
-            d_pre  = (vin > 1e-6 ? vout / vin : 0.0)
-                     + (KP * VIN_NOM / vnc) * e + u_cand;
-        }
+            {   /* plant gain ~ Vin -> normalize loop gain to VIN_NOM */
+                double vnc = vin;
+                if (vnc < 15.0) vnc = 15.0; else if (vnc > 35.0) vnc = 35.0;
+                e      = data.iref - data.il_avg;
+                u_cand = data.ui + (KI * VIN_NOM / vnc) * TS * e;
+                d_pre  = (vin > 1e-6 ? vout / vin : 0.0)
+                         + (KP * VIN_NOM / vnc) * e + u_cand;
+            }
 #else
-        e      = data.iref - iL;
-        u_cand = data.ui + KI * TS * e;
-        d_pre  = (vin > 1e-6 ? vout / vin : 0.0) + KP * e + u_cand;
+            e      = data.iref - data.il_avg;
+            u_cand = data.ui + KI * TS * e;
+            d_pre  = (vin > 1e-6 ? vout / vin : 0.0) + KP * e + u_cand;
 #endif
-        if (d_pre > D_MAX)     d = D_MAX;
-        else if (d_pre < 0.0)  d = 0.0;
-        else                 { d = d_pre; data.ui = u_cand; }  /* freeze if clamped */
+            data.e_last  = e;
+            if (d_pre > D_MAX)     d = D_MAX;
+            else if (d_pre < 0.0)  d = 0.0;
+            else                   { d = d_pre; data.ui = u_cand; }  /* freeze if clamped */
 
-        /* cycle-by-cycle peak limit: kill the next pulse if iL >= I_PEAK */
-        if (iL >= I_PEAK) d = 0.0;
+            /* cycle-by-cycle peak limit: kill the next pulse if raw iL >= I_PEAK */
+            if (iL >= I_PEAK) d = 0.0;
+        }
 
-        /* ----- recovery: duty saturated high AND iL < I_REC for T_REC ----- */
-        if (data.d_app >= D_MAX - 1e-9 && iL < I_REC) {
-            data.t_rec += TS;
+        /* ----- fault cleared -> PASS-IN-WINDOW: duty saturated AND averaged
+           iL < I_REC for T_REC; the phase scheduler keeps running.  This runs
+           on fast acquisition ticks so detection latency stays low. ----- */
+        if (data.d_app >= D_MAX - 1e-9 && data.il_avg < I_REC) {
+            data.t_rec += TCS;
             if (data.t_rec >= T_REC) {
-                data.state = ST_NORMAL;
+                data.state = ST_PASS;
+                data.det_done = 1;   /* no re-classification after a
+                                        PASS<->limit round trip */
                 data.iref  = 0.0;
                 data.ui    = 0.0;
                 data.t_rec = 0.0;
                 d = 1.0;
+                data.d_pipe = 1.0;
             }
         } else {
             data.t_rec = 0.0;
@@ -300,11 +511,18 @@ void calculate_outputs(double* outputs, double* inputs, double time, double time
     }
     }
 
-    data.d_app = d;                    /* applied at the next sample */
+    if (ctrl_tick) data.d_pipe = d;    /* applies one control period later */
+
     en = (data.state == ST_OFF) ? 0.0 : 1.0;
     outputs[1] = (double)data.state;
     outputs[2] = data.iref;
     outputs[3] = en;                   /* 1 = gates active, 0 = both off */
+#if DIAG_OUT
+    outputs[2] = data.ui;
+    outputs[4] = data.e_last;
+#else
+    outputs[4] = (data.state == ST_OFF) ? 4.0 : (double)data.phase;
+#endif
 }
 
 void terminate() {
@@ -336,6 +554,7 @@ void* snapshot(snapshot_mode mode, void* snapshot_ptr) {
 			return 0;
 	}
 }
+
 """
 
 
@@ -388,9 +607,13 @@ def pin(dev, name):
 # ----------------------------------------------------------------------------
 # Design builder
 # ----------------------------------------------------------------------------
-def build_design(p, scen_name, scen, td=None):
+def build_design(p, scen_name, scen, td=None, long_run=False):
     """td: optional shared ThermalData; one object must be shared by all
-    designs so repo.AddThermalData persists it for every design."""
+    designs so repo.AddThermalData persists it for every design.
+    long_run: enable only the light scopes needed by the protection
+    analysis (L1/R_base/R_ov currents, Vout, Tj, control scopes) - for the
+    60 s recovery runs where the per-event device scopes would store
+    millions of points.  Circuit and controller are unchanged."""
     d = simba.Design()
     d.SetName(scen_name)
     c = d.Circuit
@@ -407,12 +630,65 @@ def build_design(p, scen_name, scen, td=None):
     cin  = mk(c, "Capacitor", "C_in", 33, 28, rot=90);       cin.Value = p["C_IN"]; cin.Vinit = p["VIN"]
     g_ci = mk(c, "Ground", "GND_cin", 34, 36)
 
+    # Local bridge decoupling branch (vertical, x~42).  This is the small,
+    # low-ESL capacitor that physically sits at the half-bridge input pins and
+    # supplies the fast commutation current; the bulk electrolytic cannot do
+    # that through the cable/inductance.  The series R/ESL are explicit.
+    rcd = lcd = cdec = g_cd = None
+    if p.get("C_DEC"):
+        rcd  = mk(c, "Resistor", "R_cdec", 42, 4, rot=90);   rcd.Value = p["C_DEC_ESR"]
+        lcd  = mk(c, "Inductor", "L_cdec", 42, 11, rot=90);  lcd.Value = p["C_DEC_ESL"]
+        cdec = mk(c, "Capacitor", "C_dec", 42, 18, rot=90);  cdec.Value = p["C_DEC"]
+        cdec.Vinit = p["VIN"]
+        g_cd = mk(c, "Ground", "GND_cdec", 43, 27)
+
     # synchronous half-bridge (vertical at x~48-50)
     q1 = mk(c, "Ideal MOSFET with Diode", "Q1", 48, 4)
     q2 = mk(c, "Ideal MOSFET with Diode", "Q2", 48, 12)
     for q in (q1, q2):
         q.Ron = p["F_RON"]; q.Rdon = p["F_RDON"]; q.Vdf = p["F_VDF"]
     g_q2 = mk(c, "Ground", "GND_q2", 46, 22)
+
+    # Series-RC snubbers across Q1/Q2.  Connector labels are used for the
+    # three power-net taps deliberately: SIMBA's schematic auto-router merged
+    # long snubber wires into the wrong vertical power rail when these branches
+    # were wired conventionally (the "both snubbers" experiment shorted the
+    # input bus).  The label pins are coincident with the device pins, so the
+    # electrical connection is exact while all drawn wires remain local.
+    if p.get("SN_C"):
+        def tap_label(pin_obj, net, pin_y):
+            la = mk(c, "Electrical Connector Label", net + "_tap", 50, pin_y - 1)
+            la.SetName(net)      # connector labels join by identical label name
+            wire(c, pin_obj, pin(la, "P"))
+
+        def snubber_branch(net_top, net_bot, qn, x):
+            # rot90 positions: R P/N=(x+3,y-2)/(x+3,y+4), L=(y+5,y+11),
+            # C=(y+12,y+18).  This branch sits in empty schematic space.
+            y = 40
+            rs = mk(c, "Resistor", "R_sn_" + qn, x, y, rot=90)
+            rs.Value = p["SN_R"]
+            ls = None
+            if p.get("SN_ESL"):
+                ls = mk(c, "Inductor", "L_sn_" + qn, x, y + 7, rot=90)
+                ls.Value = p["SN_ESL"]
+            cs = mk(c, "Capacitor", "C_sn_" + qn, x, y + 14, rot=90)
+            cs.Value = p["SN_C"]
+            xp = x + 3
+            lat = mk(c, "Electrical Connector Label", net_top, xp, y - 3)
+            lab = mk(c, "Electrical Connector Label", net_bot, xp, y + 17)
+            wire(c, pin(lat, "P"), rs.P)
+            if ls is None:
+                wire(c, rs.N, cs.P)
+            else:
+                wire(c, rs.N, ls.P)
+                wire(c, ls.N, cs.P)
+            wire(c, cs.N, pin(lab, "P"))
+
+        tap_label(q1.Drain,  "SN_BUS", 4)
+        tap_label(q1.Source, "SN_SW", 10)
+        tap_label(q2.Source, "SN_GND", 17)
+        snubber_branch("SN_BUS", "SN_SW", "Q1", 140)
+        snubber_branch("SN_SW", "SN_GND", "Q2", 150)
 
     # output filter chain (switch node -> Vout)
     l1   = mk(c, "Inductor", "L1", 56, 9);                   l1.Value = p["L_OUT"]
@@ -445,10 +721,17 @@ def build_design(p, scen_name, scen, td=None):
     # ---- electrical wiring ----
     wire(c, v1.P, rcab.P)
     wire(c, rcab.N, lcab.P)
-    # VBUS: L_cab.N + Cin top + Q1.Drain + VP_vin
+    # VBUS: L_cab.N + Cin top + local-decap top + Q1.Drain + VP_vin
     vpv = mk(c, "Voltage Probe", "VP_vin", 30, 16)
-    wire(c, lcab.N, rce.P, q1.Drain, vpv.P)
+    vbus_pins = [lcab.N, rce.P]
+    if rcd is not None:
+        vbus_pins.append(rcd.P)
+    vbus_pins += [q1.Drain, vpv.P]
+    wire(c, *vbus_pins)
     wire(c, rce.N, lce.P); wire(c, lce.N, cin.P); wire(c, cin.N, g_ci.Pins[0])
+    if rcd is not None:
+        wire(c, rcd.N, lcd.P); wire(c, lcd.N, cdec.P)
+        wire(c, cdec.N, g_cd.Pins[0])
     # switch node: Q1.S + Q2.D + L1.P
     wire(c, q1.Source, q2.Drain, l1.P)
     wire(c, q2.Source, g_q2.Pins[0])
@@ -468,8 +751,8 @@ def build_design(p, scen_name, scen, td=None):
 
     # ---- controller / modulation (bottom area) ----
     cc = mk(c, "C Code", "CC1", 40, 40)
-    cc.NumberOfInputs = "3"; cc.NumberOfOutputs = "4"
-    cc.SamplingTime = p["TS"]
+    cc.NumberOfInputs = "3"; cc.NumberOfOutputs = "5"
+    cc.SamplingTime = p["TS"] / p["N_AVG"]   # acquisition tick; control is decimated inside
     cc.Code.UserValue = controller_code(p)   # UserValue: raw store, no expr-escaping
 
     # Center-aligned PWM: symmetric triangle carrier 0->1->0, valley at
@@ -499,9 +782,9 @@ def build_design(p, scen_name, scen, td=None):
     and1 = mk(c, "AND", "AND1", 70, 54);                     and1.SamplingTime = "0"
     and2 = mk(c, "AND", "AND2", 84, 52);                     and2.SamplingTime = "0"
     and3 = mk(c, "AND", "AND3", 98, 62);                     and3.SamplingTime = "0"
-    stp  = mk(c, "Step", "STP_ov", 108, 56)
-    stp.InitialValue = "0"; stp.StepTime = p["T_OVERLOAD"]
-    stp.FinalValue = "0" if scen["R_OV"] is None else "1"
+    pwl  = mk(c, "Piecewise Linear", "PWL_ov", 108, 56)
+    pwl.SamplingTime = "0"
+    pwl.TimeValueMatrix = fault_matrix(scen, p)
 
     cs_duty  = mk(c, "Control Scope", "duty", 60, 42)
     cs_state = mk(c, "Control Scope", "state", 60, 46)
@@ -511,6 +794,7 @@ def build_design(p, scen_name, scen, td=None):
     cs_vin   = mk(c, "Control Scope", "Vin", 56, 34)
     cs_gate  = mk(c, "Control Scope", "gate_Q1", 88, 48)
     cs_en    = mk(c, "Control Scope", "enable", 50, 38)
+    cs_phase = mk(c, "Control Scope", "phase", 60, 54)
 
     # control wiring
     wire(c, am1.Out, pin(cc, "inputs[0]"), cs_il.In)     # iL -> ctrl + scope
@@ -536,19 +820,26 @@ def build_design(p, scen_name, scen, td=None):
     wire(c, nt.Out, and3.In1)
     wire(c, and3.Out, dt2.In)                      # Q2 = ~pwm AND en
     wire(c, dt2.Out, q2.Gate)
-    wire(c, stp.Out, swov.In)
+    wire(c, pwl.Out, swov.In)
+    wire(c, pin(cc, "outputs[4]"), cs_phase.In)
 
     # ---- scopes on power devices (iL, iload, vout, Q currents) ----
     def enable_scopes(dev, names=None):
         for s in dev.Scopes:
             if names is None or s.Name in names:
                 s.Enabled = True
-    enable_scopes(l1)        # iL (device current)
-    enable_scopes(rbase)     # load current
-    enable_scopes(co, ["Voltage"])   # vout
-    enable_scopes(v1)        # source current
-    enable_scopes(swov)
-    enable_scopes(rov)
+    if long_run:
+        enable_scopes(l1, ["Current"])
+        enable_scopes(rbase, ["Current"])
+        enable_scopes(co, ["Voltage"])
+        enable_scopes(rov, ["Current"])
+    else:
+        enable_scopes(l1)        # iL (device current)
+        enable_scopes(rbase)     # load current
+        enable_scopes(co, ["Voltage"])   # vout
+        enable_scopes(v1)        # source current
+        enable_scopes(swov)
+        enable_scopes(rov)
 
     # ---- thermal model: ESTIMATE loss data on Q1/Q2 + shared heatsink ----
     # junction->case inside ThermalData (Cauer [R_JC, C_JC]); then per-device
@@ -574,8 +865,9 @@ def build_design(p, scen_name, scen, td=None):
 
     # Q1/Q2 scopes AFTER thermal attach: the thermal scope entries only
     # exist once dev.ThermalData is set.
-    enable_scopes(q1)
-    enable_scopes(q2)
+    for q in (q1, q2):
+        for s_ in q.Scopes:
+            s_.Enabled = ("Junction" in s_.Name) if long_run else True
     if p.get("THERMAL"):
         enable_scopes(chs, ["Temperature"])   # heatsink node temperature
 

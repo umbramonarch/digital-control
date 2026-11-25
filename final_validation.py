@@ -24,7 +24,7 @@ import numpy as np
 import aesim.simba as simba
 
 from build_current_limit_buck import (
-    SCENARIOS, build_design, model_params, make_thermal_data)
+    SCENARIOS, build_design, model_params, make_thermal_data, control_dt)
 from run_scenarios import (
     SCEN_ORDER, analyze, plot_scenario, signals_by_name, state_runs)
 from optimize_controller import (
@@ -55,14 +55,14 @@ def final_task(args):
         out["runtime_s"] = round(time.time() - t0, 1)
 
         sigs = signals_by_name(job)
-        res = analyze(scen, job, sigs, ts=p["TS"])
+        res = analyze(scen, job, sigs, ts=control_dt(p), t_end=p["T_END"])
         out["res"] = res
 
         # pass-2 per-phase metrics on the uniform-grid 10 us MA iL
         tl = np.asarray(sigs["L1 - Current"].TimePoints)
         il = np.asarray(sigs["L1 - Current"].DataPoints)
         st = np.asarray(sigs["state - Value"].DataPoints)
-        ts_ = np.arange(len(st)) * p["TS"]
+        ts_ = np.arange(len(st)) * control_dt(p)
         t_end = tl[-1]
         tg = np.arange(tl[0], t_end, GRID_DT)
         ila = np.convolve(np.interp(tg, tl, il), np.ones(10) / 10, mode="same")
@@ -73,9 +73,9 @@ def final_task(args):
         FINAL_DIR.mkdir(parents=True, exist_ok=True)
         tag = f"{scen}_{vin:g}V"
         plot_scenario(tag, sigs, None, str(FINAL_DIR / f"{tag}_full.png"),
-                      ts=p["TS"])
+                      ts=control_dt(p))
         plot_scenario(tag, sigs, (5e-3 - 50e-6, 6e-3),
-                      str(FINAL_DIR / f"{tag}_zoom.png"), ts=p["TS"])
+                      str(FINAL_DIR / f"{tag}_zoom.png"), ts=control_dt(p))
     except Exception as e:
         out["error"] = f"{type(e).__name__}: {e}"
     return out
