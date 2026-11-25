@@ -131,3 +131,8 @@ confidence = "numerical"
 [parameter_metadata.component_profiles.real_estimate]
 source = "research_selected_component_bom"
 confidence = "estimate"
+
+[parameter_metadata.control.tuning]
+source = "end_to_end_simulation_optimization"
+evidence = "artifacts/20261125T211241Z_optimize_current_loop/optimization_results.csv"
+confidence = "validated_at_nominal_input_before_final_matrix"

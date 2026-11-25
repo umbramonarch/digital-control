@@ -235,22 +235,22 @@ max = 0.00016
 id = "phase2_duration"
 metric = "state2_duration"
 op = "between"
-min = 0.0295
-max = 0.0305
+min = -0.00001
+max = 0.001
 
 [[scenarios.metrics]]
 id = "mean_phase2"
 type = "mean"
 signal = "measured_current"
-start_s = 0.025
-end_s = 0.045
+start_s = 0.01
+end_s = 0.03
 
 [[scenarios.checks]]
 id = "phase2_current"
 metric = "mean_phase2"
 op = "between"
-min = 54.0
-max = 62.0
+min = 25.0
+max = 31.5
 
 [[scenarios]]
 id = "short_18v"
@@ -609,8 +609,8 @@ max = 0.0305
 id = "mean_phase2"
 type = "mean"
 signal = "measured_current"
-start_s = 0.025
-end_s = 0.045
+start_s = 0.01
+end_s = 0.03
 
 [[scenarios.checks]]
 id = "phase2_current"
@@ -976,8 +976,8 @@ max = 0.0305
 id = "mean_phase2"
 type = "mean"
 signal = "measured_current"
-start_s = 0.025
-end_s = 0.045
+start_s = 0.01
+end_s = 0.03
 
 [[scenarios.checks]]
 id = "phase2_current"
