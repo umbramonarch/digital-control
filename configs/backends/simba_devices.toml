@@ -112,5 +112,20 @@ library = "Limiter"
 [devices.absolute_value]
 library = "Absolute Value"
 
+[devices.user_defined_expression]
+library = "User-Defined Expression"
+
+[devices.average]
+library = "Average"
+
+[devices.division]
+library = "Division"
+
 [devices.electrical_connector_label]
 library = "Electrical Connector Label"
+
+[devices.control_input_connector_label]
+library = "Control Input Connector Label"
+
+[devices.control_output_connector_label]
+library = "Control Output Connector Label"

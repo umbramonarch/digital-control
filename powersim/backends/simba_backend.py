@@ -65,10 +65,45 @@ class SimbaBackend:
         return pa is not None and str(pa) == str(pb)
 
     def _connect(self, circuit: Any, pins: list[Any], net_key: str) -> None:
-        for first, second in zip(pins, pins[1:]):
-            connection = circuit.AddConnection(first, second)
-            if connection is None and not self._same_position(first, second):
-                raise RuntimeError("connection failed in net " + net_key + ": " + str(first.Name) + " -> " + str(second.Name))
+        if len(pins) < 2:
+            return
+        source = pins[0]
+        for target in pins[1:]:
+            connection = circuit.AddConnection(source, target)
+            if connection is None and not self._same_position(source, target):
+                raise RuntimeError("connection failed in net " + net_key + ": " + str(source.Name) + " -> " + str(target.Name))
+
+    def _is_control_net(self, endpoints: tuple[str, ...]) -> bool:
+        power_pins = {"P", "N", "G", "Anode", "Cathode", "Drain", "Source", "Gate"}
+        for item in endpoints:
+            pin_name = item.split(".", 1)[1]
+            if pin_name not in power_pins:
+                return True
+        return False
+
+    def _create_label(self, circuit: Any, library: str, name: str, pin: Any, source_side: bool) -> None:
+        simba = self.simba
+        label = simba.Device.CreateDeviceFromName(library)
+        if label is None:
+            raise RuntimeError("connector label creation failed for " + library)
+        circuit.Devices.Add(label)
+        label.Circuit = circuit
+        width = int(label.UnrotatedWidth)
+        if source_side:
+            label.UnrotatedLeft = int(pin.Position.X) - width
+        else:
+            label.UnrotatedLeft = int(pin.Position.X)
+        label.UnrotatedTop = int(pin.Position.Y) - 1
+        label.SetName(name)
+
+    def _connect_control_net(self, circuit: Any, pins: list[Any], net_key: str) -> None:
+        if len(pins) < 2:
+            return
+        output_library = self.catalog["devices"]["control_output_connector_label"]["library"]
+        input_library = self.catalog["devices"]["control_input_connector_label"]["library"]
+        self._create_label(circuit, output_library, net_key, pins[0], True)
+        for target in pins[1:]:
+            self._create_label(circuit, input_library, net_key, target, False)
 
     def build(self, blueprint: CircuitBlueprint) -> Any:
         simba = self.simba
@@ -103,7 +138,10 @@ class SimbaBackend:
                 if device_key not in instances:
                     raise KeyError("unknown device in net " + net.key + ": " + device_key)
                 pins.append(self._pin(instances[device_key], pin_name))
-            self._connect(circuit, pins, net.key)
+            if self._is_control_net(net.endpoints):
+                self._connect_control_net(circuit, pins, net.key)
+            else:
+                self._connect(circuit, pins, net.key)
         for scope_spec in blueprint.scopes:
             device = instances[scope_spec.device]
             for scope in device.Scopes:

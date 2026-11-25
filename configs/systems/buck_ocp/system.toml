@@ -48,6 +48,11 @@ current_probe_gain = 1.0
 voltage_probe_gain = 1.0
 event_edge_s = 0.000000001
 piecewise_hold_extension_s = 0.001
+duty_saturation_tolerance = 0.001
+
+[control.tuning]
+proportional_gain = 0.0005
+integral_gain = 2.0
 
 [solver]
 fixed_time_step = false
