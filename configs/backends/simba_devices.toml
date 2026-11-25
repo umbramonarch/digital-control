@@ -1,0 +1,116 @@
+schema_version = 1
+
+[layout]
+columns = 8
+x_spacing = 16.0
+y_spacing = 16.0
+x_origin = 0.0
+y_origin = 0.0
+
+[devices.dc_voltage_source]
+library = "DC Voltage Source"
+
+[devices.resistor]
+library = "Resistor"
+
+[devices.inductor]
+library = "Inductor"
+
+[devices.capacitor]
+library = "Capacitor"
+
+[devices.ground]
+library = "Ground"
+
+[devices.controlled_switch]
+library = "Controlled Switch"
+
+[devices.controlled_switch_threshold]
+library = "Controlled Switch with Threshold"
+
+[devices.ideal_diode]
+library = "Ideal Diode"
+
+[devices.current_probe]
+library = "Current Probe"
+
+[devices.voltage_probe]
+library = "Voltage Probe"
+
+[devices.control_scope]
+library = "Control Scope"
+
+[devices.constant]
+library = "Constant"
+
+[devices.triangular_wave]
+library = "Triangular Wave"
+
+[devices.comparator]
+library = "Comparator"
+
+[devices.hysteresis_comparator]
+library = "Comparator (Hysteresis)"
+
+[devices.piecewise_linear]
+library = "Piecewise Linear"
+
+[devices.sum]
+library = "Sum"
+
+[devices.gain]
+library = "Gain"
+
+[devices.product]
+library = "Product (Multi-Input)"
+
+[devices.discrete_pid]
+library = "Discrete PID"
+
+[devices.zero_order_hold]
+library = "Zero Order Hold"
+
+[devices.memory]
+library = "Memory"
+
+[devices.delay]
+library = "Delay"
+
+[devices.relational_operator]
+library = "Relational Operator"
+
+[devices.compare_to_constant]
+library = "Compare To Constant"
+
+[devices.and_gate]
+library = "AND"
+
+[devices.or_gate]
+library = "OR"
+
+[devices.not_gate]
+library = "Not"
+
+[devices.monostable]
+library = "Monostable"
+
+[devices.sr_flipflop]
+library = "Set-Reset Flip-Flop"
+
+[devices.edge_detector]
+library = "Edge Detector"
+
+[devices.signal_selector]
+library = "Signal Selector"
+
+[devices.controlled_pwm_generator]
+library = "Controlled PWM Generator"
+
+[devices.limiter]
+library = "Limiter"
+
+[devices.absolute_value]
+library = "Absolute Value"
+
+[devices.electrical_connector_label]
+library = "Electrical Connector Label"

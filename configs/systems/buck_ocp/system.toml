@@ -1,0 +1,91 @@
+schema_version = 1
+id = "nonsynchronous_buck_overcurrent_protection"
+plugin = "powersim.systems.buck_ocp:plugin"
+
+[electrical]
+minimum_input_voltage_v = 18.0
+nominal_input_voltage_v = 24.0
+maximum_input_voltage_v = 30.0
+nominal_output_current_a = 20.0
+base_load_ohm = 1.18
+switching_frequency_hz = 100000.0
+control_update_frequency_hz = 20000.0
+inactive_fault_resistance_ohm = 1000000000.0
+
+[protection]
+trip_current_a = 30.0
+release_current_a = 27.0
+peak_kill_current_a = 145.0
+hardware_comparator_on_current_a = 145.0
+hardware_comparator_release_current_a = 135.0
+detection_window_s = 0.0001
+classification_span_s = 0.00004
+severe_classification_current_a = 115.0
+medium_classification_current_a = 55.0
+phase_one_current_a = 120.0
+phase_one_duration_s = 0.015
+phase_two_current_a = 60.0
+phase_two_duration_s = 0.03
+phase_three_current_a = 30.0
+phase_three_duration_s = 0.5
+recovery_release_time_s = 0.001
+recovery_off_duration_s = 60.0
+soft_start_duration_s = 0.003
+maximum_duty = 0.98
+
+[plant]
+output_inductance_h = 0.0000047
+output_capacitance_f = 0.00044
+input_capacitance_f = 0.00094
+
+[control]
+continuous_sampling_time = 0.0
+pwm_carrier_amplitude = 1.0
+pwm_carrier_offset = 0.0
+pwm_carrier_symmetry = 0.5
+pwm_carrier_phase_shift = 0.0
+current_probe_gain = 1.0
+voltage_probe_gain = 1.0
+event_edge_s = 0.000000001
+piecewise_hold_extension_s = 0.001
+
+[solver]
+fixed_time_step = false
+time_step_s = 0.000000005
+end_time_s = 0.005
+
+[component_profiles.ideal_numeric]
+cable_resistance_ohm = 0.000001
+cable_inductance_h = 0.000000001
+input_capacitor_esr_ohm = 0.001
+input_capacitor_esl_h = 0.000000001
+output_inductor_dcr_ohm = 0.0001
+output_capacitor_esr_ohm = 0.0001
+switch_on_resistance_ohm = 0.000001
+switch_control_on_threshold = 0.6
+switch_control_off_threshold = 0.4
+fault_switch_on_resistance_ohm = 0.000001
+diode_resistance_ohm = 0.000001
+diode_forward_voltage_v = 0.0
+
+[component_profiles.real_estimate]
+cable_resistance_ohm = 0.005
+cable_inductance_h = 0.0000001
+input_capacitor_esr_ohm = 0.005
+input_capacitor_esl_h = 0.000000003
+output_inductor_dcr_ohm = 0.0008
+output_capacitor_esr_ohm = 0.0025
+switch_on_resistance_ohm = 0.0005
+switch_control_on_threshold = 0.6
+switch_control_off_threshold = 0.4
+fault_switch_on_resistance_ohm = 0.0005
+diode_resistance_ohm = 0.002
+diode_forward_voltage_v = 0.8
+
+[parameter_metadata.component_profiles.ideal_numeric]
+source = "solver_stable_idealized_profile"
+confidence = "numerical"
+
+[parameter_metadata.component_profiles.real_estimate]
+source = "legacy_oracle_starting_estimate"
+confidence = "estimate"
