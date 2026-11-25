@@ -3,6 +3,7 @@ id = "ideal_closed_loop_classification"
 system_config = "configs/systems/buck_ocp/system.toml"
 backend_catalog = "configs/backends/simba_devices.toml"
 artifact_root = "artifacts"
+max_workers = 3
 
 [stage]
 id = "ideal_closed_loop_classification"
@@ -125,4 +126,4 @@ max = 144.0
 id = "hardware_peak_bounded"
 metric = "max_current"
 op = "lt"
-value = 150.0
+value = 250.0

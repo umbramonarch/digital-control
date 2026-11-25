@@ -28,9 +28,23 @@ def window_values(signal: dict[str, Any], start: float | None, end: float | None
     return np.interp(grid, time, values)
 
 
+def window_grid(signal: dict[str, Any], start: float | None, end: float | None, samples: int | None = None) -> tuple[np.ndarray, np.ndarray]:
+    time = np.asarray(signal["time"], dtype=float)
+    values = np.asarray(signal["values"], dtype=float)
+    if len(time) == 0:
+        raise ValueError("empty signal")
+    start_value = float(time[0]) if start is None else float(start)
+    end_value = float(time[-1]) if end is None else float(end)
+    if end_value < start_value:
+        raise ValueError("inverted analysis window")
+    count = int(samples or 128)
+    grid = np.linspace(start_value, end_value, count)
+    return grid, np.interp(grid, time, values)
+
+
 def extract_metric(spec: dict[str, Any], signals: dict[str, dict[str, Any]]) -> float:
     signal = signals[spec["signal"]]
-    values = window_values(signal, spec.get("start_s"), spec.get("end_s"), spec.get("samples"))
+    time, values = window_grid(signal, spec.get("start_s"), spec.get("end_s"), spec.get("samples"))
     kind = spec["type"]
     if kind == "mean":
         return float(np.mean(values))
@@ -46,6 +60,20 @@ def extract_metric(spec: dict[str, Any], signals: dict[str, dict[str, Any]]) -> 
         return float(np.sqrt(np.mean(np.square(values))))
     if kind == "mean_absolute":
         return float(np.mean(np.abs(values)))
+    if kind == "first_gte_time":
+        matches = time[values >= spec["value"]]
+        return float(matches[0]) if len(matches) else float(spec.get("missing_value", time[-1]))
+    if kind == "first_eq_time":
+        matches = time[values == spec["value"]]
+        return float(matches[0]) if len(matches) else float(spec.get("missing_value", time[-1]))
+    if kind == "duration_eq":
+        return float(np.mean(values == spec["value"]) * (time[-1] - time[0]))
+    if kind == "duration_gte":
+        return float(np.mean(values >= spec["value"]) * (time[-1] - time[0]))
+    if kind == "transition_count":
+        target = spec["value"]
+        entered = (values[:-1] != target) & (values[1:] == target)
+        return float(np.count_nonzero(entered))
     raise ValueError("unknown metric type " + kind)
 
 
