@@ -1,14 +1,16 @@
-# SIMBA digital-control project
-- Windows venv: `.venv\Scripts\python.exe` (Python 3.13, from requirements.txt). WSL venv: `~/venvs/simba` (python 3.12).
-- LICENSE: only the WINDOWS venv is licensed (IsLicenseValid=True, 4 parallel seats). The WSL venv is NOT licensed. All SIMBA jobs MUST run with `.venv\Scripts\python.exe` through the **powershell shell flavor** — WSL bash cannot execute Windows binaries (interop broken). Run python from the repo root or `import common` fails.
-- License activation (if ever needed): `activate_license.py` stores the deployment key. Never commit the key.
-- Generated `.jsimba` files can be opened in SIMBA Desktop on Windows.
-- Spec source: Phoenix Contact QUINT4-UPS/24DC/24DC/20 (battery features ignored).
-- All simulation uses the SIMBA solver (aesim.simba); Python builds the designs, runs jobs and does analysis. No custom Python circuit solvers. python-control is only for loop-gain/design math.
-- Python build scripts are the source of truth; `.jsimba` files are written at the end of a stage for SIMBA Desktop.
-- Layout: production code at the top level (build_current_limit_buck.py, run_scenarios.py, run_protection_scenarios.py, optimize_controller.py, common/); probe/debug scripts in scratch/, logs in logs/ (both gitignored).
-- Git: one commit per completed stage. Never commit scratch/logs. Generated artifacts under plots/ and docs/*.svg are committed references — do not overwrite them with partial/smoke runs; verification evidence of works-in-progress goes to logs/ and gitignored plot dirs.
-- SIMBA auto-router is geometry-fragile: adding outputs to the C Code block or long direct wires can silently miswire or fail (AddConnection failed). Prefer explicit connector labels for non-trivial wiring.
-- SIMBA caps stored points per signal (~650k) and decimates uniformly on long runs — analysis must synthesize time axes with linspace(0, t_end, n), not n*Ts.
-- Machine memory is 16 GB; heavy 560 ms+ runs peak 1.7-3.5+ GB per worker. Max 3 parallel workers, 2 for >1 s sims; paging otherwise dominates wall time.
-- Solver cost is dominated by the controller acquisition clock (1 us) and switching events; thermal loss calculation roughly quadruples cost. Thermal OFF for logic/protection screening, ON for thermal validation.
+# SIMBA redesign operating contract
+
+- Windows venv: `.venv\Scripts\python.exe` from `requirements.txt`. All SIMBA jobs must run through the powershell shell flavor from the repository root.
+- License: only the Windows venv is licensed. Never commit `.env` or deployment keys.
+- Solver: all circuit simulation uses `aesim.simba`. Do not create a Python circuit solver. Python is the orchestration, construction, analysis, and experiment layer.
+- Plant: nonsynchronous buck only — one controlled high-side switch and one freewheeling diode. Do not use a synchronous half-bridge, complementary gate logic, or dead-time logic.
+- Control progression: MIL first using native SIMBA blocks and no C Code block. SIL may be introduced only after the MIL model is validated end-to-end.
+- Required rates: 100 kHz switching, 20 kHz controller sampling/update unless a validated specification artifact explicitly says otherwise.
+- Source of truth: TOML specifications, Python framework code, end-to-end simulation artifacts, and git history. Legacy implementation details are available in git history before the redesign cleanup and must not be restored as production code.
+- Production implementation rules: no comments, no implementation docstrings, no unit-test tree, no stale prose documentation, no hardcoded product/domain/tuning/acceptance values in implementation logic.
+- Verification: schema/build preflight may gate execution, but a stage passes only through actual end-to-end SIMBA solver runs and machine-readable checks.
+- Artifacts: `artifacts/` and `scratch/` are gitignored experiment output. Promote only deliberately reviewed reference artifacts.
+- SIMBA construction: use deterministic `Device.CreateDeviceFromName`, `circuit.Devices.Add`, explicit `dev.Circuit`, explicit names, validated pin-to-pin connections, and connector labels where direct routing is fragile.
+- SIMBA signals: do not assume a shared job timebase. Long uniformly decimated signals require `linspace(0, end_time, n)`.
+- Machine memory is 16 GB. Use at most 3 parallel workers for short jobs and 2 for long jobs.
+- Thermal analysis is deprioritized and disabled by default.

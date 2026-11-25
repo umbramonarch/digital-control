@@ -2,9 +2,8 @@
 __pycache__/
 *.png
 results/
+artifacts/
 .env
-
-# scratch / run artifacts
 *.log
 probe_*.py
 test_*.py
