@@ -1,0 +1,188 @@
+schema_version = 1
+id = "optimize_current_loop"
+system_config = "configs/systems/buck_ocp/system.toml"
+backend_catalog = "configs/backends/simba_devices.toml"
+artifact_root = "artifacts"
+max_workers = 3
+
+[stage]
+id = "ideal_closed_loop_optimization"
+component_profile = "ideal_numeric"
+control_mode = "mil_closed_loop"
+
+[optimization]
+failed_cost = 1000.0
+
+[[optimization.parameters]]
+path = "control.tuning.proportional_gain"
+values = [0.001, 0.002, 0.004]
+
+[[optimization.parameters]]
+path = "control.tuning.integral_gain"
+values = [5.0, 10.0, 20.0]
+
+[[scenarios]]
+id = "opt_short_24v"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.01
+fault_resistance_ohm = 0.01
+fault_inductance_h = 0.000001
+fault_events = [{ time_s = 0.002, value = 1.0 }]
+
+[[scenarios.metrics]]
+id = "mean_feedback"
+type = "mean"
+signal = "measured_current"
+start_s = 0.006
+end_s = 0.01
+
+[[scenarios.metrics]]
+id = "final_feedback"
+type = "final"
+signal = "measured_current"
+start_s = 0.009
+end_s = 0.01
+
+[[scenarios.metrics]]
+id = "ripple_feedback"
+type = "peak_to_peak"
+signal = "measured_current"
+start_s = 0.006
+end_s = 0.01
+
+[[scenarios.cost_terms]]
+metric = "mean_feedback"
+target = 120.0
+scale = 120.0
+weight = 5.0
+power = 2.0
+missing_cost = 100.0
+
+[[scenarios.cost_terms]]
+metric = "final_feedback"
+target = 120.0
+scale = 120.0
+weight = 4.0
+power = 2.0
+missing_cost = 100.0
+
+[[scenarios.cost_terms]]
+metric = "ripple_feedback"
+target = 0.0
+scale = 120.0
+weight = 2.0
+power = 2.0
+missing_cost = 100.0
+
+[[scenarios]]
+id = "opt_overload80_24v"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.3933
+fault_events = [{ time_s = 0.002, value = 1.0 }]
+
+[[scenarios.metrics]]
+id = "mean_feedback"
+type = "mean"
+signal = "measured_current"
+start_s = 0.012
+end_s = 0.02
+
+[[scenarios.metrics]]
+id = "final_feedback"
+type = "final"
+signal = "measured_current"
+start_s = 0.019
+end_s = 0.02
+
+[[scenarios.metrics]]
+id = "ripple_feedback"
+type = "peak_to_peak"
+signal = "measured_current"
+start_s = 0.012
+end_s = 0.02
+
+[[scenarios.cost_terms]]
+metric = "mean_feedback"
+target = 60.0
+scale = 60.0
+weight = 5.0
+power = 2.0
+missing_cost = 100.0
+
+[[scenarios.cost_terms]]
+metric = "final_feedback"
+target = 60.0
+scale = 60.0
+weight = 4.0
+power = 2.0
+missing_cost = 100.0
+
+[[scenarios.cost_terms]]
+metric = "ripple_feedback"
+target = 0.0
+scale = 60.0
+weight = 2.0
+power = 2.0
+missing_cost = 100.0
+
+[[scenarios]]
+id = "opt_overload40_24v"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 1.18
+fault_events = [{ time_s = 0.002, value = 1.0 }]
+
+[[scenarios.metrics]]
+id = "mean_feedback"
+type = "mean"
+signal = "measured_current"
+start_s = 0.012
+end_s = 0.02
+
+[[scenarios.metrics]]
+id = "final_feedback"
+type = "final"
+signal = "measured_current"
+start_s = 0.019
+end_s = 0.02
+
+[[scenarios.metrics]]
+id = "ripple_feedback"
+type = "peak_to_peak"
+signal = "measured_current"
+start_s = 0.012
+end_s = 0.02
+
+[[scenarios.cost_terms]]
+metric = "mean_feedback"
+target = 30.0
+scale = 30.0
+weight = 5.0
+power = 2.0
+missing_cost = 100.0
+
+[[scenarios.cost_terms]]
+metric = "final_feedback"
+target = 30.0
+scale = 30.0
+weight = 4.0
+power = 2.0
+missing_cost = 100.0
+
+[[scenarios.cost_terms]]
+metric = "ripple_feedback"
+target = 0.0
+scale = 30.0
+weight = 2.0
+power = 2.0
+missing_cost = 100.0

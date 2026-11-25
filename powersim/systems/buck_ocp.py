@@ -60,7 +60,7 @@ def power_stage(system: dict[str, Any], stage: dict[str, Any], scenario: dict[st
         DeviceSpec("L_cable", "inductor", {"Value": profile["cable_inductance_h"], "Iinit": initial_inductor_a}),
         DeviceSpec("R_cin_esr", "resistor", {"Value": profile["input_capacitor_esr_ohm"]}),
         DeviceSpec("L_cin_esl", "inductor", {"Value": profile["input_capacitor_esl_h"], "Iinit": 0.0}),
-        DeviceSpec("C_in", "capacitor", {"Value": plant["input_capacitance_f"], "Vinit": vin}),
+        DeviceSpec("C_in", "capacitor", {"Value": profile["input_capacitance_f"], "Vinit": vin}),
         DeviceSpec("GND_cin", "ground"),
         DeviceSpec("S_main", "controlled_switch_threshold", {
             "OnValue": profile["switch_control_on_threshold"],
@@ -68,11 +68,15 @@ def power_stage(system: dict[str, Any], stage: dict[str, Any], scenario: dict[st
             "Ron": profile["switch_on_resistance_ohm"],
         }),
         DeviceSpec("D_free", "ideal_diode", {"Rd": profile["diode_resistance_ohm"], "Vf": profile["diode_forward_voltage_v"]}),
-        DeviceSpec("L_out", "inductor", {"Value": plant["output_inductance_h"], "Iinit": initial_inductor_a}),
+        DeviceSpec("L_diode", "inductor", {"Value": profile["diode_series_inductance_h"], "Iinit": initial_inductor_a}),
+        DeviceSpec("L_out", "inductor", {"Value": profile["output_inductance_h"], "Iinit": initial_inductor_a}),
         DeviceSpec("R_dcr", "resistor", {"Value": profile["output_inductor_dcr_ohm"]}),
+        DeviceSpec("R_shunt", "resistor", {"Value": profile["shunt_resistance_ohm"]}),
+        DeviceSpec("L_shunt", "inductor", {"Value": profile["shunt_inductance_h"], "Iinit": initial_inductor_a}),
         DeviceSpec("I_probe", "current_probe", {"Gain": control["current_probe_gain"], "SamplingTime": sampling_zero}),
         DeviceSpec("R_cout_esr", "resistor", {"Value": profile["output_capacitor_esr_ohm"]}),
-        DeviceSpec("C_out", "capacitor", {"Value": plant["output_capacitance_f"], "Vinit": initial_output_v}),
+        DeviceSpec("L_cout_esl", "inductor", {"Value": profile["output_capacitor_esl_h"], "Iinit": 0.0}),
+        DeviceSpec("C_out", "capacitor", {"Value": profile["output_capacitance_f"], "Vinit": initial_output_v}),
         DeviceSpec("GND_cout", "ground"),
         DeviceSpec("R_base", "resistor", {"Value": base_load}),
         DeviceSpec("GND_base", "ground"),
@@ -97,16 +101,58 @@ def power_stage(system: dict[str, Any], stage: dict[str, Any], scenario: dict[st
         NetSpec("input_capacitor_series_a", (endpoint("R_cin_esr", "N"), endpoint("L_cin_esl", "P"))),
         NetSpec("input_capacitor_series_b", (endpoint("L_cin_esl", "N"), endpoint("C_in", "P"))),
         NetSpec("input_capacitor_return", (endpoint("C_in", "N"), endpoint("GND_cin", "G"))),
-        NetSpec("switch_node", (endpoint("S_main", "N"), endpoint("D_free", "Cathode"), endpoint("L_out", "P"))),
+        NetSpec("switch_node", (endpoint("S_main", "N"), endpoint("L_diode", "P"), endpoint("L_out", "P"))),
+        NetSpec("diode_series", (endpoint("L_diode", "N"), endpoint("D_free", "Cathode"))),
         NetSpec("inductor_dcr", (endpoint("L_out", "N"), endpoint("R_dcr", "P"))),
-        NetSpec("dcr_probe", (endpoint("R_dcr", "N"), endpoint("I_probe", "P"))),
+        NetSpec("dcr_shunt", (endpoint("R_dcr", "N"), endpoint("R_shunt", "P"))),
+        NetSpec("shunt_series", (endpoint("R_shunt", "N"), endpoint("L_shunt", "P"))),
+        NetSpec("shunt_probe", (endpoint("L_shunt", "N"), endpoint("I_probe", "P"))),
         NetSpec("vout", (endpoint("I_probe", "N"), endpoint("R_cout_esr", "P"), endpoint("R_base", "P"), endpoint("S_fault", "P"), endpoint("VP_out", "P"))),
-        NetSpec("output_capacitor_series", (endpoint("R_cout_esr", "N"), endpoint("C_out", "P"))),
+        NetSpec("output_capacitor_esr", (endpoint("R_cout_esr", "N"), endpoint("L_cout_esl", "P"))),
+        NetSpec("output_capacitor_series", (endpoint("L_cout_esl", "N"), endpoint("C_out", "P"))),
         NetSpec("output_capacitor_return", (endpoint("C_out", "N"), endpoint("GND_cout", "G"))),
         NetSpec("base_load_return", (endpoint("R_base", "N"), endpoint("GND_base", "G"))),
         NetSpec("fault_switch_output", (endpoint("S_fault", "N"), endpoint("R_fault", "P"))),
         NetSpec("fault_command", (endpoint("PWL_fault", "Out"), endpoint("S_fault", "In"))),
     ]
+    if profile["include_local_decoupling"]:
+        devices.extend([
+            DeviceSpec("R_dec_esr", "resistor", {"Value": profile["local_decoupling_esr_ohm"]}),
+            DeviceSpec("L_dec_esl", "inductor", {"Value": profile["local_decoupling_esl_h"], "Iinit": 0.0}),
+            DeviceSpec("C_dec", "capacitor", {"Value": profile["local_decoupling_capacitance_f"], "Vinit": vin}),
+            DeviceSpec("GND_dec", "ground"),
+        ])
+        nets.extend([
+            NetSpec("decoupling_top", (endpoint("L_cable", "N"), endpoint("R_dec_esr", "P"))),
+            NetSpec("decoupling_esr", (endpoint("R_dec_esr", "N"), endpoint("L_dec_esl", "P"))),
+            NetSpec("decoupling_series", (endpoint("L_dec_esl", "N"), endpoint("C_dec", "P"))),
+            NetSpec("decoupling_return", (endpoint("C_dec", "N"), endpoint("GND_dec", "G"))),
+        ])
+    if profile["include_snubbers"]:
+        devices.extend([
+            DeviceSpec("R_sn_switch", "resistor", {"Value": profile["snubber_resistance_ohm"]}),
+            DeviceSpec("C_sn_switch", "capacitor", {"Value": profile["snubber_capacitance_f"], "Vinit": 0.0}),
+            DeviceSpec("R_sn_diode", "resistor", {"Value": profile["snubber_resistance_ohm"]}),
+            DeviceSpec("C_sn_diode", "capacitor", {"Value": profile["snubber_capacitance_f"], "Vinit": 0.0}),
+            DeviceSpec("GND_sn_diode", "ground"),
+        ])
+        nets.extend([
+            NetSpec("snubber_switch_top", (endpoint("L_cable", "N"), endpoint("R_sn_switch", "P"))),
+            NetSpec("snubber_switch_series", (endpoint("R_sn_switch", "N"), endpoint("C_sn_switch", "P"))),
+            NetSpec("snubber_switch_bottom", (endpoint("C_sn_switch", "N"), endpoint("S_main", "N"))),
+            NetSpec("snubber_diode_top", (endpoint("S_main", "N"), endpoint("R_sn_diode", "P"))),
+            NetSpec("snubber_diode_series", (endpoint("R_sn_diode", "N"), endpoint("C_sn_diode", "P"))),
+            NetSpec("snubber_diode_return", (endpoint("C_sn_diode", "N"), endpoint("GND_sn_diode", "G"))),
+        ])
+    if profile["include_switch_output_capacitance"]:
+        devices.extend([
+            DeviceSpec("C_switch_output", "capacitor", {"Value": profile["switch_output_capacitance_f"], "Vinit": initial_output_v}),
+            DeviceSpec("GND_switch_output", "ground"),
+        ])
+        nets.extend([
+            NetSpec("switch_output_capacitance_top", (endpoint("S_main", "N"), endpoint("C_switch_output", "P"))),
+            NetSpec("switch_output_capacitance_return", (endpoint("C_switch_output", "N"), endpoint("GND_switch_output", "G"))),
+        ])
     if scenario.get("fault_inductance_h") is not None:
         nets.append(NetSpec("fault_resistor_inductor", (endpoint("R_fault", "N"), endpoint("L_fault", "P"))))
         nets.append(NetSpec("fault_return", (endpoint("L_fault", "N"), endpoint("GND_fault", "G"))))
@@ -173,12 +219,12 @@ def open_loop_control(system: dict[str, Any], scenario: dict[str, Any], end_s: f
     return devices, nets, signals
 
 
-def closed_loop_control(system: dict[str, Any], initial_output_v: float) -> tuple[list[DeviceSpec], list[NetSpec], tuple[SignalBinding, ...]]:
+def closed_loop_control(system: dict[str, Any], initial_output_v: float, output_capacitance_f: float) -> tuple[list[DeviceSpec], list[NetSpec], tuple[SignalBinding, ...]]:
     control = system["control"]
     electrical = system["electrical"]
     protection = system["protection"]
     tuning = control["tuning"]
-    cout = system["plant"]["output_capacitance_f"]
+    cout = output_capacitance_f
     ts = 1.0 / float(electrical["control_update_frequency_hz"])
     fsw = float(electrical["switching_frequency_hz"])
     sampling_zero = control["continuous_sampling_time"]
@@ -376,7 +422,7 @@ class BuckOcpSystem:
         if mode == "open_loop":
             control_devices, control_nets, control_signals = open_loop_control(system, scenario, end_s)
         elif mode == "mil_closed_loop":
-            control_devices, control_nets, control_signals = closed_loop_control(system, values["initial_output_v"])
+            control_devices, control_nets, control_signals = closed_loop_control(system, values["initial_output_v"], system["component_profiles"][stage["component_profile"]]["output_capacitance_f"])
         else:
             raise ValueError("unsupported control mode " + mode)
         solver = dict(system["solver"])

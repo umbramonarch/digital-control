@@ -56,8 +56,8 @@ piecewise_hold_extension_s = 0.001
 duty_saturation_tolerance = 0.001
 
 [control.tuning]
-proportional_gain = 0.0005
-integral_gain = 2.0
+proportional_gain = 0.002
+integral_gain = 10.0
 
 [solver]
 fixed_time_step = false
@@ -67,35 +67,67 @@ end_time_s = 0.005
 [component_profiles.ideal_numeric]
 cable_resistance_ohm = 0.000001
 cable_inductance_h = 0.000000001
+input_capacitance_f = 0.00094
 input_capacitor_esr_ohm = 0.001
 input_capacitor_esl_h = 0.000000001
+output_inductance_h = 0.0000047
 output_inductor_dcr_ohm = 0.0001
+output_capacitance_f = 0.00044
 output_capacitor_esr_ohm = 0.0001
+output_capacitor_esl_h = 0.000000001
+shunt_resistance_ohm = 0.0001
+shunt_inductance_h = 0.000000001
 switch_on_resistance_ohm = 0.000001
 switch_control_on_threshold = 0.6
 switch_control_off_threshold = 0.4
 fault_switch_on_resistance_ohm = 0.000001
 diode_resistance_ohm = 0.000001
 diode_forward_voltage_v = 0.0
+diode_series_inductance_h = 0.000000001
+switch_output_capacitance_f = 0.0000000001
+include_local_decoupling = false
+local_decoupling_capacitance_f = 0.000001
+local_decoupling_esr_ohm = 0.001
+local_decoupling_esl_h = 0.000000001
+include_snubbers = false
+snubber_resistance_ohm = 1.0
+snubber_capacitance_f = 0.0000000047
+include_switch_output_capacitance = false
 
 [component_profiles.real_estimate]
 cable_resistance_ohm = 0.005
 cable_inductance_h = 0.0000001
-input_capacitor_esr_ohm = 0.005
+input_capacitance_f = 0.00108
+input_capacitor_esr_ohm = 0.003
 input_capacitor_esl_h = 0.000000003
-output_inductor_dcr_ohm = 0.0008
-output_capacitor_esr_ohm = 0.0025
-switch_on_resistance_ohm = 0.0005
+output_inductance_h = 0.0000047
+output_inductor_dcr_ohm = 0.001
+output_capacitance_f = 0.00054
+output_capacitor_esr_ohm = 0.005
+output_capacitor_esl_h = 0.000000003
+shunt_resistance_ohm = 0.0005
+shunt_inductance_h = 0.000000003
+switch_on_resistance_ohm = 0.00105
 switch_control_on_threshold = 0.6
 switch_control_off_threshold = 0.4
-fault_switch_on_resistance_ohm = 0.0005
-diode_resistance_ohm = 0.002
-diode_forward_voltage_v = 0.8
+fault_switch_on_resistance_ohm = 0.001
+diode_resistance_ohm = 0.00065
+diode_forward_voltage_v = 0.57
+diode_series_inductance_h = 0.000000005
+switch_output_capacitance_f = 0.0000000022
+include_local_decoupling = true
+local_decoupling_capacitance_f = 0.00002
+local_decoupling_esr_ohm = 0.0015
+local_decoupling_esl_h = 0.0000000015
+include_snubbers = true
+snubber_resistance_ohm = 1.0
+snubber_capacitance_f = 0.0000000047
+include_switch_output_capacitance = true
 
 [parameter_metadata.component_profiles.ideal_numeric]
 source = "solver_stable_idealized_profile"
 confidence = "numerical"
 
 [parameter_metadata.component_profiles.real_estimate]
-source = "legacy_oracle_starting_estimate"
+source = "research_selected_component_bom"
 confidence = "estimate"
