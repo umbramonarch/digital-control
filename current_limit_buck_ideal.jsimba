@@ -1,10 +1,10 @@
 {
   "Designs": [
     {
-      "Id": "08653735-abb8-447c-acc5-808789d3347a",
+      "Id": "40ea564e-ec34-4e4e-9302-22f1c94c2c29",
       "Name": "Design 1",
       "Circuit": {
-        "Id": "f3201fc0-3c66-4928-a67b-75de156624ad",
+        "Id": "3658d70f-3452-4838-b5f8-24374c48e135",
         "Devices": [],
         "Connectors": [],
         "Name": "Top Circuit",
@@ -28,10 +28,10 @@
       }
     },
     {
-      "Id": "ae3cbf96-2fd1-44ec-aa0f-536be62739c6",
+      "Id": "55ef4eb0-6112-4b93-8b75-d111e6cdba03",
       "Name": "N_20A",
       "Circuit": {
-        "Id": "c23ed382-ab95-4f82-aadd-e04e4a179d15",
+        "Id": "ee0e2cf4-375b-4cfe-a129-3d1082f8531b",
         "Devices": [
           {
             "LibraryName": "DC Voltage Source",
@@ -42,7 +42,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "V1",
-            "ID": "3bf25eb7-c073-430f-b325-355eec073f48",
+            "ID": "33d034fb-8ced-4211-8453-e07b90d8cd4e",
             "Parameters": {
               "Name": "V1",
               "Voltage": "24.0"
@@ -85,7 +85,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_v1",
-            "ID": "c426b130-6668-4dc4-a2ff-af9760298606",
+            "ID": "7fe04b7a-94e2-4ae8-a989-9d6a80ea5305",
             "Parameters": {
               "Name": "GND_v1"
             },
@@ -113,7 +113,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_cab",
-            "ID": "4458904d-9bed-45bb-bb4f-548e33fa0d53",
+            "ID": "22b01a5d-15a6-46bd-8987-0f49fe3002f6",
             "Parameters": {
               "Name": "R_cab",
               "Value": "0.0001"
@@ -153,7 +153,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "L_cab",
-            "ID": "0a597419-e059-44d0-9980-f11891ac10e0",
+            "ID": "67f988c7-7340-4f44-a254-d1cce8beeada",
             "Parameters": {
               "Iinit": "0",
               "Name": "L_cab",
@@ -205,7 +205,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_cinE",
-            "ID": "aec5df6b-1076-4ebb-be80-9f5c7ae62309",
+            "ID": "2476998a-bd96-470b-b67c-ba871a798819",
             "Parameters": {
               "Name": "R_cinE",
               "Value": "0.0001"
@@ -245,7 +245,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "L_cinE",
-            "ID": "b31e165c-e103-40af-b27e-3da859bd1854",
+            "ID": "7ca002f2-288d-4bd5-8ff4-84603cfdc14f",
             "Parameters": {
               "Iinit": "0",
               "Name": "L_cinE",
@@ -297,7 +297,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "C_in",
-            "ID": "3f8ab686-9825-4dfd-8c39-f7ba994c1916",
+            "ID": "14b27e3b-90e3-4f35-b9f8-38cd9bb0801f",
             "Parameters": {
               "Name": "C_in",
               "Value": "0.00094",
@@ -349,7 +349,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_cin",
-            "ID": "4c95c5ef-ef4f-4b58-a646-3decddee10f4",
+            "ID": "497f4ab7-d3bc-4bc9-af34-63bb23372f77",
             "Parameters": {
               "Name": "GND_cin"
             },
@@ -377,7 +377,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_cdec",
-            "ID": "aaf52074-cdcb-43de-91ea-41328fc94655",
+            "ID": "21dedb81-a967-4220-8541-dca67deb1501",
             "Parameters": {
               "Name": "R_cdec",
               "Value": "0.0001"
@@ -417,7 +417,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "L_cdec",
-            "ID": "4e44a3b2-c761-4248-9d7d-475248e93a00",
+            "ID": "4c3901fd-8e0f-4a7d-9b07-0833bfe69785",
             "Parameters": {
               "Iinit": "0",
               "Name": "L_cdec",
@@ -469,7 +469,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "C_dec",
-            "ID": "44d536b0-4075-4e34-9975-6be178f16258",
+            "ID": "46775425-4ed7-4e21-b8b3-b63d97ffaf42",
             "Parameters": {
               "Name": "C_dec",
               "Value": "1e-05",
@@ -521,7 +521,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_cdec",
-            "ID": "c2e92320-5a77-4870-9545-0d2a2e053a25",
+            "ID": "e12518ef-4ee6-48e3-9730-447e4d726e7b",
             "Parameters": {
               "Name": "GND_cdec"
             },
@@ -549,7 +549,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "Q1",
-            "ID": "a033da10-fe76-40d5-88ef-0b137d09185b",
+            "ID": "e1f33e78-d099-40d1-b1df-d9d75ee6b395",
             "Parameters": {
               "Name": "Q1",
               "Rdon": "0.0001",
@@ -616,7 +616,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "Q2",
-            "ID": "6037f602-7e6b-45ea-b7ef-6af3640b68a0",
+            "ID": "905e7f4b-e43b-4506-ab9b-4a8b7858dcdc",
             "Parameters": {
               "Name": "Q2",
               "Rdon": "0.0001",
@@ -683,7 +683,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_q2",
-            "ID": "ab905e4a-f4ff-46ee-92db-5ff21ed40499",
+            "ID": "6c4e33d6-e809-49f7-aedd-f95211727546",
             "Parameters": {
               "Name": "GND_q2"
             },
@@ -711,7 +711,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "L1",
-            "ID": "c2052c2f-0d71-40ac-84cf-536fcfbb97d2",
+            "ID": "ca8c8828-d25d-4dd3-8342-19fbe17cbf14",
             "Parameters": {
               "Iinit": "20.33898305084746",
               "Name": "L1",
@@ -766,7 +766,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_dcr",
-            "ID": "e380695c-e07e-4140-a8be-e4ea06d099b4",
+            "ID": "c527f817-abb8-4277-9476-c817b8a6b306",
             "Parameters": {
               "Name": "R_dcr",
               "Value": "0.0001"
@@ -806,7 +806,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_sh",
-            "ID": "e89a4021-2f51-4ed5-9df1-ad6e6a6454e5",
+            "ID": "67bc5108-edc7-4d4f-a750-0cc9cc53da41",
             "Parameters": {
               "Name": "R_sh",
               "Value": "1e-05"
@@ -846,7 +846,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "AM1",
-            "ID": "1dc69eae-19a1-4a19-9396-95aa9aff5ad7",
+            "ID": "8da473a7-c7cb-42e2-91f4-0bbab03d951e",
             "Parameters": {
               "Gain": "1",
               "Name": "AM1",
@@ -898,7 +898,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_coE",
-            "ID": "be089f22-e302-4a88-9b9d-c804b670af4d",
+            "ID": "ceb75107-2c68-4bdb-b294-66adbafbe853",
             "Parameters": {
               "Name": "R_coE",
               "Value": "0.0001"
@@ -938,7 +938,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "C_out",
-            "ID": "132bf845-30b6-4b41-91b9-1b3121d68a2c",
+            "ID": "48770666-ef61-4647-85da-a551417c6825",
             "Parameters": {
               "Name": "C_out",
               "Value": "0.00044",
@@ -992,7 +992,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_co",
-            "ID": "1918d089-3f77-43e4-8553-4d63d3707ccd",
+            "ID": "58b0054a-9075-4ed0-b7c8-b4cf9e4c40dc",
             "Parameters": {
               "Name": "GND_co"
             },
@@ -1020,7 +1020,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_base",
-            "ID": "15380b26-8a75-4705-8656-fa9a1a021e7b",
+            "ID": "8d51342d-1068-491d-b65d-f2f50d4b51d6",
             "Parameters": {
               "Name": "R_base",
               "Value": "1.18"
@@ -1063,7 +1063,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_rb",
-            "ID": "cfceca7b-f35c-445b-827e-d44416bf3ae7",
+            "ID": "a0811cba-dc2c-4ab9-ba6e-09e7d8503d29",
             "Parameters": {
               "Name": "GND_rb"
             },
@@ -1091,7 +1091,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "SW_ov",
-            "ID": "4ede5f28-374b-461f-8b98-294fcb32e6f7",
+            "ID": "c6860bb8-f0f1-4814-b833-6055f5dd78cd",
             "Parameters": {
               "Name": "SW_ov"
             },
@@ -1123,7 +1123,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_ov",
-            "ID": "51eb8199-051d-4ab8-80b7-50bfca2fad00",
+            "ID": "f438f2fa-5939-4c74-83b0-de502cbebcc9",
             "Parameters": {
               "Name": "R_ov",
               "Value": "1e9"
@@ -1166,7 +1166,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_ov",
-            "ID": "4abd9ced-1e97-4ed7-a1fa-aaf1b61d73a4",
+            "ID": "401d4e0e-f0e3-4cf9-96af-9ac687d05e8c",
             "Parameters": {
               "Name": "GND_ov"
             },
@@ -1194,7 +1194,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_vin",
-            "ID": "f4fe2cb5-9924-490e-9bf2-20820c8d71f4",
+            "ID": "b7203d5b-3225-41c1-b98e-354431b95848",
             "Parameters": {
               "Gain": "1",
               "Name": "VP_vin",
@@ -1246,7 +1246,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_vout",
-            "ID": "1e7ade9f-d330-4e49-80c7-4dd5e5950099",
+            "ID": "af9ca70b-0790-46b0-b51b-748084044290",
             "Parameters": {
               "Gain": "1",
               "Name": "VP_vout",
@@ -1298,9 +1298,9 @@
             "VF": false,
             "Disabled": false,
             "Name": "CC1",
-            "ID": "238884f6-a602-4756-a9bc-8207b12aa07c",
+            "ID": "3f7e0506-3c84-4dc6-9069-144c0e64d21f",
             "Parameters": {
-              "Code": "#include \u0022simba_library.h\u0022\n#include \u003Cstdlib.h\u003E\n\n#define TS       1e-05\n#define N_AVG    10\n#define TCS      (TS / N_AVG)\n#define I_TRIP   30.0\n#define I_REC    27.0\n#define I_PEAK   145.0\n#define I_CLS120 115.0\n#define I_CLS60  55.0\n#define D_MAX    0.98\n#define KP       0.006\n#define KI       37.69911184307752\n#define VIN_NORM 1\n#define VIN_NOM  24.0\n#define T_DET    0.0001\n#define T_CLS_SPAN 4e-05\n#define C_OUT_EST 0.00044\n#define T_PH120  0.015\n#define T_PH60   0.03\n#define T_PH30   0.5\n#define T_REC    0.001\n#define T_RECOVERY 60.0\n#define T_SS     0.003\n#define DIAG_OUT 0\n\n/* states */\n#define ST_NORMAL 0\n#define ST_LIM120 1\n#define ST_LIM60  2\n#define ST_LIM30  3\n#define ST_OFF    4\n#define ST_PASS   5\n#define ST_SS     6\n\ntypedef struct{\n    double d_app;    /* duty currently applied to the PWM */\n    double d_pipe;   /* duty computed one control period ago, applied next tick */\n    double ui;       /* PI integrator state */\n    double e_last;   /* last PI error (diagnostic) */\n    double iref;     /* active current reference [A] */\n    int    state;    /* 0 normal, 1/2/3 limit 120/60/30 A, 4 off, 5 pass, 6 ss */\n    int    phase;    /* active protection phase: 0 none, 1 120A, 2 60A, 3 30A */\n    int    det_done; /* demand classification completed */\n    double t_trip;   /* time of the trip event */\n    double t_phase;  /* start time of the current phase */\n    double t_off;    /* start of the T_RECOVERY off window */\n    double t_ss;     /* soft-start entry time */\n    double det_end;  /* end of the 100 us demand-classification window */\n    double peak;     /* peak averaged iL inside the detection window (diagnostic) */\n    double vout_cls; /* vout at the start of the classification slope span */\n    double vin_sum;  /* vin accumulator over the detection window */\n    int    vin_n;    /* number of vin samples in vin_sum */\n    int    cls_ref;  /* vout_cls captured */\n    double t_rec;    /* fault-clear timer (duty saturated \u002B iL \u003C I_REC) */\n    /* acquisition at TS/N_AVG: causal one-switching-period moving average */\n    double ma_buf[N_AVG];\n    double ma_sum;\n    double il_avg;\n    int    ma_i;\n    int    ma_n;\n    int    ctrl_div; /* 0 at a control tick, then 1..N_AVG-1 on fast ticks */\n} model_data;\n\nmodel_data data;\n\n/* limit current of an active phase */\n#define PH_IREF(ph) ((ph) == 1 ? 120.0 : ((ph) == 2 ? 60.0 : 30.0))\n\n/* trip entry (NORMAL and SOFT-START): full 120 A phase \u002B detection window */\n#define TRIP_ENTER() do {                                            \\\n    data.state = ST_LIM120; data.phase = 1; data.iref = 120.0;       \\\n    data.t_trip = time; data.t_phase = time;                         \\\n    data.det_end = time \u002B T_DET; data.det_done = 0; data.peak = data.il_avg; \\\n    data.vout_cls = vout; data.cls_ref = 0;                          \\\n    data.vin_sum = vin; data.vin_n = 1;                              \\\n    data.ui = 0.0; data.t_rec = 0.0;                                 \\\n} while (0)\n\n/* phase-3 window end -\u003E OFF for T_RECOVERY (fault present or not) */\n#define ENTER_OFF() do {                                             \\\n    data.state = ST_OFF; data.iref = 0.0; data.t_off = time;         \\\n} while (0)\n\nvoid initialize() {\n    int i;\n    data.d_app = 1.0;   /* start in pass-through */\n    data.d_pipe = 1.0;\n    data.ui = 0.0; data.iref = 0.0; data.state = ST_NORMAL;\n    data.e_last = 0.0;\n    data.phase = 0; data.det_done = 0;\n    data.t_trip = 0.0; data.t_phase = 0.0; data.t_off = 0.0;\n    data.t_ss = 0.0; data.det_end = 0.0; data.peak = 0.0;\n    data.vout_cls = 0.0; data.vin_sum = 0.0; data.vin_n = 0; data.cls_ref = 0;\n    data.t_rec = 0.0;\n    for (i = 0; i \u003C N_AVG; i\u002B\u002B) data.ma_buf[i] = 0.0;\n    data.ma_sum = 0.0; data.il_avg = 0.0;\n    data.ma_i = 0; data.ma_n = 0; data.ctrl_div = 0;\n}\n\nvoid calculate_outputs(double* outputs, double* inputs, double time, double time_step) {\n    double iL   = inputs[0];\n    double vin  = inputs[1];\n    double vout = inputs[2];\n    double e = 0.0, u_cand = 0.0, d_pre = 0.0, d, en;\n    int    ph3_expired;\n    int    ctrl_tick;\n\n    /* ----- acquisition tick (TS/N_AVG): update the causal moving average\n       over exactly one switching period.  Until the first N_AVG samples are\n       available it is a partial-period average, which keeps fault detection\n       fast while making the steady measurement phase-immune. ----- */\n    if (data.ma_n \u003C N_AVG) {\n        data.ma_n\u002B\u002B;\n    } else {\n        data.ma_sum -= data.ma_buf[data.ma_i];\n    }\n    data.ma_buf[data.ma_i] = iL;\n    data.ma_sum \u002B= iL;\n    data.ma_i\u002B\u002B;\n    if (data.ma_i \u003E= N_AVG) data.ma_i = 0;\n    data.il_avg = data.ma_sum / data.ma_n;\n\n    /* Control computations remain once per switching period.  ctrl_div is 0\n       at t = k*TS; the other nine calls are acquisition/protection ticks. */\n    ctrl_tick = (data.ctrl_div == 0);\n    data.ctrl_div\u002B\u002B;\n    if (data.ctrl_div \u003E= N_AVG) data.ctrl_div = 0;\n\n    /* At a control tick, apply the duty computed during the previous control\n       period.  d_pipe is not committed on the fast acquisition ticks, so the\n       PI retains the intended one-period computational delay. */\n    if (ctrl_tick) data.d_app = data.d_pipe;\n    outputs[0] = data.d_app;\n\n    /* ----- wall-clock phase scheduler: the active phase advances on its\n       own deadlines whether or not the fault is still present ----- */\n    if (data.phase == 1 \u0026\u0026 time - data.t_trip \u003E= T_PH120) {\n        data.phase = 2; data.t_phase = time;\n    }\n    if (data.phase == 2 \u0026\u0026 time - data.t_phase \u003E= T_PH60) {\n        data.phase = 3; data.t_phase = time;\n    }\n    ph3_expired = (data.phase == 3 \u0026\u0026 time - data.t_phase \u003E= T_PH30);\n    if (ph3_expired \u0026\u0026 data.state != ST_OFF \u0026\u0026\n        data.state != ST_NORMAL \u0026\u0026 data.state != ST_SS) {\n        ENTER_OFF();\n    }\n\n    d = data.d_pipe;\n    switch (data.state) {\n    case ST_NORMAL:\n        if (ctrl_tick) d = 1.0;          /* pass-through: Q1 100% on */\n        if (data.il_avg \u003E= I_TRIP) {     /* trip: enter 120 A phase \u002B detect window */\n            TRIP_ENTER();\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);  /* feed-forward, not 100% */\n            data.d_pipe = d;             /* protection command: use next control tick */\n        }\n        break;\n\n    case ST_OFF:\n        if (ctrl_tick) d = 0.0;          /* both FETs off for T_RECOVERY */\n        if (time - data.t_off \u003E= T_RECOVERY) {\n            data.state = ST_SS;\n            data.phase = 0;\n            data.t_ss  = time;\n        }\n        break;\n\n    case ST_PASS:\n        if (ctrl_tick) d = 1.0;          /* pass-through; phase timer keeps running */\n        if (data.il_avg \u003E= I_TRIP) {     /* straight back into the active phase:\n                                            no detect window / re-classification */\n            data.state = data.phase;\n            data.iref  = PH_IREF(data.phase);\n            data.ui    = 0.0;\n            data.t_rec = 0.0;\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);\n            data.d_pipe = d;\n        }\n        break;\n\n    case ST_SS:\n        if (data.il_avg \u003E= I_TRIP) {     /* restart into a persisting fault:\n                                            full trip \u002B classification again */\n            TRIP_ENTER();\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);\n            data.d_pipe = d;\n        } else if (ctrl_tick) {\n            d = D_MAX * (time - data.t_ss) / T_SS;   /* open-loop duty ramp */\n            if (d \u003E= D_MAX) {\n                d = 1.0;\n                data.state = ST_NORMAL;\n                data.phase = 0;\n            }\n        }\n        break;\n\n    default: {                         /* ST_LIM120 / ST_LIM60 / ST_LIM30 */\n        /* ----- measured-attainable-current classification, once at the\n           detect-window end.  During a restart much of the measured inductor\n           current is transient output-capacitor charging current rather than\n           fault/load current.  Estimate the resistive branch current as\n             i_load ~= iL_avg - C_OUT * dvout/dt\n           over the last T_CLS_SPAN of the window, infer Rload ~= vout/i_load,\n           and scale that measured resistance to the attainable full-input\n           current vin/Rload.  Thus the class is based on measured attainable\n           current, not on the narrow/soft-start inrush peak.  Bands:\n           \u003E=115 severe, 55..115 -\u003E 60 A, below -\u003E 30 A. ----- */\n        if (data.state == ST_LIM120 \u0026\u0026 !data.det_done) {\n            double vin_avg, i_cap, i_load, r_est, i_attain;\n            if (data.il_avg \u003E data.peak) data.peak = data.il_avg;\n            data.vin_sum \u002B= vin;\n            data.vin_n\u002B\u002B;\n            if (!data.cls_ref \u0026\u0026 time \u003E= data.det_end - T_CLS_SPAN) {\n                data.vout_cls = vout;\n                data.cls_ref = 1;\n            }\n            if (time \u003E= data.det_end) {\n                data.det_done = 1;\n                vin_avg = data.vin_sum / (data.vin_n \u003E 0 ? data.vin_n : 1);\n                i_cap = C_OUT_EST * (vout - data.vout_cls) / T_CLS_SPAN;\n                i_load = data.il_avg - i_cap;\n                if (vout \u003C 0.5) {\n                    i_attain = 999.0;      /* collapsed output: severe short */\n                } else {\n                    if (i_load \u003C 1.0) i_load = 1.0;\n                    r_est = vout / i_load;\n                    if (r_est \u003C 1e-3) r_est = 1e-3;\n                    i_attain = vin_avg / r_est;\n                }\n                /* A very low output voltage while the measured peak is in\n                   the severe band is unambiguous evidence of a hard short,\n                   even when output-capacitor ring-back makes the slope\n                   correction conservative.  Do not use peak alone: the 80 A\n                   restart transient can peak above 115 A while vout is high. */\n                if (i_attain \u003E= I_CLS120 ||\n                    (data.peak \u003E= I_CLS120 \u0026\u0026 vout \u003C 0.45 * vin_avg)) {\n                    /* stay in class 1 */\n                } else if (i_attain \u003E= I_CLS60) {\n                    data.phase = 2; data.t_phase = time;\n                } else {\n                    data.phase = 3; data.t_phase = time;\n                }\n            }\n        }\n        /* the limit state follows the wall-clock scheduler */\n        data.state = data.phase;\n        data.iref  = PH_IREF(data.phase);\n\n        if (ctrl_tick) {\n            /* ----- PI \u002B Vout/Vin feed-forward, conditional anti-windup -----\n               The feedback is the true one-period average computed above. */\n#if VIN_NORM\n            {   /* plant gain ~ Vin -\u003E normalize loop gain to VIN_NOM */\n                double vnc = vin;\n                if (vnc \u003C 15.0) vnc = 15.0; else if (vnc \u003E 35.0) vnc = 35.0;\n                e      = data.iref - data.il_avg;\n                u_cand = data.ui \u002B (KI * VIN_NOM / vnc) * TS * e;\n                d_pre  = (vin \u003E 1e-6 ? vout / vin : 0.0)\n                         \u002B (KP * VIN_NOM / vnc) * e \u002B u_cand;\n            }\n#else\n            e      = data.iref - data.il_avg;\n            u_cand = data.ui \u002B KI * TS * e;\n            d_pre  = (vin \u003E 1e-6 ? vout / vin : 0.0) \u002B KP * e \u002B u_cand;\n#endif\n            data.e_last  = e;\n            if (d_pre \u003E D_MAX)     d = D_MAX;\n            else if (d_pre \u003C 0.0)  d = 0.0;\n            else                   { d = d_pre; data.ui = u_cand; }  /* freeze if clamped */\n\n            /* cycle-by-cycle peak limit: kill the next pulse if raw iL \u003E= I_PEAK */\n            if (iL \u003E= I_PEAK) d = 0.0;\n        }\n\n        /* ----- fault cleared -\u003E PASS-IN-WINDOW: duty saturated AND averaged\n           iL \u003C I_REC for T_REC; the phase scheduler keeps running.  This runs\n           on fast acquisition ticks so detection latency stays low. ----- */\n        if (data.d_app \u003E= D_MAX - 1e-9 \u0026\u0026 data.il_avg \u003C I_REC) {\n            data.t_rec \u002B= TCS;\n            if (data.t_rec \u003E= T_REC) {\n                data.state = ST_PASS;\n                data.det_done = 1;   /* no re-classification after a\n                                        PASS\u003C-\u003Elimit round trip */\n                data.iref  = 0.0;\n                data.ui    = 0.0;\n                data.t_rec = 0.0;\n                d = 1.0;\n                data.d_pipe = 1.0;\n            }\n        } else {\n            data.t_rec = 0.0;\n        }\n        break;\n    }\n    }\n\n    if (ctrl_tick) data.d_pipe = d;    /* applies one control period later */\n\n    en = (data.state == ST_OFF) ? 0.0 : 1.0;\n    outputs[1] = (double)data.state;\n    outputs[2] = data.iref;\n    outputs[3] = en;                   /* 1 = gates active, 0 = both off */\n#if DIAG_OUT\n    outputs[2] = data.ui;\n    outputs[4] = data.e_last;\n#else\n    outputs[4] = (data.state == ST_OFF) ? 4.0 : (double)data.phase;\n#endif\n}\n\nvoid terminate() {\n}\n\ndouble next_discontinuity_event(double time, double time_step)\n{\n    return SIMBA_EVENT_TIME_UNDEFINED;\n}\n\nvoid* snapshot(snapshot_mode mode, void* snapshot_ptr) {\n\tmodel_data* model_data_ptr;\n\tswitch (mode) {\n\t\tcase SNAPSHOT_CREATE:\n\t\t\tmodel_data_ptr = (model_data*)malloc(sizeof(model_data));\n\t\t\tif (model_data_ptr == 0) return 0;\n\t\t\t*model_data_ptr = data;\n\t\t\treturn (void*)model_data_ptr;\n\t\tcase SNAPSHOT_UPDATE:\n\t\t\tmodel_data_ptr = (model_data*)snapshot_ptr;\n\t\t\t*model_data_ptr = data;\n\t\t\treturn snapshot_ptr;\n\t\tcase SNAPSHOT_LOAD:\n\t\t\tmodel_data_ptr = (model_data*)snapshot_ptr;\n\t\t\tdata = *model_data_ptr;\n\t\t\treturn snapshot_ptr;\n\t\tcase SNAPSHOT_DELETE:\n\t\t\tfree(snapshot_ptr);\n\t\t\treturn 0;\n\t}\n}\n\n",
+              "Code": "#include \u0022simba_library.h\u0022\n#include \u003Cstdlib.h\u003E\n\n#define TS       1e-05\n#define N_AVG    10\n#define TCS      (TS / N_AVG)\n#define I_TRIP   30.0\n#define I_REC    27.0\n#define I_PEAK   145.0\n#define I_CLS120 115.0\n#define I_CLS60  55.0\n#define D_MAX    0.98\n#define KP       0.006\n#define KI       37.69911184307752\n#define VIN_NORM 1\n#define VIN_NOM  24.0\n#define T_DET    0.0001\n#define T_CLS_SPAN 4e-05\n#define C_OUT_EST 0.00044\n#define T_PH120  0.015\n#define T_PH60   0.03\n#define T_PH30   0.5\n#define T_REC    0.001\n#define T_RECOVERY 60.0\n#define T_SS     0.003\n#define DIAG_OUT 0\n\n/* states */\n#define ST_NORMAL 0\n#define ST_LIM120 1\n#define ST_LIM60  2\n#define ST_LIM30  3\n#define ST_OFF    4\n#define ST_PASS   5\n#define ST_SS     6\n\ntypedef struct{\n    double d_app;    /* duty currently applied to the PWM */\n    double d_pipe;   /* duty computed one control period ago, applied next tick */\n    double ui;       /* PI integrator state */\n    double e_last;   /* last PI error (diagnostic) */\n    double iref;     /* active current reference [A] */\n    int    state;    /* 0 normal, 1/2/3 limit 120/60/30 A, 4 off, 5 pass, 6 ss */\n    int    phase;    /* active protection phase: 0 none, 1 120A, 2 60A, 3 30A */\n    int    det_done; /* demand classification completed */\n    double t_trip;   /* time of the trip event */\n    double t_phase;  /* start time of the current phase */\n    double t_off;    /* start of the T_RECOVERY off window */\n    double t_ss;     /* soft-start entry time */\n    double det_end;  /* end of the 100 us demand-classification window */\n    double peak;     /* peak averaged iL inside the detection window (diagnostic) */\n    double vout_cls; /* vout at the start of the classification slope span */\n    double vin_sum;  /* vin accumulator over the detection window */\n    int    vin_n;    /* number of vin samples in vin_sum */\n    int    cls_ref;  /* vout_cls captured */\n    double t_rec;    /* fault-clear timer (duty saturated \u002B iL \u003C I_REC) */\n    /* acquisition at TS/N_AVG: causal one-switching-period moving average */\n    double ma_buf[N_AVG];\n    double ma_sum;\n    double il_avg;\n    double vin_buf[N_AVG], vout_buf[N_AVG];\n    double vin_fsum, vout_fsum, vin_avg, vout_avg;\n    int    fv_i, fv_n;\n    int    ma_i;\n    int    ma_n;\n    int    ctrl_div; /* 0 at a control tick, then 1..N_AVG-1 on fast ticks */\n} model_data;\n\nmodel_data data;\n\n/* limit current of an active phase */\n#define PH_IREF(ph) ((ph) == 1 ? 120.0 : ((ph) == 2 ? 60.0 : 30.0))\n\n/* trip entry (NORMAL and SOFT-START): full 120 A phase \u002B detection window */\n#define TRIP_ENTER() do {                                            \\\n    data.state = ST_LIM120; data.phase = 1; data.iref = 120.0;       \\\n    data.t_trip = time; data.t_phase = time;                         \\\n    data.det_end = time \u002B T_DET; data.det_done = 0; data.peak = data.il_avg; \\\n    data.vout_cls = vout; data.cls_ref = 0;                          \\\n    data.vin_sum = vin; data.vin_n = 1;                              \\\n    data.ui = 0.0; data.t_rec = 0.0;                                 \\\n} while (0)\n\n/* phase-3 window end -\u003E OFF for T_RECOVERY (fault present or not) */\n#define ENTER_OFF() do {                                             \\\n    data.state = ST_OFF; data.iref = 0.0; data.t_off = time;         \\\n} while (0)\n\nvoid initialize() {\n    int i;\n    data.d_app = 1.0;   /* start in pass-through */\n    data.d_pipe = 1.0;\n    data.ui = 0.0; data.iref = 0.0; data.state = ST_NORMAL;\n    data.e_last = 0.0;\n    data.phase = 0; data.det_done = 0;\n    data.t_trip = 0.0; data.t_phase = 0.0; data.t_off = 0.0;\n    data.t_ss = 0.0; data.det_end = 0.0; data.peak = 0.0;\n    data.vout_cls = 0.0; data.vin_sum = 0.0; data.vin_n = 0; data.cls_ref = 0;\n    data.t_rec = 0.0;\n    for (i = 0; i \u003C N_AVG; i\u002B\u002B) data.ma_buf[i] = 0.0;\n    data.ma_sum = 0.0; data.il_avg = 0.0;\n    data.ma_i = 0; data.ma_n = 0; data.ctrl_div = 0;\n    for (i = 0; i \u003C N_AVG; i\u002B\u002B) { data.vin_buf[i] = 0.0; data.vout_buf[i] = 0.0; }\n    data.vin_fsum = 0.0; data.vout_fsum = 0.0; data.vin_avg = 0.0; data.vout_avg = 0.0;\n    data.fv_i = 0; data.fv_n = 0;\n}\n\nvoid calculate_outputs(double* outputs, double* inputs, double time, double time_step) {\n    double iL   = inputs[0];\n    double vin  = inputs[1];\n    double vout = inputs[2];\n    double e = 0.0, u_cand = 0.0, d_pre = 0.0, d, en;\n    int    ph3_expired;\n    int    ctrl_tick;\n\n    /* ----- acquisition tick (TS/N_AVG): update the causal moving average\n       over exactly one switching period.  Until the first N_AVG samples are\n       available it is a partial-period average, which keeps fault detection\n       fast while making the steady measurement phase-immune. ----- */\n    if (data.ma_n \u003C N_AVG) {\n        data.ma_n\u002B\u002B;\n    } else {\n        data.ma_sum -= data.ma_buf[data.ma_i];\n    }\n    data.ma_buf[data.ma_i] = iL;\n    data.ma_sum \u002B= iL;\n    data.ma_i\u002B\u002B;\n    if (data.ma_i \u003E= N_AVG) data.ma_i = 0;\n    data.il_avg = data.ma_sum / data.ma_n;\n\n    if (data.fv_n \u003C N_AVG) {\n        data.fv_n\u002B\u002B;\n    } else {\n        data.vin_fsum -= data.vin_buf[data.fv_i];\n        data.vout_fsum -= data.vout_buf[data.fv_i];\n    }\n    data.vin_buf[data.fv_i] = vin;\n    data.vout_buf[data.fv_i] = vout;\n    data.vin_fsum \u002B= vin;\n    data.vout_fsum \u002B= vout;\n    data.fv_i\u002B\u002B;\n    if (data.fv_i \u003E= N_AVG) data.fv_i = 0;\n    data.vin_avg = data.vin_fsum / data.fv_n;\n    data.vout_avg = data.vout_fsum / data.fv_n;\n\n    /* Control computations remain once per switching period.  ctrl_div is 0\n       at t = k*TS; the other nine calls are acquisition/protection ticks. */\n    ctrl_tick = (data.ctrl_div == 0);\n    data.ctrl_div\u002B\u002B;\n    if (data.ctrl_div \u003E= N_AVG) data.ctrl_div = 0;\n\n    /* At a control tick, apply the duty computed during the previous control\n       period.  d_pipe is not committed on the fast acquisition ticks, so the\n       PI retains the intended one-period computational delay. */\n    if (ctrl_tick) data.d_app = data.d_pipe;\n    outputs[0] = data.d_app;\n\n    /* ----- wall-clock phase scheduler: the active phase advances on its\n       own deadlines whether or not the fault is still present ----- */\n    if (data.phase == 1 \u0026\u0026 time - data.t_trip \u003E= T_PH120) {\n        data.phase = 2; data.t_phase = time;\n    }\n    if (data.phase == 2 \u0026\u0026 time - data.t_phase \u003E= T_PH60) {\n        data.phase = 3; data.t_phase = time;\n    }\n    ph3_expired = (data.phase == 3 \u0026\u0026 time - data.t_phase \u003E= T_PH30);\n    if (ph3_expired \u0026\u0026 data.state != ST_OFF \u0026\u0026\n        data.state != ST_NORMAL \u0026\u0026 data.state != ST_SS) {\n        ENTER_OFF();\n    }\n\n    d = data.d_pipe;\n    switch (data.state) {\n    case ST_NORMAL:\n        if (ctrl_tick) d = 1.0;          /* pass-through: Q1 100% on */\n        if (data.il_avg \u003E= I_TRIP) {     /* trip: enter 120 A phase \u002B detect window */\n            TRIP_ENTER();\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);  /* feed-forward, not 100% */\n            data.d_pipe = d;             /* protection command: use next control tick */\n        }\n        break;\n\n    case ST_OFF:\n        if (ctrl_tick) d = 0.0;          /* both FETs off for T_RECOVERY */\n        if (time - data.t_off \u003E= T_RECOVERY) {\n            data.state = ST_SS;\n            data.phase = 0;\n            data.t_ss  = time;\n        }\n        break;\n\n    case ST_PASS:\n        if (ctrl_tick) d = 1.0;          /* pass-through; phase timer keeps running */\n        if (data.il_avg \u003E= I_TRIP) {     /* straight back into the active phase:\n                                            no detect window / re-classification */\n            data.state = data.phase;\n            data.iref  = PH_IREF(data.phase);\n            data.ui    = 0.0;\n            data.t_rec = 0.0;\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);\n            data.d_pipe = d;\n        }\n        break;\n\n    case ST_SS:\n        if (data.il_avg \u003E= I_TRIP) {     /* restart into a persisting fault:\n                                            full trip \u002B classification again */\n            TRIP_ENTER();\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);\n            data.d_pipe = d;\n        } else if (ctrl_tick) {\n            d = D_MAX * (time - data.t_ss) / T_SS;   /* open-loop duty ramp */\n            if (d \u003E= D_MAX) {\n                d = 1.0;\n                data.state = ST_NORMAL;\n                data.phase = 0;\n            }\n        }\n        break;\n\n    default: {                         /* ST_LIM120 / ST_LIM60 / ST_LIM30 */\n        /* ----- measured-attainable-current classification, once at the\n           detect-window end.  During a restart much of the measured inductor\n           current is transient output-capacitor charging current rather than\n           fault/load current.  Estimate the resistive branch current as\n             i_load ~= iL_avg - C_OUT * dvout/dt\n           over the last T_CLS_SPAN of the window, infer Rload ~= vout/i_load,\n           and scale that measured resistance to the attainable full-input\n           current vin/Rload.  Thus the class is based on measured attainable\n           current, not on the narrow/soft-start inrush peak.  Bands:\n           \u003E=115 severe, 55..115 -\u003E 60 A, below -\u003E 30 A. ----- */\n        if (data.state == ST_LIM120 \u0026\u0026 !data.det_done) {\n            double vin_avg, i_cap, i_load, r_est, i_attain;\n            if (data.il_avg \u003E data.peak) data.peak = data.il_avg;\n            data.vin_sum \u002B= vin;\n            data.vin_n\u002B\u002B;\n            if (!data.cls_ref \u0026\u0026 time \u003E= data.det_end - T_CLS_SPAN) {\n                data.vout_cls = vout;\n                data.cls_ref = 1;\n            }\n            if (time \u003E= data.det_end) {\n                data.det_done = 1;\n                vin_avg = data.vin_sum / (data.vin_n \u003E 0 ? data.vin_n : 1);\n                i_cap = C_OUT_EST * (vout - data.vout_cls) / T_CLS_SPAN;\n                i_load = data.il_avg - i_cap;\n                if (vout \u003C 0.5) {\n                    i_attain = 999.0;      /* collapsed output: severe short */\n                } else {\n                    if (i_load \u003C 1.0) i_load = 1.0;\n                    r_est = vout / i_load;\n                    if (r_est \u003C 1e-3) r_est = 1e-3;\n                    i_attain = vin_avg / r_est;\n                }\n                /* A very low output voltage while the measured peak is in\n                   the severe band is unambiguous evidence of a hard short,\n                   even when output-capacitor ring-back makes the slope\n                   correction conservative.  Do not use peak alone: the 80 A\n                   restart transient can peak above 115 A while vout is high. */\n                if (i_attain \u003E= I_CLS120 ||\n                    (data.peak \u003E= I_CLS120 \u0026\u0026 vout \u003C 0.45 * vin_avg)) {\n                    /* stay in class 1 */\n                } else if (i_attain \u003E= I_CLS60) {\n                    data.phase = 2; data.t_phase = time;\n                } else {\n                    data.phase = 3; data.t_phase = time;\n                }\n            }\n        }\n        /* the limit state follows the wall-clock scheduler */\n        data.state = data.phase;\n        data.iref  = PH_IREF(data.phase);\n\n        if (ctrl_tick) {\n            /* ----- PI \u002B Vout/Vin feed-forward, conditional anti-windup -----\n               The feedback is the true one-period average computed above. */\n#if VIN_NORM\n            {   /* plant gain ~ Vin -\u003E normalize loop gain to VIN_NOM */\n                double vnc = data.vin_avg;\n                if (vnc \u003C 15.0) vnc = 15.0; else if (vnc \u003E 35.0) vnc = 35.0;\n                e      = data.iref - data.il_avg;\n                u_cand = data.ui \u002B (KI * VIN_NOM / vnc) * TS * e;\n                d_pre  = (data.vin_avg \u003E 1e-6 ? data.vout_avg / data.vin_avg : 0.0)\n                         \u002B (KP * VIN_NOM / vnc) * e \u002B u_cand;\n            }\n#else\n            e      = data.iref - data.il_avg;\n            u_cand = data.ui \u002B KI * TS * e;\n            d_pre  = (vin \u003E 1e-6 ? vout / vin : 0.0) \u002B KP * e \u002B u_cand;\n#endif\n            data.e_last  = e;\n            if (d_pre \u003E D_MAX)     d = D_MAX;\n            else if (d_pre \u003C 0.0)  d = 0.0;\n            else                   { d = d_pre; data.ui = u_cand; }  /* freeze if clamped */\n\n            /* cycle-by-cycle peak limit: kill the next pulse if raw iL \u003E= I_PEAK */\n            if (iL \u003E= I_PEAK) d = 0.0;\n        }\n\n        /* ----- fault cleared -\u003E PASS-IN-WINDOW: duty saturated AND averaged\n           iL \u003C I_REC for T_REC; the phase scheduler keeps running.  This runs\n           on fast acquisition ticks so detection latency stays low. ----- */\n        if (data.d_app \u003E= D_MAX - 1e-9 \u0026\u0026 data.il_avg \u003C I_REC) {\n            data.t_rec \u002B= TCS;\n            if (data.t_rec \u003E= T_REC) {\n                data.state = ST_PASS;\n                data.det_done = 1;   /* no re-classification after a\n                                        PASS\u003C-\u003Elimit round trip */\n                data.iref  = 0.0;\n                data.ui    = 0.0;\n                data.t_rec = 0.0;\n                d = 1.0;\n                data.d_pipe = 1.0;\n            }\n        } else {\n            data.t_rec = 0.0;\n        }\n        break;\n    }\n    }\n\n    if (ctrl_tick) data.d_pipe = d;    /* applies one control period later */\n\n    en = (data.state == ST_OFF) ? 0.0 : 1.0;\n    outputs[1] = (double)data.state;\n    outputs[2] = data.iref;\n    outputs[3] = en;                   /* 1 = gates active, 0 = both off */\n#if DIAG_OUT\n    outputs[2] = data.ui;\n    outputs[4] = data.e_last;\n#else\n    outputs[4] = (data.state == ST_OFF) ? 4.0 : (double)data.phase;\n#endif\n}\n\nvoid terminate() {\n}\n\ndouble next_discontinuity_event(double time, double time_step)\n{\n    return SIMBA_EVENT_TIME_UNDEFINED;\n}\n\nvoid* snapshot(snapshot_mode mode, void* snapshot_ptr) {\n\tmodel_data* model_data_ptr;\n\tswitch (mode) {\n\t\tcase SNAPSHOT_CREATE:\n\t\t\tmodel_data_ptr = (model_data*)malloc(sizeof(model_data));\n\t\t\tif (model_data_ptr == 0) return 0;\n\t\t\t*model_data_ptr = data;\n\t\t\treturn (void*)model_data_ptr;\n\t\tcase SNAPSHOT_UPDATE:\n\t\t\tmodel_data_ptr = (model_data*)snapshot_ptr;\n\t\t\t*model_data_ptr = data;\n\t\t\treturn snapshot_ptr;\n\t\tcase SNAPSHOT_LOAD:\n\t\t\tmodel_data_ptr = (model_data*)snapshot_ptr;\n\t\t\tdata = *model_data_ptr;\n\t\t\treturn snapshot_ptr;\n\t\tcase SNAPSHOT_DELETE:\n\t\t\tfree(snapshot_ptr);\n\t\t\treturn 0;\n\t}\n}\n\n",
               "Name": "CC1",
               "NumberOfInputs": "3",
               "NumberOfOutputs": "5",
@@ -1386,7 +1386,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "TRI1",
-            "ID": "b359277e-287f-4325-a896-f8e00724234e",
+            "ID": "b39de34e-62ca-48a8-851d-388eb9eb2b8e",
             "Parameters": {
               "Amplitude": "1",
               "DutyCycle": "0.5",
@@ -1486,7 +1486,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "PWM1",
-            "ID": "04267a6a-70e4-4384-b7e3-190c755be373",
+            "ID": "069c547c-a89f-4ea3-9234-a51da0de4eb1",
             "Parameters": {
               "Name": "PWM1",
               "SamplingTime": "0"
@@ -1526,7 +1526,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "K_full",
-            "ID": "73820734-96e2-415e-a22b-ec5eaf226cdf",
+            "ID": "c9c506a2-bb01-45cf-8e73-835a015d2919",
             "Parameters": {
               "Name": "K_full",
               "SamplingTime": "none",
@@ -1578,7 +1578,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "FULL1",
-            "ID": "5f5d7fad-17fc-4afb-a8ee-c8baea4906be",
+            "ID": "c403fda9-5b36-40d8-8a88-fe0820be3452",
             "Parameters": {
               "Name": "FULL1",
               "SamplingTime": "0"
@@ -1618,7 +1618,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "OR1",
-            "ID": "ff5c9231-d042-4290-9c30-910e540cf1df",
+            "ID": "b195c947-acdb-470b-9432-757dfb53c391",
             "Parameters": {
               "Name": "OR1",
               "SamplingTime": "0"
@@ -1658,7 +1658,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "DT1",
-            "ID": "b7db47a5-672a-431d-af2a-5732bd83ef1b",
+            "ID": "635de6af-5b14-4f4a-8cb8-d99d33225d00",
             "Parameters": {
               "FallingEdgeDelay": "0",
               "Name": "DT1",
@@ -1722,7 +1722,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "DT2",
-            "ID": "6c00b50a-0abd-4100-8d1c-4e8655cce6c9",
+            "ID": "52593e66-276c-41bb-8b02-410aa8353b31",
             "Parameters": {
               "FallingEdgeDelay": "0",
               "Name": "DT2",
@@ -1786,7 +1786,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "NOT1",
-            "ID": "2dc7f686-1319-4eae-908e-2e56073bf6b6",
+            "ID": "78066fb7-99d6-4016-98af-c95043111836",
             "Parameters": {
               "Name": "NOT1",
               "SamplingTime": "none"
@@ -1826,7 +1826,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "K_OC",
-            "ID": "8e4fa985-0444-48ad-8c30-b59edaacafdb",
+            "ID": "88b848ae-3532-45c9-b61e-76382da0bd8a",
             "Parameters": {
               "Name": "K_OC",
               "SamplingTime": "none",
@@ -1878,7 +1878,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "OC1",
-            "ID": "74a9ef92-0562-40f9-b151-4da112e99476",
+            "ID": "ea62ca17-87d3-4d86-9a80-b4e324782bc5",
             "Parameters": {
               "Hysteresis": "10",
               "Name": "OC1",
@@ -1930,7 +1930,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "NOT_OC",
-            "ID": "0dfe8949-f32d-4811-bcb7-46ceaba280c5",
+            "ID": "8263e01b-aeb0-478f-ba70-7313ab859735",
             "Parameters": {
               "Name": "NOT_OC",
               "SamplingTime": "0"
@@ -1970,7 +1970,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "AND1",
-            "ID": "82ce1893-b4d9-42b9-ae1f-ae287fc3495b",
+            "ID": "8829a505-0b22-4112-83ef-0a91d518251d",
             "Parameters": {
               "Name": "AND1",
               "SamplingTime": "0"
@@ -2010,7 +2010,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "AND2",
-            "ID": "985e4d8e-481f-49ea-b356-21a2a9611375",
+            "ID": "8744b9b9-4cda-42c6-b156-95694d898413",
             "Parameters": {
               "Name": "AND2",
               "SamplingTime": "0"
@@ -2050,7 +2050,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "AND3",
-            "ID": "849659ec-359d-4005-990f-f6d46ba80b94",
+            "ID": "3c9e5f0b-56d4-4111-b06e-0f58c5256efa",
             "Parameters": {
               "Name": "AND3",
               "SamplingTime": "0"
@@ -2090,7 +2090,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "PWL_ov",
-            "ID": "a4663b17-e6a0-4d83-8f5a-7b94502fe2f9",
+            "ID": "ca4f9949-9382-4c32-a3b4-9fa1c716a0c4",
             "Parameters": {
               "Name": "PWL_ov",
               "SamplingTime": "0",
@@ -2142,7 +2142,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "duty",
-            "ID": "b93eab6d-e577-472b-b93f-126125f530c0",
+            "ID": "6da9afac-2334-4185-aed6-0740cd0d8c6d",
             "Parameters": {
               "Name": "duty",
               "SamplingTime": "none"
@@ -2184,7 +2184,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "state",
-            "ID": "6870a594-002f-47aa-af67-3d901232cdbc",
+            "ID": "3dde481d-36c6-4c19-a20d-b90b6dbe7bf8",
             "Parameters": {
               "Name": "state",
               "SamplingTime": "none"
@@ -2226,7 +2226,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "iref",
-            "ID": "b9d76d8a-ecb9-415f-b6e9-9f7e5d84fde5",
+            "ID": "724a3e38-6ada-430a-b92d-869baf3c58b5",
             "Parameters": {
               "Name": "iref",
               "SamplingTime": "none"
@@ -2268,7 +2268,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "iL",
-            "ID": "930d2428-9b6c-41b1-82df-fd04c67a629f",
+            "ID": "a9921dae-caed-42ba-928a-6ef867740fc2",
             "Parameters": {
               "Name": "iL",
               "SamplingTime": "none"
@@ -2310,7 +2310,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "Vout",
-            "ID": "750ec7c6-a231-4b08-bc1c-a7a58269c430",
+            "ID": "3ffa4c48-33de-4328-85b8-5a00e3fc6fbb",
             "Parameters": {
               "Name": "Vout",
               "SamplingTime": "none"
@@ -2352,7 +2352,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "Vin",
-            "ID": "41cb16b0-85e5-4006-aaa5-07928f1d3cef",
+            "ID": "a19151b7-ee2a-4313-b5bf-e60fead65a01",
             "Parameters": {
               "Name": "Vin",
               "SamplingTime": "none"
@@ -2394,7 +2394,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "gate_Q1",
-            "ID": "da8935c2-9bad-473f-9eb6-ad6dddc672ad",
+            "ID": "c748b9ed-af62-492f-9a9c-71845f58e8de",
             "Parameters": {
               "Name": "gate_Q1",
               "SamplingTime": "none"
@@ -2436,7 +2436,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "enable",
-            "ID": "3512417f-7cb4-4c6a-a276-d0b4532794d0",
+            "ID": "d09a60ff-63a8-4d4e-8740-c06860f92012",
             "Parameters": {
               "Name": "enable",
               "SamplingTime": "none"
@@ -2478,7 +2478,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "phase",
-            "ID": "6a7e9049-1536-4c0c-aa82-8fe4ee414379",
+            "ID": "c16b7c25-90ee-474f-9478-a7c935fb1706",
             "Parameters": {
               "Name": "phase",
               "SamplingTime": "none"
@@ -3805,10 +3805,10 @@
       }
     },
     {
-      "Id": "4b5c2e63-be38-467d-abd5-d00137281884",
+      "Id": "2bcbda85-ef46-42ad-b3fb-49bff1cee195",
       "Name": "A_40A",
       "Circuit": {
-        "Id": "8954a446-23b9-45a4-8d6a-08a0ddeb3f28",
+        "Id": "55dca089-a023-4f10-8664-cc070399db18",
         "Devices": [
           {
             "LibraryName": "DC Voltage Source",
@@ -3819,7 +3819,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "V1",
-            "ID": "0388afc5-1c50-4b3c-a8b3-957d8f8bc156",
+            "ID": "c02d9a78-7340-4918-a5da-befe6329738d",
             "Parameters": {
               "Name": "V1",
               "Voltage": "24.0"
@@ -3862,7 +3862,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_v1",
-            "ID": "218cf4e1-2f24-4ef2-916b-8dc3480b6869",
+            "ID": "e195fceb-ed95-4956-ba38-61e1f61ac5b2",
             "Parameters": {
               "Name": "GND_v1"
             },
@@ -3890,7 +3890,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_cab",
-            "ID": "3f02efe9-4505-4d1a-9d9b-d15af1dfc7c3",
+            "ID": "df1762b4-b47b-42ba-8a33-89337c0610a5",
             "Parameters": {
               "Name": "R_cab",
               "Value": "0.0001"
@@ -3930,7 +3930,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "L_cab",
-            "ID": "121c8c37-498f-4742-a09d-06e19e09ffea",
+            "ID": "c939d76e-ed1e-46fe-8edd-3525709877f4",
             "Parameters": {
               "Iinit": "0",
               "Name": "L_cab",
@@ -3982,7 +3982,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_cinE",
-            "ID": "38deb625-2cbc-474d-b503-849710d03e0e",
+            "ID": "a188aa9e-5533-4b06-95d1-472c4449c85a",
             "Parameters": {
               "Name": "R_cinE",
               "Value": "0.0001"
@@ -4022,7 +4022,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "L_cinE",
-            "ID": "86901fd7-98c4-4840-8c3b-b082085daeb0",
+            "ID": "8ff894ca-546e-42f4-a9bf-d112e7524c49",
             "Parameters": {
               "Iinit": "0",
               "Name": "L_cinE",
@@ -4074,7 +4074,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "C_in",
-            "ID": "ecdf5e36-d363-4569-a63a-d9ae19ae26ae",
+            "ID": "d83ee3b5-cbec-4cc7-bee7-7c7bbfc909fa",
             "Parameters": {
               "Name": "C_in",
               "Value": "0.00094",
@@ -4126,7 +4126,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_cin",
-            "ID": "29231e5d-90df-47bb-b47b-7930f146c414",
+            "ID": "e81fc227-8e35-4d42-8436-500c10e865ac",
             "Parameters": {
               "Name": "GND_cin"
             },
@@ -4154,7 +4154,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_cdec",
-            "ID": "eb93050a-06ee-45a1-8fa1-357aa0cbb2f9",
+            "ID": "2e6e1c14-7842-4758-b5fe-e185d41d51b8",
             "Parameters": {
               "Name": "R_cdec",
               "Value": "0.0001"
@@ -4194,7 +4194,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "L_cdec",
-            "ID": "02667dc6-f4c9-41ba-8e74-d680dbd11f58",
+            "ID": "e4d4b37c-6e38-4c27-9f7c-86b0bbafa5f8",
             "Parameters": {
               "Iinit": "0",
               "Name": "L_cdec",
@@ -4246,7 +4246,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "C_dec",
-            "ID": "110da39b-d12c-4477-926b-fc86849bf869",
+            "ID": "8a840fde-d469-4baf-b199-17341464956a",
             "Parameters": {
               "Name": "C_dec",
               "Value": "1e-05",
@@ -4298,7 +4298,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_cdec",
-            "ID": "b4068566-4586-4c9b-ac3b-d0b0e846460b",
+            "ID": "7cc774f3-f4d2-4268-97f6-3773b888e34c",
             "Parameters": {
               "Name": "GND_cdec"
             },
@@ -4326,7 +4326,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "Q1",
-            "ID": "65283619-629e-48b6-93ae-5c3c8c237d6f",
+            "ID": "47bcdcaf-c9f5-4066-acbe-081fda9209a1",
             "Parameters": {
               "Name": "Q1",
               "Rdon": "0.0001",
@@ -4393,7 +4393,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "Q2",
-            "ID": "5394dd01-bf00-4979-ace2-d79b4cce1f79",
+            "ID": "bb08cc56-32f8-4a49-954d-7637832c1200",
             "Parameters": {
               "Name": "Q2",
               "Rdon": "0.0001",
@@ -4460,7 +4460,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_q2",
-            "ID": "c58ffc5b-8cc2-4ba6-86cf-3907c7919ead",
+            "ID": "ab1e678c-f4f6-4d5c-9d3c-f5ec7b393e9b",
             "Parameters": {
               "Name": "GND_q2"
             },
@@ -4488,7 +4488,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "L1",
-            "ID": "1627f74b-c6dc-4ba1-9979-54c2df9d5c5d",
+            "ID": "e36f9e46-845c-45df-9edb-4050346770f8",
             "Parameters": {
               "Iinit": "20.33898305084746",
               "Name": "L1",
@@ -4543,7 +4543,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_dcr",
-            "ID": "add6015f-87dd-4baa-ad6b-f111ac78343b",
+            "ID": "6944f8ef-2685-4948-a944-c5a7655195eb",
             "Parameters": {
               "Name": "R_dcr",
               "Value": "0.0001"
@@ -4583,7 +4583,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_sh",
-            "ID": "fe199dbe-a9a4-4208-8930-c0b6ec7490f2",
+            "ID": "95a9f402-0a5b-4d29-ace6-dd6917ee7774",
             "Parameters": {
               "Name": "R_sh",
               "Value": "1e-05"
@@ -4623,7 +4623,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "AM1",
-            "ID": "20d70fde-c9dc-425c-bc5f-523aee8c5b02",
+            "ID": "1d0175c4-5e7f-429b-a18b-f49679469ef8",
             "Parameters": {
               "Gain": "1",
               "Name": "AM1",
@@ -4675,7 +4675,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_coE",
-            "ID": "e2070b84-725c-43d1-9574-93f7bd2b7dc6",
+            "ID": "fbe5b356-fe9b-48c7-b90e-791021e12bd9",
             "Parameters": {
               "Name": "R_coE",
               "Value": "0.0001"
@@ -4715,7 +4715,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "C_out",
-            "ID": "54ab81f4-c576-43e2-9ea5-24266b375982",
+            "ID": "fdb835a3-a5d8-438d-9459-c3593b6c2c08",
             "Parameters": {
               "Name": "C_out",
               "Value": "0.00044",
@@ -4769,7 +4769,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_co",
-            "ID": "d4616782-ee0d-4d84-b965-8ebe749d76ea",
+            "ID": "e6282522-b952-4649-9df6-5d4521681fe1",
             "Parameters": {
               "Name": "GND_co"
             },
@@ -4797,7 +4797,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_base",
-            "ID": "0f9da46e-5765-435c-a67f-a1c84a03ee87",
+            "ID": "3ef06986-46ae-48bf-b6dd-f5c7bc888618",
             "Parameters": {
               "Name": "R_base",
               "Value": "1.18"
@@ -4840,7 +4840,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_rb",
-            "ID": "ddc0bde1-29e4-42cf-b1e6-7ef1c91354e2",
+            "ID": "9a48a941-dcca-4ca0-9d85-8a40548c4061",
             "Parameters": {
               "Name": "GND_rb"
             },
@@ -4868,7 +4868,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "SW_ov",
-            "ID": "3ded3af3-f7db-4c55-aa8b-4bd9754e2972",
+            "ID": "5853363b-16d2-41f5-acf6-0f3a2604a08e",
             "Parameters": {
               "Name": "SW_ov"
             },
@@ -4900,7 +4900,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_ov",
-            "ID": "1dda4e62-682b-413b-9dc5-6d49db672e33",
+            "ID": "41364537-7ced-4277-8fd3-c2541c8978f1",
             "Parameters": {
               "Name": "R_ov",
               "Value": "1.18"
@@ -4943,7 +4943,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_ov",
-            "ID": "cc9aa30b-926c-46d7-875b-1f5efbd21cdf",
+            "ID": "9522fe85-064e-4ae4-b508-3ade11d5a147",
             "Parameters": {
               "Name": "GND_ov"
             },
@@ -4971,7 +4971,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_vin",
-            "ID": "9e36389c-a2f7-4490-841a-09dc789c4b5c",
+            "ID": "69e99712-43b5-467f-83b3-342dcad068d1",
             "Parameters": {
               "Gain": "1",
               "Name": "VP_vin",
@@ -5023,7 +5023,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_vout",
-            "ID": "50da8449-d2f1-4f87-9dc5-870cdf856b94",
+            "ID": "07abac86-233d-448d-9bc7-fe4e765c23f1",
             "Parameters": {
               "Gain": "1",
               "Name": "VP_vout",
@@ -5075,9 +5075,9 @@
             "VF": false,
             "Disabled": false,
             "Name": "CC1",
-            "ID": "73b18d53-7643-4b6a-8c70-58bea31e0b9c",
+            "ID": "0b737119-0592-4314-b074-ef6f6714971d",
             "Parameters": {
-              "Code": "#include \u0022simba_library.h\u0022\n#include \u003Cstdlib.h\u003E\n\n#define TS       1e-05\n#define N_AVG    10\n#define TCS      (TS / N_AVG)\n#define I_TRIP   30.0\n#define I_REC    27.0\n#define I_PEAK   145.0\n#define I_CLS120 115.0\n#define I_CLS60  55.0\n#define D_MAX    0.98\n#define KP       0.006\n#define KI       37.69911184307752\n#define VIN_NORM 1\n#define VIN_NOM  24.0\n#define T_DET    0.0001\n#define T_CLS_SPAN 4e-05\n#define C_OUT_EST 0.00044\n#define T_PH120  0.015\n#define T_PH60   0.03\n#define T_PH30   0.5\n#define T_REC    0.001\n#define T_RECOVERY 60.0\n#define T_SS     0.003\n#define DIAG_OUT 0\n\n/* states */\n#define ST_NORMAL 0\n#define ST_LIM120 1\n#define ST_LIM60  2\n#define ST_LIM30  3\n#define ST_OFF    4\n#define ST_PASS   5\n#define ST_SS     6\n\ntypedef struct{\n    double d_app;    /* duty currently applied to the PWM */\n    double d_pipe;   /* duty computed one control period ago, applied next tick */\n    double ui;       /* PI integrator state */\n    double e_last;   /* last PI error (diagnostic) */\n    double iref;     /* active current reference [A] */\n    int    state;    /* 0 normal, 1/2/3 limit 120/60/30 A, 4 off, 5 pass, 6 ss */\n    int    phase;    /* active protection phase: 0 none, 1 120A, 2 60A, 3 30A */\n    int    det_done; /* demand classification completed */\n    double t_trip;   /* time of the trip event */\n    double t_phase;  /* start time of the current phase */\n    double t_off;    /* start of the T_RECOVERY off window */\n    double t_ss;     /* soft-start entry time */\n    double det_end;  /* end of the 100 us demand-classification window */\n    double peak;     /* peak averaged iL inside the detection window (diagnostic) */\n    double vout_cls; /* vout at the start of the classification slope span */\n    double vin_sum;  /* vin accumulator over the detection window */\n    int    vin_n;    /* number of vin samples in vin_sum */\n    int    cls_ref;  /* vout_cls captured */\n    double t_rec;    /* fault-clear timer (duty saturated \u002B iL \u003C I_REC) */\n    /* acquisition at TS/N_AVG: causal one-switching-period moving average */\n    double ma_buf[N_AVG];\n    double ma_sum;\n    double il_avg;\n    int    ma_i;\n    int    ma_n;\n    int    ctrl_div; /* 0 at a control tick, then 1..N_AVG-1 on fast ticks */\n} model_data;\n\nmodel_data data;\n\n/* limit current of an active phase */\n#define PH_IREF(ph) ((ph) == 1 ? 120.0 : ((ph) == 2 ? 60.0 : 30.0))\n\n/* trip entry (NORMAL and SOFT-START): full 120 A phase \u002B detection window */\n#define TRIP_ENTER() do {                                            \\\n    data.state = ST_LIM120; data.phase = 1; data.iref = 120.0;       \\\n    data.t_trip = time; data.t_phase = time;                         \\\n    data.det_end = time \u002B T_DET; data.det_done = 0; data.peak = data.il_avg; \\\n    data.vout_cls = vout; data.cls_ref = 0;                          \\\n    data.vin_sum = vin; data.vin_n = 1;                              \\\n    data.ui = 0.0; data.t_rec = 0.0;                                 \\\n} while (0)\n\n/* phase-3 window end -\u003E OFF for T_RECOVERY (fault present or not) */\n#define ENTER_OFF() do {                                             \\\n    data.state = ST_OFF; data.iref = 0.0; data.t_off = time;         \\\n} while (0)\n\nvoid initialize() {\n    int i;\n    data.d_app = 1.0;   /* start in pass-through */\n    data.d_pipe = 1.0;\n    data.ui = 0.0; data.iref = 0.0; data.state = ST_NORMAL;\n    data.e_last = 0.0;\n    data.phase = 0; data.det_done = 0;\n    data.t_trip = 0.0; data.t_phase = 0.0; data.t_off = 0.0;\n    data.t_ss = 0.0; data.det_end = 0.0; data.peak = 0.0;\n    data.vout_cls = 0.0; data.vin_sum = 0.0; data.vin_n = 0; data.cls_ref = 0;\n    data.t_rec = 0.0;\n    for (i = 0; i \u003C N_AVG; i\u002B\u002B) data.ma_buf[i] = 0.0;\n    data.ma_sum = 0.0; data.il_avg = 0.0;\n    data.ma_i = 0; data.ma_n = 0; data.ctrl_div = 0;\n}\n\nvoid calculate_outputs(double* outputs, double* inputs, double time, double time_step) {\n    double iL   = inputs[0];\n    double vin  = inputs[1];\n    double vout = inputs[2];\n    double e = 0.0, u_cand = 0.0, d_pre = 0.0, d, en;\n    int    ph3_expired;\n    int    ctrl_tick;\n\n    /* ----- acquisition tick (TS/N_AVG): update the causal moving average\n       over exactly one switching period.  Until the first N_AVG samples are\n       available it is a partial-period average, which keeps fault detection\n       fast while making the steady measurement phase-immune. ----- */\n    if (data.ma_n \u003C N_AVG) {\n        data.ma_n\u002B\u002B;\n    } else {\n        data.ma_sum -= data.ma_buf[data.ma_i];\n    }\n    data.ma_buf[data.ma_i] = iL;\n    data.ma_sum \u002B= iL;\n    data.ma_i\u002B\u002B;\n    if (data.ma_i \u003E= N_AVG) data.ma_i = 0;\n    data.il_avg = data.ma_sum / data.ma_n;\n\n    /* Control computations remain once per switching period.  ctrl_div is 0\n       at t = k*TS; the other nine calls are acquisition/protection ticks. */\n    ctrl_tick = (data.ctrl_div == 0);\n    data.ctrl_div\u002B\u002B;\n    if (data.ctrl_div \u003E= N_AVG) data.ctrl_div = 0;\n\n    /* At a control tick, apply the duty computed during the previous control\n       period.  d_pipe is not committed on the fast acquisition ticks, so the\n       PI retains the intended one-period computational delay. */\n    if (ctrl_tick) data.d_app = data.d_pipe;\n    outputs[0] = data.d_app;\n\n    /* ----- wall-clock phase scheduler: the active phase advances on its\n       own deadlines whether or not the fault is still present ----- */\n    if (data.phase == 1 \u0026\u0026 time - data.t_trip \u003E= T_PH120) {\n        data.phase = 2; data.t_phase = time;\n    }\n    if (data.phase == 2 \u0026\u0026 time - data.t_phase \u003E= T_PH60) {\n        data.phase = 3; data.t_phase = time;\n    }\n    ph3_expired = (data.phase == 3 \u0026\u0026 time - data.t_phase \u003E= T_PH30);\n    if (ph3_expired \u0026\u0026 data.state != ST_OFF \u0026\u0026\n        data.state != ST_NORMAL \u0026\u0026 data.state != ST_SS) {\n        ENTER_OFF();\n    }\n\n    d = data.d_pipe;\n    switch (data.state) {\n    case ST_NORMAL:\n        if (ctrl_tick) d = 1.0;          /* pass-through: Q1 100% on */\n        if (data.il_avg \u003E= I_TRIP) {     /* trip: enter 120 A phase \u002B detect window */\n            TRIP_ENTER();\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);  /* feed-forward, not 100% */\n            data.d_pipe = d;             /* protection command: use next control tick */\n        }\n        break;\n\n    case ST_OFF:\n        if (ctrl_tick) d = 0.0;          /* both FETs off for T_RECOVERY */\n        if (time - data.t_off \u003E= T_RECOVERY) {\n            data.state = ST_SS;\n            data.phase = 0;\n            data.t_ss  = time;\n        }\n        break;\n\n    case ST_PASS:\n        if (ctrl_tick) d = 1.0;          /* pass-through; phase timer keeps running */\n        if (data.il_avg \u003E= I_TRIP) {     /* straight back into the active phase:\n                                            no detect window / re-classification */\n            data.state = data.phase;\n            data.iref  = PH_IREF(data.phase);\n            data.ui    = 0.0;\n            data.t_rec = 0.0;\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);\n            data.d_pipe = d;\n        }\n        break;\n\n    case ST_SS:\n        if (data.il_avg \u003E= I_TRIP) {     /* restart into a persisting fault:\n                                            full trip \u002B classification again */\n            TRIP_ENTER();\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);\n            data.d_pipe = d;\n        } else if (ctrl_tick) {\n            d = D_MAX * (time - data.t_ss) / T_SS;   /* open-loop duty ramp */\n            if (d \u003E= D_MAX) {\n                d = 1.0;\n                data.state = ST_NORMAL;\n                data.phase = 0;\n            }\n        }\n        break;\n\n    default: {                         /* ST_LIM120 / ST_LIM60 / ST_LIM30 */\n        /* ----- measured-attainable-current classification, once at the\n           detect-window end.  During a restart much of the measured inductor\n           current is transient output-capacitor charging current rather than\n           fault/load current.  Estimate the resistive branch current as\n             i_load ~= iL_avg - C_OUT * dvout/dt\n           over the last T_CLS_SPAN of the window, infer Rload ~= vout/i_load,\n           and scale that measured resistance to the attainable full-input\n           current vin/Rload.  Thus the class is based on measured attainable\n           current, not on the narrow/soft-start inrush peak.  Bands:\n           \u003E=115 severe, 55..115 -\u003E 60 A, below -\u003E 30 A. ----- */\n        if (data.state == ST_LIM120 \u0026\u0026 !data.det_done) {\n            double vin_avg, i_cap, i_load, r_est, i_attain;\n            if (data.il_avg \u003E data.peak) data.peak = data.il_avg;\n            data.vin_sum \u002B= vin;\n            data.vin_n\u002B\u002B;\n            if (!data.cls_ref \u0026\u0026 time \u003E= data.det_end - T_CLS_SPAN) {\n                data.vout_cls = vout;\n                data.cls_ref = 1;\n            }\n            if (time \u003E= data.det_end) {\n                data.det_done = 1;\n                vin_avg = data.vin_sum / (data.vin_n \u003E 0 ? data.vin_n : 1);\n                i_cap = C_OUT_EST * (vout - data.vout_cls) / T_CLS_SPAN;\n                i_load = data.il_avg - i_cap;\n                if (vout \u003C 0.5) {\n                    i_attain = 999.0;      /* collapsed output: severe short */\n                } else {\n                    if (i_load \u003C 1.0) i_load = 1.0;\n                    r_est = vout / i_load;\n                    if (r_est \u003C 1e-3) r_est = 1e-3;\n                    i_attain = vin_avg / r_est;\n                }\n                /* A very low output voltage while the measured peak is in\n                   the severe band is unambiguous evidence of a hard short,\n                   even when output-capacitor ring-back makes the slope\n                   correction conservative.  Do not use peak alone: the 80 A\n                   restart transient can peak above 115 A while vout is high. */\n                if (i_attain \u003E= I_CLS120 ||\n                    (data.peak \u003E= I_CLS120 \u0026\u0026 vout \u003C 0.45 * vin_avg)) {\n                    /* stay in class 1 */\n                } else if (i_attain \u003E= I_CLS60) {\n                    data.phase = 2; data.t_phase = time;\n                } else {\n                    data.phase = 3; data.t_phase = time;\n                }\n            }\n        }\n        /* the limit state follows the wall-clock scheduler */\n        data.state = data.phase;\n        data.iref  = PH_IREF(data.phase);\n\n        if (ctrl_tick) {\n            /* ----- PI \u002B Vout/Vin feed-forward, conditional anti-windup -----\n               The feedback is the true one-period average computed above. */\n#if VIN_NORM\n            {   /* plant gain ~ Vin -\u003E normalize loop gain to VIN_NOM */\n                double vnc = vin;\n                if (vnc \u003C 15.0) vnc = 15.0; else if (vnc \u003E 35.0) vnc = 35.0;\n                e      = data.iref - data.il_avg;\n                u_cand = data.ui \u002B (KI * VIN_NOM / vnc) * TS * e;\n                d_pre  = (vin \u003E 1e-6 ? vout / vin : 0.0)\n                         \u002B (KP * VIN_NOM / vnc) * e \u002B u_cand;\n            }\n#else\n            e      = data.iref - data.il_avg;\n            u_cand = data.ui \u002B KI * TS * e;\n            d_pre  = (vin \u003E 1e-6 ? vout / vin : 0.0) \u002B KP * e \u002B u_cand;\n#endif\n            data.e_last  = e;\n            if (d_pre \u003E D_MAX)     d = D_MAX;\n            else if (d_pre \u003C 0.0)  d = 0.0;\n            else                   { d = d_pre; data.ui = u_cand; }  /* freeze if clamped */\n\n            /* cycle-by-cycle peak limit: kill the next pulse if raw iL \u003E= I_PEAK */\n            if (iL \u003E= I_PEAK) d = 0.0;\n        }\n\n        /* ----- fault cleared -\u003E PASS-IN-WINDOW: duty saturated AND averaged\n           iL \u003C I_REC for T_REC; the phase scheduler keeps running.  This runs\n           on fast acquisition ticks so detection latency stays low. ----- */\n        if (data.d_app \u003E= D_MAX - 1e-9 \u0026\u0026 data.il_avg \u003C I_REC) {\n            data.t_rec \u002B= TCS;\n            if (data.t_rec \u003E= T_REC) {\n                data.state = ST_PASS;\n                data.det_done = 1;   /* no re-classification after a\n                                        PASS\u003C-\u003Elimit round trip */\n                data.iref  = 0.0;\n                data.ui    = 0.0;\n                data.t_rec = 0.0;\n                d = 1.0;\n                data.d_pipe = 1.0;\n            }\n        } else {\n            data.t_rec = 0.0;\n        }\n        break;\n    }\n    }\n\n    if (ctrl_tick) data.d_pipe = d;    /* applies one control period later */\n\n    en = (data.state == ST_OFF) ? 0.0 : 1.0;\n    outputs[1] = (double)data.state;\n    outputs[2] = data.iref;\n    outputs[3] = en;                   /* 1 = gates active, 0 = both off */\n#if DIAG_OUT\n    outputs[2] = data.ui;\n    outputs[4] = data.e_last;\n#else\n    outputs[4] = (data.state == ST_OFF) ? 4.0 : (double)data.phase;\n#endif\n}\n\nvoid terminate() {\n}\n\ndouble next_discontinuity_event(double time, double time_step)\n{\n    return SIMBA_EVENT_TIME_UNDEFINED;\n}\n\nvoid* snapshot(snapshot_mode mode, void* snapshot_ptr) {\n\tmodel_data* model_data_ptr;\n\tswitch (mode) {\n\t\tcase SNAPSHOT_CREATE:\n\t\t\tmodel_data_ptr = (model_data*)malloc(sizeof(model_data));\n\t\t\tif (model_data_ptr == 0) return 0;\n\t\t\t*model_data_ptr = data;\n\t\t\treturn (void*)model_data_ptr;\n\t\tcase SNAPSHOT_UPDATE:\n\t\t\tmodel_data_ptr = (model_data*)snapshot_ptr;\n\t\t\t*model_data_ptr = data;\n\t\t\treturn snapshot_ptr;\n\t\tcase SNAPSHOT_LOAD:\n\t\t\tmodel_data_ptr = (model_data*)snapshot_ptr;\n\t\t\tdata = *model_data_ptr;\n\t\t\treturn snapshot_ptr;\n\t\tcase SNAPSHOT_DELETE:\n\t\t\tfree(snapshot_ptr);\n\t\t\treturn 0;\n\t}\n}\n\n",
+              "Code": "#include \u0022simba_library.h\u0022\n#include \u003Cstdlib.h\u003E\n\n#define TS       1e-05\n#define N_AVG    10\n#define TCS      (TS / N_AVG)\n#define I_TRIP   30.0\n#define I_REC    27.0\n#define I_PEAK   145.0\n#define I_CLS120 115.0\n#define I_CLS60  55.0\n#define D_MAX    0.98\n#define KP       0.006\n#define KI       37.69911184307752\n#define VIN_NORM 1\n#define VIN_NOM  24.0\n#define T_DET    0.0001\n#define T_CLS_SPAN 4e-05\n#define C_OUT_EST 0.00044\n#define T_PH120  0.015\n#define T_PH60   0.03\n#define T_PH30   0.5\n#define T_REC    0.001\n#define T_RECOVERY 60.0\n#define T_SS     0.003\n#define DIAG_OUT 0\n\n/* states */\n#define ST_NORMAL 0\n#define ST_LIM120 1\n#define ST_LIM60  2\n#define ST_LIM30  3\n#define ST_OFF    4\n#define ST_PASS   5\n#define ST_SS     6\n\ntypedef struct{\n    double d_app;    /* duty currently applied to the PWM */\n    double d_pipe;   /* duty computed one control period ago, applied next tick */\n    double ui;       /* PI integrator state */\n    double e_last;   /* last PI error (diagnostic) */\n    double iref;     /* active current reference [A] */\n    int    state;    /* 0 normal, 1/2/3 limit 120/60/30 A, 4 off, 5 pass, 6 ss */\n    int    phase;    /* active protection phase: 0 none, 1 120A, 2 60A, 3 30A */\n    int    det_done; /* demand classification completed */\n    double t_trip;   /* time of the trip event */\n    double t_phase;  /* start time of the current phase */\n    double t_off;    /* start of the T_RECOVERY off window */\n    double t_ss;     /* soft-start entry time */\n    double det_end;  /* end of the 100 us demand-classification window */\n    double peak;     /* peak averaged iL inside the detection window (diagnostic) */\n    double vout_cls; /* vout at the start of the classification slope span */\n    double vin_sum;  /* vin accumulator over the detection window */\n    int    vin_n;    /* number of vin samples in vin_sum */\n    int    cls_ref;  /* vout_cls captured */\n    double t_rec;    /* fault-clear timer (duty saturated \u002B iL \u003C I_REC) */\n    /* acquisition at TS/N_AVG: causal one-switching-period moving average */\n    double ma_buf[N_AVG];\n    double ma_sum;\n    double il_avg;\n    double vin_buf[N_AVG], vout_buf[N_AVG];\n    double vin_fsum, vout_fsum, vin_avg, vout_avg;\n    int    fv_i, fv_n;\n    int    ma_i;\n    int    ma_n;\n    int    ctrl_div; /* 0 at a control tick, then 1..N_AVG-1 on fast ticks */\n} model_data;\n\nmodel_data data;\n\n/* limit current of an active phase */\n#define PH_IREF(ph) ((ph) == 1 ? 120.0 : ((ph) == 2 ? 60.0 : 30.0))\n\n/* trip entry (NORMAL and SOFT-START): full 120 A phase \u002B detection window */\n#define TRIP_ENTER() do {                                            \\\n    data.state = ST_LIM120; data.phase = 1; data.iref = 120.0;       \\\n    data.t_trip = time; data.t_phase = time;                         \\\n    data.det_end = time \u002B T_DET; data.det_done = 0; data.peak = data.il_avg; \\\n    data.vout_cls = vout; data.cls_ref = 0;                          \\\n    data.vin_sum = vin; data.vin_n = 1;                              \\\n    data.ui = 0.0; data.t_rec = 0.0;                                 \\\n} while (0)\n\n/* phase-3 window end -\u003E OFF for T_RECOVERY (fault present or not) */\n#define ENTER_OFF() do {                                             \\\n    data.state = ST_OFF; data.iref = 0.0; data.t_off = time;         \\\n} while (0)\n\nvoid initialize() {\n    int i;\n    data.d_app = 1.0;   /* start in pass-through */\n    data.d_pipe = 1.0;\n    data.ui = 0.0; data.iref = 0.0; data.state = ST_NORMAL;\n    data.e_last = 0.0;\n    data.phase = 0; data.det_done = 0;\n    data.t_trip = 0.0; data.t_phase = 0.0; data.t_off = 0.0;\n    data.t_ss = 0.0; data.det_end = 0.0; data.peak = 0.0;\n    data.vout_cls = 0.0; data.vin_sum = 0.0; data.vin_n = 0; data.cls_ref = 0;\n    data.t_rec = 0.0;\n    for (i = 0; i \u003C N_AVG; i\u002B\u002B) data.ma_buf[i] = 0.0;\n    data.ma_sum = 0.0; data.il_avg = 0.0;\n    data.ma_i = 0; data.ma_n = 0; data.ctrl_div = 0;\n    for (i = 0; i \u003C N_AVG; i\u002B\u002B) { data.vin_buf[i] = 0.0; data.vout_buf[i] = 0.0; }\n    data.vin_fsum = 0.0; data.vout_fsum = 0.0; data.vin_avg = 0.0; data.vout_avg = 0.0;\n    data.fv_i = 0; data.fv_n = 0;\n}\n\nvoid calculate_outputs(double* outputs, double* inputs, double time, double time_step) {\n    double iL   = inputs[0];\n    double vin  = inputs[1];\n    double vout = inputs[2];\n    double e = 0.0, u_cand = 0.0, d_pre = 0.0, d, en;\n    int    ph3_expired;\n    int    ctrl_tick;\n\n    /* ----- acquisition tick (TS/N_AVG): update the causal moving average\n       over exactly one switching period.  Until the first N_AVG samples are\n       available it is a partial-period average, which keeps fault detection\n       fast while making the steady measurement phase-immune. ----- */\n    if (data.ma_n \u003C N_AVG) {\n        data.ma_n\u002B\u002B;\n    } else {\n        data.ma_sum -= data.ma_buf[data.ma_i];\n    }\n    data.ma_buf[data.ma_i] = iL;\n    data.ma_sum \u002B= iL;\n    data.ma_i\u002B\u002B;\n    if (data.ma_i \u003E= N_AVG) data.ma_i = 0;\n    data.il_avg = data.ma_sum / data.ma_n;\n\n    if (data.fv_n \u003C N_AVG) {\n        data.fv_n\u002B\u002B;\n    } else {\n        data.vin_fsum -= data.vin_buf[data.fv_i];\n        data.vout_fsum -= data.vout_buf[data.fv_i];\n    }\n    data.vin_buf[data.fv_i] = vin;\n    data.vout_buf[data.fv_i] = vout;\n    data.vin_fsum \u002B= vin;\n    data.vout_fsum \u002B= vout;\n    data.fv_i\u002B\u002B;\n    if (data.fv_i \u003E= N_AVG) data.fv_i = 0;\n    data.vin_avg = data.vin_fsum / data.fv_n;\n    data.vout_avg = data.vout_fsum / data.fv_n;\n\n    /* Control computations remain once per switching period.  ctrl_div is 0\n       at t = k*TS; the other nine calls are acquisition/protection ticks. */\n    ctrl_tick = (data.ctrl_div == 0);\n    data.ctrl_div\u002B\u002B;\n    if (data.ctrl_div \u003E= N_AVG) data.ctrl_div = 0;\n\n    /* At a control tick, apply the duty computed during the previous control\n       period.  d_pipe is not committed on the fast acquisition ticks, so the\n       PI retains the intended one-period computational delay. */\n    if (ctrl_tick) data.d_app = data.d_pipe;\n    outputs[0] = data.d_app;\n\n    /* ----- wall-clock phase scheduler: the active phase advances on its\n       own deadlines whether or not the fault is still present ----- */\n    if (data.phase == 1 \u0026\u0026 time - data.t_trip \u003E= T_PH120) {\n        data.phase = 2; data.t_phase = time;\n    }\n    if (data.phase == 2 \u0026\u0026 time - data.t_phase \u003E= T_PH60) {\n        data.phase = 3; data.t_phase = time;\n    }\n    ph3_expired = (data.phase == 3 \u0026\u0026 time - data.t_phase \u003E= T_PH30);\n    if (ph3_expired \u0026\u0026 data.state != ST_OFF \u0026\u0026\n        data.state != ST_NORMAL \u0026\u0026 data.state != ST_SS) {\n        ENTER_OFF();\n    }\n\n    d = data.d_pipe;\n    switch (data.state) {\n    case ST_NORMAL:\n        if (ctrl_tick) d = 1.0;          /* pass-through: Q1 100% on */\n        if (data.il_avg \u003E= I_TRIP) {     /* trip: enter 120 A phase \u002B detect window */\n            TRIP_ENTER();\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);  /* feed-forward, not 100% */\n            data.d_pipe = d;             /* protection command: use next control tick */\n        }\n        break;\n\n    case ST_OFF:\n        if (ctrl_tick) d = 0.0;          /* both FETs off for T_RECOVERY */\n        if (time - data.t_off \u003E= T_RECOVERY) {\n            data.state = ST_SS;\n            data.phase = 0;\n            data.t_ss  = time;\n        }\n        break;\n\n    case ST_PASS:\n        if (ctrl_tick) d = 1.0;          /* pass-through; phase timer keeps running */\n        if (data.il_avg \u003E= I_TRIP) {     /* straight back into the active phase:\n                                            no detect window / re-classification */\n            data.state = data.phase;\n            data.iref  = PH_IREF(data.phase);\n            data.ui    = 0.0;\n            data.t_rec = 0.0;\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);\n            data.d_pipe = d;\n        }\n        break;\n\n    case ST_SS:\n        if (data.il_avg \u003E= I_TRIP) {     /* restart into a persisting fault:\n                                            full trip \u002B classification again */\n            TRIP_ENTER();\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);\n            data.d_pipe = d;\n        } else if (ctrl_tick) {\n            d = D_MAX * (time - data.t_ss) / T_SS;   /* open-loop duty ramp */\n            if (d \u003E= D_MAX) {\n                d = 1.0;\n                data.state = ST_NORMAL;\n                data.phase = 0;\n            }\n        }\n        break;\n\n    default: {                         /* ST_LIM120 / ST_LIM60 / ST_LIM30 */\n        /* ----- measured-attainable-current classification, once at the\n           detect-window end.  During a restart much of the measured inductor\n           current is transient output-capacitor charging current rather than\n           fault/load current.  Estimate the resistive branch current as\n             i_load ~= iL_avg - C_OUT * dvout/dt\n           over the last T_CLS_SPAN of the window, infer Rload ~= vout/i_load,\n           and scale that measured resistance to the attainable full-input\n           current vin/Rload.  Thus the class is based on measured attainable\n           current, not on the narrow/soft-start inrush peak.  Bands:\n           \u003E=115 severe, 55..115 -\u003E 60 A, below -\u003E 30 A. ----- */\n        if (data.state == ST_LIM120 \u0026\u0026 !data.det_done) {\n            double vin_avg, i_cap, i_load, r_est, i_attain;\n            if (data.il_avg \u003E data.peak) data.peak = data.il_avg;\n            data.vin_sum \u002B= vin;\n            data.vin_n\u002B\u002B;\n            if (!data.cls_ref \u0026\u0026 time \u003E= data.det_end - T_CLS_SPAN) {\n                data.vout_cls = vout;\n                data.cls_ref = 1;\n            }\n            if (time \u003E= data.det_end) {\n                data.det_done = 1;\n                vin_avg = data.vin_sum / (data.vin_n \u003E 0 ? data.vin_n : 1);\n                i_cap = C_OUT_EST * (vout - data.vout_cls) / T_CLS_SPAN;\n                i_load = data.il_avg - i_cap;\n                if (vout \u003C 0.5) {\n                    i_attain = 999.0;      /* collapsed output: severe short */\n                } else {\n                    if (i_load \u003C 1.0) i_load = 1.0;\n                    r_est = vout / i_load;\n                    if (r_est \u003C 1e-3) r_est = 1e-3;\n                    i_attain = vin_avg / r_est;\n                }\n                /* A very low output voltage while the measured peak is in\n                   the severe band is unambiguous evidence of a hard short,\n                   even when output-capacitor ring-back makes the slope\n                   correction conservative.  Do not use peak alone: the 80 A\n                   restart transient can peak above 115 A while vout is high. */\n                if (i_attain \u003E= I_CLS120 ||\n                    (data.peak \u003E= I_CLS120 \u0026\u0026 vout \u003C 0.45 * vin_avg)) {\n                    /* stay in class 1 */\n                } else if (i_attain \u003E= I_CLS60) {\n                    data.phase = 2; data.t_phase = time;\n                } else {\n                    data.phase = 3; data.t_phase = time;\n                }\n            }\n        }\n        /* the limit state follows the wall-clock scheduler */\n        data.state = data.phase;\n        data.iref  = PH_IREF(data.phase);\n\n        if (ctrl_tick) {\n            /* ----- PI \u002B Vout/Vin feed-forward, conditional anti-windup -----\n               The feedback is the true one-period average computed above. */\n#if VIN_NORM\n            {   /* plant gain ~ Vin -\u003E normalize loop gain to VIN_NOM */\n                double vnc = data.vin_avg;\n                if (vnc \u003C 15.0) vnc = 15.0; else if (vnc \u003E 35.0) vnc = 35.0;\n                e      = data.iref - data.il_avg;\n                u_cand = data.ui \u002B (KI * VIN_NOM / vnc) * TS * e;\n                d_pre  = (data.vin_avg \u003E 1e-6 ? data.vout_avg / data.vin_avg : 0.0)\n                         \u002B (KP * VIN_NOM / vnc) * e \u002B u_cand;\n            }\n#else\n            e      = data.iref - data.il_avg;\n            u_cand = data.ui \u002B KI * TS * e;\n            d_pre  = (vin \u003E 1e-6 ? vout / vin : 0.0) \u002B KP * e \u002B u_cand;\n#endif\n            data.e_last  = e;\n            if (d_pre \u003E D_MAX)     d = D_MAX;\n            else if (d_pre \u003C 0.0)  d = 0.0;\n            else                   { d = d_pre; data.ui = u_cand; }  /* freeze if clamped */\n\n            /* cycle-by-cycle peak limit: kill the next pulse if raw iL \u003E= I_PEAK */\n            if (iL \u003E= I_PEAK) d = 0.0;\n        }\n\n        /* ----- fault cleared -\u003E PASS-IN-WINDOW: duty saturated AND averaged\n           iL \u003C I_REC for T_REC; the phase scheduler keeps running.  This runs\n           on fast acquisition ticks so detection latency stays low. ----- */\n        if (data.d_app \u003E= D_MAX - 1e-9 \u0026\u0026 data.il_avg \u003C I_REC) {\n            data.t_rec \u002B= TCS;\n            if (data.t_rec \u003E= T_REC) {\n                data.state = ST_PASS;\n                data.det_done = 1;   /* no re-classification after a\n                                        PASS\u003C-\u003Elimit round trip */\n                data.iref  = 0.0;\n                data.ui    = 0.0;\n                data.t_rec = 0.0;\n                d = 1.0;\n                data.d_pipe = 1.0;\n            }\n        } else {\n            data.t_rec = 0.0;\n        }\n        break;\n    }\n    }\n\n    if (ctrl_tick) data.d_pipe = d;    /* applies one control period later */\n\n    en = (data.state == ST_OFF) ? 0.0 : 1.0;\n    outputs[1] = (double)data.state;\n    outputs[2] = data.iref;\n    outputs[3] = en;                   /* 1 = gates active, 0 = both off */\n#if DIAG_OUT\n    outputs[2] = data.ui;\n    outputs[4] = data.e_last;\n#else\n    outputs[4] = (data.state == ST_OFF) ? 4.0 : (double)data.phase;\n#endif\n}\n\nvoid terminate() {\n}\n\ndouble next_discontinuity_event(double time, double time_step)\n{\n    return SIMBA_EVENT_TIME_UNDEFINED;\n}\n\nvoid* snapshot(snapshot_mode mode, void* snapshot_ptr) {\n\tmodel_data* model_data_ptr;\n\tswitch (mode) {\n\t\tcase SNAPSHOT_CREATE:\n\t\t\tmodel_data_ptr = (model_data*)malloc(sizeof(model_data));\n\t\t\tif (model_data_ptr == 0) return 0;\n\t\t\t*model_data_ptr = data;\n\t\t\treturn (void*)model_data_ptr;\n\t\tcase SNAPSHOT_UPDATE:\n\t\t\tmodel_data_ptr = (model_data*)snapshot_ptr;\n\t\t\t*model_data_ptr = data;\n\t\t\treturn snapshot_ptr;\n\t\tcase SNAPSHOT_LOAD:\n\t\t\tmodel_data_ptr = (model_data*)snapshot_ptr;\n\t\t\tdata = *model_data_ptr;\n\t\t\treturn snapshot_ptr;\n\t\tcase SNAPSHOT_DELETE:\n\t\t\tfree(snapshot_ptr);\n\t\t\treturn 0;\n\t}\n}\n\n",
               "Name": "CC1",
               "NumberOfInputs": "3",
               "NumberOfOutputs": "5",
@@ -5163,7 +5163,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "TRI1",
-            "ID": "a13573e7-f2a4-4caf-a149-6c129c51c177",
+            "ID": "6fe372a1-4a8c-456f-9cdd-72eb283aa935",
             "Parameters": {
               "Amplitude": "1",
               "DutyCycle": "0.5",
@@ -5263,7 +5263,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "PWM1",
-            "ID": "5cf0aab6-7b2b-43b7-a5b5-60e8af215589",
+            "ID": "3431c5e3-ab85-4479-8acc-14688a3b0771",
             "Parameters": {
               "Name": "PWM1",
               "SamplingTime": "0"
@@ -5303,7 +5303,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "K_full",
-            "ID": "c48ca317-9e77-4b41-bfbc-d3b3c3677b07",
+            "ID": "52a90800-d8bf-4e08-b489-51c82544938d",
             "Parameters": {
               "Name": "K_full",
               "SamplingTime": "none",
@@ -5355,7 +5355,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "FULL1",
-            "ID": "fe27eff2-1b1e-420e-8387-5c3d8cec57bc",
+            "ID": "080a987a-6d3d-4f04-9af8-86ca3fd57927",
             "Parameters": {
               "Name": "FULL1",
               "SamplingTime": "0"
@@ -5395,7 +5395,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "OR1",
-            "ID": "9840f8f3-9dff-457a-b89a-d8bdde6ee32b",
+            "ID": "7fa2b095-4188-4c30-b16b-378061691004",
             "Parameters": {
               "Name": "OR1",
               "SamplingTime": "0"
@@ -5435,7 +5435,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "DT1",
-            "ID": "93ef713d-7344-4336-b7cd-70367bf63291",
+            "ID": "40e613ec-4161-4b39-9837-85075c38cbba",
             "Parameters": {
               "FallingEdgeDelay": "0",
               "Name": "DT1",
@@ -5499,7 +5499,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "DT2",
-            "ID": "e10cfd3c-0ad5-48dc-a90c-658783f29ba8",
+            "ID": "7ed9af7b-2a66-41f2-85de-1d3e771297d7",
             "Parameters": {
               "FallingEdgeDelay": "0",
               "Name": "DT2",
@@ -5563,7 +5563,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "NOT1",
-            "ID": "a530894a-4cd2-41b2-ab0e-a032231c5dfe",
+            "ID": "2381de9e-5f34-4509-8dff-8bbf15bd0aba",
             "Parameters": {
               "Name": "NOT1",
               "SamplingTime": "none"
@@ -5603,7 +5603,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "K_OC",
-            "ID": "58302c35-6f0e-4a85-8244-3d097c694756",
+            "ID": "59247c59-5876-4f27-ac0e-b94d00c36456",
             "Parameters": {
               "Name": "K_OC",
               "SamplingTime": "none",
@@ -5655,7 +5655,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "OC1",
-            "ID": "1ff1707f-cbd6-4a06-a1c4-d554da5b944e",
+            "ID": "a4583f31-3c72-4c1e-b121-7f82a691e3d0",
             "Parameters": {
               "Hysteresis": "10",
               "Name": "OC1",
@@ -5707,7 +5707,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "NOT_OC",
-            "ID": "078004cb-305d-46a9-ae52-ad6f7bedb06a",
+            "ID": "3048202a-476b-43d8-bba6-2443377c6661",
             "Parameters": {
               "Name": "NOT_OC",
               "SamplingTime": "0"
@@ -5747,7 +5747,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "AND1",
-            "ID": "a431039f-90c7-42ef-88df-ec1c36e448d5",
+            "ID": "cee601f8-eaac-4df3-a1c9-3d76809f3736",
             "Parameters": {
               "Name": "AND1",
               "SamplingTime": "0"
@@ -5787,7 +5787,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "AND2",
-            "ID": "4bce9848-9438-494d-9d4c-022cbbb10327",
+            "ID": "e36d63b3-9075-4e89-aca8-e15d17b81ac4",
             "Parameters": {
               "Name": "AND2",
               "SamplingTime": "0"
@@ -5827,7 +5827,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "AND3",
-            "ID": "6104d937-c193-4ba2-8f07-1ddc67d76e84",
+            "ID": "4faeda8e-d1a9-4698-89f5-bfee3e6416f0",
             "Parameters": {
               "Name": "AND3",
               "SamplingTime": "0"
@@ -5867,7 +5867,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "PWL_ov",
-            "ID": "efc9af03-88f2-4a1c-8136-58d8e99cc106",
+            "ID": "60df45e2-0577-432f-9280-3171eae1cf91",
             "Parameters": {
               "Name": "PWL_ov",
               "SamplingTime": "0",
@@ -5919,7 +5919,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "duty",
-            "ID": "d8757800-4bf3-4791-bfd2-06753dd149e9",
+            "ID": "26c9217c-1c17-406b-898b-e847ba0c50b3",
             "Parameters": {
               "Name": "duty",
               "SamplingTime": "none"
@@ -5961,7 +5961,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "state",
-            "ID": "166b2549-79de-4a6b-a68b-6c63487c3a05",
+            "ID": "b884f899-4124-4cac-93e1-1d6cee400c1c",
             "Parameters": {
               "Name": "state",
               "SamplingTime": "none"
@@ -6003,7 +6003,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "iref",
-            "ID": "efcd7549-92d2-40de-be71-d14fe17096dc",
+            "ID": "72f15e0e-bae7-416d-b18f-bf39377e18b7",
             "Parameters": {
               "Name": "iref",
               "SamplingTime": "none"
@@ -6045,7 +6045,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "iL",
-            "ID": "1a104ae0-ca1e-4730-b699-0e88f6b7d351",
+            "ID": "88e39a9d-c721-4836-91f7-1d0289616ea6",
             "Parameters": {
               "Name": "iL",
               "SamplingTime": "none"
@@ -6087,7 +6087,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "Vout",
-            "ID": "8ba5cbcf-b100-4474-a457-fa8debeb5426",
+            "ID": "575b87c0-7f29-4d68-8125-931422d5f23d",
             "Parameters": {
               "Name": "Vout",
               "SamplingTime": "none"
@@ -6129,7 +6129,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "Vin",
-            "ID": "b1bf6765-5e2a-4dd8-a9e3-c9d92c0275c6",
+            "ID": "93dc8464-e331-42a3-930b-b42061409361",
             "Parameters": {
               "Name": "Vin",
               "SamplingTime": "none"
@@ -6171,7 +6171,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "gate_Q1",
-            "ID": "6f757ffa-3cfc-4621-a890-bec9876d166e",
+            "ID": "36aa3c20-c869-4edd-8a65-6452687716fb",
             "Parameters": {
               "Name": "gate_Q1",
               "SamplingTime": "none"
@@ -6213,7 +6213,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "enable",
-            "ID": "c51284ee-1145-4821-84c8-f3dd230f7c5d",
+            "ID": "d77554d6-8ec6-4df6-a8cd-40bf6e58ceb6",
             "Parameters": {
               "Name": "enable",
               "SamplingTime": "none"
@@ -6255,7 +6255,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "phase",
-            "ID": "30ed7c4e-9a38-4ad5-9ef8-cab5448665a5",
+            "ID": "f2078e63-913a-41be-acd3-8ba5681668bb",
             "Parameters": {
               "Name": "phase",
               "SamplingTime": "none"
@@ -7582,10 +7582,10 @@
       }
     },
     {
-      "Id": "0afaaee9-0c08-47af-a7f9-5859506194e2",
+      "Id": "b3bcc4f7-6106-4df0-b60c-377f5e449163",
       "Name": "B_80A",
       "Circuit": {
-        "Id": "8460a885-e9c3-47fa-a853-cd9e71caddfb",
+        "Id": "c1b09a06-5b90-42eb-be89-9a33d13db0cf",
         "Devices": [
           {
             "LibraryName": "DC Voltage Source",
@@ -7596,7 +7596,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "V1",
-            "ID": "d5664f05-94a7-44bc-a87d-a24237723066",
+            "ID": "4a3fe4a5-f061-4ee2-b171-e631af61ebdc",
             "Parameters": {
               "Name": "V1",
               "Voltage": "24.0"
@@ -7639,7 +7639,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_v1",
-            "ID": "2bac259c-7ffa-4906-87ad-20c6be82f557",
+            "ID": "ff97dbd9-8b73-4866-bf2a-8b60389f5b32",
             "Parameters": {
               "Name": "GND_v1"
             },
@@ -7667,7 +7667,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_cab",
-            "ID": "bfb7806b-78ac-46b4-929f-d939e877c36f",
+            "ID": "94a16c19-5d95-4b2a-bb7c-48bc97a1b5c8",
             "Parameters": {
               "Name": "R_cab",
               "Value": "0.0001"
@@ -7707,7 +7707,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "L_cab",
-            "ID": "182ebbfe-4b62-44d8-b913-7e4a2492bf5e",
+            "ID": "92ba935f-8ac0-46a2-ad73-ada83e267ecd",
             "Parameters": {
               "Iinit": "0",
               "Name": "L_cab",
@@ -7759,7 +7759,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_cinE",
-            "ID": "992f7561-5ad4-40d3-a1b5-d37ac605e919",
+            "ID": "62ef57b0-4bd7-4e5c-800b-4faba5380a12",
             "Parameters": {
               "Name": "R_cinE",
               "Value": "0.0001"
@@ -7799,7 +7799,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "L_cinE",
-            "ID": "cd4f52a9-8a58-4be6-b69c-69f19fb8e6a7",
+            "ID": "49bcee84-265d-4d26-bc97-5556a7a9a1a5",
             "Parameters": {
               "Iinit": "0",
               "Name": "L_cinE",
@@ -7851,7 +7851,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "C_in",
-            "ID": "02366e9a-5635-4e15-8aeb-0f6dcb81cbd9",
+            "ID": "37d8c359-7930-4c75-bfe4-ab7827a4bf95",
             "Parameters": {
               "Name": "C_in",
               "Value": "0.00094",
@@ -7903,7 +7903,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_cin",
-            "ID": "7ec7a372-db12-4385-81d6-69d566ed631b",
+            "ID": "15d6c341-5b70-4020-a627-f13f671d5c78",
             "Parameters": {
               "Name": "GND_cin"
             },
@@ -7931,7 +7931,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_cdec",
-            "ID": "d50f8c0e-7177-4567-84e1-ccca5b21a5cb",
+            "ID": "d2700db4-7ea0-4d42-8b57-7d8f4c6dd3de",
             "Parameters": {
               "Name": "R_cdec",
               "Value": "0.0001"
@@ -7971,7 +7971,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "L_cdec",
-            "ID": "c2078fb0-e197-4816-afc4-37ed16efdc58",
+            "ID": "9754ff0e-7b01-4ac7-9366-2371c24d3f7f",
             "Parameters": {
               "Iinit": "0",
               "Name": "L_cdec",
@@ -8023,7 +8023,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "C_dec",
-            "ID": "04d03634-4172-46c8-a391-e06f668eed48",
+            "ID": "d52e19f7-1b87-495c-ad02-65f0c6cfb14d",
             "Parameters": {
               "Name": "C_dec",
               "Value": "1e-05",
@@ -8075,7 +8075,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_cdec",
-            "ID": "8697099d-29e2-4f59-abd4-96708c305fdb",
+            "ID": "90f57d7c-ae82-4815-b618-961a8985d247",
             "Parameters": {
               "Name": "GND_cdec"
             },
@@ -8103,7 +8103,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "Q1",
-            "ID": "0da3621c-5f7d-494f-8bd0-4e8f37645d63",
+            "ID": "7fbaf0b5-3561-41dd-9b58-5b8ac956f633",
             "Parameters": {
               "Name": "Q1",
               "Rdon": "0.0001",
@@ -8170,7 +8170,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "Q2",
-            "ID": "7d1c4b01-36de-49d9-a33f-8c2f78783dac",
+            "ID": "d66ed903-e727-4b3c-9549-f24335d3a5e9",
             "Parameters": {
               "Name": "Q2",
               "Rdon": "0.0001",
@@ -8237,7 +8237,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_q2",
-            "ID": "d4f1602f-dc92-4f5f-921b-93a432e8652f",
+            "ID": "9bafe046-7508-4835-bd0c-45718fd3cf27",
             "Parameters": {
               "Name": "GND_q2"
             },
@@ -8265,7 +8265,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "L1",
-            "ID": "7ccef915-cb00-4de6-a7f2-5bd0832dd901",
+            "ID": "45fade42-e833-4f18-baf8-5c66b80e7a92",
             "Parameters": {
               "Iinit": "20.33898305084746",
               "Name": "L1",
@@ -8320,7 +8320,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_dcr",
-            "ID": "20b562ef-7e54-479f-8955-355171387b79",
+            "ID": "ae916dd8-e11a-4103-8036-4c84709b3eea",
             "Parameters": {
               "Name": "R_dcr",
               "Value": "0.0001"
@@ -8360,7 +8360,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_sh",
-            "ID": "15217b34-748d-45cb-a5a2-4952e082bee2",
+            "ID": "2ecf68e6-e52d-448b-9654-50330651f26d",
             "Parameters": {
               "Name": "R_sh",
               "Value": "1e-05"
@@ -8400,7 +8400,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "AM1",
-            "ID": "5469677c-45fb-4ef2-bf8a-f251075d394d",
+            "ID": "095d8d2b-2ce1-4357-9b42-2e3d96731005",
             "Parameters": {
               "Gain": "1",
               "Name": "AM1",
@@ -8452,7 +8452,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_coE",
-            "ID": "c19dda22-35ec-48e1-b438-983782985715",
+            "ID": "8704ad5c-4890-44d1-ab58-635a12a21dd5",
             "Parameters": {
               "Name": "R_coE",
               "Value": "0.0001"
@@ -8492,7 +8492,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "C_out",
-            "ID": "cfb93196-e506-4f6c-98f9-4992da9c5cfb",
+            "ID": "6a44a135-fece-49e2-b4fb-1dbccf91dc41",
             "Parameters": {
               "Name": "C_out",
               "Value": "0.00044",
@@ -8546,7 +8546,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_co",
-            "ID": "502b87da-4f6c-4271-a613-cce8a9a0c1e1",
+            "ID": "0a44f88f-70d4-439f-ad86-f0d93cf2220c",
             "Parameters": {
               "Name": "GND_co"
             },
@@ -8574,7 +8574,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_base",
-            "ID": "e6734e60-404c-413c-86f1-f256fa8f68b6",
+            "ID": "d96e129c-a689-438a-98a2-43b12d2a58c7",
             "Parameters": {
               "Name": "R_base",
               "Value": "1.18"
@@ -8617,7 +8617,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_rb",
-            "ID": "22ab623c-aff5-48d8-913f-4778f96bb5b1",
+            "ID": "d970b272-bb14-4fa6-ad79-6e2bc0a80fcf",
             "Parameters": {
               "Name": "GND_rb"
             },
@@ -8645,7 +8645,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "SW_ov",
-            "ID": "95484ee9-e733-43b5-8a0a-3a44027383a0",
+            "ID": "28955ff5-e47b-4bee-83b5-4cf90bb518b3",
             "Parameters": {
               "Name": "SW_ov"
             },
@@ -8677,7 +8677,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_ov",
-            "ID": "9cc64672-83ef-4f8e-bcf1-a6519dc56e17",
+            "ID": "bebcc5d8-7bb6-4fbc-919f-d266135d6216",
             "Parameters": {
               "Name": "R_ov",
               "Value": "0.3933"
@@ -8720,7 +8720,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_ov",
-            "ID": "489d5582-02a9-4afe-b995-eee13a7ba128",
+            "ID": "b51a9991-944a-4052-878f-60dae78ab76d",
             "Parameters": {
               "Name": "GND_ov"
             },
@@ -8748,7 +8748,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_vin",
-            "ID": "fc7453c3-801d-4129-a907-ade78ec0adc8",
+            "ID": "7ca673a9-c215-45d8-834f-0a59a98b0a61",
             "Parameters": {
               "Gain": "1",
               "Name": "VP_vin",
@@ -8800,7 +8800,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_vout",
-            "ID": "4a5f5f07-c8f0-44ee-871b-e5bfdc96ebbb",
+            "ID": "78fb7cad-f086-4756-b8e6-6cfc9a191ab3",
             "Parameters": {
               "Gain": "1",
               "Name": "VP_vout",
@@ -8852,9 +8852,9 @@
             "VF": false,
             "Disabled": false,
             "Name": "CC1",
-            "ID": "2e4efc79-58d1-4e52-8aa7-a13e9d17b41f",
+            "ID": "b698a625-24a9-4931-a74b-fef13f3647eb",
             "Parameters": {
-              "Code": "#include \u0022simba_library.h\u0022\n#include \u003Cstdlib.h\u003E\n\n#define TS       1e-05\n#define N_AVG    10\n#define TCS      (TS / N_AVG)\n#define I_TRIP   30.0\n#define I_REC    27.0\n#define I_PEAK   145.0\n#define I_CLS120 115.0\n#define I_CLS60  55.0\n#define D_MAX    0.98\n#define KP       0.006\n#define KI       37.69911184307752\n#define VIN_NORM 1\n#define VIN_NOM  24.0\n#define T_DET    0.0001\n#define T_CLS_SPAN 4e-05\n#define C_OUT_EST 0.00044\n#define T_PH120  0.015\n#define T_PH60   0.03\n#define T_PH30   0.5\n#define T_REC    0.001\n#define T_RECOVERY 60.0\n#define T_SS     0.003\n#define DIAG_OUT 0\n\n/* states */\n#define ST_NORMAL 0\n#define ST_LIM120 1\n#define ST_LIM60  2\n#define ST_LIM30  3\n#define ST_OFF    4\n#define ST_PASS   5\n#define ST_SS     6\n\ntypedef struct{\n    double d_app;    /* duty currently applied to the PWM */\n    double d_pipe;   /* duty computed one control period ago, applied next tick */\n    double ui;       /* PI integrator state */\n    double e_last;   /* last PI error (diagnostic) */\n    double iref;     /* active current reference [A] */\n    int    state;    /* 0 normal, 1/2/3 limit 120/60/30 A, 4 off, 5 pass, 6 ss */\n    int    phase;    /* active protection phase: 0 none, 1 120A, 2 60A, 3 30A */\n    int    det_done; /* demand classification completed */\n    double t_trip;   /* time of the trip event */\n    double t_phase;  /* start time of the current phase */\n    double t_off;    /* start of the T_RECOVERY off window */\n    double t_ss;     /* soft-start entry time */\n    double det_end;  /* end of the 100 us demand-classification window */\n    double peak;     /* peak averaged iL inside the detection window (diagnostic) */\n    double vout_cls; /* vout at the start of the classification slope span */\n    double vin_sum;  /* vin accumulator over the detection window */\n    int    vin_n;    /* number of vin samples in vin_sum */\n    int    cls_ref;  /* vout_cls captured */\n    double t_rec;    /* fault-clear timer (duty saturated \u002B iL \u003C I_REC) */\n    /* acquisition at TS/N_AVG: causal one-switching-period moving average */\n    double ma_buf[N_AVG];\n    double ma_sum;\n    double il_avg;\n    int    ma_i;\n    int    ma_n;\n    int    ctrl_div; /* 0 at a control tick, then 1..N_AVG-1 on fast ticks */\n} model_data;\n\nmodel_data data;\n\n/* limit current of an active phase */\n#define PH_IREF(ph) ((ph) == 1 ? 120.0 : ((ph) == 2 ? 60.0 : 30.0))\n\n/* trip entry (NORMAL and SOFT-START): full 120 A phase \u002B detection window */\n#define TRIP_ENTER() do {                                            \\\n    data.state = ST_LIM120; data.phase = 1; data.iref = 120.0;       \\\n    data.t_trip = time; data.t_phase = time;                         \\\n    data.det_end = time \u002B T_DET; data.det_done = 0; data.peak = data.il_avg; \\\n    data.vout_cls = vout; data.cls_ref = 0;                          \\\n    data.vin_sum = vin; data.vin_n = 1;                              \\\n    data.ui = 0.0; data.t_rec = 0.0;                                 \\\n} while (0)\n\n/* phase-3 window end -\u003E OFF for T_RECOVERY (fault present or not) */\n#define ENTER_OFF() do {                                             \\\n    data.state = ST_OFF; data.iref = 0.0; data.t_off = time;         \\\n} while (0)\n\nvoid initialize() {\n    int i;\n    data.d_app = 1.0;   /* start in pass-through */\n    data.d_pipe = 1.0;\n    data.ui = 0.0; data.iref = 0.0; data.state = ST_NORMAL;\n    data.e_last = 0.0;\n    data.phase = 0; data.det_done = 0;\n    data.t_trip = 0.0; data.t_phase = 0.0; data.t_off = 0.0;\n    data.t_ss = 0.0; data.det_end = 0.0; data.peak = 0.0;\n    data.vout_cls = 0.0; data.vin_sum = 0.0; data.vin_n = 0; data.cls_ref = 0;\n    data.t_rec = 0.0;\n    for (i = 0; i \u003C N_AVG; i\u002B\u002B) data.ma_buf[i] = 0.0;\n    data.ma_sum = 0.0; data.il_avg = 0.0;\n    data.ma_i = 0; data.ma_n = 0; data.ctrl_div = 0;\n}\n\nvoid calculate_outputs(double* outputs, double* inputs, double time, double time_step) {\n    double iL   = inputs[0];\n    double vin  = inputs[1];\n    double vout = inputs[2];\n    double e = 0.0, u_cand = 0.0, d_pre = 0.0, d, en;\n    int    ph3_expired;\n    int    ctrl_tick;\n\n    /* ----- acquisition tick (TS/N_AVG): update the causal moving average\n       over exactly one switching period.  Until the first N_AVG samples are\n       available it is a partial-period average, which keeps fault detection\n       fast while making the steady measurement phase-immune. ----- */\n    if (data.ma_n \u003C N_AVG) {\n        data.ma_n\u002B\u002B;\n    } else {\n        data.ma_sum -= data.ma_buf[data.ma_i];\n    }\n    data.ma_buf[data.ma_i] = iL;\n    data.ma_sum \u002B= iL;\n    data.ma_i\u002B\u002B;\n    if (data.ma_i \u003E= N_AVG) data.ma_i = 0;\n    data.il_avg = data.ma_sum / data.ma_n;\n\n    /* Control computations remain once per switching period.  ctrl_div is 0\n       at t = k*TS; the other nine calls are acquisition/protection ticks. */\n    ctrl_tick = (data.ctrl_div == 0);\n    data.ctrl_div\u002B\u002B;\n    if (data.ctrl_div \u003E= N_AVG) data.ctrl_div = 0;\n\n    /* At a control tick, apply the duty computed during the previous control\n       period.  d_pipe is not committed on the fast acquisition ticks, so the\n       PI retains the intended one-period computational delay. */\n    if (ctrl_tick) data.d_app = data.d_pipe;\n    outputs[0] = data.d_app;\n\n    /* ----- wall-clock phase scheduler: the active phase advances on its\n       own deadlines whether or not the fault is still present ----- */\n    if (data.phase == 1 \u0026\u0026 time - data.t_trip \u003E= T_PH120) {\n        data.phase = 2; data.t_phase = time;\n    }\n    if (data.phase == 2 \u0026\u0026 time - data.t_phase \u003E= T_PH60) {\n        data.phase = 3; data.t_phase = time;\n    }\n    ph3_expired = (data.phase == 3 \u0026\u0026 time - data.t_phase \u003E= T_PH30);\n    if (ph3_expired \u0026\u0026 data.state != ST_OFF \u0026\u0026\n        data.state != ST_NORMAL \u0026\u0026 data.state != ST_SS) {\n        ENTER_OFF();\n    }\n\n    d = data.d_pipe;\n    switch (data.state) {\n    case ST_NORMAL:\n        if (ctrl_tick) d = 1.0;          /* pass-through: Q1 100% on */\n        if (data.il_avg \u003E= I_TRIP) {     /* trip: enter 120 A phase \u002B detect window */\n            TRIP_ENTER();\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);  /* feed-forward, not 100% */\n            data.d_pipe = d;             /* protection command: use next control tick */\n        }\n        break;\n\n    case ST_OFF:\n        if (ctrl_tick) d = 0.0;          /* both FETs off for T_RECOVERY */\n        if (time - data.t_off \u003E= T_RECOVERY) {\n            data.state = ST_SS;\n            data.phase = 0;\n            data.t_ss  = time;\n        }\n        break;\n\n    case ST_PASS:\n        if (ctrl_tick) d = 1.0;          /* pass-through; phase timer keeps running */\n        if (data.il_avg \u003E= I_TRIP) {     /* straight back into the active phase:\n                                            no detect window / re-classification */\n            data.state = data.phase;\n            data.iref  = PH_IREF(data.phase);\n            data.ui    = 0.0;\n            data.t_rec = 0.0;\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);\n            data.d_pipe = d;\n        }\n        break;\n\n    case ST_SS:\n        if (data.il_avg \u003E= I_TRIP) {     /* restart into a persisting fault:\n                                            full trip \u002B classification again */\n            TRIP_ENTER();\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);\n            data.d_pipe = d;\n        } else if (ctrl_tick) {\n            d = D_MAX * (time - data.t_ss) / T_SS;   /* open-loop duty ramp */\n            if (d \u003E= D_MAX) {\n                d = 1.0;\n                data.state = ST_NORMAL;\n                data.phase = 0;\n            }\n        }\n        break;\n\n    default: {                         /* ST_LIM120 / ST_LIM60 / ST_LIM30 */\n        /* ----- measured-attainable-current classification, once at the\n           detect-window end.  During a restart much of the measured inductor\n           current is transient output-capacitor charging current rather than\n           fault/load current.  Estimate the resistive branch current as\n             i_load ~= iL_avg - C_OUT * dvout/dt\n           over the last T_CLS_SPAN of the window, infer Rload ~= vout/i_load,\n           and scale that measured resistance to the attainable full-input\n           current vin/Rload.  Thus the class is based on measured attainable\n           current, not on the narrow/soft-start inrush peak.  Bands:\n           \u003E=115 severe, 55..115 -\u003E 60 A, below -\u003E 30 A. ----- */\n        if (data.state == ST_LIM120 \u0026\u0026 !data.det_done) {\n            double vin_avg, i_cap, i_load, r_est, i_attain;\n            if (data.il_avg \u003E data.peak) data.peak = data.il_avg;\n            data.vin_sum \u002B= vin;\n            data.vin_n\u002B\u002B;\n            if (!data.cls_ref \u0026\u0026 time \u003E= data.det_end - T_CLS_SPAN) {\n                data.vout_cls = vout;\n                data.cls_ref = 1;\n            }\n            if (time \u003E= data.det_end) {\n                data.det_done = 1;\n                vin_avg = data.vin_sum / (data.vin_n \u003E 0 ? data.vin_n : 1);\n                i_cap = C_OUT_EST * (vout - data.vout_cls) / T_CLS_SPAN;\n                i_load = data.il_avg - i_cap;\n                if (vout \u003C 0.5) {\n                    i_attain = 999.0;      /* collapsed output: severe short */\n                } else {\n                    if (i_load \u003C 1.0) i_load = 1.0;\n                    r_est = vout / i_load;\n                    if (r_est \u003C 1e-3) r_est = 1e-3;\n                    i_attain = vin_avg / r_est;\n                }\n                /* A very low output voltage while the measured peak is in\n                   the severe band is unambiguous evidence of a hard short,\n                   even when output-capacitor ring-back makes the slope\n                   correction conservative.  Do not use peak alone: the 80 A\n                   restart transient can peak above 115 A while vout is high. */\n                if (i_attain \u003E= I_CLS120 ||\n                    (data.peak \u003E= I_CLS120 \u0026\u0026 vout \u003C 0.45 * vin_avg)) {\n                    /* stay in class 1 */\n                } else if (i_attain \u003E= I_CLS60) {\n                    data.phase = 2; data.t_phase = time;\n                } else {\n                    data.phase = 3; data.t_phase = time;\n                }\n            }\n        }\n        /* the limit state follows the wall-clock scheduler */\n        data.state = data.phase;\n        data.iref  = PH_IREF(data.phase);\n\n        if (ctrl_tick) {\n            /* ----- PI \u002B Vout/Vin feed-forward, conditional anti-windup -----\n               The feedback is the true one-period average computed above. */\n#if VIN_NORM\n            {   /* plant gain ~ Vin -\u003E normalize loop gain to VIN_NOM */\n                double vnc = vin;\n                if (vnc \u003C 15.0) vnc = 15.0; else if (vnc \u003E 35.0) vnc = 35.0;\n                e      = data.iref - data.il_avg;\n                u_cand = data.ui \u002B (KI * VIN_NOM / vnc) * TS * e;\n                d_pre  = (vin \u003E 1e-6 ? vout / vin : 0.0)\n                         \u002B (KP * VIN_NOM / vnc) * e \u002B u_cand;\n            }\n#else\n            e      = data.iref - data.il_avg;\n            u_cand = data.ui \u002B KI * TS * e;\n            d_pre  = (vin \u003E 1e-6 ? vout / vin : 0.0) \u002B KP * e \u002B u_cand;\n#endif\n            data.e_last  = e;\n            if (d_pre \u003E D_MAX)     d = D_MAX;\n            else if (d_pre \u003C 0.0)  d = 0.0;\n            else                   { d = d_pre; data.ui = u_cand; }  /* freeze if clamped */\n\n            /* cycle-by-cycle peak limit: kill the next pulse if raw iL \u003E= I_PEAK */\n            if (iL \u003E= I_PEAK) d = 0.0;\n        }\n\n        /* ----- fault cleared -\u003E PASS-IN-WINDOW: duty saturated AND averaged\n           iL \u003C I_REC for T_REC; the phase scheduler keeps running.  This runs\n           on fast acquisition ticks so detection latency stays low. ----- */\n        if (data.d_app \u003E= D_MAX - 1e-9 \u0026\u0026 data.il_avg \u003C I_REC) {\n            data.t_rec \u002B= TCS;\n            if (data.t_rec \u003E= T_REC) {\n                data.state = ST_PASS;\n                data.det_done = 1;   /* no re-classification after a\n                                        PASS\u003C-\u003Elimit round trip */\n                data.iref  = 0.0;\n                data.ui    = 0.0;\n                data.t_rec = 0.0;\n                d = 1.0;\n                data.d_pipe = 1.0;\n            }\n        } else {\n            data.t_rec = 0.0;\n        }\n        break;\n    }\n    }\n\n    if (ctrl_tick) data.d_pipe = d;    /* applies one control period later */\n\n    en = (data.state == ST_OFF) ? 0.0 : 1.0;\n    outputs[1] = (double)data.state;\n    outputs[2] = data.iref;\n    outputs[3] = en;                   /* 1 = gates active, 0 = both off */\n#if DIAG_OUT\n    outputs[2] = data.ui;\n    outputs[4] = data.e_last;\n#else\n    outputs[4] = (data.state == ST_OFF) ? 4.0 : (double)data.phase;\n#endif\n}\n\nvoid terminate() {\n}\n\ndouble next_discontinuity_event(double time, double time_step)\n{\n    return SIMBA_EVENT_TIME_UNDEFINED;\n}\n\nvoid* snapshot(snapshot_mode mode, void* snapshot_ptr) {\n\tmodel_data* model_data_ptr;\n\tswitch (mode) {\n\t\tcase SNAPSHOT_CREATE:\n\t\t\tmodel_data_ptr = (model_data*)malloc(sizeof(model_data));\n\t\t\tif (model_data_ptr == 0) return 0;\n\t\t\t*model_data_ptr = data;\n\t\t\treturn (void*)model_data_ptr;\n\t\tcase SNAPSHOT_UPDATE:\n\t\t\tmodel_data_ptr = (model_data*)snapshot_ptr;\n\t\t\t*model_data_ptr = data;\n\t\t\treturn snapshot_ptr;\n\t\tcase SNAPSHOT_LOAD:\n\t\t\tmodel_data_ptr = (model_data*)snapshot_ptr;\n\t\t\tdata = *model_data_ptr;\n\t\t\treturn snapshot_ptr;\n\t\tcase SNAPSHOT_DELETE:\n\t\t\tfree(snapshot_ptr);\n\t\t\treturn 0;\n\t}\n}\n\n",
+              "Code": "#include \u0022simba_library.h\u0022\n#include \u003Cstdlib.h\u003E\n\n#define TS       1e-05\n#define N_AVG    10\n#define TCS      (TS / N_AVG)\n#define I_TRIP   30.0\n#define I_REC    27.0\n#define I_PEAK   145.0\n#define I_CLS120 115.0\n#define I_CLS60  55.0\n#define D_MAX    0.98\n#define KP       0.006\n#define KI       37.69911184307752\n#define VIN_NORM 1\n#define VIN_NOM  24.0\n#define T_DET    0.0001\n#define T_CLS_SPAN 4e-05\n#define C_OUT_EST 0.00044\n#define T_PH120  0.015\n#define T_PH60   0.03\n#define T_PH30   0.5\n#define T_REC    0.001\n#define T_RECOVERY 60.0\n#define T_SS     0.003\n#define DIAG_OUT 0\n\n/* states */\n#define ST_NORMAL 0\n#define ST_LIM120 1\n#define ST_LIM60  2\n#define ST_LIM30  3\n#define ST_OFF    4\n#define ST_PASS   5\n#define ST_SS     6\n\ntypedef struct{\n    double d_app;    /* duty currently applied to the PWM */\n    double d_pipe;   /* duty computed one control period ago, applied next tick */\n    double ui;       /* PI integrator state */\n    double e_last;   /* last PI error (diagnostic) */\n    double iref;     /* active current reference [A] */\n    int    state;    /* 0 normal, 1/2/3 limit 120/60/30 A, 4 off, 5 pass, 6 ss */\n    int    phase;    /* active protection phase: 0 none, 1 120A, 2 60A, 3 30A */\n    int    det_done; /* demand classification completed */\n    double t_trip;   /* time of the trip event */\n    double t_phase;  /* start time of the current phase */\n    double t_off;    /* start of the T_RECOVERY off window */\n    double t_ss;     /* soft-start entry time */\n    double det_end;  /* end of the 100 us demand-classification window */\n    double peak;     /* peak averaged iL inside the detection window (diagnostic) */\n    double vout_cls; /* vout at the start of the classification slope span */\n    double vin_sum;  /* vin accumulator over the detection window */\n    int    vin_n;    /* number of vin samples in vin_sum */\n    int    cls_ref;  /* vout_cls captured */\n    double t_rec;    /* fault-clear timer (duty saturated \u002B iL \u003C I_REC) */\n    /* acquisition at TS/N_AVG: causal one-switching-period moving average */\n    double ma_buf[N_AVG];\n    double ma_sum;\n    double il_avg;\n    double vin_buf[N_AVG], vout_buf[N_AVG];\n    double vin_fsum, vout_fsum, vin_avg, vout_avg;\n    int    fv_i, fv_n;\n    int    ma_i;\n    int    ma_n;\n    int    ctrl_div; /* 0 at a control tick, then 1..N_AVG-1 on fast ticks */\n} model_data;\n\nmodel_data data;\n\n/* limit current of an active phase */\n#define PH_IREF(ph) ((ph) == 1 ? 120.0 : ((ph) == 2 ? 60.0 : 30.0))\n\n/* trip entry (NORMAL and SOFT-START): full 120 A phase \u002B detection window */\n#define TRIP_ENTER() do {                                            \\\n    data.state = ST_LIM120; data.phase = 1; data.iref = 120.0;       \\\n    data.t_trip = time; data.t_phase = time;                         \\\n    data.det_end = time \u002B T_DET; data.det_done = 0; data.peak = data.il_avg; \\\n    data.vout_cls = vout; data.cls_ref = 0;                          \\\n    data.vin_sum = vin; data.vin_n = 1;                              \\\n    data.ui = 0.0; data.t_rec = 0.0;                                 \\\n} while (0)\n\n/* phase-3 window end -\u003E OFF for T_RECOVERY (fault present or not) */\n#define ENTER_OFF() do {                                             \\\n    data.state = ST_OFF; data.iref = 0.0; data.t_off = time;         \\\n} while (0)\n\nvoid initialize() {\n    int i;\n    data.d_app = 1.0;   /* start in pass-through */\n    data.d_pipe = 1.0;\n    data.ui = 0.0; data.iref = 0.0; data.state = ST_NORMAL;\n    data.e_last = 0.0;\n    data.phase = 0; data.det_done = 0;\n    data.t_trip = 0.0; data.t_phase = 0.0; data.t_off = 0.0;\n    data.t_ss = 0.0; data.det_end = 0.0; data.peak = 0.0;\n    data.vout_cls = 0.0; data.vin_sum = 0.0; data.vin_n = 0; data.cls_ref = 0;\n    data.t_rec = 0.0;\n    for (i = 0; i \u003C N_AVG; i\u002B\u002B) data.ma_buf[i] = 0.0;\n    data.ma_sum = 0.0; data.il_avg = 0.0;\n    data.ma_i = 0; data.ma_n = 0; data.ctrl_div = 0;\n    for (i = 0; i \u003C N_AVG; i\u002B\u002B) { data.vin_buf[i] = 0.0; data.vout_buf[i] = 0.0; }\n    data.vin_fsum = 0.0; data.vout_fsum = 0.0; data.vin_avg = 0.0; data.vout_avg = 0.0;\n    data.fv_i = 0; data.fv_n = 0;\n}\n\nvoid calculate_outputs(double* outputs, double* inputs, double time, double time_step) {\n    double iL   = inputs[0];\n    double vin  = inputs[1];\n    double vout = inputs[2];\n    double e = 0.0, u_cand = 0.0, d_pre = 0.0, d, en;\n    int    ph3_expired;\n    int    ctrl_tick;\n\n    /* ----- acquisition tick (TS/N_AVG): update the causal moving average\n       over exactly one switching period.  Until the first N_AVG samples are\n       available it is a partial-period average, which keeps fault detection\n       fast while making the steady measurement phase-immune. ----- */\n    if (data.ma_n \u003C N_AVG) {\n        data.ma_n\u002B\u002B;\n    } else {\n        data.ma_sum -= data.ma_buf[data.ma_i];\n    }\n    data.ma_buf[data.ma_i] = iL;\n    data.ma_sum \u002B= iL;\n    data.ma_i\u002B\u002B;\n    if (data.ma_i \u003E= N_AVG) data.ma_i = 0;\n    data.il_avg = data.ma_sum / data.ma_n;\n\n    if (data.fv_n \u003C N_AVG) {\n        data.fv_n\u002B\u002B;\n    } else {\n        data.vin_fsum -= data.vin_buf[data.fv_i];\n        data.vout_fsum -= data.vout_buf[data.fv_i];\n    }\n    data.vin_buf[data.fv_i] = vin;\n    data.vout_buf[data.fv_i] = vout;\n    data.vin_fsum \u002B= vin;\n    data.vout_fsum \u002B= vout;\n    data.fv_i\u002B\u002B;\n    if (data.fv_i \u003E= N_AVG) data.fv_i = 0;\n    data.vin_avg = data.vin_fsum / data.fv_n;\n    data.vout_avg = data.vout_fsum / data.fv_n;\n\n    /* Control computations remain once per switching period.  ctrl_div is 0\n       at t = k*TS; the other nine calls are acquisition/protection ticks. */\n    ctrl_tick = (data.ctrl_div == 0);\n    data.ctrl_div\u002B\u002B;\n    if (data.ctrl_div \u003E= N_AVG) data.ctrl_div = 0;\n\n    /* At a control tick, apply the duty computed during the previous control\n       period.  d_pipe is not committed on the fast acquisition ticks, so the\n       PI retains the intended one-period computational delay. */\n    if (ctrl_tick) data.d_app = data.d_pipe;\n    outputs[0] = data.d_app;\n\n    /* ----- wall-clock phase scheduler: the active phase advances on its\n       own deadlines whether or not the fault is still present ----- */\n    if (data.phase == 1 \u0026\u0026 time - data.t_trip \u003E= T_PH120) {\n        data.phase = 2; data.t_phase = time;\n    }\n    if (data.phase == 2 \u0026\u0026 time - data.t_phase \u003E= T_PH60) {\n        data.phase = 3; data.t_phase = time;\n    }\n    ph3_expired = (data.phase == 3 \u0026\u0026 time - data.t_phase \u003E= T_PH30);\n    if (ph3_expired \u0026\u0026 data.state != ST_OFF \u0026\u0026\n        data.state != ST_NORMAL \u0026\u0026 data.state != ST_SS) {\n        ENTER_OFF();\n    }\n\n    d = data.d_pipe;\n    switch (data.state) {\n    case ST_NORMAL:\n        if (ctrl_tick) d = 1.0;          /* pass-through: Q1 100% on */\n        if (data.il_avg \u003E= I_TRIP) {     /* trip: enter 120 A phase \u002B detect window */\n            TRIP_ENTER();\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);  /* feed-forward, not 100% */\n            data.d_pipe = d;             /* protection command: use next control tick */\n        }\n        break;\n\n    case ST_OFF:\n        if (ctrl_tick) d = 0.0;          /* both FETs off for T_RECOVERY */\n        if (time - data.t_off \u003E= T_RECOVERY) {\n            data.state = ST_SS;\n            data.phase = 0;\n            data.t_ss  = time;\n        }\n        break;\n\n    case ST_PASS:\n        if (ctrl_tick) d = 1.0;          /* pass-through; phase timer keeps running */\n        if (data.il_avg \u003E= I_TRIP) {     /* straight back into the active phase:\n                                            no detect window / re-classification */\n            data.state = data.phase;\n            data.iref  = PH_IREF(data.phase);\n            data.ui    = 0.0;\n            data.t_rec = 0.0;\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);\n            data.d_pipe = d;\n        }\n        break;\n\n    case ST_SS:\n        if (data.il_avg \u003E= I_TRIP) {     /* restart into a persisting fault:\n                                            full trip \u002B classification again */\n            TRIP_ENTER();\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);\n            data.d_pipe = d;\n        } else if (ctrl_tick) {\n            d = D_MAX * (time - data.t_ss) / T_SS;   /* open-loop duty ramp */\n            if (d \u003E= D_MAX) {\n                d = 1.0;\n                data.state = ST_NORMAL;\n                data.phase = 0;\n            }\n        }\n        break;\n\n    default: {                         /* ST_LIM120 / ST_LIM60 / ST_LIM30 */\n        /* ----- measured-attainable-current classification, once at the\n           detect-window end.  During a restart much of the measured inductor\n           current is transient output-capacitor charging current rather than\n           fault/load current.  Estimate the resistive branch current as\n             i_load ~= iL_avg - C_OUT * dvout/dt\n           over the last T_CLS_SPAN of the window, infer Rload ~= vout/i_load,\n           and scale that measured resistance to the attainable full-input\n           current vin/Rload.  Thus the class is based on measured attainable\n           current, not on the narrow/soft-start inrush peak.  Bands:\n           \u003E=115 severe, 55..115 -\u003E 60 A, below -\u003E 30 A. ----- */\n        if (data.state == ST_LIM120 \u0026\u0026 !data.det_done) {\n            double vin_avg, i_cap, i_load, r_est, i_attain;\n            if (data.il_avg \u003E data.peak) data.peak = data.il_avg;\n            data.vin_sum \u002B= vin;\n            data.vin_n\u002B\u002B;\n            if (!data.cls_ref \u0026\u0026 time \u003E= data.det_end - T_CLS_SPAN) {\n                data.vout_cls = vout;\n                data.cls_ref = 1;\n            }\n            if (time \u003E= data.det_end) {\n                data.det_done = 1;\n                vin_avg = data.vin_sum / (data.vin_n \u003E 0 ? data.vin_n : 1);\n                i_cap = C_OUT_EST * (vout - data.vout_cls) / T_CLS_SPAN;\n                i_load = data.il_avg - i_cap;\n                if (vout \u003C 0.5) {\n                    i_attain = 999.0;      /* collapsed output: severe short */\n                } else {\n                    if (i_load \u003C 1.0) i_load = 1.0;\n                    r_est = vout / i_load;\n                    if (r_est \u003C 1e-3) r_est = 1e-3;\n                    i_attain = vin_avg / r_est;\n                }\n                /* A very low output voltage while the measured peak is in\n                   the severe band is unambiguous evidence of a hard short,\n                   even when output-capacitor ring-back makes the slope\n                   correction conservative.  Do not use peak alone: the 80 A\n                   restart transient can peak above 115 A while vout is high. */\n                if (i_attain \u003E= I_CLS120 ||\n                    (data.peak \u003E= I_CLS120 \u0026\u0026 vout \u003C 0.45 * vin_avg)) {\n                    /* stay in class 1 */\n                } else if (i_attain \u003E= I_CLS60) {\n                    data.phase = 2; data.t_phase = time;\n                } else {\n                    data.phase = 3; data.t_phase = time;\n                }\n            }\n        }\n        /* the limit state follows the wall-clock scheduler */\n        data.state = data.phase;\n        data.iref  = PH_IREF(data.phase);\n\n        if (ctrl_tick) {\n            /* ----- PI \u002B Vout/Vin feed-forward, conditional anti-windup -----\n               The feedback is the true one-period average computed above. */\n#if VIN_NORM\n            {   /* plant gain ~ Vin -\u003E normalize loop gain to VIN_NOM */\n                double vnc = data.vin_avg;\n                if (vnc \u003C 15.0) vnc = 15.0; else if (vnc \u003E 35.0) vnc = 35.0;\n                e      = data.iref - data.il_avg;\n                u_cand = data.ui \u002B (KI * VIN_NOM / vnc) * TS * e;\n                d_pre  = (data.vin_avg \u003E 1e-6 ? data.vout_avg / data.vin_avg : 0.0)\n                         \u002B (KP * VIN_NOM / vnc) * e \u002B u_cand;\n            }\n#else\n            e      = data.iref - data.il_avg;\n            u_cand = data.ui \u002B KI * TS * e;\n            d_pre  = (vin \u003E 1e-6 ? vout / vin : 0.0) \u002B KP * e \u002B u_cand;\n#endif\n            data.e_last  = e;\n            if (d_pre \u003E D_MAX)     d = D_MAX;\n            else if (d_pre \u003C 0.0)  d = 0.0;\n            else                   { d = d_pre; data.ui = u_cand; }  /* freeze if clamped */\n\n            /* cycle-by-cycle peak limit: kill the next pulse if raw iL \u003E= I_PEAK */\n            if (iL \u003E= I_PEAK) d = 0.0;\n        }\n\n        /* ----- fault cleared -\u003E PASS-IN-WINDOW: duty saturated AND averaged\n           iL \u003C I_REC for T_REC; the phase scheduler keeps running.  This runs\n           on fast acquisition ticks so detection latency stays low. ----- */\n        if (data.d_app \u003E= D_MAX - 1e-9 \u0026\u0026 data.il_avg \u003C I_REC) {\n            data.t_rec \u002B= TCS;\n            if (data.t_rec \u003E= T_REC) {\n                data.state = ST_PASS;\n                data.det_done = 1;   /* no re-classification after a\n                                        PASS\u003C-\u003Elimit round trip */\n                data.iref  = 0.0;\n                data.ui    = 0.0;\n                data.t_rec = 0.0;\n                d = 1.0;\n                data.d_pipe = 1.0;\n            }\n        } else {\n            data.t_rec = 0.0;\n        }\n        break;\n    }\n    }\n\n    if (ctrl_tick) data.d_pipe = d;    /* applies one control period later */\n\n    en = (data.state == ST_OFF) ? 0.0 : 1.0;\n    outputs[1] = (double)data.state;\n    outputs[2] = data.iref;\n    outputs[3] = en;                   /* 1 = gates active, 0 = both off */\n#if DIAG_OUT\n    outputs[2] = data.ui;\n    outputs[4] = data.e_last;\n#else\n    outputs[4] = (data.state == ST_OFF) ? 4.0 : (double)data.phase;\n#endif\n}\n\nvoid terminate() {\n}\n\ndouble next_discontinuity_event(double time, double time_step)\n{\n    return SIMBA_EVENT_TIME_UNDEFINED;\n}\n\nvoid* snapshot(snapshot_mode mode, void* snapshot_ptr) {\n\tmodel_data* model_data_ptr;\n\tswitch (mode) {\n\t\tcase SNAPSHOT_CREATE:\n\t\t\tmodel_data_ptr = (model_data*)malloc(sizeof(model_data));\n\t\t\tif (model_data_ptr == 0) return 0;\n\t\t\t*model_data_ptr = data;\n\t\t\treturn (void*)model_data_ptr;\n\t\tcase SNAPSHOT_UPDATE:\n\t\t\tmodel_data_ptr = (model_data*)snapshot_ptr;\n\t\t\t*model_data_ptr = data;\n\t\t\treturn snapshot_ptr;\n\t\tcase SNAPSHOT_LOAD:\n\t\t\tmodel_data_ptr = (model_data*)snapshot_ptr;\n\t\t\tdata = *model_data_ptr;\n\t\t\treturn snapshot_ptr;\n\t\tcase SNAPSHOT_DELETE:\n\t\t\tfree(snapshot_ptr);\n\t\t\treturn 0;\n\t}\n}\n\n",
               "Name": "CC1",
               "NumberOfInputs": "3",
               "NumberOfOutputs": "5",
@@ -8940,7 +8940,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "TRI1",
-            "ID": "e4db2a61-ae2c-43b5-b642-fb22b1325bed",
+            "ID": "3ce98ceb-7b49-4fc8-bfa7-a9177c170d06",
             "Parameters": {
               "Amplitude": "1",
               "DutyCycle": "0.5",
@@ -9040,7 +9040,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "PWM1",
-            "ID": "14d857d5-8593-4680-a8c9-e708af24a822",
+            "ID": "09a5222e-b8ce-432d-9205-4ffdeb6cbf7b",
             "Parameters": {
               "Name": "PWM1",
               "SamplingTime": "0"
@@ -9080,7 +9080,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "K_full",
-            "ID": "a8926513-f73f-4eeb-99a9-bfa9160388ce",
+            "ID": "f96e6d5a-bb1e-46c9-9ffe-fa48e3a875a1",
             "Parameters": {
               "Name": "K_full",
               "SamplingTime": "none",
@@ -9132,7 +9132,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "FULL1",
-            "ID": "e8143dfd-b1eb-4e2c-9125-f90d3fca5839",
+            "ID": "431b4e77-6e52-4fdc-9e9b-e52865d11a32",
             "Parameters": {
               "Name": "FULL1",
               "SamplingTime": "0"
@@ -9172,7 +9172,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "OR1",
-            "ID": "d0741cfe-5cc7-428f-bac2-38b8ddc2ed52",
+            "ID": "4457f98a-b107-4b53-897d-985a21c56243",
             "Parameters": {
               "Name": "OR1",
               "SamplingTime": "0"
@@ -9212,7 +9212,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "DT1",
-            "ID": "8a9d33fd-1f55-4d5a-9293-0007451b31e7",
+            "ID": "6d63c007-d1e4-483b-ab44-c2ac85a82931",
             "Parameters": {
               "FallingEdgeDelay": "0",
               "Name": "DT1",
@@ -9276,7 +9276,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "DT2",
-            "ID": "4ffe5b67-1ee4-4738-8faa-a764ec94f043",
+            "ID": "036ea248-4ff5-4bdf-b109-3afeb95362bc",
             "Parameters": {
               "FallingEdgeDelay": "0",
               "Name": "DT2",
@@ -9340,7 +9340,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "NOT1",
-            "ID": "1351ff65-0336-401b-b2b8-7842770dfb5a",
+            "ID": "190ba73e-c60e-49d2-9590-c509bb26a2f8",
             "Parameters": {
               "Name": "NOT1",
               "SamplingTime": "none"
@@ -9380,7 +9380,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "K_OC",
-            "ID": "8ce06c82-b625-4826-a58d-31aec4000525",
+            "ID": "f1dd4b2a-c87f-433f-af38-e8956e7da6cc",
             "Parameters": {
               "Name": "K_OC",
               "SamplingTime": "none",
@@ -9432,7 +9432,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "OC1",
-            "ID": "1ad517bb-821b-440d-be19-7b43ab1c6cb2",
+            "ID": "0f6e4062-1979-4f20-941f-0cede04a8c4c",
             "Parameters": {
               "Hysteresis": "10",
               "Name": "OC1",
@@ -9484,7 +9484,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "NOT_OC",
-            "ID": "e839416d-4ad7-4a16-bf9e-af99f3db2289",
+            "ID": "d8f58798-4cc2-4772-a2c2-47664b68746b",
             "Parameters": {
               "Name": "NOT_OC",
               "SamplingTime": "0"
@@ -9524,7 +9524,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "AND1",
-            "ID": "096308ca-293b-44cc-953e-6fdcf68248f7",
+            "ID": "e580c043-9e4a-4614-961c-7d34c812566b",
             "Parameters": {
               "Name": "AND1",
               "SamplingTime": "0"
@@ -9564,7 +9564,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "AND2",
-            "ID": "64f7b232-ab26-40e8-a3a8-b9ff9d86162b",
+            "ID": "44c8eff8-c54a-4dce-8db4-1ebcf532a757",
             "Parameters": {
               "Name": "AND2",
               "SamplingTime": "0"
@@ -9604,7 +9604,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "AND3",
-            "ID": "71c14907-5992-4ba6-9c36-019456f2855a",
+            "ID": "58cdd173-475f-4535-bc14-9852e64b995e",
             "Parameters": {
               "Name": "AND3",
               "SamplingTime": "0"
@@ -9644,7 +9644,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "PWL_ov",
-            "ID": "6c262dfd-8ac3-4b21-95d7-026d8f6e763b",
+            "ID": "3cefa13e-aa9c-4252-a228-382dd2cd6880",
             "Parameters": {
               "Name": "PWL_ov",
               "SamplingTime": "0",
@@ -9696,7 +9696,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "duty",
-            "ID": "c5d9f4c7-383b-4007-83cb-7c1a309f77bc",
+            "ID": "b2feadcb-8d23-450f-8239-a75fa8e8f32d",
             "Parameters": {
               "Name": "duty",
               "SamplingTime": "none"
@@ -9738,7 +9738,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "state",
-            "ID": "700989fa-d340-46c1-b647-33358fc5670b",
+            "ID": "e6a71d25-2944-49b4-80d3-f32dba601270",
             "Parameters": {
               "Name": "state",
               "SamplingTime": "none"
@@ -9780,7 +9780,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "iref",
-            "ID": "3b81556b-80eb-4c55-aa66-104bf50a75c2",
+            "ID": "06e6876e-8906-4338-9cbc-cb0fac23bc4d",
             "Parameters": {
               "Name": "iref",
               "SamplingTime": "none"
@@ -9822,7 +9822,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "iL",
-            "ID": "b8b83f4a-57a1-46a8-a976-c1fc4d9539be",
+            "ID": "387a2d09-2bba-4511-85cb-5ee0e728bb24",
             "Parameters": {
               "Name": "iL",
               "SamplingTime": "none"
@@ -9864,7 +9864,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "Vout",
-            "ID": "f06ba412-262b-4b8c-a6e2-c68de52746c7",
+            "ID": "a9c2fbdb-6810-4ae1-baf4-e031e25bf551",
             "Parameters": {
               "Name": "Vout",
               "SamplingTime": "none"
@@ -9906,7 +9906,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "Vin",
-            "ID": "7ccdec49-b0aa-4b0b-9b9a-16a82ed249f0",
+            "ID": "10cd7ba6-15ad-46d1-acf4-2b37ca6efbcd",
             "Parameters": {
               "Name": "Vin",
               "SamplingTime": "none"
@@ -9948,7 +9948,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "gate_Q1",
-            "ID": "1c4a3055-a119-4331-aadc-321ee7359c0c",
+            "ID": "999ba558-5e31-4b83-a5f5-6f7f43c6310b",
             "Parameters": {
               "Name": "gate_Q1",
               "SamplingTime": "none"
@@ -9990,7 +9990,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "enable",
-            "ID": "a9d9a963-d881-404d-81cc-5a55b3398227",
+            "ID": "fdb411ae-992f-43a6-81ff-5e9fc57542a8",
             "Parameters": {
               "Name": "enable",
               "SamplingTime": "none"
@@ -10032,7 +10032,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "phase",
-            "ID": "782793c8-cf05-49ee-ad16-006707017a63",
+            "ID": "4b6b362e-8a09-4a14-a0ca-e65534f39a7a",
             "Parameters": {
               "Name": "phase",
               "SamplingTime": "none"
@@ -11359,10 +11359,10 @@
       }
     },
     {
-      "Id": "b0470e97-ed46-46ff-80ef-aa56d4c57217",
+      "Id": "b5ba11d4-9e43-4d17-855d-274ef25e7499",
       "Name": "C_short",
       "Circuit": {
-        "Id": "a25fabb5-a96e-45b5-9cbf-029cea5402d8",
+        "Id": "5bf82fe1-ab17-4ddc-b835-84a1bc77f40a",
         "Devices": [
           {
             "LibraryName": "DC Voltage Source",
@@ -11373,7 +11373,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "V1",
-            "ID": "71b9940d-107f-41fc-8325-d662e61cbf6b",
+            "ID": "9c967261-226a-4013-bf14-35be600dee9e",
             "Parameters": {
               "Name": "V1",
               "Voltage": "24.0"
@@ -11416,7 +11416,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_v1",
-            "ID": "97abff59-03bc-4ec7-a6e6-5ee901094665",
+            "ID": "e1aa4dd7-93c7-4b94-8841-f2b7544e0a34",
             "Parameters": {
               "Name": "GND_v1"
             },
@@ -11444,7 +11444,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_cab",
-            "ID": "570cd5a1-cfa0-4b2a-88e1-6b930d271076",
+            "ID": "7bf0f7c4-9359-4061-975f-3f756357abd2",
             "Parameters": {
               "Name": "R_cab",
               "Value": "0.0001"
@@ -11484,7 +11484,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "L_cab",
-            "ID": "c629f042-a6b2-4d8b-960b-692728a2a9c8",
+            "ID": "7dd7eba6-450a-4db1-abd8-be791e257721",
             "Parameters": {
               "Iinit": "0",
               "Name": "L_cab",
@@ -11536,7 +11536,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_cinE",
-            "ID": "bebab8a3-1e1f-4310-b5c6-a0d213c5eb03",
+            "ID": "215b3cc9-a39e-4c6b-92f9-688a6f96a3c0",
             "Parameters": {
               "Name": "R_cinE",
               "Value": "0.0001"
@@ -11576,7 +11576,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "L_cinE",
-            "ID": "65de96c8-9060-413a-bd97-5f853b227a23",
+            "ID": "24842fa5-5a94-4118-80ae-85226d91cc3c",
             "Parameters": {
               "Iinit": "0",
               "Name": "L_cinE",
@@ -11628,7 +11628,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "C_in",
-            "ID": "000025f5-d989-4a6f-93ba-5f97782987bc",
+            "ID": "7d67ea84-8010-4b24-bbd8-4970e2f4e6a8",
             "Parameters": {
               "Name": "C_in",
               "Value": "0.00094",
@@ -11680,7 +11680,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_cin",
-            "ID": "571b45cf-1b3f-4c2d-af5d-96cd5ff7dff2",
+            "ID": "21f6a0ea-70e4-4160-9f1d-3f2f1ffebb81",
             "Parameters": {
               "Name": "GND_cin"
             },
@@ -11708,7 +11708,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_cdec",
-            "ID": "83f04cde-f999-493b-a710-d8d9886c1bad",
+            "ID": "63c10a34-330d-4677-b962-631a60ebdd0c",
             "Parameters": {
               "Name": "R_cdec",
               "Value": "0.0001"
@@ -11748,7 +11748,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "L_cdec",
-            "ID": "5c6edb99-e0da-4272-9ac5-60e8bfd4538d",
+            "ID": "50629ad2-8755-4d86-8bf9-5d02578513e2",
             "Parameters": {
               "Iinit": "0",
               "Name": "L_cdec",
@@ -11800,7 +11800,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "C_dec",
-            "ID": "0c9d4f8f-1ec0-4cf1-a893-3504d5ba463b",
+            "ID": "797ad46b-89cd-45e0-8076-5a53e0f30ff1",
             "Parameters": {
               "Name": "C_dec",
               "Value": "1e-05",
@@ -11852,7 +11852,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_cdec",
-            "ID": "bff0421e-b7aa-4b0f-912d-4ba3fa2f434b",
+            "ID": "df8ed41a-a575-4dd3-acf0-2c35d91057ae",
             "Parameters": {
               "Name": "GND_cdec"
             },
@@ -11880,7 +11880,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "Q1",
-            "ID": "cbb7b1c7-32e0-4280-bdff-faefd086056b",
+            "ID": "70d50710-0a66-42e5-a1be-0970098a8db6",
             "Parameters": {
               "Name": "Q1",
               "Rdon": "0.0001",
@@ -11947,7 +11947,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "Q2",
-            "ID": "04544745-4a53-44ca-a1a6-cad238f45911",
+            "ID": "b8569adb-a436-4530-92ec-1f2bc2087937",
             "Parameters": {
               "Name": "Q2",
               "Rdon": "0.0001",
@@ -12014,7 +12014,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_q2",
-            "ID": "c663ce62-cb39-428d-b0e5-0db16fd081aa",
+            "ID": "6eee4aab-095b-4e1f-a519-0d98c7d73217",
             "Parameters": {
               "Name": "GND_q2"
             },
@@ -12042,7 +12042,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "L1",
-            "ID": "13c68818-2949-40ad-a814-b55719fcf10e",
+            "ID": "935c3ae3-fb8c-4b04-b51f-6a49fc050941",
             "Parameters": {
               "Iinit": "20.33898305084746",
               "Name": "L1",
@@ -12097,7 +12097,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_dcr",
-            "ID": "a3454535-bf52-49f1-9c50-a666d69abf57",
+            "ID": "f1de1ec2-397c-4e3c-a3ae-31cf5f99ce5f",
             "Parameters": {
               "Name": "R_dcr",
               "Value": "0.0001"
@@ -12137,7 +12137,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_sh",
-            "ID": "77289675-fd9d-4e29-892d-26b951b2f108",
+            "ID": "9930a89e-ef44-460f-80c3-dda3618c74db",
             "Parameters": {
               "Name": "R_sh",
               "Value": "1e-05"
@@ -12177,7 +12177,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "AM1",
-            "ID": "81adcd74-31b4-45e3-970c-e1b8ba0c5644",
+            "ID": "99f5e0a1-6101-4489-8876-33f6abb5fd2e",
             "Parameters": {
               "Gain": "1",
               "Name": "AM1",
@@ -12229,7 +12229,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_coE",
-            "ID": "b28561d7-a7c7-4000-99f3-015401a700ad",
+            "ID": "d2e1caee-c335-49fd-8e4c-4641a32bdd4e",
             "Parameters": {
               "Name": "R_coE",
               "Value": "0.0001"
@@ -12269,7 +12269,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "C_out",
-            "ID": "ec70197a-3574-4afa-aff5-6eec0f7bb057",
+            "ID": "6accb4cd-297d-4b46-ba1b-6b96fa77fcb7",
             "Parameters": {
               "Name": "C_out",
               "Value": "0.00044",
@@ -12323,7 +12323,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_co",
-            "ID": "6124b601-92e8-4bac-bdd4-8d547cdb6fb1",
+            "ID": "8086db44-887e-4c50-9479-96d1db0beefa",
             "Parameters": {
               "Name": "GND_co"
             },
@@ -12351,7 +12351,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_base",
-            "ID": "36e3b807-5b6b-4b0e-b70e-86884cb33272",
+            "ID": "909e594f-dffa-4850-8838-8a1976cb88ab",
             "Parameters": {
               "Name": "R_base",
               "Value": "1.18"
@@ -12394,7 +12394,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_rb",
-            "ID": "9053e0d3-986b-48db-870b-453f30dbbbcc",
+            "ID": "71ad772a-5238-4351-b3ae-49ec50a9fd51",
             "Parameters": {
               "Name": "GND_rb"
             },
@@ -12422,7 +12422,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "SW_ov",
-            "ID": "0bb5bdf7-3048-4c8c-bb3d-5a1ea88f7bc9",
+            "ID": "74f89a96-321c-476d-aaf1-5b3d0f2ab91b",
             "Parameters": {
               "Name": "SW_ov"
             },
@@ -12454,7 +12454,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_ov",
-            "ID": "02a6c135-9fed-433a-83c8-3dac5a16547a",
+            "ID": "cb27adac-ab19-4260-9e02-39e9b3c0626c",
             "Parameters": {
               "Name": "R_ov",
               "Value": "0.01"
@@ -12497,7 +12497,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_ov",
-            "ID": "778ef364-bfcc-46d9-8ad5-05c3cd8fdd83",
+            "ID": "ba103e57-7c47-4005-919f-6b2ce0355143",
             "Parameters": {
               "Name": "GND_ov"
             },
@@ -12525,7 +12525,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "L_ov",
-            "ID": "e931c2a4-6671-4abf-a4a1-0cd7de9ace1f",
+            "ID": "b0274ca8-3cf3-4683-a2ba-4b1d5e3b4f0b",
             "Parameters": {
               "Iinit": "0",
               "Name": "L_ov",
@@ -12577,7 +12577,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_vin",
-            "ID": "842b1260-abff-48c3-8dbb-ee1c617145e5",
+            "ID": "e3c69c2f-d35e-425a-8e2f-8546f3f99b12",
             "Parameters": {
               "Gain": "1",
               "Name": "VP_vin",
@@ -12629,7 +12629,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_vout",
-            "ID": "f7bf48c1-9755-4f20-b006-17df48b3bfed",
+            "ID": "b3f5b735-f68e-428f-b3d8-58d5e2c2c18c",
             "Parameters": {
               "Gain": "1",
               "Name": "VP_vout",
@@ -12681,9 +12681,9 @@
             "VF": false,
             "Disabled": false,
             "Name": "CC1",
-            "ID": "892a4c08-8e98-4473-a90d-6e7fd44a47b5",
+            "ID": "e8fe7d4c-cdaa-41a2-8694-a1f539cb8a91",
             "Parameters": {
-              "Code": "#include \u0022simba_library.h\u0022\n#include \u003Cstdlib.h\u003E\n\n#define TS       1e-05\n#define N_AVG    10\n#define TCS      (TS / N_AVG)\n#define I_TRIP   30.0\n#define I_REC    27.0\n#define I_PEAK   145.0\n#define I_CLS120 115.0\n#define I_CLS60  55.0\n#define D_MAX    0.98\n#define KP       0.006\n#define KI       37.69911184307752\n#define VIN_NORM 1\n#define VIN_NOM  24.0\n#define T_DET    0.0001\n#define T_CLS_SPAN 4e-05\n#define C_OUT_EST 0.00044\n#define T_PH120  0.015\n#define T_PH60   0.03\n#define T_PH30   0.5\n#define T_REC    0.001\n#define T_RECOVERY 60.0\n#define T_SS     0.003\n#define DIAG_OUT 0\n\n/* states */\n#define ST_NORMAL 0\n#define ST_LIM120 1\n#define ST_LIM60  2\n#define ST_LIM30  3\n#define ST_OFF    4\n#define ST_PASS   5\n#define ST_SS     6\n\ntypedef struct{\n    double d_app;    /* duty currently applied to the PWM */\n    double d_pipe;   /* duty computed one control period ago, applied next tick */\n    double ui;       /* PI integrator state */\n    double e_last;   /* last PI error (diagnostic) */\n    double iref;     /* active current reference [A] */\n    int    state;    /* 0 normal, 1/2/3 limit 120/60/30 A, 4 off, 5 pass, 6 ss */\n    int    phase;    /* active protection phase: 0 none, 1 120A, 2 60A, 3 30A */\n    int    det_done; /* demand classification completed */\n    double t_trip;   /* time of the trip event */\n    double t_phase;  /* start time of the current phase */\n    double t_off;    /* start of the T_RECOVERY off window */\n    double t_ss;     /* soft-start entry time */\n    double det_end;  /* end of the 100 us demand-classification window */\n    double peak;     /* peak averaged iL inside the detection window (diagnostic) */\n    double vout_cls; /* vout at the start of the classification slope span */\n    double vin_sum;  /* vin accumulator over the detection window */\n    int    vin_n;    /* number of vin samples in vin_sum */\n    int    cls_ref;  /* vout_cls captured */\n    double t_rec;    /* fault-clear timer (duty saturated \u002B iL \u003C I_REC) */\n    /* acquisition at TS/N_AVG: causal one-switching-period moving average */\n    double ma_buf[N_AVG];\n    double ma_sum;\n    double il_avg;\n    int    ma_i;\n    int    ma_n;\n    int    ctrl_div; /* 0 at a control tick, then 1..N_AVG-1 on fast ticks */\n} model_data;\n\nmodel_data data;\n\n/* limit current of an active phase */\n#define PH_IREF(ph) ((ph) == 1 ? 120.0 : ((ph) == 2 ? 60.0 : 30.0))\n\n/* trip entry (NORMAL and SOFT-START): full 120 A phase \u002B detection window */\n#define TRIP_ENTER() do {                                            \\\n    data.state = ST_LIM120; data.phase = 1; data.iref = 120.0;       \\\n    data.t_trip = time; data.t_phase = time;                         \\\n    data.det_end = time \u002B T_DET; data.det_done = 0; data.peak = data.il_avg; \\\n    data.vout_cls = vout; data.cls_ref = 0;                          \\\n    data.vin_sum = vin; data.vin_n = 1;                              \\\n    data.ui = 0.0; data.t_rec = 0.0;                                 \\\n} while (0)\n\n/* phase-3 window end -\u003E OFF for T_RECOVERY (fault present or not) */\n#define ENTER_OFF() do {                                             \\\n    data.state = ST_OFF; data.iref = 0.0; data.t_off = time;         \\\n} while (0)\n\nvoid initialize() {\n    int i;\n    data.d_app = 1.0;   /* start in pass-through */\n    data.d_pipe = 1.0;\n    data.ui = 0.0; data.iref = 0.0; data.state = ST_NORMAL;\n    data.e_last = 0.0;\n    data.phase = 0; data.det_done = 0;\n    data.t_trip = 0.0; data.t_phase = 0.0; data.t_off = 0.0;\n    data.t_ss = 0.0; data.det_end = 0.0; data.peak = 0.0;\n    data.vout_cls = 0.0; data.vin_sum = 0.0; data.vin_n = 0; data.cls_ref = 0;\n    data.t_rec = 0.0;\n    for (i = 0; i \u003C N_AVG; i\u002B\u002B) data.ma_buf[i] = 0.0;\n    data.ma_sum = 0.0; data.il_avg = 0.0;\n    data.ma_i = 0; data.ma_n = 0; data.ctrl_div = 0;\n}\n\nvoid calculate_outputs(double* outputs, double* inputs, double time, double time_step) {\n    double iL   = inputs[0];\n    double vin  = inputs[1];\n    double vout = inputs[2];\n    double e = 0.0, u_cand = 0.0, d_pre = 0.0, d, en;\n    int    ph3_expired;\n    int    ctrl_tick;\n\n    /* ----- acquisition tick (TS/N_AVG): update the causal moving average\n       over exactly one switching period.  Until the first N_AVG samples are\n       available it is a partial-period average, which keeps fault detection\n       fast while making the steady measurement phase-immune. ----- */\n    if (data.ma_n \u003C N_AVG) {\n        data.ma_n\u002B\u002B;\n    } else {\n        data.ma_sum -= data.ma_buf[data.ma_i];\n    }\n    data.ma_buf[data.ma_i] = iL;\n    data.ma_sum \u002B= iL;\n    data.ma_i\u002B\u002B;\n    if (data.ma_i \u003E= N_AVG) data.ma_i = 0;\n    data.il_avg = data.ma_sum / data.ma_n;\n\n    /* Control computations remain once per switching period.  ctrl_div is 0\n       at t = k*TS; the other nine calls are acquisition/protection ticks. */\n    ctrl_tick = (data.ctrl_div == 0);\n    data.ctrl_div\u002B\u002B;\n    if (data.ctrl_div \u003E= N_AVG) data.ctrl_div = 0;\n\n    /* At a control tick, apply the duty computed during the previous control\n       period.  d_pipe is not committed on the fast acquisition ticks, so the\n       PI retains the intended one-period computational delay. */\n    if (ctrl_tick) data.d_app = data.d_pipe;\n    outputs[0] = data.d_app;\n\n    /* ----- wall-clock phase scheduler: the active phase advances on its\n       own deadlines whether or not the fault is still present ----- */\n    if (data.phase == 1 \u0026\u0026 time - data.t_trip \u003E= T_PH120) {\n        data.phase = 2; data.t_phase = time;\n    }\n    if (data.phase == 2 \u0026\u0026 time - data.t_phase \u003E= T_PH60) {\n        data.phase = 3; data.t_phase = time;\n    }\n    ph3_expired = (data.phase == 3 \u0026\u0026 time - data.t_phase \u003E= T_PH30);\n    if (ph3_expired \u0026\u0026 data.state != ST_OFF \u0026\u0026\n        data.state != ST_NORMAL \u0026\u0026 data.state != ST_SS) {\n        ENTER_OFF();\n    }\n\n    d = data.d_pipe;\n    switch (data.state) {\n    case ST_NORMAL:\n        if (ctrl_tick) d = 1.0;          /* pass-through: Q1 100% on */\n        if (data.il_avg \u003E= I_TRIP) {     /* trip: enter 120 A phase \u002B detect window */\n            TRIP_ENTER();\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);  /* feed-forward, not 100% */\n            data.d_pipe = d;             /* protection command: use next control tick */\n        }\n        break;\n\n    case ST_OFF:\n        if (ctrl_tick) d = 0.0;          /* both FETs off for T_RECOVERY */\n        if (time - data.t_off \u003E= T_RECOVERY) {\n            data.state = ST_SS;\n            data.phase = 0;\n            data.t_ss  = time;\n        }\n        break;\n\n    case ST_PASS:\n        if (ctrl_tick) d = 1.0;          /* pass-through; phase timer keeps running */\n        if (data.il_avg \u003E= I_TRIP) {     /* straight back into the active phase:\n                                            no detect window / re-classification */\n            data.state = data.phase;\n            data.iref  = PH_IREF(data.phase);\n            data.ui    = 0.0;\n            data.t_rec = 0.0;\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);\n            data.d_pipe = d;\n        }\n        break;\n\n    case ST_SS:\n        if (data.il_avg \u003E= I_TRIP) {     /* restart into a persisting fault:\n                                            full trip \u002B classification again */\n            TRIP_ENTER();\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);\n            data.d_pipe = d;\n        } else if (ctrl_tick) {\n            d = D_MAX * (time - data.t_ss) / T_SS;   /* open-loop duty ramp */\n            if (d \u003E= D_MAX) {\n                d = 1.0;\n                data.state = ST_NORMAL;\n                data.phase = 0;\n            }\n        }\n        break;\n\n    default: {                         /* ST_LIM120 / ST_LIM60 / ST_LIM30 */\n        /* ----- measured-attainable-current classification, once at the\n           detect-window end.  During a restart much of the measured inductor\n           current is transient output-capacitor charging current rather than\n           fault/load current.  Estimate the resistive branch current as\n             i_load ~= iL_avg - C_OUT * dvout/dt\n           over the last T_CLS_SPAN of the window, infer Rload ~= vout/i_load,\n           and scale that measured resistance to the attainable full-input\n           current vin/Rload.  Thus the class is based on measured attainable\n           current, not on the narrow/soft-start inrush peak.  Bands:\n           \u003E=115 severe, 55..115 -\u003E 60 A, below -\u003E 30 A. ----- */\n        if (data.state == ST_LIM120 \u0026\u0026 !data.det_done) {\n            double vin_avg, i_cap, i_load, r_est, i_attain;\n            if (data.il_avg \u003E data.peak) data.peak = data.il_avg;\n            data.vin_sum \u002B= vin;\n            data.vin_n\u002B\u002B;\n            if (!data.cls_ref \u0026\u0026 time \u003E= data.det_end - T_CLS_SPAN) {\n                data.vout_cls = vout;\n                data.cls_ref = 1;\n            }\n            if (time \u003E= data.det_end) {\n                data.det_done = 1;\n                vin_avg = data.vin_sum / (data.vin_n \u003E 0 ? data.vin_n : 1);\n                i_cap = C_OUT_EST * (vout - data.vout_cls) / T_CLS_SPAN;\n                i_load = data.il_avg - i_cap;\n                if (vout \u003C 0.5) {\n                    i_attain = 999.0;      /* collapsed output: severe short */\n                } else {\n                    if (i_load \u003C 1.0) i_load = 1.0;\n                    r_est = vout / i_load;\n                    if (r_est \u003C 1e-3) r_est = 1e-3;\n                    i_attain = vin_avg / r_est;\n                }\n                /* A very low output voltage while the measured peak is in\n                   the severe band is unambiguous evidence of a hard short,\n                   even when output-capacitor ring-back makes the slope\n                   correction conservative.  Do not use peak alone: the 80 A\n                   restart transient can peak above 115 A while vout is high. */\n                if (i_attain \u003E= I_CLS120 ||\n                    (data.peak \u003E= I_CLS120 \u0026\u0026 vout \u003C 0.45 * vin_avg)) {\n                    /* stay in class 1 */\n                } else if (i_attain \u003E= I_CLS60) {\n                    data.phase = 2; data.t_phase = time;\n                } else {\n                    data.phase = 3; data.t_phase = time;\n                }\n            }\n        }\n        /* the limit state follows the wall-clock scheduler */\n        data.state = data.phase;\n        data.iref  = PH_IREF(data.phase);\n\n        if (ctrl_tick) {\n            /* ----- PI \u002B Vout/Vin feed-forward, conditional anti-windup -----\n               The feedback is the true one-period average computed above. */\n#if VIN_NORM\n            {   /* plant gain ~ Vin -\u003E normalize loop gain to VIN_NOM */\n                double vnc = vin;\n                if (vnc \u003C 15.0) vnc = 15.0; else if (vnc \u003E 35.0) vnc = 35.0;\n                e      = data.iref - data.il_avg;\n                u_cand = data.ui \u002B (KI * VIN_NOM / vnc) * TS * e;\n                d_pre  = (vin \u003E 1e-6 ? vout / vin : 0.0)\n                         \u002B (KP * VIN_NOM / vnc) * e \u002B u_cand;\n            }\n#else\n            e      = data.iref - data.il_avg;\n            u_cand = data.ui \u002B KI * TS * e;\n            d_pre  = (vin \u003E 1e-6 ? vout / vin : 0.0) \u002B KP * e \u002B u_cand;\n#endif\n            data.e_last  = e;\n            if (d_pre \u003E D_MAX)     d = D_MAX;\n            else if (d_pre \u003C 0.0)  d = 0.0;\n            else                   { d = d_pre; data.ui = u_cand; }  /* freeze if clamped */\n\n            /* cycle-by-cycle peak limit: kill the next pulse if raw iL \u003E= I_PEAK */\n            if (iL \u003E= I_PEAK) d = 0.0;\n        }\n\n        /* ----- fault cleared -\u003E PASS-IN-WINDOW: duty saturated AND averaged\n           iL \u003C I_REC for T_REC; the phase scheduler keeps running.  This runs\n           on fast acquisition ticks so detection latency stays low. ----- */\n        if (data.d_app \u003E= D_MAX - 1e-9 \u0026\u0026 data.il_avg \u003C I_REC) {\n            data.t_rec \u002B= TCS;\n            if (data.t_rec \u003E= T_REC) {\n                data.state = ST_PASS;\n                data.det_done = 1;   /* no re-classification after a\n                                        PASS\u003C-\u003Elimit round trip */\n                data.iref  = 0.0;\n                data.ui    = 0.0;\n                data.t_rec = 0.0;\n                d = 1.0;\n                data.d_pipe = 1.0;\n            }\n        } else {\n            data.t_rec = 0.0;\n        }\n        break;\n    }\n    }\n\n    if (ctrl_tick) data.d_pipe = d;    /* applies one control period later */\n\n    en = (data.state == ST_OFF) ? 0.0 : 1.0;\n    outputs[1] = (double)data.state;\n    outputs[2] = data.iref;\n    outputs[3] = en;                   /* 1 = gates active, 0 = both off */\n#if DIAG_OUT\n    outputs[2] = data.ui;\n    outputs[4] = data.e_last;\n#else\n    outputs[4] = (data.state == ST_OFF) ? 4.0 : (double)data.phase;\n#endif\n}\n\nvoid terminate() {\n}\n\ndouble next_discontinuity_event(double time, double time_step)\n{\n    return SIMBA_EVENT_TIME_UNDEFINED;\n}\n\nvoid* snapshot(snapshot_mode mode, void* snapshot_ptr) {\n\tmodel_data* model_data_ptr;\n\tswitch (mode) {\n\t\tcase SNAPSHOT_CREATE:\n\t\t\tmodel_data_ptr = (model_data*)malloc(sizeof(model_data));\n\t\t\tif (model_data_ptr == 0) return 0;\n\t\t\t*model_data_ptr = data;\n\t\t\treturn (void*)model_data_ptr;\n\t\tcase SNAPSHOT_UPDATE:\n\t\t\tmodel_data_ptr = (model_data*)snapshot_ptr;\n\t\t\t*model_data_ptr = data;\n\t\t\treturn snapshot_ptr;\n\t\tcase SNAPSHOT_LOAD:\n\t\t\tmodel_data_ptr = (model_data*)snapshot_ptr;\n\t\t\tdata = *model_data_ptr;\n\t\t\treturn snapshot_ptr;\n\t\tcase SNAPSHOT_DELETE:\n\t\t\tfree(snapshot_ptr);\n\t\t\treturn 0;\n\t}\n}\n\n",
+              "Code": "#include \u0022simba_library.h\u0022\n#include \u003Cstdlib.h\u003E\n\n#define TS       1e-05\n#define N_AVG    10\n#define TCS      (TS / N_AVG)\n#define I_TRIP   30.0\n#define I_REC    27.0\n#define I_PEAK   145.0\n#define I_CLS120 115.0\n#define I_CLS60  55.0\n#define D_MAX    0.98\n#define KP       0.006\n#define KI       37.69911184307752\n#define VIN_NORM 1\n#define VIN_NOM  24.0\n#define T_DET    0.0001\n#define T_CLS_SPAN 4e-05\n#define C_OUT_EST 0.00044\n#define T_PH120  0.015\n#define T_PH60   0.03\n#define T_PH30   0.5\n#define T_REC    0.001\n#define T_RECOVERY 60.0\n#define T_SS     0.003\n#define DIAG_OUT 0\n\n/* states */\n#define ST_NORMAL 0\n#define ST_LIM120 1\n#define ST_LIM60  2\n#define ST_LIM30  3\n#define ST_OFF    4\n#define ST_PASS   5\n#define ST_SS     6\n\ntypedef struct{\n    double d_app;    /* duty currently applied to the PWM */\n    double d_pipe;   /* duty computed one control period ago, applied next tick */\n    double ui;       /* PI integrator state */\n    double e_last;   /* last PI error (diagnostic) */\n    double iref;     /* active current reference [A] */\n    int    state;    /* 0 normal, 1/2/3 limit 120/60/30 A, 4 off, 5 pass, 6 ss */\n    int    phase;    /* active protection phase: 0 none, 1 120A, 2 60A, 3 30A */\n    int    det_done; /* demand classification completed */\n    double t_trip;   /* time of the trip event */\n    double t_phase;  /* start time of the current phase */\n    double t_off;    /* start of the T_RECOVERY off window */\n    double t_ss;     /* soft-start entry time */\n    double det_end;  /* end of the 100 us demand-classification window */\n    double peak;     /* peak averaged iL inside the detection window (diagnostic) */\n    double vout_cls; /* vout at the start of the classification slope span */\n    double vin_sum;  /* vin accumulator over the detection window */\n    int    vin_n;    /* number of vin samples in vin_sum */\n    int    cls_ref;  /* vout_cls captured */\n    double t_rec;    /* fault-clear timer (duty saturated \u002B iL \u003C I_REC) */\n    /* acquisition at TS/N_AVG: causal one-switching-period moving average */\n    double ma_buf[N_AVG];\n    double ma_sum;\n    double il_avg;\n    double vin_buf[N_AVG], vout_buf[N_AVG];\n    double vin_fsum, vout_fsum, vin_avg, vout_avg;\n    int    fv_i, fv_n;\n    int    ma_i;\n    int    ma_n;\n    int    ctrl_div; /* 0 at a control tick, then 1..N_AVG-1 on fast ticks */\n} model_data;\n\nmodel_data data;\n\n/* limit current of an active phase */\n#define PH_IREF(ph) ((ph) == 1 ? 120.0 : ((ph) == 2 ? 60.0 : 30.0))\n\n/* trip entry (NORMAL and SOFT-START): full 120 A phase \u002B detection window */\n#define TRIP_ENTER() do {                                            \\\n    data.state = ST_LIM120; data.phase = 1; data.iref = 120.0;       \\\n    data.t_trip = time; data.t_phase = time;                         \\\n    data.det_end = time \u002B T_DET; data.det_done = 0; data.peak = data.il_avg; \\\n    data.vout_cls = vout; data.cls_ref = 0;                          \\\n    data.vin_sum = vin; data.vin_n = 1;                              \\\n    data.ui = 0.0; data.t_rec = 0.0;                                 \\\n} while (0)\n\n/* phase-3 window end -\u003E OFF for T_RECOVERY (fault present or not) */\n#define ENTER_OFF() do {                                             \\\n    data.state = ST_OFF; data.iref = 0.0; data.t_off = time;         \\\n} while (0)\n\nvoid initialize() {\n    int i;\n    data.d_app = 1.0;   /* start in pass-through */\n    data.d_pipe = 1.0;\n    data.ui = 0.0; data.iref = 0.0; data.state = ST_NORMAL;\n    data.e_last = 0.0;\n    data.phase = 0; data.det_done = 0;\n    data.t_trip = 0.0; data.t_phase = 0.0; data.t_off = 0.0;\n    data.t_ss = 0.0; data.det_end = 0.0; data.peak = 0.0;\n    data.vout_cls = 0.0; data.vin_sum = 0.0; data.vin_n = 0; data.cls_ref = 0;\n    data.t_rec = 0.0;\n    for (i = 0; i \u003C N_AVG; i\u002B\u002B) data.ma_buf[i] = 0.0;\n    data.ma_sum = 0.0; data.il_avg = 0.0;\n    data.ma_i = 0; data.ma_n = 0; data.ctrl_div = 0;\n    for (i = 0; i \u003C N_AVG; i\u002B\u002B) { data.vin_buf[i] = 0.0; data.vout_buf[i] = 0.0; }\n    data.vin_fsum = 0.0; data.vout_fsum = 0.0; data.vin_avg = 0.0; data.vout_avg = 0.0;\n    data.fv_i = 0; data.fv_n = 0;\n}\n\nvoid calculate_outputs(double* outputs, double* inputs, double time, double time_step) {\n    double iL   = inputs[0];\n    double vin  = inputs[1];\n    double vout = inputs[2];\n    double e = 0.0, u_cand = 0.0, d_pre = 0.0, d, en;\n    int    ph3_expired;\n    int    ctrl_tick;\n\n    /* ----- acquisition tick (TS/N_AVG): update the causal moving average\n       over exactly one switching period.  Until the first N_AVG samples are\n       available it is a partial-period average, which keeps fault detection\n       fast while making the steady measurement phase-immune. ----- */\n    if (data.ma_n \u003C N_AVG) {\n        data.ma_n\u002B\u002B;\n    } else {\n        data.ma_sum -= data.ma_buf[data.ma_i];\n    }\n    data.ma_buf[data.ma_i] = iL;\n    data.ma_sum \u002B= iL;\n    data.ma_i\u002B\u002B;\n    if (data.ma_i \u003E= N_AVG) data.ma_i = 0;\n    data.il_avg = data.ma_sum / data.ma_n;\n\n    if (data.fv_n \u003C N_AVG) {\n        data.fv_n\u002B\u002B;\n    } else {\n        data.vin_fsum -= data.vin_buf[data.fv_i];\n        data.vout_fsum -= data.vout_buf[data.fv_i];\n    }\n    data.vin_buf[data.fv_i] = vin;\n    data.vout_buf[data.fv_i] = vout;\n    data.vin_fsum \u002B= vin;\n    data.vout_fsum \u002B= vout;\n    data.fv_i\u002B\u002B;\n    if (data.fv_i \u003E= N_AVG) data.fv_i = 0;\n    data.vin_avg = data.vin_fsum / data.fv_n;\n    data.vout_avg = data.vout_fsum / data.fv_n;\n\n    /* Control computations remain once per switching period.  ctrl_div is 0\n       at t = k*TS; the other nine calls are acquisition/protection ticks. */\n    ctrl_tick = (data.ctrl_div == 0);\n    data.ctrl_div\u002B\u002B;\n    if (data.ctrl_div \u003E= N_AVG) data.ctrl_div = 0;\n\n    /* At a control tick, apply the duty computed during the previous control\n       period.  d_pipe is not committed on the fast acquisition ticks, so the\n       PI retains the intended one-period computational delay. */\n    if (ctrl_tick) data.d_app = data.d_pipe;\n    outputs[0] = data.d_app;\n\n    /* ----- wall-clock phase scheduler: the active phase advances on its\n       own deadlines whether or not the fault is still present ----- */\n    if (data.phase == 1 \u0026\u0026 time - data.t_trip \u003E= T_PH120) {\n        data.phase = 2; data.t_phase = time;\n    }\n    if (data.phase == 2 \u0026\u0026 time - data.t_phase \u003E= T_PH60) {\n        data.phase = 3; data.t_phase = time;\n    }\n    ph3_expired = (data.phase == 3 \u0026\u0026 time - data.t_phase \u003E= T_PH30);\n    if (ph3_expired \u0026\u0026 data.state != ST_OFF \u0026\u0026\n        data.state != ST_NORMAL \u0026\u0026 data.state != ST_SS) {\n        ENTER_OFF();\n    }\n\n    d = data.d_pipe;\n    switch (data.state) {\n    case ST_NORMAL:\n        if (ctrl_tick) d = 1.0;          /* pass-through: Q1 100% on */\n        if (data.il_avg \u003E= I_TRIP) {     /* trip: enter 120 A phase \u002B detect window */\n            TRIP_ENTER();\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);  /* feed-forward, not 100% */\n            data.d_pipe = d;             /* protection command: use next control tick */\n        }\n        break;\n\n    case ST_OFF:\n        if (ctrl_tick) d = 0.0;          /* both FETs off for T_RECOVERY */\n        if (time - data.t_off \u003E= T_RECOVERY) {\n            data.state = ST_SS;\n            data.phase = 0;\n            data.t_ss  = time;\n        }\n        break;\n\n    case ST_PASS:\n        if (ctrl_tick) d = 1.0;          /* pass-through; phase timer keeps running */\n        if (data.il_avg \u003E= I_TRIP) {     /* straight back into the active phase:\n                                            no detect window / re-classification */\n            data.state = data.phase;\n            data.iref  = PH_IREF(data.phase);\n            data.ui    = 0.0;\n            data.t_rec = 0.0;\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);\n            data.d_pipe = d;\n        }\n        break;\n\n    case ST_SS:\n        if (data.il_avg \u003E= I_TRIP) {     /* restart into a persisting fault:\n                                            full trip \u002B classification again */\n            TRIP_ENTER();\n            d = (vin \u003E 1e-6 ? vout / vin : 0.0);\n            data.d_pipe = d;\n        } else if (ctrl_tick) {\n            d = D_MAX * (time - data.t_ss) / T_SS;   /* open-loop duty ramp */\n            if (d \u003E= D_MAX) {\n                d = 1.0;\n                data.state = ST_NORMAL;\n                data.phase = 0;\n            }\n        }\n        break;\n\n    default: {                         /* ST_LIM120 / ST_LIM60 / ST_LIM30 */\n        /* ----- measured-attainable-current classification, once at the\n           detect-window end.  During a restart much of the measured inductor\n           current is transient output-capacitor charging current rather than\n           fault/load current.  Estimate the resistive branch current as\n             i_load ~= iL_avg - C_OUT * dvout/dt\n           over the last T_CLS_SPAN of the window, infer Rload ~= vout/i_load,\n           and scale that measured resistance to the attainable full-input\n           current vin/Rload.  Thus the class is based on measured attainable\n           current, not on the narrow/soft-start inrush peak.  Bands:\n           \u003E=115 severe, 55..115 -\u003E 60 A, below -\u003E 30 A. ----- */\n        if (data.state == ST_LIM120 \u0026\u0026 !data.det_done) {\n            double vin_avg, i_cap, i_load, r_est, i_attain;\n            if (data.il_avg \u003E data.peak) data.peak = data.il_avg;\n            data.vin_sum \u002B= vin;\n            data.vin_n\u002B\u002B;\n            if (!data.cls_ref \u0026\u0026 time \u003E= data.det_end - T_CLS_SPAN) {\n                data.vout_cls = vout;\n                data.cls_ref = 1;\n            }\n            if (time \u003E= data.det_end) {\n                data.det_done = 1;\n                vin_avg = data.vin_sum / (data.vin_n \u003E 0 ? data.vin_n : 1);\n                i_cap = C_OUT_EST * (vout - data.vout_cls) / T_CLS_SPAN;\n                i_load = data.il_avg - i_cap;\n                if (vout \u003C 0.5) {\n                    i_attain = 999.0;      /* collapsed output: severe short */\n                } else {\n                    if (i_load \u003C 1.0) i_load = 1.0;\n                    r_est = vout / i_load;\n                    if (r_est \u003C 1e-3) r_est = 1e-3;\n                    i_attain = vin_avg / r_est;\n                }\n                /* A very low output voltage while the measured peak is in\n                   the severe band is unambiguous evidence of a hard short,\n                   even when output-capacitor ring-back makes the slope\n                   correction conservative.  Do not use peak alone: the 80 A\n                   restart transient can peak above 115 A while vout is high. */\n                if (i_attain \u003E= I_CLS120 ||\n                    (data.peak \u003E= I_CLS120 \u0026\u0026 vout \u003C 0.45 * vin_avg)) {\n                    /* stay in class 1 */\n                } else if (i_attain \u003E= I_CLS60) {\n                    data.phase = 2; data.t_phase = time;\n                } else {\n                    data.phase = 3; data.t_phase = time;\n                }\n            }\n        }\n        /* the limit state follows the wall-clock scheduler */\n        data.state = data.phase;\n        data.iref  = PH_IREF(data.phase);\n\n        if (ctrl_tick) {\n            /* ----- PI \u002B Vout/Vin feed-forward, conditional anti-windup -----\n               The feedback is the true one-period average computed above. */\n#if VIN_NORM\n            {   /* plant gain ~ Vin -\u003E normalize loop gain to VIN_NOM */\n                double vnc = data.vin_avg;\n                if (vnc \u003C 15.0) vnc = 15.0; else if (vnc \u003E 35.0) vnc = 35.0;\n                e      = data.iref - data.il_avg;\n                u_cand = data.ui \u002B (KI * VIN_NOM / vnc) * TS * e;\n                d_pre  = (data.vin_avg \u003E 1e-6 ? data.vout_avg / data.vin_avg : 0.0)\n                         \u002B (KP * VIN_NOM / vnc) * e \u002B u_cand;\n            }\n#else\n            e      = data.iref - data.il_avg;\n            u_cand = data.ui \u002B KI * TS * e;\n            d_pre  = (vin \u003E 1e-6 ? vout / vin : 0.0) \u002B KP * e \u002B u_cand;\n#endif\n            data.e_last  = e;\n            if (d_pre \u003E D_MAX)     d = D_MAX;\n            else if (d_pre \u003C 0.0)  d = 0.0;\n            else                   { d = d_pre; data.ui = u_cand; }  /* freeze if clamped */\n\n            /* cycle-by-cycle peak limit: kill the next pulse if raw iL \u003E= I_PEAK */\n            if (iL \u003E= I_PEAK) d = 0.0;\n        }\n\n        /* ----- fault cleared -\u003E PASS-IN-WINDOW: duty saturated AND averaged\n           iL \u003C I_REC for T_REC; the phase scheduler keeps running.  This runs\n           on fast acquisition ticks so detection latency stays low. ----- */\n        if (data.d_app \u003E= D_MAX - 1e-9 \u0026\u0026 data.il_avg \u003C I_REC) {\n            data.t_rec \u002B= TCS;\n            if (data.t_rec \u003E= T_REC) {\n                data.state = ST_PASS;\n                data.det_done = 1;   /* no re-classification after a\n                                        PASS\u003C-\u003Elimit round trip */\n                data.iref  = 0.0;\n                data.ui    = 0.0;\n                data.t_rec = 0.0;\n                d = 1.0;\n                data.d_pipe = 1.0;\n            }\n        } else {\n            data.t_rec = 0.0;\n        }\n        break;\n    }\n    }\n\n    if (ctrl_tick) data.d_pipe = d;    /* applies one control period later */\n\n    en = (data.state == ST_OFF) ? 0.0 : 1.0;\n    outputs[1] = (double)data.state;\n    outputs[2] = data.iref;\n    outputs[3] = en;                   /* 1 = gates active, 0 = both off */\n#if DIAG_OUT\n    outputs[2] = data.ui;\n    outputs[4] = data.e_last;\n#else\n    outputs[4] = (data.state == ST_OFF) ? 4.0 : (double)data.phase;\n#endif\n}\n\nvoid terminate() {\n}\n\ndouble next_discontinuity_event(double time, double time_step)\n{\n    return SIMBA_EVENT_TIME_UNDEFINED;\n}\n\nvoid* snapshot(snapshot_mode mode, void* snapshot_ptr) {\n\tmodel_data* model_data_ptr;\n\tswitch (mode) {\n\t\tcase SNAPSHOT_CREATE:\n\t\t\tmodel_data_ptr = (model_data*)malloc(sizeof(model_data));\n\t\t\tif (model_data_ptr == 0) return 0;\n\t\t\t*model_data_ptr = data;\n\t\t\treturn (void*)model_data_ptr;\n\t\tcase SNAPSHOT_UPDATE:\n\t\t\tmodel_data_ptr = (model_data*)snapshot_ptr;\n\t\t\t*model_data_ptr = data;\n\t\t\treturn snapshot_ptr;\n\t\tcase SNAPSHOT_LOAD:\n\t\t\tmodel_data_ptr = (model_data*)snapshot_ptr;\n\t\t\tdata = *model_data_ptr;\n\t\t\treturn snapshot_ptr;\n\t\tcase SNAPSHOT_DELETE:\n\t\t\tfree(snapshot_ptr);\n\t\t\treturn 0;\n\t}\n}\n\n",
               "Name": "CC1",
               "NumberOfInputs": "3",
               "NumberOfOutputs": "5",
@@ -12769,7 +12769,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "TRI1",
-            "ID": "a5d9ac9e-573a-48ea-8262-96d33bf9cf87",
+            "ID": "17cfcd65-4b4c-4427-9620-7f122971c427",
             "Parameters": {
               "Amplitude": "1",
               "DutyCycle": "0.5",
@@ -12869,7 +12869,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "PWM1",
-            "ID": "15c29207-f053-4d38-b4ee-38658ab88e75",
+            "ID": "032925c9-9aaa-4676-914d-69617a67c39c",
             "Parameters": {
               "Name": "PWM1",
               "SamplingTime": "0"
@@ -12909,7 +12909,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "K_full",
-            "ID": "327c51c3-e12f-4e3f-bd47-98f3ada9f459",
+            "ID": "1868e2bf-ee72-4bb5-8cd2-dd0d4b2d526e",
             "Parameters": {
               "Name": "K_full",
               "SamplingTime": "none",
@@ -12961,7 +12961,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "FULL1",
-            "ID": "7e377367-3234-4adb-8f2b-d8c38e3773ca",
+            "ID": "e13ae337-d741-44bf-9a7a-ab1352e1960c",
             "Parameters": {
               "Name": "FULL1",
               "SamplingTime": "0"
@@ -13001,7 +13001,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "OR1",
-            "ID": "f2d7d859-4362-4dc6-90f2-e04540fbf878",
+            "ID": "a5355f13-77ff-44cd-9a95-b5ddde672620",
             "Parameters": {
               "Name": "OR1",
               "SamplingTime": "0"
@@ -13041,7 +13041,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "DT1",
-            "ID": "e1c8f606-b35b-4057-8359-f24cec69be1d",
+            "ID": "1cc6982b-bcee-46ac-9308-56563abfc9c0",
             "Parameters": {
               "FallingEdgeDelay": "0",
               "Name": "DT1",
@@ -13105,7 +13105,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "DT2",
-            "ID": "cdc38acd-f26f-4172-ace0-8e48acb14293",
+            "ID": "aeaf9702-a5cd-4049-9f4b-40f0b3189214",
             "Parameters": {
               "FallingEdgeDelay": "0",
               "Name": "DT2",
@@ -13169,7 +13169,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "NOT1",
-            "ID": "d27f08e9-afe9-410b-af01-50369a627598",
+            "ID": "5552ea27-8999-4712-928b-8ed697efe516",
             "Parameters": {
               "Name": "NOT1",
               "SamplingTime": "none"
@@ -13209,7 +13209,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "K_OC",
-            "ID": "d226d796-f9b4-4231-8359-6d76efdb6666",
+            "ID": "8de21ef8-0f48-4d75-8fe9-6d2d0e55b31d",
             "Parameters": {
               "Name": "K_OC",
               "SamplingTime": "none",
@@ -13261,7 +13261,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "OC1",
-            "ID": "ec3af46a-b772-4cd8-8b7e-267b309eabe4",
+            "ID": "0ff11876-93fd-4c20-9ba2-b617fd4c270c",
             "Parameters": {
               "Hysteresis": "10",
               "Name": "OC1",
@@ -13313,7 +13313,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "NOT_OC",
-            "ID": "009ff498-5b79-4478-b03d-1d5334f844af",
+            "ID": "7f3a3902-c083-4013-90a9-95cbc3ae6f61",
             "Parameters": {
               "Name": "NOT_OC",
               "SamplingTime": "0"
@@ -13353,7 +13353,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "AND1",
-            "ID": "955e2b38-8026-46c3-9055-845df99cd636",
+            "ID": "fb9cc1c8-f8c9-483c-9a92-3e0ec2d20f68",
             "Parameters": {
               "Name": "AND1",
               "SamplingTime": "0"
@@ -13393,7 +13393,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "AND2",
-            "ID": "e735923e-06e1-4f14-a318-f8b8a33a204d",
+            "ID": "bfae6e22-5d97-4176-b1a5-de0188141246",
             "Parameters": {
               "Name": "AND2",
               "SamplingTime": "0"
@@ -13433,7 +13433,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "AND3",
-            "ID": "1c85832f-1ab1-4cdf-a908-31486396622f",
+            "ID": "5135f757-e722-4c8d-87cd-5e80bdad6207",
             "Parameters": {
               "Name": "AND3",
               "SamplingTime": "0"
@@ -13473,7 +13473,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "PWL_ov",
-            "ID": "1c4bc278-52aa-41d8-a3d9-9259e54eb1a8",
+            "ID": "32d2bd46-2dff-455d-b53b-7bce7ab300e4",
             "Parameters": {
               "Name": "PWL_ov",
               "SamplingTime": "0",
@@ -13525,7 +13525,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "duty",
-            "ID": "5e6dbf22-b524-4177-800e-692e4c62a36f",
+            "ID": "cf557aa3-42a2-494c-a512-444accc62e1a",
             "Parameters": {
               "Name": "duty",
               "SamplingTime": "none"
@@ -13567,7 +13567,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "state",
-            "ID": "49ca1829-ec9b-4386-9ebe-d7262e8b2676",
+            "ID": "e7d01561-9ae2-40a6-8885-25d7ebc18a59",
             "Parameters": {
               "Name": "state",
               "SamplingTime": "none"
@@ -13609,7 +13609,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "iref",
-            "ID": "ff816f99-a4ad-4913-a68d-63bcd5ed7118",
+            "ID": "b741d747-efdb-4bbc-8cd4-671affe72d92",
             "Parameters": {
               "Name": "iref",
               "SamplingTime": "none"
@@ -13651,7 +13651,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "iL",
-            "ID": "1a870d43-5d68-4fb6-a552-4f3f90032917",
+            "ID": "e58a2164-a872-4e30-9cc0-9b42c7e298ec",
             "Parameters": {
               "Name": "iL",
               "SamplingTime": "none"
@@ -13693,7 +13693,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "Vout",
-            "ID": "8dbc9367-3423-4346-b26b-a4fe910f3daa",
+            "ID": "515cc1d3-43ea-4695-95a0-ba97b83b5ede",
             "Parameters": {
               "Name": "Vout",
               "SamplingTime": "none"
@@ -13735,7 +13735,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "Vin",
-            "ID": "ce460195-98c1-4126-9f64-1b5c14a416e4",
+            "ID": "682e8c5b-7dc5-4dbb-9842-188dff2c09c3",
             "Parameters": {
               "Name": "Vin",
               "SamplingTime": "none"
@@ -13777,7 +13777,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "gate_Q1",
-            "ID": "cc821e3f-0882-4276-a797-43f36b7fa6f2",
+            "ID": "037bb9d9-f43b-4308-a55f-1c3bcd37b5dd",
             "Parameters": {
               "Name": "gate_Q1",
               "SamplingTime": "none"
@@ -13819,7 +13819,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "enable",
-            "ID": "afa8c349-f211-4981-9e4c-cba9022bd221",
+            "ID": "59f1f8c6-89a8-4c29-b19f-c494d52ff4b0",
             "Parameters": {
               "Name": "enable",
               "SamplingTime": "none"
@@ -13861,7 +13861,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "phase",
-            "ID": "d9bad3f6-f81f-41fa-9980-a558f91c2d7b",
+            "ID": "78db59ba-c28b-4dd4-860e-6b689e3e3ca5",
             "Parameters": {
               "Name": "phase",
               "SamplingTime": "none"

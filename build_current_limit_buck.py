@@ -272,6 +272,9 @@ typedef struct{
     double ma_buf[N_AVG];
     double ma_sum;
     double il_avg;
+    double vin_buf[N_AVG], vout_buf[N_AVG];
+    double vin_fsum, vout_fsum, vin_avg, vout_avg;
+    int    fv_i, fv_n;
     int    ma_i;
     int    ma_n;
     int    ctrl_div; /* 0 at a control tick, then 1..N_AVG-1 on fast ticks */
@@ -311,6 +314,9 @@ void initialize() {
     for (i = 0; i < N_AVG; i++) data.ma_buf[i] = 0.0;
     data.ma_sum = 0.0; data.il_avg = 0.0;
     data.ma_i = 0; data.ma_n = 0; data.ctrl_div = 0;
+    for (i = 0; i < N_AVG; i++) { data.vin_buf[i] = 0.0; data.vout_buf[i] = 0.0; }
+    data.vin_fsum = 0.0; data.vout_fsum = 0.0; data.vin_avg = 0.0; data.vout_avg = 0.0;
+    data.fv_i = 0; data.fv_n = 0;
 }
 
 void calculate_outputs(double* outputs, double* inputs, double time, double time_step) {
@@ -335,6 +341,21 @@ void calculate_outputs(double* outputs, double* inputs, double time, double time
     data.ma_i++;
     if (data.ma_i >= N_AVG) data.ma_i = 0;
     data.il_avg = data.ma_sum / data.ma_n;
+
+    if (data.fv_n < N_AVG) {
+        data.fv_n++;
+    } else {
+        data.vin_fsum -= data.vin_buf[data.fv_i];
+        data.vout_fsum -= data.vout_buf[data.fv_i];
+    }
+    data.vin_buf[data.fv_i] = vin;
+    data.vout_buf[data.fv_i] = vout;
+    data.vin_fsum += vin;
+    data.vout_fsum += vout;
+    data.fv_i++;
+    if (data.fv_i >= N_AVG) data.fv_i = 0;
+    data.vin_avg = data.vin_fsum / data.fv_n;
+    data.vout_avg = data.vout_fsum / data.fv_n;
 
     /* Control computations remain once per switching period.  ctrl_div is 0
        at t = k*TS; the other nine calls are acquisition/protection ticks. */
@@ -468,11 +489,11 @@ void calculate_outputs(double* outputs, double* inputs, double time, double time
                The feedback is the true one-period average computed above. */
 #if VIN_NORM
             {   /* plant gain ~ Vin -> normalize loop gain to VIN_NOM */
-                double vnc = vin;
+                double vnc = data.vin_avg;
                 if (vnc < 15.0) vnc = 15.0; else if (vnc > 35.0) vnc = 35.0;
                 e      = data.iref - data.il_avg;
                 u_cand = data.ui + (KI * VIN_NOM / vnc) * TS * e;
-                d_pre  = (vin > 1e-6 ? vout / vin : 0.0)
+                d_pre  = (data.vin_avg > 1e-6 ? data.vout_avg / data.vin_avg : 0.0)
                          + (KP * VIN_NOM / vnc) * e + u_cand;
             }
 #else
