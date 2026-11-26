@@ -189,14 +189,21 @@ class SimbaBackend:
             if signal is None:
                 raise KeyError("missing signal " + binding.simba_name + "; available: " + ",".join(sorted(available)))
             times, values = self._signal_points(signal)
+            time_source = "solver_timepoints"
             if not times:
-                times = np.linspace(0.0, float(blueprint.solver["end_time_s"]), len(values)).tolist()
+                if binding.uniform_sampling_time_s is not None:
+                    times = (np.arange(len(values), dtype=float) * float(binding.uniform_sampling_time_s)).tolist()
+                    time_source = "uniform_sampling_grid"
+                else:
+                    times = np.linspace(0.0, float(blueprint.solver["end_time_s"]), len(values)).tolist()
+                    time_source = "endpoint_reconstructed_grid"
             result[binding.key] = {
                 "time": times,
                 "values": values,
                 "unit": binding.unit,
                 "source_signal": str(signal.Name),
                 "points": len(values),
+                "time_source": time_source,
             }
         return result
 
@@ -240,6 +247,7 @@ class SimbaBackend:
                 "source_signal": signal["source_signal"],
                 "points": signal["points"],
                 "artifact_points": artifact_points,
+                "time_source": signal["time_source"],
             }
         write_json(target / "signals_index.json", index)
         return {"execution": execution, "signals": signals}

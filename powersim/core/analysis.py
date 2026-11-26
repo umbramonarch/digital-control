@@ -55,12 +55,20 @@ def raw_window_values(signal: dict[str, Any], start: float | None, end: float | 
     return raw_window(signal, start, end)[1]
 
 
+def time_weighted_mean(time: np.ndarray, values: np.ndarray) -> float:
+    if len(values) == 1 or time[-1] == time[0]:
+        return float(values[-1])
+    widths = np.diff(time)
+    integral = np.sum((values[:-1] + values[1:]) * widths * 0.5)
+    return float(integral / (time[-1] - time[0]))
+
+
 def extract_metric(spec: dict[str, Any], signals: dict[str, dict[str, Any]]) -> float:
     signal = signals[spec["signal"]]
-    time, values = window_grid(signal, spec.get("start_s"), spec.get("end_s"), spec.get("samples"))
     kind = spec["type"]
     if kind == "mean":
-        return float(np.mean(values))
+        raw_time, raw = raw_window(signal, spec.get("start_s"), spec.get("end_s"))
+        return time_weighted_mean(raw_time, raw)
     if kind == "min":
         return float(np.min(raw_window_values(signal, spec.get("start_s"), spec.get("end_s"))))
     if kind == "max":
@@ -71,9 +79,11 @@ def extract_metric(spec: dict[str, Any], signals: dict[str, dict[str, Any]]) -> 
     if kind == "final":
         return float(raw_window_values(signal, spec.get("start_s"), spec.get("end_s"))[-1])
     if kind == "rms":
-        return float(np.sqrt(np.mean(np.square(values))))
+        raw_time, raw = raw_window(signal, spec.get("start_s"), spec.get("end_s"))
+        return float(np.sqrt(time_weighted_mean(raw_time, np.square(raw))))
     if kind == "mean_absolute":
-        return float(np.mean(np.abs(values)))
+        raw_time, raw = raw_window(signal, spec.get("start_s"), spec.get("end_s"))
+        return time_weighted_mean(raw_time, np.abs(raw))
     if kind == "first_gte_time":
         raw_time, raw = raw_window(signal, spec.get("start_s"), spec.get("end_s"))
         matches = raw_time[raw >= spec["value"]]
@@ -83,11 +93,11 @@ def extract_metric(spec: dict[str, Any], signals: dict[str, dict[str, Any]]) -> 
         matches = raw_time[raw == spec["value"]]
         return float(matches[0]) if len(matches) else float(spec.get("missing_value", raw_time[-1]))
     if kind == "duration_eq":
-        raw = raw_window_values(signal, spec.get("start_s"), spec.get("end_s"))
-        return float(np.mean(raw == spec["value"]) * (time[-1] - time[0]))
+        raw_time, raw = raw_window(signal, spec.get("start_s"), spec.get("end_s"))
+        return float(np.mean(raw == spec["value"]) * (raw_time[-1] - raw_time[0]))
     if kind == "duration_gte":
-        raw = raw_window_values(signal, spec.get("start_s"), spec.get("end_s"))
-        return float(np.mean(raw >= spec["value"]) * (time[-1] - time[0]))
+        raw_time, raw = raw_window(signal, spec.get("start_s"), spec.get("end_s"))
+        return float(np.mean(raw >= spec["value"]) * (raw_time[-1] - raw_time[0]))
     if kind == "transition_count":
         target = spec["value"]
         raw = raw_window_values(signal, spec.get("start_s"), spec.get("end_s"))

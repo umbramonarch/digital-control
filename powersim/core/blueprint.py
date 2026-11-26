@@ -30,6 +30,7 @@ class SignalBinding:
     key: str
     simba_name: str
     unit: str
+    uniform_sampling_time_s: float | None = None
 
 
 @dataclass(frozen=True)
