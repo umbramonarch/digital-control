@@ -11,6 +11,6 @@
 - Verification: schema/build preflight may gate execution, but a stage passes only through actual end-to-end SIMBA solver runs and machine-readable checks.
 - Artifacts: `artifacts/` and `scratch/` are gitignored experiment output. Promote only deliberately reviewed reference artifacts.
 - SIMBA construction: use deterministic `Device.CreateDeviceFromName`, `circuit.Devices.Add`, explicit `dev.Circuit`, explicit names, validated pin-to-pin connections, and connector labels where direct routing is fragile.
-- SIMBA signals: do not assume a shared job timebase. Long uniformly decimated signals require `linspace(0, end_time, n)`.
+- SIMBA signals: do not assume a shared job timebase. Solver signals use returned solver timepoints when present; uniformly sampled control signals must use their configured sampling interval, never an endpoint-stretched grid.
 - Machine memory is 16 GB. Use at most 3 parallel workers for short jobs and 2 for long jobs.
 - Thermal analysis is deprioritized and disabled by default.

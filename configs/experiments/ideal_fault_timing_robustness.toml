@@ -4,11 +4,170 @@ system_config = "configs/systems/buck_ocp/system.toml"
 backend_catalog = "configs/backends/simba_devices.toml"
 artifact_root = "artifacts"
 max_workers = 3
+artifact_max_points = 20000
+signal_keys = ["state", "phase", "measured_current"]
 
 [stage]
 id = "ideal_fault_timing_robustness"
 component_profile = "ideal_numeric"
 control_mode = "mil_closed_loop"
+
+[[scenarios]]
+id = "a40_offset_m1us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 1.18
+fault_events = [{ time_s = 0.001999, value = 1.0 }]
+
+[[scenarios.metrics]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 0.019
+end_s = 0.02
+
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
+
+[[scenarios.metrics]]
+id = "mean_phase3"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.019
+
+[[scenarios.checks]]
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 3.0
+
+[[scenarios.checks]]
+id = "classification_detection_duration"
+metric = "phase1_duration"
+op = "between"
+min = 0.00005
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase3_current"
+metric = "mean_phase3"
+op = "abs_lte"
+target = 30.0
+tolerance = 1.5
+
+[[scenarios]]
+id = "b80_offset_m1us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.3933
+fault_events = [{ time_s = 0.001999, value = 1.0 }]
+
+[[scenarios.metrics]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 0.019
+end_s = 0.02
+
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
+
+[[scenarios.metrics]]
+id = "mean_phase2"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.019
+
+[[scenarios.checks]]
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 2.0
+
+[[scenarios.checks]]
+id = "classification_detection_duration"
+metric = "phase1_duration"
+op = "between"
+min = 0.00005
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase2_current"
+metric = "mean_phase2"
+op = "abs_lte"
+target = 60.0
+tolerance = 3.0
+
+[[scenarios]]
+id = "short_offset_m1us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.01
+fault_inductance_h = 1e-06
+fault_events = [{ time_s = 0.001999, value = 1.0 }]
+
+[[scenarios.metrics]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 0.019
+end_s = 0.02
+
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
+
+[[scenarios.metrics]]
+id = "mean_phase1"
+type = "mean"
+signal = "measured_current"
+start_s = 0.006
+end_s = 0.014
+
+[[scenarios.checks]]
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 2.0
+
+[[scenarios.checks]]
+id = "phase1_duration"
+metric = "phase1_duration"
+op = "between"
+min = 0.0149
+max = 0.0151
+
+[[scenarios.checks]]
+id = "phase1_current"
+metric = "mean_phase1"
+op = "abs_lte"
+target = 120.0
+tolerance = 6.0
 
 [[scenarios]]
 id = "a40_offset_0us"
@@ -18,7 +177,7 @@ initial_duty = 1.0
 initialize_from_duty = true
 end_time_s = 0.02
 fault_resistance_ohm = 1.18
-fault_events = [{ time_s = 0.00200000, value = 1.0 }]
+fault_events = [{ time_s = 0.002, value = 1.0 }]
 
 [[scenarios.metrics]]
 id = "final_state"
@@ -27,11 +186,40 @@ signal = "state"
 start_s = 0.019
 end_s = 0.02
 
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
+
+[[scenarios.metrics]]
+id = "mean_phase3"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.019
+
 [[scenarios.checks]]
 id = "expected_class_final_state"
 metric = "final_state"
 op = "eq"
 value = 3.0
+
+[[scenarios.checks]]
+id = "classification_detection_duration"
+metric = "phase1_duration"
+op = "between"
+min = 0.00005
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase3_current"
+metric = "mean_phase3"
+op = "abs_lte"
+target = 30.0
+tolerance = 1.5
 
 [[scenarios]]
 id = "b80_offset_0us"
@@ -41,7 +229,7 @@ initial_duty = 1.0
 initialize_from_duty = true
 end_time_s = 0.02
 fault_resistance_ohm = 0.3933
-fault_events = [{ time_s = 0.00200000, value = 1.0 }]
+fault_events = [{ time_s = 0.002, value = 1.0 }]
 
 [[scenarios.metrics]]
 id = "final_state"
@@ -50,25 +238,40 @@ signal = "state"
 start_s = 0.019
 end_s = 0.02
 
-[[scenarios.checks]]
-id = "expected_class_final_state"
-metric = "final_state"
-op = "eq"
-value = 2.0
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
 
 [[scenarios.metrics]]
 id = "mean_phase2"
 type = "mean"
 signal = "measured_current"
 start_s = 0.01
-end_s = 0.02
+end_s = 0.019
 
 [[scenarios.checks]]
-id = "mean_phase2_in_range"
-metric = "mean_phase2"
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 2.0
+
+[[scenarios.checks]]
+id = "classification_detection_duration"
+metric = "phase1_duration"
 op = "between"
-min = 48.0
-max = 72.0
+min = 0.00005
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase2_current"
+metric = "mean_phase2"
+op = "abs_lte"
+target = 60.0
+tolerance = 3.0
 
 [[scenarios]]
 id = "short_offset_0us"
@@ -79,7 +282,7 @@ initialize_from_duty = true
 end_time_s = 0.02
 fault_resistance_ohm = 0.01
 fault_inductance_h = 1e-06
-fault_events = [{ time_s = 0.00200000, value = 1.0 }]
+fault_events = [{ time_s = 0.002, value = 1.0 }]
 
 [[scenarios.metrics]]
 id = "final_state"
@@ -88,11 +291,13 @@ signal = "state"
 start_s = 0.019
 end_s = 0.02
 
-[[scenarios.checks]]
-id = "expected_class_final_state"
-metric = "final_state"
-op = "eq"
-value = 2.0
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
 
 [[scenarios.metrics]]
 id = "mean_phase1"
@@ -102,21 +307,34 @@ start_s = 0.006
 end_s = 0.014
 
 [[scenarios.checks]]
-id = "mean_phase1_in_range"
-metric = "mean_phase1"
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 2.0
+
+[[scenarios.checks]]
+id = "phase1_duration"
+metric = "phase1_duration"
 op = "between"
-min = 114.0
-max = 126.0
+min = 0.0149
+max = 0.0151
+
+[[scenarios.checks]]
+id = "phase1_current"
+metric = "mean_phase1"
+op = "abs_lte"
+target = 120.0
+tolerance = 6.0
 
 [[scenarios]]
-id = "a40_offset_10us"
+id = "a40_offset_1us"
 input_voltage_v = 24.0
 base_load_ohm = 1.18
 initial_duty = 1.0
 initialize_from_duty = true
 end_time_s = 0.02
 fault_resistance_ohm = 1.18
-fault_events = [{ time_s = 0.00201000, value = 1.0 }]
+fault_events = [{ time_s = 0.002001, value = 1.0 }]
 
 [[scenarios.metrics]]
 id = "final_state"
@@ -124,6 +342,21 @@ type = "final"
 signal = "state"
 start_s = 0.019
 end_s = 0.02
+
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
+
+[[scenarios.metrics]]
+id = "mean_phase3"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.019
 
 [[scenarios.checks]]
 id = "expected_class_final_state"
@@ -131,15 +364,29 @@ metric = "final_state"
 op = "eq"
 value = 3.0
 
+[[scenarios.checks]]
+id = "classification_detection_duration"
+metric = "phase1_duration"
+op = "between"
+min = 0.00005
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase3_current"
+metric = "mean_phase3"
+op = "abs_lte"
+target = 30.0
+tolerance = 1.5
+
 [[scenarios]]
-id = "b80_offset_10us"
+id = "b80_offset_1us"
 input_voltage_v = 24.0
 base_load_ohm = 1.18
 initial_duty = 1.0
 initialize_from_duty = true
 end_time_s = 0.02
 fault_resistance_ohm = 0.3933
-fault_events = [{ time_s = 0.00201000, value = 1.0 }]
+fault_events = [{ time_s = 0.002001, value = 1.0 }]
 
 [[scenarios.metrics]]
 id = "final_state"
@@ -148,28 +395,43 @@ signal = "state"
 start_s = 0.019
 end_s = 0.02
 
-[[scenarios.checks]]
-id = "expected_class_final_state"
-metric = "final_state"
-op = "eq"
-value = 2.0
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
 
 [[scenarios.metrics]]
 id = "mean_phase2"
 type = "mean"
 signal = "measured_current"
 start_s = 0.01
-end_s = 0.02
+end_s = 0.019
 
 [[scenarios.checks]]
-id = "mean_phase2_in_range"
-metric = "mean_phase2"
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 2.0
+
+[[scenarios.checks]]
+id = "classification_detection_duration"
+metric = "phase1_duration"
 op = "between"
-min = 48.0
-max = 72.0
+min = 0.00005
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase2_current"
+metric = "mean_phase2"
+op = "abs_lte"
+target = 60.0
+tolerance = 3.0
 
 [[scenarios]]
-id = "short_offset_10us"
+id = "short_offset_1us"
 input_voltage_v = 24.0
 base_load_ohm = 1.18
 initial_duty = 1.0
@@ -177,7 +439,7 @@ initialize_from_duty = true
 end_time_s = 0.02
 fault_resistance_ohm = 0.01
 fault_inductance_h = 1e-06
-fault_events = [{ time_s = 0.00201000, value = 1.0 }]
+fault_events = [{ time_s = 0.002001, value = 1.0 }]
 
 [[scenarios.metrics]]
 id = "final_state"
@@ -186,11 +448,13 @@ signal = "state"
 start_s = 0.019
 end_s = 0.02
 
-[[scenarios.checks]]
-id = "expected_class_final_state"
-metric = "final_state"
-op = "eq"
-value = 2.0
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
 
 [[scenarios.metrics]]
 id = "mean_phase1"
@@ -200,21 +464,34 @@ start_s = 0.006
 end_s = 0.014
 
 [[scenarios.checks]]
-id = "mean_phase1_in_range"
-metric = "mean_phase1"
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 2.0
+
+[[scenarios.checks]]
+id = "phase1_duration"
+metric = "phase1_duration"
 op = "between"
-min = 114.0
-max = 126.0
+min = 0.0149
+max = 0.0151
+
+[[scenarios.checks]]
+id = "phase1_current"
+metric = "mean_phase1"
+op = "abs_lte"
+target = 120.0
+tolerance = 6.0
 
 [[scenarios]]
-id = "a40_offset_20us"
+id = "a40_offset_3us"
 input_voltage_v = 24.0
 base_load_ohm = 1.18
 initial_duty = 1.0
 initialize_from_duty = true
 end_time_s = 0.02
 fault_resistance_ohm = 1.18
-fault_events = [{ time_s = 0.00202000, value = 1.0 }]
+fault_events = [{ time_s = 0.002003, value = 1.0 }]
 
 [[scenarios.metrics]]
 id = "final_state"
@@ -222,6 +499,21 @@ type = "final"
 signal = "state"
 start_s = 0.019
 end_s = 0.02
+
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
+
+[[scenarios.metrics]]
+id = "mean_phase3"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.019
 
 [[scenarios.checks]]
 id = "expected_class_final_state"
@@ -229,15 +521,29 @@ metric = "final_state"
 op = "eq"
 value = 3.0
 
+[[scenarios.checks]]
+id = "classification_detection_duration"
+metric = "phase1_duration"
+op = "between"
+min = 0.00005
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase3_current"
+metric = "mean_phase3"
+op = "abs_lte"
+target = 30.0
+tolerance = 1.5
+
 [[scenarios]]
-id = "b80_offset_20us"
+id = "b80_offset_3us"
 input_voltage_v = 24.0
 base_load_ohm = 1.18
 initial_duty = 1.0
 initialize_from_duty = true
 end_time_s = 0.02
 fault_resistance_ohm = 0.3933
-fault_events = [{ time_s = 0.00202000, value = 1.0 }]
+fault_events = [{ time_s = 0.002003, value = 1.0 }]
 
 [[scenarios.metrics]]
 id = "final_state"
@@ -246,28 +552,43 @@ signal = "state"
 start_s = 0.019
 end_s = 0.02
 
-[[scenarios.checks]]
-id = "expected_class_final_state"
-metric = "final_state"
-op = "eq"
-value = 2.0
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
 
 [[scenarios.metrics]]
 id = "mean_phase2"
 type = "mean"
 signal = "measured_current"
 start_s = 0.01
-end_s = 0.02
+end_s = 0.019
 
 [[scenarios.checks]]
-id = "mean_phase2_in_range"
-metric = "mean_phase2"
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 2.0
+
+[[scenarios.checks]]
+id = "classification_detection_duration"
+metric = "phase1_duration"
 op = "between"
-min = 48.0
-max = 72.0
+min = 0.00005
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase2_current"
+metric = "mean_phase2"
+op = "abs_lte"
+target = 60.0
+tolerance = 3.0
 
 [[scenarios]]
-id = "short_offset_20us"
+id = "short_offset_3us"
 input_voltage_v = 24.0
 base_load_ohm = 1.18
 initial_duty = 1.0
@@ -275,7 +596,7 @@ initialize_from_duty = true
 end_time_s = 0.02
 fault_resistance_ohm = 0.01
 fault_inductance_h = 1e-06
-fault_events = [{ time_s = 0.00202000, value = 1.0 }]
+fault_events = [{ time_s = 0.002003, value = 1.0 }]
 
 [[scenarios.metrics]]
 id = "final_state"
@@ -284,11 +605,13 @@ signal = "state"
 start_s = 0.019
 end_s = 0.02
 
-[[scenarios.checks]]
-id = "expected_class_final_state"
-metric = "final_state"
-op = "eq"
-value = 2.0
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
 
 [[scenarios.metrics]]
 id = "mean_phase1"
@@ -298,21 +621,34 @@ start_s = 0.006
 end_s = 0.014
 
 [[scenarios.checks]]
-id = "mean_phase1_in_range"
-metric = "mean_phase1"
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 2.0
+
+[[scenarios.checks]]
+id = "phase1_duration"
+metric = "phase1_duration"
 op = "between"
-min = 114.0
-max = 126.0
+min = 0.0149
+max = 0.0151
+
+[[scenarios.checks]]
+id = "phase1_current"
+metric = "mean_phase1"
+op = "abs_lte"
+target = 120.0
+tolerance = 6.0
 
 [[scenarios]]
-id = "a40_offset_30us"
+id = "a40_offset_7us"
 input_voltage_v = 24.0
 base_load_ohm = 1.18
 initial_duty = 1.0
 initialize_from_duty = true
 end_time_s = 0.02
 fault_resistance_ohm = 1.18
-fault_events = [{ time_s = 0.00203000, value = 1.0 }]
+fault_events = [{ time_s = 0.002007, value = 1.0 }]
 
 [[scenarios.metrics]]
 id = "final_state"
@@ -320,6 +656,21 @@ type = "final"
 signal = "state"
 start_s = 0.019
 end_s = 0.02
+
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
+
+[[scenarios.metrics]]
+id = "mean_phase3"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.019
 
 [[scenarios.checks]]
 id = "expected_class_final_state"
@@ -327,15 +678,29 @@ metric = "final_state"
 op = "eq"
 value = 3.0
 
+[[scenarios.checks]]
+id = "classification_detection_duration"
+metric = "phase1_duration"
+op = "between"
+min = 0.00005
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase3_current"
+metric = "mean_phase3"
+op = "abs_lte"
+target = 30.0
+tolerance = 1.5
+
 [[scenarios]]
-id = "b80_offset_30us"
+id = "b80_offset_7us"
 input_voltage_v = 24.0
 base_load_ohm = 1.18
 initial_duty = 1.0
 initialize_from_duty = true
 end_time_s = 0.02
 fault_resistance_ohm = 0.3933
-fault_events = [{ time_s = 0.00203000, value = 1.0 }]
+fault_events = [{ time_s = 0.002007, value = 1.0 }]
 
 [[scenarios.metrics]]
 id = "final_state"
@@ -344,28 +709,43 @@ signal = "state"
 start_s = 0.019
 end_s = 0.02
 
-[[scenarios.checks]]
-id = "expected_class_final_state"
-metric = "final_state"
-op = "eq"
-value = 2.0
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
 
 [[scenarios.metrics]]
 id = "mean_phase2"
 type = "mean"
 signal = "measured_current"
 start_s = 0.01
-end_s = 0.02
+end_s = 0.019
 
 [[scenarios.checks]]
-id = "mean_phase2_in_range"
-metric = "mean_phase2"
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 2.0
+
+[[scenarios.checks]]
+id = "classification_detection_duration"
+metric = "phase1_duration"
 op = "between"
-min = 48.0
-max = 72.0
+min = 0.00005
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase2_current"
+metric = "mean_phase2"
+op = "abs_lte"
+target = 60.0
+tolerance = 3.0
 
 [[scenarios]]
-id = "short_offset_30us"
+id = "short_offset_7us"
 input_voltage_v = 24.0
 base_load_ohm = 1.18
 initial_duty = 1.0
@@ -373,7 +753,7 @@ initialize_from_duty = true
 end_time_s = 0.02
 fault_resistance_ohm = 0.01
 fault_inductance_h = 1e-06
-fault_events = [{ time_s = 0.00203000, value = 1.0 }]
+fault_events = [{ time_s = 0.002007, value = 1.0 }]
 
 [[scenarios.metrics]]
 id = "final_state"
@@ -382,11 +762,13 @@ signal = "state"
 start_s = 0.019
 end_s = 0.02
 
-[[scenarios.checks]]
-id = "expected_class_final_state"
-metric = "final_state"
-op = "eq"
-value = 2.0
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
 
 [[scenarios.metrics]]
 id = "mean_phase1"
@@ -396,21 +778,34 @@ start_s = 0.006
 end_s = 0.014
 
 [[scenarios.checks]]
-id = "mean_phase1_in_range"
-metric = "mean_phase1"
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 2.0
+
+[[scenarios.checks]]
+id = "phase1_duration"
+metric = "phase1_duration"
 op = "between"
-min = 114.0
-max = 126.0
+min = 0.0149
+max = 0.0151
+
+[[scenarios.checks]]
+id = "phase1_current"
+metric = "mean_phase1"
+op = "abs_lte"
+target = 120.0
+tolerance = 6.0
 
 [[scenarios]]
-id = "a40_offset_40us"
+id = "a40_offset_13us"
 input_voltage_v = 24.0
 base_load_ohm = 1.18
 initial_duty = 1.0
 initialize_from_duty = true
 end_time_s = 0.02
 fault_resistance_ohm = 1.18
-fault_events = [{ time_s = 0.00204000, value = 1.0 }]
+fault_events = [{ time_s = 0.002013, value = 1.0 }]
 
 [[scenarios.metrics]]
 id = "final_state"
@@ -418,6 +813,21 @@ type = "final"
 signal = "state"
 start_s = 0.019
 end_s = 0.02
+
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
+
+[[scenarios.metrics]]
+id = "mean_phase3"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.019
 
 [[scenarios.checks]]
 id = "expected_class_final_state"
@@ -425,15 +835,29 @@ metric = "final_state"
 op = "eq"
 value = 3.0
 
+[[scenarios.checks]]
+id = "classification_detection_duration"
+metric = "phase1_duration"
+op = "between"
+min = 0.00005
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase3_current"
+metric = "mean_phase3"
+op = "abs_lte"
+target = 30.0
+tolerance = 1.5
+
 [[scenarios]]
-id = "b80_offset_40us"
+id = "b80_offset_13us"
 input_voltage_v = 24.0
 base_load_ohm = 1.18
 initial_duty = 1.0
 initialize_from_duty = true
 end_time_s = 0.02
 fault_resistance_ohm = 0.3933
-fault_events = [{ time_s = 0.00204000, value = 1.0 }]
+fault_events = [{ time_s = 0.002013, value = 1.0 }]
 
 [[scenarios.metrics]]
 id = "final_state"
@@ -442,28 +866,43 @@ signal = "state"
 start_s = 0.019
 end_s = 0.02
 
-[[scenarios.checks]]
-id = "expected_class_final_state"
-metric = "final_state"
-op = "eq"
-value = 2.0
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
 
 [[scenarios.metrics]]
 id = "mean_phase2"
 type = "mean"
 signal = "measured_current"
 start_s = 0.01
-end_s = 0.02
+end_s = 0.019
 
 [[scenarios.checks]]
-id = "mean_phase2_in_range"
-metric = "mean_phase2"
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 2.0
+
+[[scenarios.checks]]
+id = "classification_detection_duration"
+metric = "phase1_duration"
 op = "between"
-min = 48.0
-max = 72.0
+min = 0.00005
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase2_current"
+metric = "mean_phase2"
+op = "abs_lte"
+target = 60.0
+tolerance = 3.0
 
 [[scenarios]]
-id = "short_offset_40us"
+id = "short_offset_13us"
 input_voltage_v = 24.0
 base_load_ohm = 1.18
 initial_duty = 1.0
@@ -471,7 +910,7 @@ initialize_from_duty = true
 end_time_s = 0.02
 fault_resistance_ohm = 0.01
 fault_inductance_h = 1e-06
-fault_events = [{ time_s = 0.00204000, value = 1.0 }]
+fault_events = [{ time_s = 0.002013, value = 1.0 }]
 
 [[scenarios.metrics]]
 id = "final_state"
@@ -480,11 +919,13 @@ signal = "state"
 start_s = 0.019
 end_s = 0.02
 
-[[scenarios.checks]]
-id = "expected_class_final_state"
-metric = "final_state"
-op = "eq"
-value = 2.0
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
 
 [[scenarios.metrics]]
 id = "mean_phase1"
@@ -494,8 +935,335 @@ start_s = 0.006
 end_s = 0.014
 
 [[scenarios.checks]]
-id = "mean_phase1_in_range"
-metric = "mean_phase1"
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 2.0
+
+[[scenarios.checks]]
+id = "phase1_duration"
+metric = "phase1_duration"
 op = "between"
-min = 114.0
-max = 126.0
+min = 0.0149
+max = 0.0151
+
+[[scenarios.checks]]
+id = "phase1_current"
+metric = "mean_phase1"
+op = "abs_lte"
+target = 120.0
+tolerance = 6.0
+
+[[scenarios]]
+id = "a40_offset_29us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 1.18
+fault_events = [{ time_s = 0.002029, value = 1.0 }]
+
+[[scenarios.metrics]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 0.019
+end_s = 0.02
+
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
+
+[[scenarios.metrics]]
+id = "mean_phase3"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.019
+
+[[scenarios.checks]]
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 3.0
+
+[[scenarios.checks]]
+id = "classification_detection_duration"
+metric = "phase1_duration"
+op = "between"
+min = 0.00005
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase3_current"
+metric = "mean_phase3"
+op = "abs_lte"
+target = 30.0
+tolerance = 1.5
+
+[[scenarios]]
+id = "b80_offset_29us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.3933
+fault_events = [{ time_s = 0.002029, value = 1.0 }]
+
+[[scenarios.metrics]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 0.019
+end_s = 0.02
+
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
+
+[[scenarios.metrics]]
+id = "mean_phase2"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.019
+
+[[scenarios.checks]]
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 2.0
+
+[[scenarios.checks]]
+id = "classification_detection_duration"
+metric = "phase1_duration"
+op = "between"
+min = 0.00005
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase2_current"
+metric = "mean_phase2"
+op = "abs_lte"
+target = 60.0
+tolerance = 3.0
+
+[[scenarios]]
+id = "short_offset_29us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.01
+fault_inductance_h = 1e-06
+fault_events = [{ time_s = 0.002029, value = 1.0 }]
+
+[[scenarios.metrics]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 0.019
+end_s = 0.02
+
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
+
+[[scenarios.metrics]]
+id = "mean_phase1"
+type = "mean"
+signal = "measured_current"
+start_s = 0.006
+end_s = 0.014
+
+[[scenarios.checks]]
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 2.0
+
+[[scenarios.checks]]
+id = "phase1_duration"
+metric = "phase1_duration"
+op = "between"
+min = 0.0149
+max = 0.0151
+
+[[scenarios.checks]]
+id = "phase1_current"
+metric = "mean_phase1"
+op = "abs_lte"
+target = 120.0
+tolerance = 6.0
+
+[[scenarios]]
+id = "a40_offset_49us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 1.18
+fault_events = [{ time_s = 0.002049, value = 1.0 }]
+
+[[scenarios.metrics]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 0.019
+end_s = 0.02
+
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
+
+[[scenarios.metrics]]
+id = "mean_phase3"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.019
+
+[[scenarios.checks]]
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 3.0
+
+[[scenarios.checks]]
+id = "classification_detection_duration"
+metric = "phase1_duration"
+op = "between"
+min = 0.00005
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase3_current"
+metric = "mean_phase3"
+op = "abs_lte"
+target = 30.0
+tolerance = 1.5
+
+[[scenarios]]
+id = "b80_offset_49us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.3933
+fault_events = [{ time_s = 0.002049, value = 1.0 }]
+
+[[scenarios.metrics]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 0.019
+end_s = 0.02
+
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
+
+[[scenarios.metrics]]
+id = "mean_phase2"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.019
+
+[[scenarios.checks]]
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 2.0
+
+[[scenarios.checks]]
+id = "classification_detection_duration"
+metric = "phase1_duration"
+op = "between"
+min = 0.00005
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase2_current"
+metric = "mean_phase2"
+op = "abs_lte"
+target = 60.0
+tolerance = 3.0
+
+[[scenarios]]
+id = "short_offset_49us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.01
+fault_inductance_h = 1e-06
+fault_events = [{ time_s = 0.002049, value = 1.0 }]
+
+[[scenarios.metrics]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 0.019
+end_s = 0.02
+
+[[scenarios.metrics]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
+
+[[scenarios.metrics]]
+id = "mean_phase1"
+type = "mean"
+signal = "measured_current"
+start_s = 0.006
+end_s = 0.014
+
+[[scenarios.checks]]
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 2.0
+
+[[scenarios.checks]]
+id = "phase1_duration"
+metric = "phase1_duration"
+op = "between"
+min = 0.0149
+max = 0.0151
+
+[[scenarios.checks]]
+id = "phase1_current"
+metric = "mean_phase1"
+op = "abs_lte"
+target = 120.0
+tolerance = 6.0

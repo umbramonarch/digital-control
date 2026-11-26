@@ -3,8 +3,9 @@ id = "nonideal_final_validation"
 system_config = "configs/systems/buck_ocp/system.toml"
 backend_catalog = "configs/backends/simba_devices.toml"
 artifact_root = "artifacts"
-max_workers = 3
+max_workers = 2
 artifact_max_points = 20000
+signal_keys = ["state", "phase", "measured_current", "measured_output_voltage", "inductor_current"]
 
 [stage]
 id = "nonideal_final_validation"
@@ -23,8 +24,15 @@ fault_events = []
 [[scenarios.metrics]]
 id = "mean_vout"
 type = "mean"
-signal = "output_voltage"
+signal = "measured_output_voltage"
 start_s = 0.04
+end_s = 0.06
+
+[[scenarios.metrics]]
+id = "max_state"
+type = "max"
+signal = "state"
+start_s = 0.0
 end_s = 0.06
 
 [[scenarios.metrics]]
@@ -37,9 +45,15 @@ end_s = 0.06
 [[scenarios.checks]]
 id = "pass_through_voltage"
 metric = "mean_vout"
-op = "between"
-min = 17.0
-max = 18.2
+op = "abs_lte"
+target = 18.0
+tolerance = 0.5
+
+[[scenarios.checks]]
+id = "normal_never_trips"
+metric = "max_state"
+op = "eq"
+value = 0.0
 
 [[scenarios.checks]]
 id = "normal_remains_pass"
@@ -68,7 +82,7 @@ end_s = 0.56
 id = "max_current"
 type = "max"
 signal = "inductor_current"
-start_s = 0
+start_s = 0.0
 end_s = 0.56
 
 [[scenarios.metrics]]
@@ -80,20 +94,35 @@ end_s = 0.56
 value = 1.0
 
 [[scenarios.metrics]]
-id = "state2_duration"
+id = "phase1_duration"
 type = "duration_eq"
-signal = "state"
+signal = "phase"
+start_s = 0.004
+end_s = 0.56
+value = 1.0
+
+[[scenarios.metrics]]
+id = "phase2_duration"
+type = "duration_eq"
+signal = "phase"
 start_s = 0.004
 end_s = 0.56
 value = 2.0
 
 [[scenarios.metrics]]
-id = "state3_duration"
+id = "phase3_duration"
 type = "duration_eq"
-signal = "state"
+signal = "phase"
 start_s = 0.004
 end_s = 0.56
 value = 3.0
+
+[[scenarios.metrics]]
+id = "mean_phase3"
+type = "mean"
+signal = "measured_current"
+start_s = 0.12
+end_s = 0.5
 
 [[scenarios.checks]]
 id = "reaches_latch_off"
@@ -106,42 +135,42 @@ id = "fault_current_bounded"
 metric = "max_current"
 op = "between"
 min = 0.0
-max = 250.0
+max = 240.0
 
 [[scenarios.checks]]
 id = "phase3_duration"
-metric = "state3_duration"
+metric = "phase3_duration"
 op = "between"
-min = 0.495
-max = 0.505
-
-[[scenarios.metrics]]
-id = "mean_phase3"
-type = "mean"
-signal = "measured_current"
-start_s = 0.12
-end_s = 0.5
+min = 0.4999
+max = 0.5001
 
 [[scenarios.checks]]
 id = "phase3_current"
 metric = "mean_phase3"
-op = "between"
-min = 25.0
-max = 31.5
+op = "abs_lte"
+target = 30.0
+tolerance = 1.5
 
 [[scenarios.checks]]
 id = "classification_duration"
 metric = "state1_duration"
 op = "between"
-min = 4e-05
-max = 0.00016
+min = 5e-05
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase1_detection_duration"
+metric = "phase1_duration"
+op = "between"
+min = 5e-05
+max = 0.00015
 
 [[scenarios.checks]]
 id = "phase2_skipped"
-metric = "state2_duration"
+metric = "phase2_duration"
 op = "between"
 min = -1e-05
-max = 0.001
+max = 0.0001
 
 [[scenarios]]
 id = "b80_18v"
@@ -164,7 +193,7 @@ end_s = 0.56
 id = "max_current"
 type = "max"
 signal = "inductor_current"
-start_s = 0
+start_s = 0.0
 end_s = 0.56
 
 [[scenarios.metrics]]
@@ -176,20 +205,42 @@ end_s = 0.56
 value = 1.0
 
 [[scenarios.metrics]]
-id = "state2_duration"
+id = "phase1_duration"
 type = "duration_eq"
-signal = "state"
+signal = "phase"
+start_s = 0.004
+end_s = 0.56
+value = 1.0
+
+[[scenarios.metrics]]
+id = "phase2_duration"
+type = "duration_eq"
+signal = "phase"
 start_s = 0.004
 end_s = 0.56
 value = 2.0
 
 [[scenarios.metrics]]
-id = "state3_duration"
+id = "phase3_duration"
 type = "duration_eq"
-signal = "state"
+signal = "phase"
 start_s = 0.004
 end_s = 0.56
 value = 3.0
+
+[[scenarios.metrics]]
+id = "mean_phase3"
+type = "mean"
+signal = "measured_current"
+start_s = 0.12
+end_s = 0.5
+
+[[scenarios.metrics]]
+id = "mean_phase2"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.03
 
 [[scenarios.checks]]
 id = "reaches_latch_off"
@@ -202,56 +253,49 @@ id = "fault_current_bounded"
 metric = "max_current"
 op = "between"
 min = 0.0
-max = 250.0
+max = 240.0
 
 [[scenarios.checks]]
 id = "phase3_duration"
-metric = "state3_duration"
+metric = "phase3_duration"
 op = "between"
-min = 0.495
-max = 0.505
-
-[[scenarios.metrics]]
-id = "mean_phase3"
-type = "mean"
-signal = "measured_current"
-start_s = 0.12
-end_s = 0.5
+min = 0.4999
+max = 0.5001
 
 [[scenarios.checks]]
 id = "phase3_current"
 metric = "mean_phase3"
-op = "between"
-min = 25.0
-max = 31.5
+op = "abs_lte"
+target = 30.0
+tolerance = 1.5
 
 [[scenarios.checks]]
 id = "classification_duration"
 metric = "state1_duration"
 op = "between"
-min = 4e-05
-max = 0.00016
+min = 5e-05
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase1_detection_duration"
+metric = "phase1_duration"
+op = "between"
+min = 5e-05
+max = 0.00015
 
 [[scenarios.checks]]
 id = "phase2_duration"
-metric = "state2_duration"
+metric = "phase2_duration"
 op = "between"
-min = 0.0295
-max = 0.0305
-
-[[scenarios.metrics]]
-id = "mean_phase2"
-type = "mean"
-signal = "measured_current"
-start_s = 0.01
-end_s = 0.03
+min = 0.0299
+max = 0.0301
 
 [[scenarios.checks]]
 id = "phase2_current"
 metric = "mean_phase2"
-op = "between"
-min = 54.0
-max = 62.0
+op = "abs_lte"
+target = 60.0
+tolerance = 3.0
 
 [[scenarios]]
 id = "short_18v"
@@ -275,7 +319,7 @@ end_s = 0.56
 id = "max_current"
 type = "max"
 signal = "inductor_current"
-start_s = 0
+start_s = 0.0
 end_s = 0.56
 
 [[scenarios.metrics]]
@@ -287,20 +331,49 @@ end_s = 0.56
 value = 1.0
 
 [[scenarios.metrics]]
-id = "state2_duration"
+id = "phase1_duration"
 type = "duration_eq"
-signal = "state"
+signal = "phase"
+start_s = 0.004
+end_s = 0.56
+value = 1.0
+
+[[scenarios.metrics]]
+id = "phase2_duration"
+type = "duration_eq"
+signal = "phase"
 start_s = 0.004
 end_s = 0.56
 value = 2.0
 
 [[scenarios.metrics]]
-id = "state3_duration"
+id = "phase3_duration"
 type = "duration_eq"
-signal = "state"
+signal = "phase"
 start_s = 0.004
 end_s = 0.56
 value = 3.0
+
+[[scenarios.metrics]]
+id = "mean_phase3"
+type = "mean"
+signal = "measured_current"
+start_s = 0.12
+end_s = 0.5
+
+[[scenarios.metrics]]
+id = "mean_phase1"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.018
+
+[[scenarios.metrics]]
+id = "mean_phase2"
+type = "mean"
+signal = "measured_current"
+start_s = 0.025
+end_s = 0.045
 
 [[scenarios.checks]]
 id = "reaches_latch_off"
@@ -313,70 +386,49 @@ id = "fault_current_bounded"
 metric = "max_current"
 op = "between"
 min = 0.0
-max = 250.0
+max = 240.0
 
 [[scenarios.checks]]
 id = "phase3_duration"
-metric = "state3_duration"
+metric = "phase3_duration"
 op = "between"
-min = 0.495
-max = 0.505
-
-[[scenarios.metrics]]
-id = "mean_phase3"
-type = "mean"
-signal = "measured_current"
-start_s = 0.12
-end_s = 0.5
+min = 0.4999
+max = 0.5001
 
 [[scenarios.checks]]
 id = "phase3_current"
 metric = "mean_phase3"
-op = "between"
-min = 25.0
-max = 31.5
+op = "abs_lte"
+target = 30.0
+tolerance = 1.5
 
 [[scenarios.checks]]
 id = "phase1_duration"
-metric = "state1_duration"
+metric = "phase1_duration"
 op = "between"
-min = 0.0148
-max = 0.0152
+min = 0.0149
+max = 0.0151
 
 [[scenarios.checks]]
 id = "phase2_duration"
-metric = "state2_duration"
+metric = "phase2_duration"
 op = "between"
-min = 0.0295
-max = 0.0305
-
-[[scenarios.metrics]]
-id = "mean_phase1"
-type = "mean"
-signal = "measured_current"
-start_s = 0.01
-end_s = 0.018
+min = 0.0299
+max = 0.0301
 
 [[scenarios.checks]]
 id = "phase1_current"
 metric = "mean_phase1"
-op = "between"
-min = 114.0
-max = 126.0
-
-[[scenarios.metrics]]
-id = "mean_phase2"
-type = "mean"
-signal = "measured_current"
-start_s = 0.025
-end_s = 0.045
+op = "abs_lte"
+target = 120.0
+tolerance = 6.0
 
 [[scenarios.checks]]
 id = "phase2_current"
 metric = "mean_phase2"
-op = "between"
-min = 58.0
-max = 62.0
+op = "abs_lte"
+target = 60.0
+tolerance = 3.0
 
 [[scenarios]]
 id = "normal_24v"
@@ -390,8 +442,15 @@ fault_events = []
 [[scenarios.metrics]]
 id = "mean_vout"
 type = "mean"
-signal = "output_voltage"
+signal = "measured_output_voltage"
 start_s = 0.04
+end_s = 0.06
+
+[[scenarios.metrics]]
+id = "max_state"
+type = "max"
+signal = "state"
+start_s = 0.0
 end_s = 0.06
 
 [[scenarios.metrics]]
@@ -404,9 +463,15 @@ end_s = 0.06
 [[scenarios.checks]]
 id = "pass_through_voltage"
 metric = "mean_vout"
-op = "between"
-min = 23.0
-max = 24.2
+op = "abs_lte"
+target = 24.0
+tolerance = 0.5
+
+[[scenarios.checks]]
+id = "normal_never_trips"
+metric = "max_state"
+op = "eq"
+value = 0.0
 
 [[scenarios.checks]]
 id = "normal_remains_pass"
@@ -435,7 +500,7 @@ end_s = 0.56
 id = "max_current"
 type = "max"
 signal = "inductor_current"
-start_s = 0
+start_s = 0.0
 end_s = 0.56
 
 [[scenarios.metrics]]
@@ -447,20 +512,35 @@ end_s = 0.56
 value = 1.0
 
 [[scenarios.metrics]]
-id = "state2_duration"
+id = "phase1_duration"
 type = "duration_eq"
-signal = "state"
+signal = "phase"
+start_s = 0.004
+end_s = 0.56
+value = 1.0
+
+[[scenarios.metrics]]
+id = "phase2_duration"
+type = "duration_eq"
+signal = "phase"
 start_s = 0.004
 end_s = 0.56
 value = 2.0
 
 [[scenarios.metrics]]
-id = "state3_duration"
+id = "phase3_duration"
 type = "duration_eq"
-signal = "state"
+signal = "phase"
 start_s = 0.004
 end_s = 0.56
 value = 3.0
+
+[[scenarios.metrics]]
+id = "mean_phase3"
+type = "mean"
+signal = "measured_current"
+start_s = 0.12
+end_s = 0.5
 
 [[scenarios.checks]]
 id = "reaches_latch_off"
@@ -473,42 +553,42 @@ id = "fault_current_bounded"
 metric = "max_current"
 op = "between"
 min = 0.0
-max = 250.0
+max = 240.0
 
 [[scenarios.checks]]
 id = "phase3_duration"
-metric = "state3_duration"
+metric = "phase3_duration"
 op = "between"
-min = 0.495
-max = 0.505
-
-[[scenarios.metrics]]
-id = "mean_phase3"
-type = "mean"
-signal = "measured_current"
-start_s = 0.12
-end_s = 0.5
+min = 0.4999
+max = 0.5001
 
 [[scenarios.checks]]
 id = "phase3_current"
 metric = "mean_phase3"
-op = "between"
-min = 28.5
-max = 31.5
+op = "abs_lte"
+target = 30.0
+tolerance = 1.5
 
 [[scenarios.checks]]
 id = "classification_duration"
 metric = "state1_duration"
 op = "between"
-min = 4e-05
-max = 0.00016
+min = 5e-05
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase1_detection_duration"
+metric = "phase1_duration"
+op = "between"
+min = 5e-05
+max = 0.00015
 
 [[scenarios.checks]]
 id = "phase2_skipped"
-metric = "state2_duration"
+metric = "phase2_duration"
 op = "between"
 min = -1e-05
-max = 0.001
+max = 0.0001
 
 [[scenarios]]
 id = "b80_24v"
@@ -531,7 +611,7 @@ end_s = 0.56
 id = "max_current"
 type = "max"
 signal = "inductor_current"
-start_s = 0
+start_s = 0.0
 end_s = 0.56
 
 [[scenarios.metrics]]
@@ -543,20 +623,42 @@ end_s = 0.56
 value = 1.0
 
 [[scenarios.metrics]]
-id = "state2_duration"
+id = "phase1_duration"
 type = "duration_eq"
-signal = "state"
+signal = "phase"
+start_s = 0.004
+end_s = 0.56
+value = 1.0
+
+[[scenarios.metrics]]
+id = "phase2_duration"
+type = "duration_eq"
+signal = "phase"
 start_s = 0.004
 end_s = 0.56
 value = 2.0
 
 [[scenarios.metrics]]
-id = "state3_duration"
+id = "phase3_duration"
 type = "duration_eq"
-signal = "state"
+signal = "phase"
 start_s = 0.004
 end_s = 0.56
 value = 3.0
+
+[[scenarios.metrics]]
+id = "mean_phase3"
+type = "mean"
+signal = "measured_current"
+start_s = 0.12
+end_s = 0.5
+
+[[scenarios.metrics]]
+id = "mean_phase2"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.03
 
 [[scenarios.checks]]
 id = "reaches_latch_off"
@@ -569,56 +671,49 @@ id = "fault_current_bounded"
 metric = "max_current"
 op = "between"
 min = 0.0
-max = 250.0
+max = 240.0
 
 [[scenarios.checks]]
 id = "phase3_duration"
-metric = "state3_duration"
+metric = "phase3_duration"
 op = "between"
-min = 0.495
-max = 0.505
-
-[[scenarios.metrics]]
-id = "mean_phase3"
-type = "mean"
-signal = "measured_current"
-start_s = 0.12
-end_s = 0.5
+min = 0.4999
+max = 0.5001
 
 [[scenarios.checks]]
 id = "phase3_current"
 metric = "mean_phase3"
-op = "between"
-min = 28.5
-max = 31.5
+op = "abs_lte"
+target = 30.0
+tolerance = 1.5
 
 [[scenarios.checks]]
 id = "classification_duration"
 metric = "state1_duration"
 op = "between"
-min = 4e-05
-max = 0.00016
+min = 5e-05
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase1_detection_duration"
+metric = "phase1_duration"
+op = "between"
+min = 5e-05
+max = 0.00015
 
 [[scenarios.checks]]
 id = "phase2_duration"
-metric = "state2_duration"
+metric = "phase2_duration"
 op = "between"
-min = 0.0295
-max = 0.0305
-
-[[scenarios.metrics]]
-id = "mean_phase2"
-type = "mean"
-signal = "measured_current"
-start_s = 0.01
-end_s = 0.03
+min = 0.0299
+max = 0.0301
 
 [[scenarios.checks]]
 id = "phase2_current"
 metric = "mean_phase2"
-op = "between"
-min = 58.0
-max = 62.0
+op = "abs_lte"
+target = 60.0
+tolerance = 3.0
 
 [[scenarios]]
 id = "short_24v"
@@ -642,7 +737,7 @@ end_s = 0.56
 id = "max_current"
 type = "max"
 signal = "inductor_current"
-start_s = 0
+start_s = 0.0
 end_s = 0.56
 
 [[scenarios.metrics]]
@@ -654,20 +749,49 @@ end_s = 0.56
 value = 1.0
 
 [[scenarios.metrics]]
-id = "state2_duration"
+id = "phase1_duration"
 type = "duration_eq"
-signal = "state"
+signal = "phase"
+start_s = 0.004
+end_s = 0.56
+value = 1.0
+
+[[scenarios.metrics]]
+id = "phase2_duration"
+type = "duration_eq"
+signal = "phase"
 start_s = 0.004
 end_s = 0.56
 value = 2.0
 
 [[scenarios.metrics]]
-id = "state3_duration"
+id = "phase3_duration"
 type = "duration_eq"
-signal = "state"
+signal = "phase"
 start_s = 0.004
 end_s = 0.56
 value = 3.0
+
+[[scenarios.metrics]]
+id = "mean_phase3"
+type = "mean"
+signal = "measured_current"
+start_s = 0.12
+end_s = 0.5
+
+[[scenarios.metrics]]
+id = "mean_phase1"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.018
+
+[[scenarios.metrics]]
+id = "mean_phase2"
+type = "mean"
+signal = "measured_current"
+start_s = 0.025
+end_s = 0.045
 
 [[scenarios.checks]]
 id = "reaches_latch_off"
@@ -680,70 +804,49 @@ id = "fault_current_bounded"
 metric = "max_current"
 op = "between"
 min = 0.0
-max = 250.0
+max = 240.0
 
 [[scenarios.checks]]
 id = "phase3_duration"
-metric = "state3_duration"
+metric = "phase3_duration"
 op = "between"
-min = 0.495
-max = 0.505
-
-[[scenarios.metrics]]
-id = "mean_phase3"
-type = "mean"
-signal = "measured_current"
-start_s = 0.12
-end_s = 0.5
+min = 0.4999
+max = 0.5001
 
 [[scenarios.checks]]
 id = "phase3_current"
 metric = "mean_phase3"
-op = "between"
-min = 28.5
-max = 31.5
+op = "abs_lte"
+target = 30.0
+tolerance = 1.5
 
 [[scenarios.checks]]
 id = "phase1_duration"
-metric = "state1_duration"
+metric = "phase1_duration"
 op = "between"
-min = 0.0148
-max = 0.0152
+min = 0.0149
+max = 0.0151
 
 [[scenarios.checks]]
 id = "phase2_duration"
-metric = "state2_duration"
+metric = "phase2_duration"
 op = "between"
-min = 0.0295
-max = 0.0305
-
-[[scenarios.metrics]]
-id = "mean_phase1"
-type = "mean"
-signal = "measured_current"
-start_s = 0.01
-end_s = 0.018
+min = 0.0299
+max = 0.0301
 
 [[scenarios.checks]]
 id = "phase1_current"
 metric = "mean_phase1"
-op = "between"
-min = 114.0
-max = 126.0
-
-[[scenarios.metrics]]
-id = "mean_phase2"
-type = "mean"
-signal = "measured_current"
-start_s = 0.025
-end_s = 0.045
+op = "abs_lte"
+target = 120.0
+tolerance = 6.0
 
 [[scenarios.checks]]
 id = "phase2_current"
 metric = "mean_phase2"
-op = "between"
-min = 58.0
-max = 62.0
+op = "abs_lte"
+target = 60.0
+tolerance = 3.0
 
 [[scenarios]]
 id = "normal_30v"
@@ -757,8 +860,15 @@ fault_events = []
 [[scenarios.metrics]]
 id = "mean_vout"
 type = "mean"
-signal = "output_voltage"
+signal = "measured_output_voltage"
 start_s = 0.04
+end_s = 0.06
+
+[[scenarios.metrics]]
+id = "max_state"
+type = "max"
+signal = "state"
+start_s = 0.0
 end_s = 0.06
 
 [[scenarios.metrics]]
@@ -771,9 +881,15 @@ end_s = 0.06
 [[scenarios.checks]]
 id = "pass_through_voltage"
 metric = "mean_vout"
-op = "between"
-min = 29.0
-max = 30.2
+op = "abs_lte"
+target = 30.0
+tolerance = 0.5
+
+[[scenarios.checks]]
+id = "normal_never_trips"
+metric = "max_state"
+op = "eq"
+value = 0.0
 
 [[scenarios.checks]]
 id = "normal_remains_pass"
@@ -802,7 +918,7 @@ end_s = 0.56
 id = "max_current"
 type = "max"
 signal = "inductor_current"
-start_s = 0
+start_s = 0.0
 end_s = 0.56
 
 [[scenarios.metrics]]
@@ -814,20 +930,35 @@ end_s = 0.56
 value = 1.0
 
 [[scenarios.metrics]]
-id = "state2_duration"
+id = "phase1_duration"
 type = "duration_eq"
-signal = "state"
+signal = "phase"
+start_s = 0.004
+end_s = 0.56
+value = 1.0
+
+[[scenarios.metrics]]
+id = "phase2_duration"
+type = "duration_eq"
+signal = "phase"
 start_s = 0.004
 end_s = 0.56
 value = 2.0
 
 [[scenarios.metrics]]
-id = "state3_duration"
+id = "phase3_duration"
 type = "duration_eq"
-signal = "state"
+signal = "phase"
 start_s = 0.004
 end_s = 0.56
 value = 3.0
+
+[[scenarios.metrics]]
+id = "mean_phase3"
+type = "mean"
+signal = "measured_current"
+start_s = 0.12
+end_s = 0.5
 
 [[scenarios.checks]]
 id = "reaches_latch_off"
@@ -840,42 +971,42 @@ id = "fault_current_bounded"
 metric = "max_current"
 op = "between"
 min = 0.0
-max = 250.0
+max = 240.0
 
 [[scenarios.checks]]
 id = "phase3_duration"
-metric = "state3_duration"
+metric = "phase3_duration"
 op = "between"
-min = 0.495
-max = 0.505
-
-[[scenarios.metrics]]
-id = "mean_phase3"
-type = "mean"
-signal = "measured_current"
-start_s = 0.12
-end_s = 0.5
+min = 0.4999
+max = 0.5001
 
 [[scenarios.checks]]
 id = "phase3_current"
 metric = "mean_phase3"
-op = "between"
-min = 28.5
-max = 31.5
+op = "abs_lte"
+target = 30.0
+tolerance = 1.5
 
 [[scenarios.checks]]
 id = "classification_duration"
 metric = "state1_duration"
 op = "between"
-min = 4e-05
-max = 0.00016
+min = 5e-05
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase1_detection_duration"
+metric = "phase1_duration"
+op = "between"
+min = 5e-05
+max = 0.00015
 
 [[scenarios.checks]]
 id = "phase2_skipped"
-metric = "state2_duration"
+metric = "phase2_duration"
 op = "between"
 min = -1e-05
-max = 0.001
+max = 0.0001
 
 [[scenarios]]
 id = "b80_30v"
@@ -898,7 +1029,7 @@ end_s = 0.56
 id = "max_current"
 type = "max"
 signal = "inductor_current"
-start_s = 0
+start_s = 0.0
 end_s = 0.56
 
 [[scenarios.metrics]]
@@ -910,20 +1041,42 @@ end_s = 0.56
 value = 1.0
 
 [[scenarios.metrics]]
-id = "state2_duration"
+id = "phase1_duration"
 type = "duration_eq"
-signal = "state"
+signal = "phase"
+start_s = 0.004
+end_s = 0.56
+value = 1.0
+
+[[scenarios.metrics]]
+id = "phase2_duration"
+type = "duration_eq"
+signal = "phase"
 start_s = 0.004
 end_s = 0.56
 value = 2.0
 
 [[scenarios.metrics]]
-id = "state3_duration"
+id = "phase3_duration"
 type = "duration_eq"
-signal = "state"
+signal = "phase"
 start_s = 0.004
 end_s = 0.56
 value = 3.0
+
+[[scenarios.metrics]]
+id = "mean_phase3"
+type = "mean"
+signal = "measured_current"
+start_s = 0.12
+end_s = 0.5
+
+[[scenarios.metrics]]
+id = "mean_phase2"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.03
 
 [[scenarios.checks]]
 id = "reaches_latch_off"
@@ -936,56 +1089,49 @@ id = "fault_current_bounded"
 metric = "max_current"
 op = "between"
 min = 0.0
-max = 250.0
+max = 240.0
 
 [[scenarios.checks]]
 id = "phase3_duration"
-metric = "state3_duration"
+metric = "phase3_duration"
 op = "between"
-min = 0.495
-max = 0.505
-
-[[scenarios.metrics]]
-id = "mean_phase3"
-type = "mean"
-signal = "measured_current"
-start_s = 0.12
-end_s = 0.5
+min = 0.4999
+max = 0.5001
 
 [[scenarios.checks]]
 id = "phase3_current"
 metric = "mean_phase3"
-op = "between"
-min = 28.5
-max = 31.5
+op = "abs_lte"
+target = 30.0
+tolerance = 1.5
 
 [[scenarios.checks]]
 id = "classification_duration"
 metric = "state1_duration"
 op = "between"
-min = 4e-05
-max = 0.00016
+min = 5e-05
+max = 0.00015
+
+[[scenarios.checks]]
+id = "phase1_detection_duration"
+metric = "phase1_duration"
+op = "between"
+min = 5e-05
+max = 0.00015
 
 [[scenarios.checks]]
 id = "phase2_duration"
-metric = "state2_duration"
+metric = "phase2_duration"
 op = "between"
-min = 0.0295
-max = 0.0305
-
-[[scenarios.metrics]]
-id = "mean_phase2"
-type = "mean"
-signal = "measured_current"
-start_s = 0.01
-end_s = 0.03
+min = 0.0299
+max = 0.0301
 
 [[scenarios.checks]]
 id = "phase2_current"
 metric = "mean_phase2"
-op = "between"
-min = 58.0
-max = 62.0
+op = "abs_lte"
+target = 60.0
+tolerance = 3.0
 
 [[scenarios]]
 id = "short_30v"
@@ -1009,7 +1155,7 @@ end_s = 0.56
 id = "max_current"
 type = "max"
 signal = "inductor_current"
-start_s = 0
+start_s = 0.0
 end_s = 0.56
 
 [[scenarios.metrics]]
@@ -1021,20 +1167,49 @@ end_s = 0.56
 value = 1.0
 
 [[scenarios.metrics]]
-id = "state2_duration"
+id = "phase1_duration"
 type = "duration_eq"
-signal = "state"
+signal = "phase"
+start_s = 0.004
+end_s = 0.56
+value = 1.0
+
+[[scenarios.metrics]]
+id = "phase2_duration"
+type = "duration_eq"
+signal = "phase"
 start_s = 0.004
 end_s = 0.56
 value = 2.0
 
 [[scenarios.metrics]]
-id = "state3_duration"
+id = "phase3_duration"
 type = "duration_eq"
-signal = "state"
+signal = "phase"
 start_s = 0.004
 end_s = 0.56
 value = 3.0
+
+[[scenarios.metrics]]
+id = "mean_phase3"
+type = "mean"
+signal = "measured_current"
+start_s = 0.12
+end_s = 0.5
+
+[[scenarios.metrics]]
+id = "mean_phase1"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.018
+
+[[scenarios.metrics]]
+id = "mean_phase2"
+type = "mean"
+signal = "measured_current"
+start_s = 0.025
+end_s = 0.045
 
 [[scenarios.checks]]
 id = "reaches_latch_off"
@@ -1047,67 +1222,46 @@ id = "fault_current_bounded"
 metric = "max_current"
 op = "between"
 min = 0.0
-max = 250.0
+max = 240.0
 
 [[scenarios.checks]]
 id = "phase3_duration"
-metric = "state3_duration"
+metric = "phase3_duration"
 op = "between"
-min = 0.495
-max = 0.505
-
-[[scenarios.metrics]]
-id = "mean_phase3"
-type = "mean"
-signal = "measured_current"
-start_s = 0.12
-end_s = 0.5
+min = 0.4999
+max = 0.5001
 
 [[scenarios.checks]]
 id = "phase3_current"
 metric = "mean_phase3"
-op = "between"
-min = 28.5
-max = 31.5
+op = "abs_lte"
+target = 30.0
+tolerance = 1.5
 
 [[scenarios.checks]]
 id = "phase1_duration"
-metric = "state1_duration"
+metric = "phase1_duration"
 op = "between"
-min = 0.0148
-max = 0.0152
+min = 0.0149
+max = 0.0151
 
 [[scenarios.checks]]
 id = "phase2_duration"
-metric = "state2_duration"
+metric = "phase2_duration"
 op = "between"
-min = 0.0295
-max = 0.0305
-
-[[scenarios.metrics]]
-id = "mean_phase1"
-type = "mean"
-signal = "measured_current"
-start_s = 0.01
-end_s = 0.018
+min = 0.0299
+max = 0.0301
 
 [[scenarios.checks]]
 id = "phase1_current"
 metric = "mean_phase1"
-op = "between"
-min = 114.0
-max = 126.0
-
-[[scenarios.metrics]]
-id = "mean_phase2"
-type = "mean"
-signal = "measured_current"
-start_s = 0.025
-end_s = 0.045
+op = "abs_lte"
+target = 120.0
+tolerance = 6.0
 
 [[scenarios.checks]]
 id = "phase2_current"
 metric = "mean_phase2"
-op = "between"
-min = 58.0
-max = 62.0
+op = "abs_lte"
+target = 60.0
+tolerance = 3.0

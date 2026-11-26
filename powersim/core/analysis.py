@@ -94,10 +94,12 @@ def extract_metric(spec: dict[str, Any], signals: dict[str, dict[str, Any]]) -> 
         return float(matches[0]) if len(matches) else float(spec.get("missing_value", raw_time[-1]))
     if kind == "duration_eq":
         raw_time, raw = raw_window(signal, spec.get("start_s"), spec.get("end_s"))
-        return float(np.mean(raw == spec["value"]) * (raw_time[-1] - raw_time[0]))
+        sample_s = float(np.median(np.diff(raw_time))) if len(raw_time) > 1 else 0.0
+        return float(np.count_nonzero(raw == spec["value"]) * sample_s)
     if kind == "duration_gte":
         raw_time, raw = raw_window(signal, spec.get("start_s"), spec.get("end_s"))
-        return float(np.mean(raw >= spec["value"]) * (raw_time[-1] - raw_time[0]))
+        sample_s = float(np.median(np.diff(raw_time))) if len(raw_time) > 1 else 0.0
+        return float(np.count_nonzero(raw >= spec["value"]) * sample_s)
     if kind == "transition_count":
         target = spec["value"]
         raw = raw_window_values(signal, spec.get("start_s"), spec.get("end_s"))
