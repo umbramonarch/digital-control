@@ -42,13 +42,17 @@ def window_grid(signal: dict[str, Any], start: float | None, end: float | None, 
     return grid, np.interp(grid, time, values)
 
 
-def raw_window_values(signal: dict[str, Any], start: float | None, end: float | None) -> np.ndarray:
+def raw_window(signal: dict[str, Any], start: float | None, end: float | None) -> tuple[np.ndarray, np.ndarray]:
     time = np.asarray(signal["time"], dtype=float)
     values = np.asarray(signal["values"], dtype=float)
     mask = window_mask(time, start, end)
     if not np.any(mask):
         raise ValueError("empty analysis window")
-    return values[mask]
+    return time[mask], values[mask]
+
+
+def raw_window_values(signal: dict[str, Any], start: float | None, end: float | None) -> np.ndarray:
+    return raw_window(signal, start, end)[1]
 
 
 def extract_metric(spec: dict[str, Any], signals: dict[str, dict[str, Any]]) -> float:
@@ -65,17 +69,19 @@ def extract_metric(spec: dict[str, Any], signals: dict[str, dict[str, Any]]) -> 
         raw = raw_window_values(signal, spec.get("start_s"), spec.get("end_s"))
         return float(np.max(raw) - np.min(raw))
     if kind == "final":
-        return float(values[-1])
+        return float(raw_window_values(signal, spec.get("start_s"), spec.get("end_s"))[-1])
     if kind == "rms":
         return float(np.sqrt(np.mean(np.square(values))))
     if kind == "mean_absolute":
         return float(np.mean(np.abs(values)))
     if kind == "first_gte_time":
-        matches = time[values >= spec["value"]]
-        return float(matches[0]) if len(matches) else float(spec.get("missing_value", time[-1]))
+        raw_time, raw = raw_window(signal, spec.get("start_s"), spec.get("end_s"))
+        matches = raw_time[raw >= spec["value"]]
+        return float(matches[0]) if len(matches) else float(spec.get("missing_value", raw_time[-1]))
     if kind == "first_eq_time":
-        matches = time[values == spec["value"]]
-        return float(matches[0]) if len(matches) else float(spec.get("missing_value", time[-1]))
+        raw_time, raw = raw_window(signal, spec.get("start_s"), spec.get("end_s"))
+        matches = raw_time[raw == spec["value"]]
+        return float(matches[0]) if len(matches) else float(spec.get("missing_value", raw_time[-1]))
     if kind == "duration_eq":
         raw = raw_window_values(signal, spec.get("start_s"), spec.get("end_s"))
         return float(np.mean(raw == spec["value"]) * (time[-1] - time[0]))
@@ -84,7 +90,8 @@ def extract_metric(spec: dict[str, Any], signals: dict[str, dict[str, Any]]) -> 
         return float(np.mean(raw >= spec["value"]) * (time[-1] - time[0]))
     if kind == "transition_count":
         target = spec["value"]
-        entered = (values[:-1] != target) & (values[1:] == target)
+        raw = raw_window_values(signal, spec.get("start_s"), spec.get("end_s"))
+        entered = (raw[:-1] != target) & (raw[1:] == target)
         return float(np.count_nonzero(entered))
     raise ValueError("unknown metric type " + kind)
 

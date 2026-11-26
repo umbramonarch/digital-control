@@ -4,6 +4,7 @@ system_config = "configs/systems/buck_ocp/system.toml"
 backend_catalog = "configs/backends/simba_devices.toml"
 artifact_root = "artifacts"
 max_workers = 2
+artifact_max_points = 20000
 
 [stage]
 id = "ideal_closed_loop_recovery"
@@ -18,7 +19,66 @@ recovery_release_time_s = 0.001
 recovery_off_duration_s = 0.02
 
 [[scenarios]]
-id = "short_fault_cleared_recovery"
+id = "clear_during_limiting_pass"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.12
+fault_resistance_ohm = 0.01
+fault_inductance_h = 0.000001
+fault_events = [{ time_s = 0.005, value = 1.0 }, { time_s = 0.015, value = 0.0 }]
+
+[[scenarios.metrics]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 0.11
+end_s = 0.12
+
+[[scenarios.metrics]]
+id = "max_state"
+type = "max"
+signal = "state"
+
+[[scenarios.metrics]]
+id = "state1_entries"
+type = "transition_count"
+signal = "state"
+value = 1.0
+
+[[scenarios.metrics]]
+id = "state4_entries"
+type = "transition_count"
+signal = "state"
+value = 4.0
+
+[[scenarios.metrics]]
+id = "state5_entries"
+type = "transition_count"
+signal = "state"
+value = 5.0
+
+[[scenarios.checks]]
+id = "state5_entries"
+metric = "state5_entries"
+op = "eq"
+value = 1.0
+
+[[scenarios.checks]]
+id = "off_entered"
+metric = "state4_entries"
+op = "eq"
+value = 1.0
+
+[[scenarios.checks]]
+id = "final_normal"
+metric = "final_state"
+op = "eq"
+value = 0.0
+
+[[scenarios]]
+id = "clear_during_off_recovers"
 input_voltage_v = 24.0
 base_load_ohm = 1.18
 initial_duty = 1.0
@@ -39,23 +99,39 @@ end_s = 0.12
 id = "max_state"
 type = "max"
 signal = "state"
-start_s = 0.0
-end_s = 0.12
+
+[[scenarios.metrics]]
+id = "state1_entries"
+type = "transition_count"
+signal = "state"
+value = 1.0
+
+[[scenarios.metrics]]
+id = "state4_entries"
+type = "transition_count"
+signal = "state"
+value = 4.0
+
+[[scenarios.metrics]]
+id = "state5_entries"
+type = "transition_count"
+signal = "state"
+value = 5.0
 
 [[scenarios.checks]]
-id = "off_state_entered"
-metric = "max_state"
+id = "off_entered"
+metric = "state4_entries"
 op = "eq"
-value = 6.0
+value = 1.0
 
 [[scenarios.checks]]
-id = "cleared_fault_recovers"
+id = "final_normal"
 metric = "final_state"
 op = "eq"
 value = 0.0
 
 [[scenarios]]
-id = "short_fault_persistent_latch"
+id = "persistent_fault_reentry"
 input_voltage_v = 24.0
 base_load_ohm = 1.18
 initial_duty = 1.0
@@ -76,17 +152,39 @@ end_s = 0.12
 id = "max_state"
 type = "max"
 signal = "state"
-start_s = 0.0
-end_s = 0.12
+
+[[scenarios.metrics]]
+id = "state1_entries"
+type = "transition_count"
+signal = "state"
+value = 1.0
+
+[[scenarios.metrics]]
+id = "state4_entries"
+type = "transition_count"
+signal = "state"
+value = 4.0
+
+[[scenarios.metrics]]
+id = "state5_entries"
+type = "transition_count"
+signal = "state"
+value = 5.0
 
 [[scenarios.checks]]
-id = "off_state_entered"
-metric = "max_state"
-op = "eq"
-value = 6.0
+id = "off_entered"
+metric = "state4_entries"
+op = "gte"
+value = 1.0
 
 [[scenarios.checks]]
-id = "persistent_fault_latches"
+id = "state1_entries"
+metric = "state1_entries"
+op = "gte"
+value = 2.0
+
+[[scenarios.checks]]
+id = "final_fault_state"
 metric = "final_state"
 op = "between"
 min = 1.0
