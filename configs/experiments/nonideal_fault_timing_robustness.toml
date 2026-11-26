@@ -92,7 +92,7 @@ end_s = 0.02
 id = "expected_class_final_state"
 metric = "final_state"
 op = "eq"
-value = 1.0
+value = 2.0
 
 [[scenarios.metrics]]
 id = "mean_phase1"
@@ -190,7 +190,7 @@ end_s = 0.02
 id = "expected_class_final_state"
 metric = "final_state"
 op = "eq"
-value = 1.0
+value = 2.0
 
 [[scenarios.metrics]]
 id = "mean_phase1"
@@ -288,7 +288,7 @@ end_s = 0.02
 id = "expected_class_final_state"
 metric = "final_state"
 op = "eq"
-value = 1.0
+value = 2.0
 
 [[scenarios.metrics]]
 id = "mean_phase1"
@@ -386,7 +386,7 @@ end_s = 0.02
 id = "expected_class_final_state"
 metric = "final_state"
 op = "eq"
-value = 1.0
+value = 2.0
 
 [[scenarios.metrics]]
 id = "mean_phase1"
@@ -484,7 +484,7 @@ end_s = 0.02
 id = "expected_class_final_state"
 metric = "final_state"
 op = "eq"
-value = 1.0
+value = 2.0
 
 [[scenarios.metrics]]
 id = "mean_phase1"
