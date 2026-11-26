@@ -10,6 +10,7 @@ id = "nonideal_stress_audit"
 component_profile = "real_estimate"
 control_mode = "mil_closed_loop"
 include_stress_signals = true
+include_power_diagnostics = true
 
 [[scenarios]]
 id = "a40_30v_stress"

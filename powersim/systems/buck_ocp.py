@@ -95,6 +95,7 @@ def power_stage(system: dict[str, Any], stage: dict[str, Any], scenario: dict[st
         devices.extend([
             DeviceSpec("VP_switch_node", "voltage_probe", {"Gain": control["voltage_probe_gain"], "SamplingTime": sampling_zero}),
             DeviceSpec("SCOPE_switch_node", "control_scope", {"SamplingTime": sampling_zero}),
+            DeviceSpec("SCOPE_fault_cmd", "control_scope", {"SamplingTime": sampling_zero}),
         ])
     if scenario.get("fault_inductance_h") is not None:
         devices.append(DeviceSpec("L_fault", "inductor", {"Value": scenario["fault_inductance_h"], "Iinit": 0.0}))
@@ -118,7 +119,7 @@ def power_stage(system: dict[str, Any], stage: dict[str, Any], scenario: dict[st
         NetSpec("output_capacitor_return", (endpoint("C_out", "N"), endpoint("GND_cout", "G"))),
         NetSpec("base_load_return", (endpoint("R_base", "N"), endpoint("GND_base", "G"))),
         NetSpec("fault_switch_output", (endpoint("S_fault", "N"), endpoint("R_fault", "P"))),
-        NetSpec("fault_command", (endpoint("PWL_fault", "Out"), endpoint("S_fault", "In"))),
+        NetSpec("fault_command", (endpoint("PWL_fault", "Out"), endpoint("S_fault", "In")) + ((endpoint("SCOPE_fault_cmd", "In"),) if stage.get("include_stress_signals", False) else ())),
     ]
     if stage.get("include_stress_signals", False):
         nets.extend([
@@ -176,6 +177,7 @@ def power_stage(system: dict[str, Any], stage: dict[str, Any], scenario: dict[st
         scopes.extend([
             ScopeSpec("R_base", ("Current",)),
             ScopeSpec("R_fault", ("Current",)),
+            ScopeSpec("C_out", ("Current",)),
         ])
     if stage.get("include_stress_signals", False):
         scopes.extend([
@@ -235,7 +237,7 @@ def open_loop_control(system: dict[str, Any], scenario: dict[str, Any], end_s: f
     return devices, nets, signals
 
 
-def closed_loop_control(system: dict[str, Any], profile: dict[str, Any]) -> tuple[list[DeviceSpec], list[NetSpec], tuple[SignalBinding, ...]]:
+def closed_loop_control(system: dict[str, Any], profile: dict[str, Any], include_stress_signals: bool = False) -> tuple[list[DeviceSpec], list[NetSpec], tuple[SignalBinding, ...]]:
     control = system["control"]
     electrical = system["electrical"]
     protection = system["protection"]
@@ -357,11 +359,17 @@ def closed_loop_control(system: dict[str, Any], profile: dict[str, Any]) -> tupl
         DeviceSpec("SCOPE_iref", "control_scope", {"SamplingTime": ts}),
         DeviceSpec("SCOPE_enable", "control_scope", {"SamplingTime": ts}),
     ]
+    if include_stress_signals:
+        devices.extend([
+            DeviceSpec("SCOPE_raw_iL", "control_scope", {"SamplingTime": sampling_zero}),
+            DeviceSpec("SCOPE_oc_trip", "control_scope", {"SamplingTime": sampling_zero}),
+            DeviceSpec("SCOPE_oc_release", "control_scope", {"SamplingTime": sampling_zero}),
+        ])
     gate_dynamics = bool(profile.get("include_gate_drive_dynamics", False))
     if gate_dynamics:
         devices.append(DeviceSpec("GATE_DRIVE", "first_order_transfer_function", {"K": 1.0, "Tau": profile["gate_drive_time_constant_s"], "SamplingTime": sampling_zero}))
     nets = [
-        NetSpec("raw_current", (endpoint("I_probe", "Out"), endpoint("AVG_iL", "In"), endpoint("CMP_oc", "In1"), endpoint("CMP_class1_peak", "In1"), endpoint("CMP_class2_peak", "In1"))),
+        NetSpec("raw_current", (endpoint("I_probe", "Out"), endpoint("AVG_iL", "In"), endpoint("CMP_oc", "In1"), endpoint("CMP_class1_peak", "In1"), endpoint("CMP_class2_peak", "In1")) + ((endpoint("SCOPE_raw_iL", "In"),) if include_stress_signals else ())),
         NetSpec("raw_vin", (endpoint("VP_in", "Out"), endpoint("AVG_vin", "In"))),
         NetSpec("raw_vout", (endpoint("VP_out", "Out"), endpoint("AVG_vout", "In"), endpoint("CMP_vout_collapse", "In2"))),
         NetSpec("avg_current", (endpoint("AVG_iL", "Out"), endpoint("ZOH_iL", "In"))),
@@ -415,8 +423,8 @@ def closed_loop_control(system: dict[str, Any], profile: dict[str, Any]) -> tupl
         NetSpec("pwm_carrier", (endpoint("TRI_pwm", "Out"), endpoint("CMP_pwm", "In2"))),
         NetSpec("pwm_raw", (endpoint("CMP_pwm", "Out"), endpoint("AND_pwm_enable", "In1"))),
         NetSpec("oc_threshold", (endpoint("K_OC", "Out"), endpoint("CMP_oc", "In2"))),
-        NetSpec("oc_trip", (endpoint("CMP_oc", "Out"), endpoint("NOT_oc", "In"))),
-        NetSpec("oc_release", (endpoint("NOT_oc", "Out"), endpoint("AND_gate_oc", "In2"))),
+        NetSpec("oc_trip", (endpoint("CMP_oc", "Out"), endpoint("NOT_oc", "In")) + ((endpoint("SCOPE_oc_trip", "In"),) if include_stress_signals else ())),
+        NetSpec("oc_release", (endpoint("NOT_oc", "Out"), endpoint("AND_gate_oc", "In2")) + ((endpoint("SCOPE_oc_release", "In"),) if include_stress_signals else ())),
         NetSpec("pwm_enabled", (endpoint("AND_pwm_enable", "Out"), endpoint("AND_gate_oc", "In1"))),
         NetSpec("gate_command", (endpoint("AND_gate_oc", "Out"), endpoint("S_main", "In"), endpoint("SCOPE_gate", "In"))),
     ]
@@ -437,6 +445,12 @@ def closed_loop_control(system: dict[str, Any], profile: dict[str, Any]) -> tupl
         SignalBinding("current_reference", "SCOPE_iref - Value", "A"),
         SignalBinding("enable", "SCOPE_enable - Value", "1"),
     )
+    if include_stress_signals:
+        signals = signals + (
+            SignalBinding("raw_current", "SCOPE_raw_iL - Value", "A"),
+            SignalBinding("hardware_oc_trip", "SCOPE_oc_trip - Value", "1"),
+            SignalBinding("hardware_oc_release", "SCOPE_oc_release - Value", "1"),
+        )
     return devices, nets, signals
 
 
@@ -450,7 +464,7 @@ class BuckOcpSystem:
         if mode == "open_loop":
             control_devices, control_nets, control_signals = open_loop_control(system, scenario, end_s)
         elif mode == "mil_closed_loop":
-            control_devices, control_nets, control_signals = closed_loop_control(system, system["component_profiles"][stage["component_profile"]])
+            control_devices, control_nets, control_signals = closed_loop_control(system, system["component_profiles"][stage["component_profile"]], stage.get("include_stress_signals", False))
         else:
             raise ValueError("unsupported control mode " + mode)
         solver = dict(system["solver"])
@@ -464,6 +478,7 @@ class BuckOcpSystem:
             power_signals.extend([
                 SignalBinding("base_load_current", "R_base - Current", "A"),
                 SignalBinding("fault_current", "R_fault - Current", "A"),
+                SignalBinding("output_capacitor_current", "C_out - Current", "A"),
             ])
         if stage.get("include_stress_signals", False):
             power_signals.extend([
@@ -471,6 +486,7 @@ class BuckOcpSystem:
                 SignalBinding("switch_voltage", "S_main - Voltage", "V"),
                 SignalBinding("diode_current", "D_free - Current", "A"),
                 SignalBinding("switch_node_voltage", "SCOPE_switch_node - Value", "V"),
+                SignalBinding("fault_activation", "SCOPE_fault_cmd - Value", "1"),
             ])
         signals = tuple(power_signals) + control_signals
         metadata = {
