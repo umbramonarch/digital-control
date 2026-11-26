@@ -4,6 +4,7 @@ system_config = "configs/systems/buck_ocp/system.toml"
 backend_catalog = "configs/backends/simba_devices.toml"
 artifact_root = "artifacts"
 max_workers = 3
+artifact_max_points = 20000
 
 [stage]
 id = "nonideal_stress_audit"
@@ -26,64 +27,132 @@ fault_events = [{ time_s = 0.001, value = 1.0 }]
 id = "max_switch_voltage"
 type = "max"
 signal = "switch_voltage"
-start_s = 0.0
-end_s = 0.005
-
-[[scenarios.metrics]]
-id = "min_switch_voltage"
-type = "min"
-signal = "switch_voltage"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
 id = "max_switch_current"
 type = "max"
 signal = "switch_current"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
 id = "max_diode_current"
 type = "max"
 signal = "diode_current"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
 id = "max_inductor_current"
 type = "max"
 signal = "inductor_current"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
-id = "max_switch_node_voltage"
+id = "max_diode_reverse_voltage"
 type = "max"
-signal = "switch_node_voltage"
-start_s = 0.0
+signal = "diode_cathode_voltage"
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
 id = "min_switch_node_voltage"
 type = "min"
 signal = "switch_node_voltage"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
-id = "min_output_voltage"
+id = "min_output_node_voltage"
+type = "min"
+signal = "output_node_voltage"
+start_s = 0.0001
+end_s = 0.005
+
+[[scenarios.metrics]]
+id = "max_output_node_voltage"
+type = "max"
+signal = "output_node_voltage"
+start_s = 0.0001
+end_s = 0.005
+
+[[scenarios.metrics]]
+id = "min_output_capacitor_voltage"
 type = "min"
 signal = "output_voltage"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
-id = "max_output_voltage"
+id = "max_output_capacitor_voltage"
 type = "max"
 signal = "output_voltage"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
+
+[[scenarios.metrics]]
+id = "max_fault_current"
+type = "max"
+signal = "fault_current"
+start_s = 0.0001
+end_s = 0.005
+
+[[scenarios.checks]]
+id = "mosfet_voltage_margin"
+metric = "max_switch_voltage"
+op = "lte"
+value = 80.0
+
+[[scenarios.checks]]
+id = "mosfet_peak_current_rating"
+metric = "max_switch_current"
+op = "lte"
+value = 353.0
+
+[[scenarios.checks]]
+id = "diode_peak_forward_current_rating"
+metric = "max_diode_current"
+op = "lte"
+value = 400.0
+
+[[scenarios.checks]]
+id = "inductor_saturation_margin"
+metric = "max_inductor_current"
+op = "lte"
+value = 224.0
+
+[[scenarios.checks]]
+id = "diode_reverse_voltage_margin"
+metric = "max_diode_reverse_voltage"
+op = "lte"
+value = 80.0
+
+[[scenarios.checks]]
+id = "switch_node_negative_ring_limit"
+metric = "min_switch_node_voltage"
+op = "gte"
+value = -40.0
+
+[[scenarios.checks]]
+id = "output_terminal_reverse_limit"
+metric = "min_output_node_voltage"
+op = "gte"
+value = -1.0
+
+[[scenarios.checks]]
+id = "output_capacitor_reverse_limit"
+metric = "min_output_capacitor_voltage"
+op = "gte"
+value = -1.0
+
+[[scenarios.checks]]
+id = "output_capacitor_surge_limit"
+metric = "max_output_capacitor_voltage"
+op = "lte"
+value = 57.5
 
 [[scenarios]]
 id = "b80_30v_stress"
@@ -99,64 +168,132 @@ fault_events = [{ time_s = 0.001, value = 1.0 }]
 id = "max_switch_voltage"
 type = "max"
 signal = "switch_voltage"
-start_s = 0.0
-end_s = 0.005
-
-[[scenarios.metrics]]
-id = "min_switch_voltage"
-type = "min"
-signal = "switch_voltage"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
 id = "max_switch_current"
 type = "max"
 signal = "switch_current"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
 id = "max_diode_current"
 type = "max"
 signal = "diode_current"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
 id = "max_inductor_current"
 type = "max"
 signal = "inductor_current"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
-id = "max_switch_node_voltage"
+id = "max_diode_reverse_voltage"
 type = "max"
-signal = "switch_node_voltage"
-start_s = 0.0
+signal = "diode_cathode_voltage"
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
 id = "min_switch_node_voltage"
 type = "min"
 signal = "switch_node_voltage"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
-id = "min_output_voltage"
+id = "min_output_node_voltage"
+type = "min"
+signal = "output_node_voltage"
+start_s = 0.0001
+end_s = 0.005
+
+[[scenarios.metrics]]
+id = "max_output_node_voltage"
+type = "max"
+signal = "output_node_voltage"
+start_s = 0.0001
+end_s = 0.005
+
+[[scenarios.metrics]]
+id = "min_output_capacitor_voltage"
 type = "min"
 signal = "output_voltage"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
-id = "max_output_voltage"
+id = "max_output_capacitor_voltage"
 type = "max"
 signal = "output_voltage"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
+
+[[scenarios.metrics]]
+id = "max_fault_current"
+type = "max"
+signal = "fault_current"
+start_s = 0.0001
+end_s = 0.005
+
+[[scenarios.checks]]
+id = "mosfet_voltage_margin"
+metric = "max_switch_voltage"
+op = "lte"
+value = 80.0
+
+[[scenarios.checks]]
+id = "mosfet_peak_current_rating"
+metric = "max_switch_current"
+op = "lte"
+value = 353.0
+
+[[scenarios.checks]]
+id = "diode_peak_forward_current_rating"
+metric = "max_diode_current"
+op = "lte"
+value = 400.0
+
+[[scenarios.checks]]
+id = "inductor_saturation_margin"
+metric = "max_inductor_current"
+op = "lte"
+value = 224.0
+
+[[scenarios.checks]]
+id = "diode_reverse_voltage_margin"
+metric = "max_diode_reverse_voltage"
+op = "lte"
+value = 80.0
+
+[[scenarios.checks]]
+id = "switch_node_negative_ring_limit"
+metric = "min_switch_node_voltage"
+op = "gte"
+value = -40.0
+
+[[scenarios.checks]]
+id = "output_terminal_reverse_limit"
+metric = "min_output_node_voltage"
+op = "gte"
+value = -1.0
+
+[[scenarios.checks]]
+id = "output_capacitor_reverse_limit"
+metric = "min_output_capacitor_voltage"
+op = "gte"
+value = -1.0
+
+[[scenarios.checks]]
+id = "output_capacitor_surge_limit"
+metric = "max_output_capacitor_voltage"
+op = "lte"
+value = 57.5
 
 [[scenarios]]
 id = "short_30v_stress"
@@ -173,61 +310,142 @@ fault_events = [{ time_s = 0.001, value = 1.0 }]
 id = "max_switch_voltage"
 type = "max"
 signal = "switch_voltage"
-start_s = 0.0
-end_s = 0.005
-
-[[scenarios.metrics]]
-id = "min_switch_voltage"
-type = "min"
-signal = "switch_voltage"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
 id = "max_switch_current"
 type = "max"
 signal = "switch_current"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
 id = "max_diode_current"
 type = "max"
 signal = "diode_current"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
 id = "max_inductor_current"
 type = "max"
 signal = "inductor_current"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
-id = "max_switch_node_voltage"
+id = "max_diode_reverse_voltage"
 type = "max"
-signal = "switch_node_voltage"
-start_s = 0.0
+signal = "diode_cathode_voltage"
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
 id = "min_switch_node_voltage"
 type = "min"
 signal = "switch_node_voltage"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
-id = "min_output_voltage"
+id = "min_output_node_voltage"
+type = "min"
+signal = "output_node_voltage"
+start_s = 0.0001
+end_s = 0.005
+
+[[scenarios.metrics]]
+id = "max_output_node_voltage"
+type = "max"
+signal = "output_node_voltage"
+start_s = 0.0001
+end_s = 0.005
+
+[[scenarios.metrics]]
+id = "min_output_capacitor_voltage"
 type = "min"
 signal = "output_voltage"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
 
 [[scenarios.metrics]]
-id = "max_output_voltage"
+id = "max_output_capacitor_voltage"
 type = "max"
 signal = "output_voltage"
-start_s = 0.0
+start_s = 0.0001
 end_s = 0.005
+
+[[scenarios.metrics]]
+id = "max_fault_current"
+type = "max"
+signal = "fault_current"
+start_s = 0.0001
+end_s = 0.005
+
+[[scenarios.metrics]]
+id = "max_output_clamp_current"
+type = "max"
+signal = "output_clamp_current"
+start_s = 0.0001
+end_s = 0.005
+
+[[scenarios.checks]]
+id = "mosfet_voltage_margin"
+metric = "max_switch_voltage"
+op = "lte"
+value = 80.0
+
+[[scenarios.checks]]
+id = "mosfet_peak_current_rating"
+metric = "max_switch_current"
+op = "lte"
+value = 353.0
+
+[[scenarios.checks]]
+id = "diode_peak_forward_current_rating"
+metric = "max_diode_current"
+op = "lte"
+value = 400.0
+
+[[scenarios.checks]]
+id = "inductor_saturation_margin"
+metric = "max_inductor_current"
+op = "lte"
+value = 224.0
+
+[[scenarios.checks]]
+id = "diode_reverse_voltage_margin"
+metric = "max_diode_reverse_voltage"
+op = "lte"
+value = 80.0
+
+[[scenarios.checks]]
+id = "switch_node_negative_ring_limit"
+metric = "min_switch_node_voltage"
+op = "gte"
+value = -40.0
+
+[[scenarios.checks]]
+id = "output_terminal_reverse_limit"
+metric = "min_output_node_voltage"
+op = "gte"
+value = -1.0
+
+[[scenarios.checks]]
+id = "output_capacitor_reverse_limit"
+metric = "min_output_capacitor_voltage"
+op = "gte"
+value = -1.0
+
+[[scenarios.checks]]
+id = "output_capacitor_surge_limit"
+metric = "max_output_capacitor_voltage"
+op = "lte"
+value = 57.5
+
+[[scenarios.checks]]
+id = "output_clamp_pulse_current_rating"
+metric = "max_output_clamp_current"
+op = "lte"
+value = 1260.0
