@@ -219,7 +219,7 @@ def open_loop_control(system: dict[str, Any], scenario: dict[str, Any], end_s: f
     return devices, nets, signals
 
 
-def closed_loop_control(system: dict[str, Any], initial_output_v: float, output_capacitance_f: float) -> tuple[list[DeviceSpec], list[NetSpec], tuple[SignalBinding, ...]]:
+def closed_loop_control(system: dict[str, Any]) -> tuple[list[DeviceSpec], list[NetSpec], tuple[SignalBinding, ...]]:
     control = system["control"]
     electrical = system["electrical"]
     protection = system["protection"]
@@ -425,7 +425,7 @@ class BuckOcpSystem:
         if mode == "open_loop":
             control_devices, control_nets, control_signals = open_loop_control(system, scenario, end_s)
         elif mode == "mil_closed_loop":
-            control_devices, control_nets, control_signals = closed_loop_control(system, values["initial_output_v"], system["component_profiles"][stage["component_profile"]]["output_capacitance_f"])
+            control_devices, control_nets, control_signals = closed_loop_control(system)
         else:
             raise ValueError("unsupported control mode " + mode)
         solver = dict(system["solver"])
@@ -436,6 +436,10 @@ class BuckOcpSystem:
             SignalBinding("output_voltage", "C_out - Voltage", "V"),
             SignalBinding("base_load_current", "R_base - Current", "A"),
             SignalBinding("fault_current", "R_fault - Current", "A"),
+            SignalBinding("switch_current", "S_main - Current", "A"),
+            SignalBinding("switch_voltage", "S_main - Voltage", "V"),
+            SignalBinding("diode_current", "D_free - Current", "A"),
+            SignalBinding("diode_voltage", "D_free - Voltage", "V"),
         ) + control_signals
         metadata = {
             "system_type": self.type_name,
