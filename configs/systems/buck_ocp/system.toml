@@ -121,6 +121,10 @@ include_snubbers = true
 snubber_resistance_ohm = 1.0
 snubber_capacitance_f = 0.0000000047
 include_switch_output_capacitance = true
+include_output_reverse_clamp = false
+output_clamp_diode_resistance_ohm = 0.00065
+output_clamp_diode_forward_voltage_v = 0.57
+output_clamp_series_inductance_h = 0.000000005
 
 [parameter_metadata.component_profiles.ideal_numeric]
 source = "solver_stable_idealized_profile"

@@ -101,11 +101,16 @@ def power_stage(system: dict[str, Any], stage: dict[str, Any], scenario: dict[st
             DeviceSpec("VP_diode_cathode", "voltage_probe", {"Gain": control["voltage_probe_gain"], "SamplingTime": sampling_zero}),
             DeviceSpec("SCOPE_diode_cathode", "control_scope", {"SamplingTime": sampling_zero}),
         ])
+    if profile.get("include_output_reverse_clamp", False):
+        devices.extend([
+            DeviceSpec("D_clamp", "ideal_diode", {"Rd": profile["output_clamp_diode_resistance_ohm"], "Vf": profile["output_clamp_diode_forward_voltage_v"]}),
+            DeviceSpec("L_clamp", "inductor", {"Value": profile["output_clamp_series_inductance_h"], "Iinit": 0.0}),
+        ])
     if scenario.get("fault_inductance_h") is not None:
         devices.append(DeviceSpec("L_fault", "inductor", {"Value": scenario["fault_inductance_h"], "Iinit": 0.0}))
     nets = [
         NetSpec("input_source_positive", (endpoint("V_in", "P"), endpoint("R_cable", "P"))),
-        NetSpec("input_source_return", (endpoint("V_in", "N"), endpoint("GND_in", "G"), endpoint("D_free", "Anode"))),
+        NetSpec("input_source_return", (endpoint("V_in", "N"), endpoint("GND_in", "G"), endpoint("D_free", "Anode")) + ((endpoint("D_clamp", "Anode"),) if profile.get("include_output_reverse_clamp", False) else ())),
         NetSpec("cable_series", (endpoint("R_cable", "N"), endpoint("L_cable", "P"))),
         NetSpec("vbus", (endpoint("L_cable", "N"), endpoint("R_cin_esr", "P"), endpoint("S_main", "P"), endpoint("VP_in", "P"))),
         NetSpec("input_capacitor_series_a", (endpoint("R_cin_esr", "N"), endpoint("L_cin_esl", "P"))),
@@ -117,7 +122,7 @@ def power_stage(system: dict[str, Any], stage: dict[str, Any], scenario: dict[st
         NetSpec("dcr_shunt", (endpoint("R_dcr", "N"), endpoint("R_shunt", "P"))),
         NetSpec("shunt_series", (endpoint("R_shunt", "N"), endpoint("L_shunt", "P"))),
         NetSpec("shunt_probe", (endpoint("L_shunt", "N"), endpoint("I_probe", "P"))),
-        NetSpec("vout", (endpoint("I_probe", "N"), endpoint("R_cout_esr", "P"), endpoint("R_base", "P"), endpoint("S_fault", "P"), endpoint("VP_out", "P")) + ((endpoint("VP_output_node", "P"),) if stage.get("include_stress_signals", False) else ())),
+        NetSpec("vout", (endpoint("I_probe", "N"), endpoint("R_cout_esr", "P"), endpoint("R_base", "P"), endpoint("S_fault", "P"), endpoint("VP_out", "P")) + ((endpoint("VP_output_node", "P"),) if stage.get("include_stress_signals", False) else ()) + ((endpoint("L_clamp", "N"),) if profile.get("include_output_reverse_clamp", False) else ())),
         NetSpec("output_capacitor_esr", (endpoint("R_cout_esr", "N"), endpoint("L_cout_esl", "P"))),
         NetSpec("output_capacitor_series", (endpoint("L_cout_esl", "N"), endpoint("C_out", "P"))),
         NetSpec("output_capacitor_return", (endpoint("C_out", "N"), endpoint("GND_cout", "G"))),
@@ -125,6 +130,8 @@ def power_stage(system: dict[str, Any], stage: dict[str, Any], scenario: dict[st
         NetSpec("fault_switch_output", (endpoint("S_fault", "N"), endpoint("R_fault", "P"))),
         NetSpec("fault_command", (endpoint("PWL_fault", "Out"), endpoint("S_fault", "In")) + ((endpoint("SCOPE_fault_cmd", "In"),) if stage.get("include_stress_signals", False) else ())),
     ]
+    if profile.get("include_output_reverse_clamp", False):
+        nets.append(NetSpec("output_clamp_series", (endpoint("D_clamp", "Cathode"), endpoint("L_clamp", "P"))))
     if stage.get("include_stress_signals", False):
         nets.extend([
             NetSpec("switch_node_sense", (endpoint("S_main", "N"), endpoint("VP_switch_node", "P"))),
@@ -190,6 +197,8 @@ def power_stage(system: dict[str, Any], stage: dict[str, Any], scenario: dict[st
             ScopeSpec("S_main", ("Current", "Voltage", "In")),
             ScopeSpec("D_free", ("Current",)),
         ])
+        if profile.get("include_output_reverse_clamp", False):
+            scopes.append(ScopeSpec("D_clamp", ("Current",)))
     values = {
         "vin": vin,
         "base_load": base_load,
@@ -496,6 +505,8 @@ class BuckOcpSystem:
                 SignalBinding("diode_cathode_voltage", "SCOPE_diode_cathode - Value", "V"),
                 SignalBinding("fault_activation", "SCOPE_fault_cmd - Value", "1"),
             ])
+            if system["component_profiles"][stage["component_profile"]].get("include_output_reverse_clamp", False):
+                power_signals.append(SignalBinding("output_clamp_current", "D_clamp - Current", "A"))
         signals = tuple(power_signals) + control_signals
         metadata = {
             "system_type": self.type_name,

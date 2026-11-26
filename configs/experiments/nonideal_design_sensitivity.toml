@@ -1,0 +1,928 @@
+schema_version = 1
+id = "nonideal_design_sensitivity"
+system_config = "configs/systems/buck_ocp/system.toml"
+backend_catalog = "configs/backends/simba_devices.toml"
+artifact_root = "artifacts"
+max_workers = 3
+artifact_max_points = 20000
+
+[stage]
+id = "nonideal_design_sensitivity"
+component_profile = "real_estimate"
+control_mode = "mil_closed_loop"
+include_stress_signals = true
+include_power_diagnostics = true
+
+[[scenarios]]
+id = "baseline"
+input_voltage_v = 30.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.002
+fault_resistance_ohm = 0.01
+fault_inductance_h = 1e-06
+fault_events = [{ time_s = 0.001, value = 1.0 }]
+
+[[scenarios.metrics]]
+id = "max_switch_voltage"
+type = "max"
+signal = "switch_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_switch_node_voltage"
+type = "min"
+signal = "switch_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_switch_node_voltage"
+type = "max"
+signal = "switch_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_inductor_current"
+type = "max"
+signal = "inductor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_diode_current"
+type = "max"
+signal = "diode_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_switch_current"
+type = "max"
+signal = "switch_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_node_voltage"
+type = "min"
+signal = "output_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_node_voltage"
+type = "max"
+signal = "output_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_diode_cathode_voltage"
+type = "max"
+signal = "diode_cathode_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_diode_cathode_voltage"
+type = "min"
+signal = "diode_cathode_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_capacitor_voltage"
+type = "min"
+signal = "output_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_fault_current"
+type = "max"
+signal = "fault_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_capacitor_current"
+type = "max"
+signal = "output_capacitor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_capacitor_current"
+type = "min"
+signal = "output_capacitor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios]]
+id = "baseline_clamp"
+input_voltage_v = 30.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.002
+fault_resistance_ohm = 0.01
+fault_inductance_h = 1e-06
+fault_events = [{ time_s = 0.001, value = 1.0 }]
+system_overrides = { component_profiles = { real_estimate = { include_output_reverse_clamp = true } } }
+
+[[scenarios.metrics]]
+id = "max_switch_voltage"
+type = "max"
+signal = "switch_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_switch_node_voltage"
+type = "min"
+signal = "switch_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_switch_node_voltage"
+type = "max"
+signal = "switch_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_inductor_current"
+type = "max"
+signal = "inductor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_diode_current"
+type = "max"
+signal = "diode_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_switch_current"
+type = "max"
+signal = "switch_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_node_voltage"
+type = "min"
+signal = "output_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_node_voltage"
+type = "max"
+signal = "output_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_diode_cathode_voltage"
+type = "max"
+signal = "diode_cathode_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_diode_cathode_voltage"
+type = "min"
+signal = "diode_cathode_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_capacitor_voltage"
+type = "min"
+signal = "output_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_fault_current"
+type = "max"
+signal = "fault_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_capacitor_current"
+type = "max"
+signal = "output_capacitor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_capacitor_current"
+type = "min"
+signal = "output_capacitor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_clamp_current"
+type = "max"
+signal = "output_clamp_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios]]
+id = "combined"
+input_voltage_v = 30.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.002
+fault_resistance_ohm = 0.01
+fault_inductance_h = 1e-06
+fault_events = [{ time_s = 0.001, value = 1.0 }]
+system_overrides = { component_profiles = { real_estimate = { snubber_capacitance_f = 0.00000001, diode_series_inductance_h = 0.0000000025, local_decoupling_esl_h = 0.0000000005, switch_output_capacitance_f = 0.0000000034 } } }
+
+[[scenarios.metrics]]
+id = "max_switch_voltage"
+type = "max"
+signal = "switch_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_switch_node_voltage"
+type = "min"
+signal = "switch_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_switch_node_voltage"
+type = "max"
+signal = "switch_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_inductor_current"
+type = "max"
+signal = "inductor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_diode_current"
+type = "max"
+signal = "diode_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_switch_current"
+type = "max"
+signal = "switch_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_node_voltage"
+type = "min"
+signal = "output_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_node_voltage"
+type = "max"
+signal = "output_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_diode_cathode_voltage"
+type = "max"
+signal = "diode_cathode_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_diode_cathode_voltage"
+type = "min"
+signal = "diode_cathode_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_capacitor_voltage"
+type = "min"
+signal = "output_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_fault_current"
+type = "max"
+signal = "fault_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_capacitor_current"
+type = "max"
+signal = "output_capacitor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_capacitor_current"
+type = "min"
+signal = "output_capacitor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios]]
+id = "combined_clamp"
+input_voltage_v = 30.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.002
+fault_resistance_ohm = 0.01
+fault_inductance_h = 1e-06
+fault_events = [{ time_s = 0.001, value = 1.0 }]
+system_overrides = { component_profiles = { real_estimate = { snubber_capacitance_f = 0.00000001, diode_series_inductance_h = 0.0000000025, local_decoupling_esl_h = 0.0000000005, switch_output_capacitance_f = 0.0000000034, include_output_reverse_clamp = true } } }
+
+[[scenarios.metrics]]
+id = "max_switch_voltage"
+type = "max"
+signal = "switch_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_switch_node_voltage"
+type = "min"
+signal = "switch_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_switch_node_voltage"
+type = "max"
+signal = "switch_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_inductor_current"
+type = "max"
+signal = "inductor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_diode_current"
+type = "max"
+signal = "diode_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_switch_current"
+type = "max"
+signal = "switch_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_node_voltage"
+type = "min"
+signal = "output_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_node_voltage"
+type = "max"
+signal = "output_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_diode_cathode_voltage"
+type = "max"
+signal = "diode_cathode_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_diode_cathode_voltage"
+type = "min"
+signal = "diode_cathode_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_capacitor_voltage"
+type = "min"
+signal = "output_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_fault_current"
+type = "max"
+signal = "fault_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_capacitor_current"
+type = "max"
+signal = "output_capacitor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_capacitor_current"
+type = "min"
+signal = "output_capacitor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_clamp_current"
+type = "max"
+signal = "output_clamp_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios]]
+id = "combined_clamp_l25n"
+input_voltage_v = 30.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.002
+fault_resistance_ohm = 0.01
+fault_inductance_h = 1e-06
+fault_events = [{ time_s = 0.001, value = 1.0 }]
+system_overrides = { component_profiles = { real_estimate = { snubber_capacitance_f = 0.00000001, diode_series_inductance_h = 0.0000000025, local_decoupling_esl_h = 0.0000000005, switch_output_capacitance_f = 0.0000000034, include_output_reverse_clamp = true, output_clamp_series_inductance_h = 0.0000000025 } } }
+
+[[scenarios.metrics]]
+id = "max_switch_voltage"
+type = "max"
+signal = "switch_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_switch_node_voltage"
+type = "min"
+signal = "switch_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_switch_node_voltage"
+type = "max"
+signal = "switch_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_inductor_current"
+type = "max"
+signal = "inductor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_diode_current"
+type = "max"
+signal = "diode_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_switch_current"
+type = "max"
+signal = "switch_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_node_voltage"
+type = "min"
+signal = "output_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_node_voltage"
+type = "max"
+signal = "output_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_diode_cathode_voltage"
+type = "max"
+signal = "diode_cathode_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_diode_cathode_voltage"
+type = "min"
+signal = "diode_cathode_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_capacitor_voltage"
+type = "min"
+signal = "output_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_fault_current"
+type = "max"
+signal = "fault_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_capacitor_current"
+type = "max"
+signal = "output_capacitor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_capacitor_current"
+type = "min"
+signal = "output_capacitor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_clamp_current"
+type = "max"
+signal = "output_clamp_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios]]
+id = "combined_clamp_l10n"
+input_voltage_v = 30.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.002
+fault_resistance_ohm = 0.01
+fault_inductance_h = 1e-06
+fault_events = [{ time_s = 0.001, value = 1.0 }]
+system_overrides = { component_profiles = { real_estimate = { snubber_capacitance_f = 0.00000001, diode_series_inductance_h = 0.0000000025, local_decoupling_esl_h = 0.0000000005, switch_output_capacitance_f = 0.0000000034, include_output_reverse_clamp = true, output_clamp_series_inductance_h = 0.00000001 } } }
+
+[[scenarios.metrics]]
+id = "max_switch_voltage"
+type = "max"
+signal = "switch_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_switch_node_voltage"
+type = "min"
+signal = "switch_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_switch_node_voltage"
+type = "max"
+signal = "switch_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_inductor_current"
+type = "max"
+signal = "inductor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_diode_current"
+type = "max"
+signal = "diode_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_switch_current"
+type = "max"
+signal = "switch_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_node_voltage"
+type = "min"
+signal = "output_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_node_voltage"
+type = "max"
+signal = "output_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_diode_cathode_voltage"
+type = "max"
+signal = "diode_cathode_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_diode_cathode_voltage"
+type = "min"
+signal = "diode_cathode_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_capacitor_voltage"
+type = "min"
+signal = "output_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_fault_current"
+type = "max"
+signal = "fault_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_capacitor_current"
+type = "max"
+signal = "output_capacitor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_capacitor_current"
+type = "min"
+signal = "output_capacitor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_clamp_current"
+type = "max"
+signal = "output_clamp_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios]]
+id = "combined_charge_coss"
+input_voltage_v = 30.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.002
+fault_resistance_ohm = 0.01
+fault_inductance_h = 1e-06
+fault_events = [{ time_s = 0.001, value = 1.0 }]
+system_overrides = { component_profiles = { real_estimate = { snubber_capacitance_f = 0.00000001, diode_series_inductance_h = 0.0000000025, local_decoupling_esl_h = 0.0000000005, switch_output_capacitance_f = 0.0000000057 } } }
+
+[[scenarios.metrics]]
+id = "max_switch_voltage"
+type = "max"
+signal = "switch_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_switch_node_voltage"
+type = "min"
+signal = "switch_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_switch_node_voltage"
+type = "max"
+signal = "switch_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_inductor_current"
+type = "max"
+signal = "inductor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_diode_current"
+type = "max"
+signal = "diode_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_switch_current"
+type = "max"
+signal = "switch_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_node_voltage"
+type = "min"
+signal = "output_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_node_voltage"
+type = "max"
+signal = "output_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_diode_cathode_voltage"
+type = "max"
+signal = "diode_cathode_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_diode_cathode_voltage"
+type = "min"
+signal = "diode_cathode_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_capacitor_voltage"
+type = "min"
+signal = "output_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_fault_current"
+type = "max"
+signal = "fault_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_capacitor_current"
+type = "max"
+signal = "output_capacitor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_capacitor_current"
+type = "min"
+signal = "output_capacitor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios]]
+id = "combined_charge_coss_clamp"
+input_voltage_v = 30.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.002
+fault_resistance_ohm = 0.01
+fault_inductance_h = 1e-06
+fault_events = [{ time_s = 0.001, value = 1.0 }]
+system_overrides = { component_profiles = { real_estimate = { snubber_capacitance_f = 0.00000001, diode_series_inductance_h = 0.0000000025, local_decoupling_esl_h = 0.0000000005, switch_output_capacitance_f = 0.0000000057, include_output_reverse_clamp = true } } }
+
+[[scenarios.metrics]]
+id = "max_switch_voltage"
+type = "max"
+signal = "switch_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_switch_node_voltage"
+type = "min"
+signal = "switch_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_switch_node_voltage"
+type = "max"
+signal = "switch_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_inductor_current"
+type = "max"
+signal = "inductor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_diode_current"
+type = "max"
+signal = "diode_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_switch_current"
+type = "max"
+signal = "switch_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_node_voltage"
+type = "min"
+signal = "output_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_node_voltage"
+type = "max"
+signal = "output_node_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_diode_cathode_voltage"
+type = "max"
+signal = "diode_cathode_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_diode_cathode_voltage"
+type = "min"
+signal = "diode_cathode_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_capacitor_voltage"
+type = "min"
+signal = "output_voltage"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_fault_current"
+type = "max"
+signal = "fault_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_capacitor_current"
+type = "max"
+signal = "output_capacitor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "min_output_capacitor_current"
+type = "min"
+signal = "output_capacitor_current"
+start_s = 0.0
+end_s = 0.002
+
+[[scenarios.metrics]]
+id = "max_output_clamp_current"
+type = "max"
+signal = "output_clamp_current"
+start_s = 0.0
+end_s = 0.002
