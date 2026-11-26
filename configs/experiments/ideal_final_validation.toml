@@ -221,8 +221,8 @@ end_s = 0.5
 id = "phase3_current"
 metric = "mean_phase3"
 op = "between"
-min = 25.0
-max = 31.5
+min = 54.0
+max = 62.0
 
 [[scenarios.checks]]
 id = "classification_duration"
@@ -235,8 +235,8 @@ max = 0.00016
 id = "phase2_duration"
 metric = "state2_duration"
 op = "between"
-min = -0.00001
-max = 0.001
+min = 0.0295
+max = 0.0305
 
 [[scenarios.metrics]]
 id = "mean_phase2"
@@ -249,8 +249,8 @@ end_s = 0.03
 id = "phase2_current"
 metric = "mean_phase2"
 op = "between"
-min = 25.0
-max = 31.5
+min = 54.0
+max = 62.0
 
 [[scenarios]]
 id = "short_18v"
