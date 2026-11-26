@@ -48,7 +48,7 @@ def run_scenario_task(task: dict[str, Any]) -> dict[str, Any]:
     resolved_system = merge_dicts(resolved_system, scenario.get("system_overrides", {}))
     blueprint = system_plugin.compile(resolved_system, experiment["stage"], scenario)
     run_dir = root / "runs" / scenario["id"]
-    raw = backend.run(blueprint, run_dir)
+    raw = backend.run(blueprint, run_dir, experiment.get("artifact_max_points"))
     if raw["signals"]:
         metrics = extract_metrics(scenario.get("metrics", []), raw["signals"])
         checks = evaluate_checks(scenario.get("checks", []), metrics)

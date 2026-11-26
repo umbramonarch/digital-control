@@ -161,11 +161,17 @@ def power_stage(system: dict[str, Any], stage: dict[str, Any], scenario: dict[st
     scopes = [
         ScopeSpec("L_out", ("Current",)),
         ScopeSpec("C_out", ("Voltage",)),
-        ScopeSpec("R_base", ("Current",)),
-        ScopeSpec("R_fault", ("Current",)),
-        ScopeSpec("S_main", ("Current", "Voltage", "In")),
-        ScopeSpec("D_free", ("Current", "Voltage")),
     ]
+    if stage.get("include_power_diagnostics", False):
+        scopes.extend([
+            ScopeSpec("R_base", ("Current",)),
+            ScopeSpec("R_fault", ("Current",)),
+        ])
+    if stage.get("include_stress_signals", False):
+        scopes.extend([
+            ScopeSpec("S_main", ("Current", "Voltage", "In")),
+            ScopeSpec("D_free", ("Current", "Voltage")),
+        ])
     values = {
         "vin": vin,
         "base_load": base_load,
@@ -219,7 +225,7 @@ def open_loop_control(system: dict[str, Any], scenario: dict[str, Any], end_s: f
     return devices, nets, signals
 
 
-def closed_loop_control(system: dict[str, Any]) -> tuple[list[DeviceSpec], list[NetSpec], tuple[SignalBinding, ...]]:
+def closed_loop_control(system: dict[str, Any], profile: dict[str, Any]) -> tuple[list[DeviceSpec], list[NetSpec], tuple[SignalBinding, ...]]:
     control = system["control"]
     electrical = system["electrical"]
     protection = system["protection"]
@@ -330,7 +336,7 @@ def closed_loop_control(system: dict[str, Any]) -> tuple[list[DeviceSpec], list[
         DeviceSpec("SR_class2_peak", "sr_flipflop", {"SamplingTime": sampling_zero}),
         DeviceSpec("SR_vout_collapse", "sr_flipflop", {"SamplingTime": sampling_zero}),
         DeviceSpec("AND_class1_condition", "and_gate", {"SamplingTime": sampling_zero}),
-        expression_device("X_soft_state", 1, "(i1==6)", ts),
+        expression_device("X_off_state", 1, "(i1==4)", ts),
         DeviceSpec("SCOPE_duty", "control_scope", {"SamplingTime": ts}),
         DeviceSpec("SCOPE_gate", "control_scope", {"SamplingTime": sampling_zero}),
         DeviceSpec("SCOPE_iL", "control_scope", {"SamplingTime": ts}),
@@ -341,6 +347,9 @@ def closed_loop_control(system: dict[str, Any]) -> tuple[list[DeviceSpec], list[
         DeviceSpec("SCOPE_iref", "control_scope", {"SamplingTime": ts}),
         DeviceSpec("SCOPE_enable", "control_scope", {"SamplingTime": ts}),
     ]
+    gate_dynamics = bool(profile.get("include_gate_drive_dynamics", False))
+    if gate_dynamics:
+        devices.append(DeviceSpec("GATE_DRIVE", "first_order_transfer_function", {"K": 1.0, "Tau": profile["gate_drive_time_constant_s"], "SamplingTime": sampling_zero}))
     nets = [
         NetSpec("raw_current", (endpoint("I_probe", "Out"), endpoint("AVG_iL", "In"), endpoint("CMP_oc", "In1"), endpoint("CMP_class1_peak", "In1"), endpoint("CMP_class2_peak", "In1"))),
         NetSpec("raw_vin", (endpoint("VP_in", "Out"), endpoint("AVG_vin", "In"))),
@@ -351,7 +360,7 @@ def closed_loop_control(system: dict[str, Any]) -> tuple[list[DeviceSpec], list[
         NetSpec("sampled_current", (endpoint("ZOH_iL", "Out"), endpoint("X_trip", "i1"), endpoint("X_error", "i2"), endpoint("X_rec_t_next", "i3"), endpoint("SCOPE_iL", "In"))),
         NetSpec("sampled_vin", (endpoint("ZOH_vin", "Out"), endpoint("X_ff", "i2"), endpoint("X_unsat", "i4"), endpoint("SCOPE_vin", "In"))),
         NetSpec("sampled_vout", (endpoint("ZOH_vout", "Out"), endpoint("X_ff", "i1"), endpoint("SCOPE_vout", "In"))),
-        NetSpec("state_memory", (endpoint("M_state", "Out"), endpoint("X_fresh", "i1"), endpoint("X_active", "i1"), endpoint("X_limiting", "i1"), endpoint("X_state_next", "i1"), endpoint("X_state_t_next", "i1"), endpoint("X_duty_target", "i1"), endpoint("X_enable", "i1"), endpoint("X_phase_calc", "i4"), endpoint("X_classify_now", "i1"), endpoint("X_iref", "i2"), endpoint("X_soft_state", "i1"), endpoint("SCOPE_state", "In"))),
+        NetSpec("state_memory", (endpoint("M_state", "Out"), endpoint("X_fresh", "i1"), endpoint("X_active", "i1"), endpoint("X_limiting", "i1"), endpoint("X_state_next", "i1"), endpoint("X_state_t_next", "i1"), endpoint("X_duty_target", "i1"), endpoint("X_enable", "i1"), endpoint("X_phase_calc", "i4"), endpoint("X_classify_now", "i1"), endpoint("X_iref", "i2"), endpoint("X_off_state", "i1"), endpoint("SCOPE_state", "In"))),
         NetSpec("phase_memory", (endpoint("M_phase", "Out"), endpoint("X_iref", "i1"), endpoint("SCOPE_phase", "In"))),
         NetSpec("class_memory", (endpoint("M_class", "Out"), endpoint("X_classify_now", "i2"), endpoint("X_class_next", "i1"), endpoint("X_class_eff", "i1"))),
         NetSpec("trip_timer_memory", (endpoint("M_trip_t", "Out"), endpoint("X_phase_calc", "i1"), endpoint("X_trip_t_next", "i3"), endpoint("X_state_next", "i10"))),
@@ -378,7 +387,7 @@ def closed_loop_control(system: dict[str, Any]) -> tuple[list[DeviceSpec], list[
         NetSpec("class1_crossing", (endpoint("CMP_class1_peak", "Out"), endpoint("SR_class1_peak", "S"))),
         NetSpec("class2_crossing", (endpoint("CMP_class2_peak", "Out"), endpoint("SR_class2_peak", "S"))),
         NetSpec("collapse_crossing", (endpoint("CMP_vout_collapse", "Out"), endpoint("SR_vout_collapse", "S"))),
-        NetSpec("softstart_reset", (endpoint("X_soft_state", "Out"), endpoint("SR_class1_peak", "R"), endpoint("SR_class2_peak", "R"), endpoint("SR_vout_collapse", "R"))),
+        NetSpec("off_reset", (endpoint("X_off_state", "Out"), endpoint("SR_class1_peak", "R"), endpoint("SR_class2_peak", "R"), endpoint("SR_vout_collapse", "R"))),
         NetSpec("class1_overcurrent_latch", (endpoint("SR_class1_peak", "Q"), endpoint("AND_class1_condition", "In1"))),
         NetSpec("vout_collapse_latch", (endpoint("SR_vout_collapse", "Q"), endpoint("AND_class1_condition", "In2"))),
         NetSpec("class1_latch", (endpoint("AND_class1_condition", "Out"), endpoint("X_class_meas", "i1"))),
@@ -401,6 +410,12 @@ def closed_loop_control(system: dict[str, Any]) -> tuple[list[DeviceSpec], list[
         NetSpec("pwm_enabled", (endpoint("AND_pwm_enable", "Out"), endpoint("AND_gate_oc", "In1"))),
         NetSpec("gate_command", (endpoint("AND_gate_oc", "Out"), endpoint("S_main", "In"), endpoint("SCOPE_gate", "In"))),
     ]
+    if gate_dynamics:
+        nets = nets[:-1]
+        nets.extend([
+            NetSpec("gate_command_unfiltered", (endpoint("AND_gate_oc", "Out"), endpoint("GATE_DRIVE", "In"))),
+            NetSpec("gate_command", (endpoint("GATE_DRIVE", "Out"), endpoint("S_main", "In"), endpoint("SCOPE_gate", "In"))),
+        ])
     signals = (
         SignalBinding("duty", "SCOPE_duty - Value", "1"),
         SignalBinding("gate", "SCOPE_gate - Value", "1"),
@@ -425,22 +440,29 @@ class BuckOcpSystem:
         if mode == "open_loop":
             control_devices, control_nets, control_signals = open_loop_control(system, scenario, end_s)
         elif mode == "mil_closed_loop":
-            control_devices, control_nets, control_signals = closed_loop_control(system)
+            control_devices, control_nets, control_signals = closed_loop_control(system, system["component_profiles"][stage["component_profile"]])
         else:
             raise ValueError("unsupported control mode " + mode)
         solver = dict(system["solver"])
         solver.update(stage.get("solver", {}))
         solver["end_time_s"] = end_s
-        signals = (
+        power_signals = [
             SignalBinding("inductor_current", "L_out - Current", "A"),
             SignalBinding("output_voltage", "C_out - Voltage", "V"),
-            SignalBinding("base_load_current", "R_base - Current", "A"),
-            SignalBinding("fault_current", "R_fault - Current", "A"),
-            SignalBinding("switch_current", "S_main - Current", "A"),
-            SignalBinding("switch_voltage", "S_main - Voltage", "V"),
-            SignalBinding("diode_current", "D_free - Current", "A"),
-            SignalBinding("diode_voltage", "D_free - Voltage", "V"),
-        ) + control_signals
+        ]
+        if stage.get("include_power_diagnostics", False):
+            power_signals.extend([
+                SignalBinding("base_load_current", "R_base - Current", "A"),
+                SignalBinding("fault_current", "R_fault - Current", "A"),
+            ])
+        if stage.get("include_stress_signals", False):
+            power_signals.extend([
+                SignalBinding("switch_current", "S_main - Current", "A"),
+                SignalBinding("switch_voltage", "S_main - Voltage", "V"),
+                SignalBinding("diode_current", "D_free - Current", "A"),
+                SignalBinding("diode_voltage", "D_free - Voltage", "V"),
+            ])
+        signals = tuple(power_signals) + control_signals
         metadata = {
             "system_type": self.type_name,
             "control_mode": mode,

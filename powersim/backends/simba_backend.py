@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 import os
 import time
 from pathlib import Path
@@ -199,7 +200,7 @@ class SimbaBackend:
             }
         return result
 
-    def run(self, blueprint: CircuitBlueprint, artifact_dir: str | Path) -> dict[str, Any]:
+    def run(self, blueprint: CircuitBlueprint, artifact_dir: str | Path, artifact_max_points: int | None = None) -> dict[str, Any]:
         target = Path(artifact_dir)
         target.mkdir(parents=True, exist_ok=True)
         design = self.build(blueprint)
@@ -219,7 +220,18 @@ class SimbaBackend:
         signals = self.extract(job, blueprint)
         index = {}
         for key, signal in signals.items():
-            array = np.column_stack([signal["time"], signal["values"]])
+            times = np.asarray(signal["time"], dtype=float)
+            values = np.asarray(signal["values"], dtype=float)
+            artifact_points = len(values)
+            if artifact_max_points is not None and len(values) > int(artifact_max_points):
+                stride = int(math.ceil(len(values) / int(artifact_max_points)))
+                selected = np.arange(0, len(values), stride)
+                if selected[-1] != len(values) - 1:
+                    selected = np.append(selected, len(values) - 1)
+                times = times[selected]
+                values = values[selected]
+                artifact_points = len(values)
+            array = np.column_stack([times, values])
             filename = key + ".csv"
             np.savetxt(target / filename, array, delimiter=",", header="time,value", comments="")
             index[key] = {
@@ -227,6 +239,7 @@ class SimbaBackend:
                 "unit": signal["unit"],
                 "source_signal": signal["source_signal"],
                 "points": signal["points"],
+                "artifact_points": artifact_points,
             }
         write_json(target / "signals_index.json", index)
         return {"execution": execution, "signals": signals}

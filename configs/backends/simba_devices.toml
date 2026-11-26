@@ -129,3 +129,6 @@ library = "Control Input Connector Label"
 
 [devices.control_output_connector_label]
 library = "Control Output Connector Label"
+
+[devices.first_order_transfer_function]
+library = "First-Order Transfer Function"

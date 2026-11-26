@@ -8,6 +8,7 @@ artifact_root = "artifacts"
 id = "ideal_open_loop"
 component_profile = "ideal_numeric"
 control_mode = "open_loop"
+include_power_diagnostics = true
 
 [[scenarios]]
 id = "pass_through_24v"

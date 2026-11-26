@@ -4,6 +4,7 @@ system_config = "configs/systems/buck_ocp/system.toml"
 backend_catalog = "configs/backends/simba_devices.toml"
 artifact_root = "artifacts"
 max_workers = 3
+artifact_max_points = 20000
 
 [stage]
 id = "nonideal_final_validation"
