@@ -91,6 +91,11 @@ def power_stage(system: dict[str, Any], stage: dict[str, Any], scenario: dict[st
         DeviceSpec("VP_out", "voltage_probe", {"Gain": control["voltage_probe_gain"], "SamplingTime": sampling_zero}),
         DeviceSpec("PWL_fault", "piecewise_linear", {"TimeValueMatrix": fault_matrix, "SamplingTime": sampling_zero}),
     ]
+    if stage.get("include_stress_signals", False):
+        devices.extend([
+            DeviceSpec("VP_switch_node", "voltage_probe", {"Gain": control["voltage_probe_gain"], "SamplingTime": sampling_zero}),
+            DeviceSpec("SCOPE_switch_node", "control_scope", {"SamplingTime": sampling_zero}),
+        ])
     if scenario.get("fault_inductance_h") is not None:
         devices.append(DeviceSpec("L_fault", "inductor", {"Value": scenario["fault_inductance_h"], "Iinit": 0.0}))
     nets = [
@@ -115,6 +120,11 @@ def power_stage(system: dict[str, Any], stage: dict[str, Any], scenario: dict[st
         NetSpec("fault_switch_output", (endpoint("S_fault", "N"), endpoint("R_fault", "P"))),
         NetSpec("fault_command", (endpoint("PWL_fault", "Out"), endpoint("S_fault", "In"))),
     ]
+    if stage.get("include_stress_signals", False):
+        nets.extend([
+            NetSpec("switch_node_sense", (endpoint("S_main", "N"), endpoint("VP_switch_node", "P"))),
+            NetSpec("switch_node_measurement", (endpoint("VP_switch_node", "Out"), endpoint("SCOPE_switch_node", "In"))),
+        ])
     if profile["include_local_decoupling"]:
         devices.extend([
             DeviceSpec("R_dec_esr", "resistor", {"Value": profile["local_decoupling_esr_ohm"]}),
@@ -170,7 +180,7 @@ def power_stage(system: dict[str, Any], stage: dict[str, Any], scenario: dict[st
     if stage.get("include_stress_signals", False):
         scopes.extend([
             ScopeSpec("S_main", ("Current", "Voltage", "In")),
-            ScopeSpec("D_free", ("Current", "Voltage")),
+            ScopeSpec("D_free", ("Current",)),
         ])
     values = {
         "vin": vin,
@@ -460,7 +470,7 @@ class BuckOcpSystem:
                 SignalBinding("switch_current", "S_main - Current", "A"),
                 SignalBinding("switch_voltage", "S_main - Voltage", "V"),
                 SignalBinding("diode_current", "D_free - Current", "A"),
-                SignalBinding("diode_voltage", "D_free - Voltage", "V"),
+                SignalBinding("switch_node_voltage", "SCOPE_switch_node - Value", "V"),
             ])
         signals = tuple(power_signals) + control_signals
         metadata = {

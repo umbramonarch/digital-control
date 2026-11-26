@@ -36,20 +36,6 @@ start_s = 0.0
 end_s = 0.005
 
 [[scenarios.metrics]]
-id = "max_diode_voltage"
-type = "max"
-signal = "diode_voltage"
-start_s = 0.0
-end_s = 0.005
-
-[[scenarios.metrics]]
-id = "min_diode_voltage"
-type = "min"
-signal = "diode_voltage"
-start_s = 0.0
-end_s = 0.005
-
-[[scenarios.metrics]]
 id = "max_switch_current"
 type = "max"
 signal = "switch_current"
@@ -67,6 +53,20 @@ end_s = 0.005
 id = "max_inductor_current"
 type = "max"
 signal = "inductor_current"
+start_s = 0.0
+end_s = 0.005
+
+[[scenarios.metrics]]
+id = "max_switch_node_voltage"
+type = "max"
+signal = "switch_node_voltage"
+start_s = 0.0
+end_s = 0.005
+
+[[scenarios.metrics]]
+id = "min_switch_node_voltage"
+type = "min"
+signal = "switch_node_voltage"
 start_s = 0.0
 end_s = 0.005
 
@@ -109,20 +109,6 @@ start_s = 0.0
 end_s = 0.005
 
 [[scenarios.metrics]]
-id = "max_diode_voltage"
-type = "max"
-signal = "diode_voltage"
-start_s = 0.0
-end_s = 0.005
-
-[[scenarios.metrics]]
-id = "min_diode_voltage"
-type = "min"
-signal = "diode_voltage"
-start_s = 0.0
-end_s = 0.005
-
-[[scenarios.metrics]]
 id = "max_switch_current"
 type = "max"
 signal = "switch_current"
@@ -140,6 +126,20 @@ end_s = 0.005
 id = "max_inductor_current"
 type = "max"
 signal = "inductor_current"
+start_s = 0.0
+end_s = 0.005
+
+[[scenarios.metrics]]
+id = "max_switch_node_voltage"
+type = "max"
+signal = "switch_node_voltage"
+start_s = 0.0
+end_s = 0.005
+
+[[scenarios.metrics]]
+id = "min_switch_node_voltage"
+type = "min"
+signal = "switch_node_voltage"
 start_s = 0.0
 end_s = 0.005
 
@@ -183,20 +183,6 @@ start_s = 0.0
 end_s = 0.005
 
 [[scenarios.metrics]]
-id = "max_diode_voltage"
-type = "max"
-signal = "diode_voltage"
-start_s = 0.0
-end_s = 0.005
-
-[[scenarios.metrics]]
-id = "min_diode_voltage"
-type = "min"
-signal = "diode_voltage"
-start_s = 0.0
-end_s = 0.005
-
-[[scenarios.metrics]]
 id = "max_switch_current"
 type = "max"
 signal = "switch_current"
@@ -214,6 +200,20 @@ end_s = 0.005
 id = "max_inductor_current"
 type = "max"
 signal = "inductor_current"
+start_s = 0.0
+end_s = 0.005
+
+[[scenarios.metrics]]
+id = "max_switch_node_voltage"
+type = "max"
+signal = "switch_node_voltage"
+start_s = 0.0
+end_s = 0.005
+
+[[scenarios.metrics]]
+id = "min_switch_node_voltage"
+type = "min"
+signal = "switch_node_voltage"
 start_s = 0.0
 end_s = 0.005
 
