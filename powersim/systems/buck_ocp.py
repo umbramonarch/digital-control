@@ -68,7 +68,7 @@ def power_stage(system: dict[str, Any], stage: dict[str, Any], scenario: dict[st
             "Ron": profile["switch_on_resistance_ohm"],
         }),
         DeviceSpec("D_free", "ideal_diode", {"Rd": profile["diode_resistance_ohm"], "Vf": profile["diode_forward_voltage_v"]}),
-        DeviceSpec("L_diode", "inductor", {"Value": profile["diode_series_inductance_h"], "Iinit": initial_inductor_a}),
+        DeviceSpec("L_diode", "inductor", {"Value": profile["diode_series_inductance_h"], "Iinit": 0.0}),
         DeviceSpec("L_out", "inductor", {"Value": profile["output_inductance_h"], "Iinit": initial_inductor_a}),
         DeviceSpec("R_dcr", "resistor", {"Value": profile["output_inductor_dcr_ohm"]}),
         DeviceSpec("R_shunt", "resistor", {"Value": profile["shunt_resistance_ohm"]}),
@@ -96,6 +96,10 @@ def power_stage(system: dict[str, Any], stage: dict[str, Any], scenario: dict[st
             DeviceSpec("VP_switch_node", "voltage_probe", {"Gain": control["voltage_probe_gain"], "SamplingTime": sampling_zero}),
             DeviceSpec("SCOPE_switch_node", "control_scope", {"SamplingTime": sampling_zero}),
             DeviceSpec("SCOPE_fault_cmd", "control_scope", {"SamplingTime": sampling_zero}),
+            DeviceSpec("VP_output_node", "voltage_probe", {"Gain": control["voltage_probe_gain"], "SamplingTime": sampling_zero}),
+            DeviceSpec("SCOPE_output_node", "control_scope", {"SamplingTime": sampling_zero}),
+            DeviceSpec("VP_diode_cathode", "voltage_probe", {"Gain": control["voltage_probe_gain"], "SamplingTime": sampling_zero}),
+            DeviceSpec("SCOPE_diode_cathode", "control_scope", {"SamplingTime": sampling_zero}),
         ])
     if scenario.get("fault_inductance_h") is not None:
         devices.append(DeviceSpec("L_fault", "inductor", {"Value": scenario["fault_inductance_h"], "Iinit": 0.0}))
@@ -108,12 +112,12 @@ def power_stage(system: dict[str, Any], stage: dict[str, Any], scenario: dict[st
         NetSpec("input_capacitor_series_b", (endpoint("L_cin_esl", "N"), endpoint("C_in", "P"))),
         NetSpec("input_capacitor_return", (endpoint("C_in", "N"), endpoint("GND_cin", "G"))),
         NetSpec("switch_node", (endpoint("S_main", "N"), endpoint("L_diode", "P"), endpoint("L_out", "P"))),
-        NetSpec("diode_series", (endpoint("L_diode", "N"), endpoint("D_free", "Cathode"))),
+        NetSpec("diode_series", (endpoint("L_diode", "N"), endpoint("D_free", "Cathode")) + ((endpoint("VP_diode_cathode", "P"),) if stage.get("include_stress_signals", False) else ())),
         NetSpec("inductor_dcr", (endpoint("L_out", "N"), endpoint("R_dcr", "P"))),
         NetSpec("dcr_shunt", (endpoint("R_dcr", "N"), endpoint("R_shunt", "P"))),
         NetSpec("shunt_series", (endpoint("R_shunt", "N"), endpoint("L_shunt", "P"))),
         NetSpec("shunt_probe", (endpoint("L_shunt", "N"), endpoint("I_probe", "P"))),
-        NetSpec("vout", (endpoint("I_probe", "N"), endpoint("R_cout_esr", "P"), endpoint("R_base", "P"), endpoint("S_fault", "P"), endpoint("VP_out", "P"))),
+        NetSpec("vout", (endpoint("I_probe", "N"), endpoint("R_cout_esr", "P"), endpoint("R_base", "P"), endpoint("S_fault", "P"), endpoint("VP_out", "P")) + ((endpoint("VP_output_node", "P"),) if stage.get("include_stress_signals", False) else ())),
         NetSpec("output_capacitor_esr", (endpoint("R_cout_esr", "N"), endpoint("L_cout_esl", "P"))),
         NetSpec("output_capacitor_series", (endpoint("L_cout_esl", "N"), endpoint("C_out", "P"))),
         NetSpec("output_capacitor_return", (endpoint("C_out", "N"), endpoint("GND_cout", "G"))),
@@ -125,6 +129,8 @@ def power_stage(system: dict[str, Any], stage: dict[str, Any], scenario: dict[st
         nets.extend([
             NetSpec("switch_node_sense", (endpoint("S_main", "N"), endpoint("VP_switch_node", "P"))),
             NetSpec("switch_node_measurement", (endpoint("VP_switch_node", "Out"), endpoint("SCOPE_switch_node", "In"))),
+            NetSpec("output_node_measurement", (endpoint("VP_output_node", "Out"), endpoint("SCOPE_output_node", "In"))),
+            NetSpec("diode_cathode_measurement", (endpoint("VP_diode_cathode", "Out"), endpoint("SCOPE_diode_cathode", "In"))),
         ])
     if profile["include_local_decoupling"]:
         devices.extend([
@@ -486,6 +492,8 @@ class BuckOcpSystem:
                 SignalBinding("switch_voltage", "S_main - Voltage", "V"),
                 SignalBinding("diode_current", "D_free - Current", "A"),
                 SignalBinding("switch_node_voltage", "SCOPE_switch_node - Value", "V"),
+                SignalBinding("output_node_voltage", "SCOPE_output_node - Value", "V"),
+                SignalBinding("diode_cathode_voltage", "SCOPE_diode_cathode - Value", "V"),
                 SignalBinding("fault_activation", "SCOPE_fault_cmd - Value", "1"),
             ])
         signals = tuple(power_signals) + control_signals
