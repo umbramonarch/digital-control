@@ -97,7 +97,7 @@ input_capacitance_f = 0.00108
 input_capacitor_esr_ohm = 0.003
 input_capacitor_esl_h = 0.000000003
 output_inductance_h = 0.0000045
-output_inductor_dcr_ohm = 0.0015
+output_inductor_dcr_ohm = 0.0003
 output_capacitance_f = 0.00054
 output_capacitor_esr_ohm = 0.005
 output_capacitor_esl_h = 0.000000003
@@ -133,6 +133,42 @@ confidence = "numerical"
 [parameter_metadata.component_profiles.real_estimate]
 source = "research_selected_component_bom"
 confidence = "estimate"
+
+[parameter_metadata.component_profiles.real_estimate.switch]
+manufacturer = "Infineon"
+part_number = "IPT015N10N5"
+breakdown_voltage_v = 100.0
+maximum_rds_on_ohm = 0.0015
+continuous_current_at_case_100c_a = 250.0
+pulsed_current_a = 1412.0
+output_charge_c = 0.000000213
+fidelity_limitation = "controlled resistance switch with charge-equivalent output capacitance; nonlinear Coss, reverse recovery, SOA, and transient thermal impedance are not modeled"
+
+[parameter_metadata.component_profiles.real_estimate.freewheeling_diode]
+manufacturer = "Vishay"
+part_number = "VS-QA400FA10"
+reverse_voltage_v = 100.0
+module_average_current_a = 400.0
+single_pulse_current_per_diode_a = 1260.0
+forward_voltage_at_200a_150c_v = 0.73
+fidelity_limitation = "piecewise ideal diode with series resistance and inductance; reverse recovery, nonlinear capacitance, leg-current sharing, leakage, and thermal behavior are not modeled"
+
+[parameter_metadata.component_profiles.real_estimate.output_reverse_clamp]
+manufacturer = "Vishay"
+part_number = "VS-QA400FA10"
+reverse_voltage_v = 100.0
+single_pulse_current_per_diode_a = 1260.0
+fidelity_limitation = "same piecewise diode approximation as the freewheeling device; repetitive clamp energy and thermal validation are not modeled"
+
+[parameter_metadata.component_profiles.real_estimate.output_inductor]
+manufacturer = "Coil Winding Specialist"
+part_number = "EK55246-4R5M-330AH"
+nominal_inductance_h = 0.0000045
+rated_current_a = 330.0
+maximum_dcr_ohm = 0.0003
+bias_evidence = "vendor table reports 2.42 uH at 300 A DC bias"
+fidelity_limitation = "constant-inductance MIL approximation; nonlinear bias roll-off and thermal behavior are not modeled"
+acceptance_derated_peak_a = 240.0
 
 [parameter_metadata.control.tuning]
 source = "end_to_end_simulation_optimization"

@@ -110,7 +110,7 @@ value = 80.0
 id = "mosfet_peak_current_rating"
 metric = "max_switch_current"
 op = "lte"
-value = 353.0
+value = 250.0
 
 [[scenarios.checks]]
 id = "diode_peak_forward_current_rating"
@@ -122,7 +122,7 @@ value = 400.0
 id = "inductor_saturation_margin"
 metric = "max_inductor_current"
 op = "lte"
-value = 224.0
+value = 240.0
 
 [[scenarios.checks]]
 id = "diode_reverse_voltage_margin"
@@ -251,7 +251,7 @@ value = 80.0
 id = "mosfet_peak_current_rating"
 metric = "max_switch_current"
 op = "lte"
-value = 353.0
+value = 250.0
 
 [[scenarios.checks]]
 id = "diode_peak_forward_current_rating"
@@ -263,7 +263,7 @@ value = 400.0
 id = "inductor_saturation_margin"
 metric = "max_inductor_current"
 op = "lte"
-value = 224.0
+value = 240.0
 
 [[scenarios.checks]]
 id = "diode_reverse_voltage_margin"
@@ -400,7 +400,7 @@ value = 80.0
 id = "mosfet_peak_current_rating"
 metric = "max_switch_current"
 op = "lte"
-value = 353.0
+value = 250.0
 
 [[scenarios.checks]]
 id = "diode_peak_forward_current_rating"
@@ -412,7 +412,7 @@ value = 400.0
 id = "inductor_saturation_margin"
 metric = "max_inductor_current"
 op = "lte"
-value = 224.0
+value = 240.0
 
 [[scenarios.checks]]
 id = "diode_reverse_voltage_margin"
