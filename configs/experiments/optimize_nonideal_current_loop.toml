@@ -4,6 +4,7 @@ system_config = "configs/systems/buck_ocp/system.toml"
 backend_catalog = "configs/backends/simba_devices.toml"
 artifact_root = "artifacts"
 max_workers = 3
+signal_keys = ["measured_current"]
 
 [stage]
 id = "nonideal_closed_loop_optimization"

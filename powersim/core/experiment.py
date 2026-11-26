@@ -5,6 +5,7 @@ import importlib
 import platform
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -47,6 +48,14 @@ def run_scenario_task(task: dict[str, Any]) -> dict[str, Any]:
     resolved_system = merge_dicts(system, experiment.get("system_overrides", {}))
     resolved_system = merge_dicts(resolved_system, scenario.get("system_overrides", {}))
     blueprint = system_plugin.compile(resolved_system, experiment["stage"], scenario)
+    signal_keys = scenario.get("signal_keys", experiment.get("signal_keys"))
+    if signal_keys is not None:
+        wanted = set(signal_keys)
+        available = {binding.key for binding in blueprint.signals}
+        unknown = sorted(wanted - available)
+        if unknown:
+            raise ValueError("unknown signal_keys: " + ",".join(unknown))
+        blueprint = replace(blueprint, signals=tuple(binding for binding in blueprint.signals if binding.key in wanted))
     run_dir = root / "runs" / scenario["id"]
     raw = backend.run(blueprint, run_dir, experiment.get("artifact_max_points"))
     if raw["signals"]:
@@ -90,6 +99,7 @@ def run_experiment(config_path: str | Path) -> dict[str, Any]:
     root.mkdir(parents=True, exist_ok=True)
     manifest = {
         "experiment": experiment,
+        "system": system,
         "system_config": experiment["system_config"],
         "backend_catalog": experiment["backend_catalog"],
         "python": sys.version,

@@ -125,6 +125,8 @@ def run_optimization(config_path: str | Path) -> dict[str, Any]:
             writer.writerow(flat)
     summary = {
         "artifact_root": str(root),
+        "experiment": experiment,
+        "system": system,
         "best": best,
         "license": backend.license_status(),
     }
