@@ -1,0 +1,47 @@
+schema_version = 1
+id = "ideal_recovery_production_probe"
+system_config = "configs/systems/buck_ocp/system.toml"
+backend_catalog = "configs/backends/simba_devices.toml"
+artifact_root = "artifacts"
+max_workers = 2
+artifact_max_points = 20000
+signal_keys = ["state", "phase", "duty", "enable", "measured_current", "measured_output_voltage"]
+
+[stage]
+id = "ideal_recovery_production_probe"
+component_profile = "ideal_numeric"
+control_mode = "mil_closed_loop"
+
+[[scenarios]]
+id = "off_entry_probe"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.56
+fault_resistance_ohm = 1.18
+fault_events = [{ time_s = 0.005, value = 1.0 }, { time_s = 0.02, value = 0.0 }]
+
+[[scenarios.metrics]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 0.55
+end_s = 0.56
+
+[[scenarios]]
+id = "off_dwell_cost_probe"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 1.56
+fault_resistance_ohm = 1.18
+fault_events = [{ time_s = 0.005, value = 1.0 }, { time_s = 0.02, value = 0.0 }]
+
+[[scenarios.metrics]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 1.55
+end_s = 1.56
