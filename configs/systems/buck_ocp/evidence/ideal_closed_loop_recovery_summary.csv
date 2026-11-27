@@ -1,4 +1,0 @@
-final_state,max_state,reentry_phase1_duration,scenario,state1_entries,state4_entries,state5_entries,status,verdict,wall_time_s
-0.0,6.0,,clear_during_limiting_pass,1.0,1.0,1.0,OK,pass,3.243076899962034
-0.0,6.0,,clear_during_off_recovers,1.0,1.0,0.0,OK,pass,5.7261510999524035
-1.0,6.0,0.005049999999999444,persistent_fault_reentry,3.0,2.0,0.0,OK,pass,10.192148600006476

@@ -12,10 +12,12 @@ dependencies = [
     "numpy>=2.0",
     "scipy>=1.14",
     "psutil>=7.0",
+    "pydantic>=2.10",
+    "starlark-pyo3>=2026.1",
 ]
 
 [project.scripts]
 powersim = "powersim.__main__:main"
 
 [tool.setuptools.packages.find]
-include = ["powersim*"]
+include = ["powersim*", "catalog*"]

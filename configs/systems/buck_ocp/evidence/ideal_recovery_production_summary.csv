@@ -1,3 +1,0 @@
-final_state,max_state,scenario,state4_duration,status,verdict,wall_time_s
-0.0,6.0,cleared_fault_return,60.000050001991795,OK,pass,284.4184114999953
-3.0,6.0,persistent_fault_reentry,60.000050001991795,OK,pass,302.02031530003296
