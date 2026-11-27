@@ -1,0 +1,446 @@
+schema_version = 1
+id = "nonideal_fault_timing_robustness"
+system_config = "configs/systems/buck_ocp/system.toml"
+backend_catalog = "configs/backends/simba_devices.toml"
+artifact_root = "artifacts"
+max_workers = 3
+artifact_max_points = 20000
+signal_keys = ["state", "phase", "measured_current"]
+
+[stage]
+id = "nonideal_fault_timing_robustness"
+component_profile = "real_estimate"
+control_mode = "mil_closed_loop"
+
+[stage.solver]
+time_step_s = 1e-7
+
+[[metric_presets.a40]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 0.019
+end_s = 0.02
+
+[[metric_presets.a40]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
+
+[[metric_presets.a40]]
+id = "mean_phase3"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.019
+
+[[check_presets.a40]]
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 3.0
+
+[[check_presets.a40]]
+id = "classification_detection_duration"
+metric = "phase1_duration"
+op = "between"
+min = 0.00005
+max = 0.00015
+
+[[check_presets.a40]]
+id = "phase3_current"
+metric = "mean_phase3"
+op = "abs_lte"
+target = 30.0
+tolerance = 1.5
+
+[[metric_presets.b80]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 0.019
+end_s = 0.02
+
+[[metric_presets.b80]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
+
+[[metric_presets.b80]]
+id = "mean_phase2"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.019
+
+[[check_presets.b80]]
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 2.0
+
+[[check_presets.b80]]
+id = "classification_detection_duration"
+metric = "phase1_duration"
+op = "between"
+min = 0.00005
+max = 0.00015
+
+[[check_presets.b80]]
+id = "phase2_current"
+metric = "mean_phase2"
+op = "abs_lte"
+target = 60.0
+tolerance = 3.0
+
+[[metric_presets.short]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 0.019
+end_s = 0.02
+
+[[metric_presets.short]]
+id = "phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.001
+end_s = 0.02
+value = 1.0
+
+[[metric_presets.short]]
+id = "mean_phase1"
+type = "mean"
+signal = "measured_current"
+start_s = 0.006
+end_s = 0.016
+
+[[check_presets.short]]
+id = "expected_class_final_state"
+metric = "final_state"
+op = "eq"
+value = 2.0
+
+[[check_presets.short]]
+id = "phase1_duration"
+metric = "phase1_duration"
+op = "between"
+min = 0.0149
+max = 0.0151
+
+[[check_presets.short]]
+id = "phase1_current"
+metric = "mean_phase1"
+op = "abs_lte"
+target = 120.0
+tolerance = 6.0
+
+[[scenarios]]
+id = "a40_offset_m1us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 1.18
+fault_events = [{ time_s = 0.001999, value = 1.0 }]
+metric_presets = ["a40"]
+check_presets = ["a40"]
+
+[[scenarios]]
+id = "b80_offset_m1us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.3933
+fault_events = [{ time_s = 0.001999, value = 1.0 }]
+metric_presets = ["b80"]
+check_presets = ["b80"]
+
+[[scenarios]]
+id = "short_offset_m1us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.01
+fault_inductance_h = 0.000001
+fault_events = [{ time_s = 0.001999, value = 1.0 }]
+solver = { time_step_s = 2.5e-8 }
+metric_presets = ["short"]
+check_presets = ["short"]
+
+[[scenarios]]
+id = "a40_offset_0us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 1.18
+fault_events = [{ time_s = 0.002, value = 1.0 }]
+metric_presets = ["a40"]
+check_presets = ["a40"]
+
+[[scenarios]]
+id = "b80_offset_0us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.3933
+fault_events = [{ time_s = 0.002, value = 1.0 }]
+metric_presets = ["b80"]
+check_presets = ["b80"]
+
+[[scenarios]]
+id = "short_offset_0us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.01
+fault_inductance_h = 0.000001
+fault_events = [{ time_s = 0.002, value = 1.0 }]
+solver = { time_step_s = 2.5e-8 }
+metric_presets = ["short"]
+check_presets = ["short"]
+
+[[scenarios]]
+id = "a40_offset_1us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 1.18
+fault_events = [{ time_s = 0.002001, value = 1.0 }]
+metric_presets = ["a40"]
+check_presets = ["a40"]
+
+[[scenarios]]
+id = "b80_offset_1us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.3933
+fault_events = [{ time_s = 0.002001, value = 1.0 }]
+metric_presets = ["b80"]
+check_presets = ["b80"]
+
+[[scenarios]]
+id = "short_offset_1us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.01
+fault_inductance_h = 0.000001
+fault_events = [{ time_s = 0.002001, value = 1.0 }]
+solver = { time_step_s = 2.5e-8 }
+metric_presets = ["short"]
+check_presets = ["short"]
+
+[[scenarios]]
+id = "a40_offset_3us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 1.18
+fault_events = [{ time_s = 0.002003, value = 1.0 }]
+metric_presets = ["a40"]
+check_presets = ["a40"]
+
+[[scenarios]]
+id = "b80_offset_3us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.3933
+fault_events = [{ time_s = 0.002003, value = 1.0 }]
+metric_presets = ["b80"]
+check_presets = ["b80"]
+
+[[scenarios]]
+id = "short_offset_3us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.01
+fault_inductance_h = 0.000001
+fault_events = [{ time_s = 0.002003, value = 1.0 }]
+solver = { time_step_s = 2.5e-8 }
+metric_presets = ["short"]
+check_presets = ["short"]
+
+[[scenarios]]
+id = "a40_offset_7us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 1.18
+fault_events = [{ time_s = 0.002007, value = 1.0 }]
+metric_presets = ["a40"]
+check_presets = ["a40"]
+
+[[scenarios]]
+id = "b80_offset_7us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.3933
+fault_events = [{ time_s = 0.002007, value = 1.0 }]
+metric_presets = ["b80"]
+check_presets = ["b80"]
+
+[[scenarios]]
+id = "short_offset_7us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.01
+fault_inductance_h = 0.000001
+fault_events = [{ time_s = 0.002007, value = 1.0 }]
+solver = { time_step_s = 2.5e-8 }
+metric_presets = ["short"]
+check_presets = ["short"]
+
+[[scenarios]]
+id = "a40_offset_13us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 1.18
+fault_events = [{ time_s = 0.002013, value = 1.0 }]
+metric_presets = ["a40"]
+check_presets = ["a40"]
+
+[[scenarios]]
+id = "b80_offset_13us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.3933
+fault_events = [{ time_s = 0.002013, value = 1.0 }]
+metric_presets = ["b80"]
+check_presets = ["b80"]
+
+[[scenarios]]
+id = "short_offset_13us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.01
+fault_inductance_h = 0.000001
+fault_events = [{ time_s = 0.002013, value = 1.0 }]
+solver = { time_step_s = 2.5e-8 }
+metric_presets = ["short"]
+check_presets = ["short"]
+
+[[scenarios]]
+id = "a40_offset_29us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 1.18
+fault_events = [{ time_s = 0.002029, value = 1.0 }]
+metric_presets = ["a40"]
+check_presets = ["a40"]
+
+[[scenarios]]
+id = "b80_offset_29us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.3933
+fault_events = [{ time_s = 0.002029, value = 1.0 }]
+metric_presets = ["b80"]
+check_presets = ["b80"]
+
+[[scenarios]]
+id = "short_offset_29us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.01
+fault_inductance_h = 0.000001
+fault_events = [{ time_s = 0.002029, value = 1.0 }]
+solver = { time_step_s = 2.5e-8 }
+metric_presets = ["short"]
+check_presets = ["short"]
+
+[[scenarios]]
+id = "a40_offset_49us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 1.18
+fault_events = [{ time_s = 0.002049, value = 1.0 }]
+metric_presets = ["a40"]
+check_presets = ["a40"]
+
+[[scenarios]]
+id = "b80_offset_49us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.3933
+fault_events = [{ time_s = 0.002049, value = 1.0 }]
+metric_presets = ["b80"]
+check_presets = ["b80"]
+
+[[scenarios]]
+id = "short_offset_49us"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.01
+fault_inductance_h = 0.000001
+fault_events = [{ time_s = 0.002049, value = 1.0 }]
+solver = { time_step_s = 2.5e-8 }
+metric_presets = ["short"]
+check_presets = ["short"]

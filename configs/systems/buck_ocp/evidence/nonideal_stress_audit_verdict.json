@@ -1,0 +1,430 @@
+{
+  "artifact_root": "artifacts\\20261127T163451Z_nonideal_stress_audit",
+  "experiment": "nonideal_stress_audit",
+  "overall": "pass",
+  "results": [
+    {
+      "checks": [
+        {
+          "actual": 39.31969754097331,
+          "id": "mosfet_voltage_derated_margin",
+          "metric": "max_switch_voltage",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 93.38019971265172,
+          "id": "mosfet_conservative_forward_current_screen",
+          "metric": "max_switch_current",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0,
+          "id": "mosfet_conservative_reverse_current_screen",
+          "metric": "min_switch_current",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 66.01947940876836,
+          "id": "diode_conservative_forward_current_screen",
+          "metric": "max_diode_current",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 66.05303560967175,
+          "id": "inductor_derated_positive_bias_limit",
+          "metric": "max_inductor_current",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 12.77675981033698,
+          "id": "inductor_derated_negative_bias_limit",
+          "metric": "min_inductor_current",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 30.39763801044331,
+          "id": "diode_reverse_voltage_derated_margin",
+          "metric": "max_diode_reverse_voltage",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": -7.542789403944572,
+          "id": "design_switch_node_negative_ring_limit",
+          "metric": "min_switch_node_voltage",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 13.189424118961423,
+          "id": "design_output_terminal_reverse_limit",
+          "metric": "min_output_node_voltage",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 13.222429118135901,
+          "id": "output_capacitor_reverse_limit_unverified",
+          "metric": "min_output_capacitor_voltage",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 29.91114545866878,
+          "id": "output_capacitor_surge_limit_unverified",
+          "metric": "max_output_capacitor_voltage",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 29.911224939082494,
+          "id": "output_clamp_reverse_voltage_derated_margin",
+          "metric": "max_output_node_voltage",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0,
+          "id": "output_clamp_single_pulse_peak_screen",
+          "metric": "max_output_clamp_current",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        }
+      ],
+      "execution": {
+        "design_name": "a40_30v_stress_nonideal_stress_audit",
+        "status": "OK",
+        "wall_time_s": 1.625503999995999
+      },
+      "metadata": {
+        "base_load_ohm": 1.18,
+        "control_mode": "mil_closed_loop",
+        "initial_inductor_current_a": 25.423728813559322,
+        "initial_output_voltage_v": 30.0,
+        "input_voltage_v": 30.0,
+        "scenario": "a40_30v_stress",
+        "stage": "nonideal_stress_audit",
+        "system_type": "buck_ocp"
+      },
+      "metrics": {
+        "max_diode_current": 66.01947940876836,
+        "max_diode_reverse_voltage": 30.39763801044331,
+        "max_fault_current": 25.252658323338025,
+        "max_inductor_current": 66.05303560967175,
+        "max_output_capacitor_voltage": 29.91114545866878,
+        "max_output_clamp_current": 0.0,
+        "max_output_node_voltage": 29.911224939082494,
+        "max_switch_current": 93.38019971265172,
+        "max_switch_voltage": 39.31969754097331,
+        "min_inductor_current": 12.77675981033698,
+        "min_output_capacitor_voltage": 13.222429118135901,
+        "min_output_node_voltage": 13.189424118961423,
+        "min_switch_current": 0.0,
+        "min_switch_node_voltage": -7.542789403944572
+      },
+      "scenario": "a40_30v_stress",
+      "verdict": "pass"
+    },
+    {
+      "checks": [
+        {
+          "actual": 69.94254281560737,
+          "id": "mosfet_voltage_derated_margin",
+          "metric": "max_switch_voltage",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 144.34921831208072,
+          "id": "mosfet_conservative_forward_current_screen",
+          "metric": "max_switch_current",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0,
+          "id": "mosfet_conservative_reverse_current_screen",
+          "metric": "min_switch_current",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 138.3598583207645,
+          "id": "diode_conservative_forward_current_screen",
+          "metric": "max_diode_current",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 135.46690929862726,
+          "id": "inductor_derated_positive_bias_limit",
+          "metric": "max_inductor_current",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 23.677193919054847,
+          "id": "inductor_derated_negative_bias_limit",
+          "metric": "min_inductor_current",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 30.23480931966682,
+          "id": "diode_reverse_voltage_derated_margin",
+          "metric": "max_diode_reverse_voltage",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": -27.61871210698191,
+          "id": "design_switch_node_negative_ring_limit",
+          "metric": "min_switch_node_voltage",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 11.87602874494452,
+          "id": "design_output_terminal_reverse_limit",
+          "metric": "min_output_node_voltage",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 13.1066764304409,
+          "id": "output_capacitor_reverse_limit_unverified",
+          "metric": "min_output_capacitor_voltage",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 29.91114545866878,
+          "id": "output_capacitor_surge_limit_unverified",
+          "metric": "max_output_capacitor_voltage",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 29.911224939082494,
+          "id": "output_clamp_reverse_voltage_derated_margin",
+          "metric": "max_output_node_voltage",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0,
+          "id": "output_clamp_single_pulse_peak_screen",
+          "metric": "max_output_clamp_current",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        }
+      ],
+      "execution": {
+        "design_name": "b80_30v_stress_nonideal_stress_audit",
+        "status": "OK",
+        "wall_time_s": 1.7496470999903977
+      },
+      "metadata": {
+        "base_load_ohm": 1.18,
+        "control_mode": "mil_closed_loop",
+        "initial_inductor_current_a": 25.423728813559322,
+        "initial_output_voltage_v": 30.0,
+        "input_voltage_v": 30.0,
+        "scenario": "b80_30v_stress",
+        "stage": "nonideal_stress_audit",
+        "system_type": "buck_ocp"
+      },
+      "metrics": {
+        "max_diode_current": 138.3598583207645,
+        "max_diode_reverse_voltage": 30.23480931966682,
+        "max_fault_current": 74.6729269151712,
+        "max_inductor_current": 135.46690929862726,
+        "max_output_capacitor_voltage": 29.91114545866878,
+        "max_output_clamp_current": 0.0,
+        "max_output_node_voltage": 29.911224939082494,
+        "max_switch_current": 144.34921831208072,
+        "max_switch_voltage": 69.94254281560737,
+        "min_inductor_current": 23.677193919054847,
+        "min_output_capacitor_voltage": 13.1066764304409,
+        "min_output_node_voltage": 11.87602874494452,
+        "min_switch_current": 0.0,
+        "min_switch_node_voltage": -27.61871210698191
+      },
+      "scenario": "b80_30v_stress",
+      "verdict": "pass"
+    },
+    {
+      "checks": [
+        {
+          "actual": 74.18254110571623,
+          "id": "mosfet_voltage_derated_margin",
+          "metric": "max_switch_voltage",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 155.01856326845885,
+          "id": "mosfet_conservative_forward_current_screen",
+          "metric": "max_switch_current",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0,
+          "id": "mosfet_conservative_reverse_current_screen",
+          "metric": "min_switch_current",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 149.40271536508703,
+          "id": "diode_conservative_forward_current_screen",
+          "metric": "max_diode_current",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 145.25195106476815,
+          "id": "inductor_derated_positive_bias_limit",
+          "metric": "max_inductor_current",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 23.677193919054847,
+          "id": "inductor_derated_negative_bias_limit",
+          "metric": "min_inductor_current",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 29.964179732802414,
+          "id": "diode_reverse_voltage_derated_margin",
+          "metric": "max_diode_reverse_voltage",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": -31.11044335483471,
+          "id": "design_switch_node_negative_ring_limit",
+          "metric": "min_switch_node_voltage",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": -0.8595840258258198,
+          "id": "design_output_terminal_reverse_limit",
+          "metric": "min_output_node_voltage",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": -0.7796454367420145,
+          "id": "output_capacitor_reverse_limit_unverified",
+          "metric": "min_output_capacitor_voltage",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 29.91114545866878,
+          "id": "output_capacitor_surge_limit_unverified",
+          "metric": "max_output_capacitor_voltage",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 29.911224939082494,
+          "id": "output_clamp_reverse_voltage_derated_margin",
+          "metric": "max_output_node_voltage",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 319.37796457189876,
+          "id": "output_clamp_single_pulse_peak_screen",
+          "metric": "max_output_clamp_current",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        }
+      ],
+      "execution": {
+        "design_name": "short_30v_stress_nonideal_stress_audit",
+        "status": "OK",
+        "wall_time_s": 2.551188200013712
+      },
+      "metadata": {
+        "base_load_ohm": 1.18,
+        "control_mode": "mil_closed_loop",
+        "initial_inductor_current_a": 25.423728813559322,
+        "initial_output_voltage_v": 30.0,
+        "input_voltage_v": 30.0,
+        "scenario": "short_30v_stress",
+        "stage": "nonideal_stress_audit",
+        "system_type": "buck_ocp"
+      },
+      "metrics": {
+        "max_diode_current": 149.40271536508703,
+        "max_diode_reverse_voltage": 29.964179732802414,
+        "max_fault_current": 549.109840304165,
+        "max_inductor_current": 145.25195106476815,
+        "max_output_capacitor_voltage": 29.91114545866878,
+        "max_output_clamp_current": 319.37796457189876,
+        "max_output_node_voltage": 29.911224939082494,
+        "max_switch_current": 155.01856326845885,
+        "max_switch_voltage": 74.18254110571623,
+        "min_inductor_current": 23.677193919054847,
+        "min_output_capacitor_voltage": -0.7796454367420145,
+        "min_output_node_voltage": -0.8595840258258198,
+        "min_switch_current": 0.0,
+        "min_switch_node_voltage": -31.11044335483471
+      },
+      "scenario": "short_30v_stress",
+      "verdict": "pass"
+    }
+  ]
+}

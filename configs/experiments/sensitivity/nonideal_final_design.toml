@@ -13,6 +13,9 @@ control_mode = "mil_closed_loop"
 include_stress_signals = true
 include_power_diagnostics = true
 
+[stage.solver]
+time_step_s = 5e-9
+
 [[scenarios]]
 id = "final_c24"
 input_voltage_v = 30.0

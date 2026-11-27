@@ -1,0 +1,174 @@
+schema_version = 1
+id = "ideal_closed_loop_classification"
+system_config = "configs/systems/buck_ocp/system.toml"
+backend_catalog = "configs/backends/simba_devices.toml"
+artifact_root = "artifacts"
+max_workers = 3
+
+[stage]
+id = "ideal_closed_loop_classification"
+component_profile = "ideal_numeric"
+control_mode = "mil_closed_loop"
+
+[stage.solver]
+time_step_s = 1e-7
+
+[[metric_presets.class_one]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 0.009
+end_s = 0.01
+
+[[metric_presets.class_one]]
+id = "mean_phase_one_current"
+type = "mean"
+signal = "measured_current"
+start_s = 0.005
+end_s = 0.01
+
+[[metric_presets.class_one]]
+id = "max_current"
+type = "max"
+signal = "inductor_current"
+start_s = 0.0
+end_s = 0.01
+
+[[check_presets.class_one]]
+id = "class_one_final_state"
+metric = "final_state"
+op = "eq"
+value = 1.0
+
+[[check_presets.class_one]]
+id = "phase_one_current_near_reference"
+metric = "mean_phase_one_current"
+op = "between"
+min = 114.0
+max = 126.0
+
+[[check_presets.class_one]]
+id = "hardware_peak_bounded"
+metric = "max_current"
+op = "lt"
+value = 250.0
+
+[[scenarios]]
+id = "overload_40a_class"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 1.18
+fault_events = [{ time_s = 0.002, value = 1.0 }]
+
+[[scenarios.metrics]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 0.019
+end_s = 0.02
+
+[[scenarios.metrics]]
+id = "classification_value"
+type = "max"
+signal = "phase"
+start_s = 0.002
+end_s = 0.02
+
+[[scenarios.checks]]
+id = "class_three_final_state"
+metric = "final_state"
+op = "eq"
+value = 3.0
+
+[[scenarios]]
+id = "overload_80a_class"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.02
+fault_resistance_ohm = 0.3933
+fault_events = [{ time_s = 0.002, value = 1.0 }]
+
+[[scenarios.metrics]]
+id = "final_state"
+type = "final"
+signal = "state"
+start_s = 0.019
+end_s = 0.02
+
+[[scenarios.metrics]]
+id = "mean_phase_two_current"
+type = "mean"
+signal = "measured_current"
+start_s = 0.01
+end_s = 0.02
+
+[[scenarios.checks]]
+id = "class_two_final_state"
+metric = "final_state"
+op = "eq"
+value = 2.0
+
+[[scenarios.checks]]
+id = "phase_two_current_near_reference"
+metric = "mean_phase_two_current"
+op = "between"
+min = 57.0
+max = 63.0
+
+[[scenarios]]
+id = "short_circuit_class"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.01
+fault_resistance_ohm = 0.01
+fault_inductance_h = 0.000001
+fault_events = [{ time_s = 0.002, value = 1.0 }]
+solver = { time_step_s = 2.5e-8 }
+metric_presets = ["class_one"]
+check_presets = ["class_one"]
+
+[[scenarios]]
+id = "heavy_overload_130a_class"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.01
+fault_resistance_ohm = 0.22
+fault_events = [{ time_s = 0.002, value = 1.0 }]
+solver = { time_step_s = 2.5e-8 }
+metric_presets = ["class_one"]
+check_presets = ["class_one"]
+
+[[scenarios]]
+id = "soft_short_50mohm_class"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.01
+fault_resistance_ohm = 0.05
+fault_events = [{ time_s = 0.002, value = 1.0 }]
+solver = { time_step_s = 2.5e-8 }
+metric_presets = ["class_one"]
+check_presets = ["class_one"]
+
+[[scenarios]]
+id = "dead_short_zero_inductance_class"
+input_voltage_v = 24.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.01
+fault_resistance_ohm = 0.01
+fault_events = [{ time_s = 0.002, value = 1.0 }]
+solver = { time_step_s = 2.5e-8 }
+metric_presets = ["class_one"]
+check_presets = ["class_one"]

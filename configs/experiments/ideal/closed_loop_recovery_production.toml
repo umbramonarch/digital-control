@@ -3,7 +3,7 @@ id = "ideal_closed_loop_recovery_production"
 system_config = "configs/systems/buck_ocp/system.toml"
 backend_catalog = "configs/backends/simba_devices.toml"
 artifact_root = "artifacts"
-max_workers = 1
+max_workers = 2
 artifact_max_points = 20000
 signal_keys = ["state", "phase", "duty", "enable", "measured_current", "measured_output_voltage"]
 
@@ -11,6 +11,9 @@ signal_keys = ["state", "phase", "duty", "enable", "measured_current", "measured
 id = "ideal_closed_loop_recovery_production"
 component_profile = "ideal_numeric"
 control_mode = "mil_closed_loop"
+
+[stage.solver]
+time_step_s = 2.5e-7
 
 [[scenarios]]
 id = "cleared_fault_return"

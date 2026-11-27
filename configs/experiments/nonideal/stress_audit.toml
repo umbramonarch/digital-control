@@ -1,0 +1,230 @@
+schema_version = 1
+id = "nonideal_stress_audit"
+system_config = "configs/systems/buck_ocp/system.toml"
+backend_catalog = "configs/backends/simba_devices.toml"
+artifact_root = "artifacts"
+max_workers = 3
+artifact_max_points = 20000
+
+[stage]
+id = "nonideal_stress_audit"
+component_profile = "real_estimate"
+control_mode = "mil_closed_loop"
+include_stress_signals = true
+include_power_diagnostics = true
+
+[stage.solver]
+time_step_s = 5e-9
+
+[[metric_presets.stress]]
+id = "max_switch_voltage"
+type = "max"
+signal = "switch_voltage"
+start_s = 0.0001
+end_s = 0.005
+
+[[metric_presets.stress]]
+id = "max_switch_current"
+type = "max"
+signal = "switch_current"
+start_s = 0.0001
+end_s = 0.005
+
+[[metric_presets.stress]]
+id = "min_switch_current"
+type = "min"
+signal = "switch_current"
+start_s = 0.0001
+end_s = 0.005
+
+[[metric_presets.stress]]
+id = "max_diode_current"
+type = "max"
+signal = "diode_current"
+start_s = 0.0001
+end_s = 0.005
+
+[[metric_presets.stress]]
+id = "max_inductor_current"
+type = "max"
+signal = "inductor_current"
+start_s = 0.0001
+end_s = 0.005
+
+[[metric_presets.stress]]
+id = "min_inductor_current"
+type = "min"
+signal = "inductor_current"
+start_s = 0.0001
+end_s = 0.005
+
+[[metric_presets.stress]]
+id = "max_diode_reverse_voltage"
+type = "max"
+signal = "diode_cathode_voltage"
+start_s = 0.0001
+end_s = 0.005
+
+[[metric_presets.stress]]
+id = "min_switch_node_voltage"
+type = "min"
+signal = "switch_node_voltage"
+start_s = 0.0001
+end_s = 0.005
+
+[[metric_presets.stress]]
+id = "min_output_node_voltage"
+type = "min"
+signal = "output_node_voltage"
+start_s = 0.0001
+end_s = 0.005
+
+[[metric_presets.stress]]
+id = "max_output_node_voltage"
+type = "max"
+signal = "output_node_voltage"
+start_s = 0.0001
+end_s = 0.005
+
+[[metric_presets.stress]]
+id = "min_output_capacitor_voltage"
+type = "min"
+signal = "output_voltage"
+start_s = 0.0001
+end_s = 0.005
+
+[[metric_presets.stress]]
+id = "max_output_capacitor_voltage"
+type = "max"
+signal = "output_voltage"
+start_s = 0.0001
+end_s = 0.005
+
+[[metric_presets.stress]]
+id = "max_fault_current"
+type = "max"
+signal = "fault_current"
+start_s = 0.0001
+end_s = 0.005
+
+[[metric_presets.stress]]
+id = "max_output_clamp_current"
+type = "max"
+signal = "output_clamp_current"
+start_s = 0.0
+end_s = 0.005
+
+[[check_presets.stress]]
+id = "mosfet_voltage_derated_margin"
+metric = "max_switch_voltage"
+op = "lte"
+value = 80.0
+
+[[check_presets.stress]]
+id = "mosfet_conservative_forward_current_screen"
+metric = "max_switch_current"
+op = "lte"
+value = 250.0
+
+[[check_presets.stress]]
+id = "mosfet_conservative_reverse_current_screen"
+metric = "min_switch_current"
+op = "gte"
+value = -250.0
+
+[[check_presets.stress]]
+id = "diode_conservative_forward_current_screen"
+metric = "max_diode_current"
+op = "lte"
+value = 400.0
+
+[[check_presets.stress]]
+id = "inductor_derated_positive_bias_limit"
+metric = "max_inductor_current"
+op = "lte"
+value = 240.0
+
+[[check_presets.stress]]
+id = "inductor_derated_negative_bias_limit"
+metric = "min_inductor_current"
+op = "gte"
+value = -240.0
+
+[[check_presets.stress]]
+id = "diode_reverse_voltage_derated_margin"
+metric = "max_diode_reverse_voltage"
+op = "lte"
+value = 80.0
+
+[[check_presets.stress]]
+id = "design_switch_node_negative_ring_limit"
+metric = "min_switch_node_voltage"
+op = "gte"
+value = -40.0
+
+[[check_presets.stress]]
+id = "design_output_terminal_reverse_limit"
+metric = "min_output_node_voltage"
+op = "gte"
+value = -1.0
+
+[[check_presets.stress]]
+id = "output_capacitor_reverse_limit_unverified"
+metric = "min_output_capacitor_voltage"
+op = "gte"
+value = -1.0
+
+[[check_presets.stress]]
+id = "output_capacitor_surge_limit_unverified"
+metric = "max_output_capacitor_voltage"
+op = "lte"
+value = 57.5
+
+[[check_presets.stress]]
+id = "output_clamp_reverse_voltage_derated_margin"
+metric = "max_output_node_voltage"
+op = "lte"
+value = 80.0
+
+[[check_presets.stress]]
+id = "output_clamp_single_pulse_peak_screen"
+metric = "max_output_clamp_current"
+op = "lte"
+value = 1260.0
+
+[[scenarios]]
+id = "a40_30v_stress"
+input_voltage_v = 30.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.005
+fault_resistance_ohm = 1.18
+fault_events = [{ time_s = 0.001, value = 1.0 }]
+metric_presets = ["stress"]
+check_presets = ["stress"]
+
+[[scenarios]]
+id = "b80_30v_stress"
+input_voltage_v = 30.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.005
+fault_resistance_ohm = 0.3933
+fault_events = [{ time_s = 0.001, value = 1.0 }]
+metric_presets = ["stress"]
+check_presets = ["stress"]
+
+[[scenarios]]
+id = "short_30v_stress"
+input_voltage_v = 30.0
+base_load_ohm = 1.18
+initial_duty = 1.0
+initialize_from_duty = true
+end_time_s = 0.005
+fault_resistance_ohm = 0.01
+fault_inductance_h = 0.000001
+fault_events = [{ time_s = 0.001, value = 1.0 }]
+metric_presets = ["stress"]
+check_presets = ["stress"]

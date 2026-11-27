@@ -9,6 +9,9 @@ id = "ideal_closed_loop_smoke"
 component_profile = "ideal_numeric"
 control_mode = "mil_closed_loop"
 
+[stage.solver]
+time_step_s = 1e-7
+
 [[scenarios]]
 id = "normal_20a_closed"
 input_voltage_v = 24.0

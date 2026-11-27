@@ -1,0 +1,1285 @@
+{
+  "artifact_root": "artifacts\\20261127T165835Z_nonideal_final_validation",
+  "experiment": "nonideal_final_validation",
+  "overall": "pass",
+  "results": [
+    {
+      "checks": [
+        {
+          "actual": 17.889328729054558,
+          "id": "pass_through_voltage",
+          "metric": "mean_vout",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0,
+          "id": "normal_never_trips",
+          "metric": "max_state",
+          "op": "eq",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0,
+          "id": "normal_remains_pass",
+          "metric": "final_state",
+          "op": "eq",
+          "severity": "blocking",
+          "status": "pass"
+        }
+      ],
+      "execution": {
+        "design_name": "normal_18v_nonideal_final_validation",
+        "status": "OK",
+        "wall_time_s": 0.6844405999872833
+      },
+      "metadata": {
+        "base_load_ohm": 1.18,
+        "control_mode": "mil_closed_loop",
+        "initial_inductor_current_a": 15.254237288135593,
+        "initial_output_voltage_v": 18.0,
+        "input_voltage_v": 18.0,
+        "scenario": "normal_18v",
+        "stage": "nonideal_final_validation",
+        "system_type": "buck_ocp"
+      },
+      "metrics": {
+        "final_state": 0.0,
+        "max_state": 0.0,
+        "mean_vout": 17.889328729054558
+      },
+      "scenario": "normal_18v",
+      "verdict": "pass"
+    },
+    {
+      "checks": [
+        {
+          "actual": 4.0,
+          "id": "reaches_latch_off",
+          "metric": "final_state",
+          "op": "eq",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 39.557806373297296,
+          "id": "fault_current_bounded",
+          "metric": "max_current",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.5000499999999449,
+          "id": "phase3_duration",
+          "metric": "phase3_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 29.493377515822534,
+          "id": "phase3_current",
+          "metric": "mean_phase3",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 23.79561380022942,
+          "id": "phase3_undershoot",
+          "metric": "min_phase3",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0009499999999999995,
+          "id": "phase3_settling",
+          "metric": "settling_phase3",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 9.999999999998899e-05,
+          "id": "classification_duration",
+          "metric": "state1_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 9.999999999998899e-05,
+          "id": "phase1_detection_duration",
+          "metric": "phase1_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0,
+          "id": "phase2_skipped",
+          "metric": "phase2_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        }
+      ],
+      "execution": {
+        "design_name": "a40_18v_nonideal_final_validation",
+        "status": "OK",
+        "wall_time_s": 61.52003389998572
+      },
+      "metadata": {
+        "base_load_ohm": 1.18,
+        "control_mode": "mil_closed_loop",
+        "initial_inductor_current_a": 15.254237288135593,
+        "initial_output_voltage_v": 18.0,
+        "input_voltage_v": 18.0,
+        "scenario": "a40_18v",
+        "stage": "nonideal_final_validation",
+        "system_type": "buck_ocp"
+      },
+      "metrics": {
+        "final_state": 4.0,
+        "max_current": 39.557806373297296,
+        "mean_phase3": 29.493377515822534,
+        "min_phase3": 23.79561380022942,
+        "phase1_duration": 9.999999999998899e-05,
+        "phase2_duration": 0.0,
+        "phase3_duration": 0.5000499999999449,
+        "settling_phase3": 0.0009499999999999995,
+        "state1_duration": 9.999999999998899e-05
+      },
+      "scenario": "a40_18v",
+      "verdict": "pass"
+    },
+    {
+      "checks": [
+        {
+          "actual": 4.0,
+          "id": "reaches_latch_off",
+          "metric": "final_state",
+          "op": "eq",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 81.22281648867627,
+          "id": "fault_current_bounded",
+          "metric": "max_current",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.5000499999999449,
+          "id": "phase3_duration",
+          "metric": "phase3_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 29.999122691287504,
+          "id": "phase3_current",
+          "metric": "mean_phase3",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 17.72152072376475,
+          "id": "phase3_undershoot",
+          "metric": "min_phase3",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.004449999999999996,
+          "id": "phase3_settling",
+          "metric": "settling_phase3",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 9.999999999998899e-05,
+          "id": "classification_duration",
+          "metric": "state1_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 9.999999999998899e-05,
+          "id": "phase1_detection_duration",
+          "metric": "phase1_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.029999999999996696,
+          "id": "phase2_duration",
+          "metric": "phase2_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 58.17847039250555,
+          "id": "phase2_current",
+          "metric": "mean_phase2",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0007499999999999998,
+          "id": "phase2_settling",
+          "metric": "settling_phase2",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        }
+      ],
+      "execution": {
+        "design_name": "b80_18v_nonideal_final_validation",
+        "status": "OK",
+        "wall_time_s": 96.10876739997184
+      },
+      "metadata": {
+        "base_load_ohm": 1.18,
+        "control_mode": "mil_closed_loop",
+        "initial_inductor_current_a": 15.254237288135593,
+        "initial_output_voltage_v": 18.0,
+        "input_voltage_v": 18.0,
+        "scenario": "b80_18v",
+        "stage": "nonideal_final_validation",
+        "system_type": "buck_ocp"
+      },
+      "metrics": {
+        "final_state": 4.0,
+        "max_current": 81.22281648867627,
+        "mean_phase2": 58.17847039250555,
+        "mean_phase3": 29.999122691287504,
+        "min_phase3": 17.72152072376475,
+        "phase1_duration": 9.999999999998899e-05,
+        "phase2_duration": 0.029999999999996696,
+        "phase3_duration": 0.5000499999999449,
+        "settling_phase2": 0.0007499999999999998,
+        "settling_phase3": 0.004449999999999996,
+        "state1_duration": 9.999999999998899e-05
+      },
+      "scenario": "b80_18v",
+      "verdict": "pass"
+    },
+    {
+      "checks": [
+        {
+          "actual": 4.0,
+          "id": "reaches_latch_off",
+          "metric": "final_state",
+          "op": "eq",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 145.16465823529302,
+          "id": "fault_current_bounded",
+          "metric": "max_current",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.015049999999998342,
+          "id": "phase1_duration",
+          "metric": "phase1_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0299499999999967,
+          "id": "phase2_duration",
+          "metric": "phase2_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.5000499999999449,
+          "id": "phase3_duration",
+          "metric": "phase3_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 119.99825311641196,
+          "id": "phase1_current",
+          "metric": "mean_phase1",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 92.15330402114701,
+          "id": "phase1_undershoot",
+          "metric": "min_phase1",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0005999999999999998,
+          "id": "phase1_settling",
+          "metric": "settling_phase1",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 59.988192310572146,
+          "id": "phase2_current",
+          "metric": "mean_phase2",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 45.74525588420949,
+          "id": "phase2_undershoot",
+          "metric": "min_phase2",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0007999999999999986,
+          "id": "phase2_settling",
+          "metric": "settling_phase2",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 29.99929351125467,
+          "id": "phase3_current",
+          "metric": "mean_phase3",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 14.792736010173723,
+          "id": "phase3_undershoot",
+          "metric": "min_phase3",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0007500000000000007,
+          "id": "phase3_settling",
+          "metric": "settling_phase3",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        }
+      ],
+      "execution": {
+        "design_name": "short_18v_nonideal_final_validation",
+        "status": "OK",
+        "wall_time_s": 98.06485940003768
+      },
+      "metadata": {
+        "base_load_ohm": 1.18,
+        "control_mode": "mil_closed_loop",
+        "initial_inductor_current_a": 15.254237288135593,
+        "initial_output_voltage_v": 18.0,
+        "input_voltage_v": 18.0,
+        "scenario": "short_18v",
+        "stage": "nonideal_final_validation",
+        "system_type": "buck_ocp"
+      },
+      "metrics": {
+        "final_state": 4.0,
+        "max_current": 145.16465823529302,
+        "mean_phase1": 119.99825311641196,
+        "mean_phase2": 59.988192310572146,
+        "mean_phase3": 29.99929351125467,
+        "min_phase1": 92.15330402114701,
+        "min_phase2": 45.74525588420949,
+        "min_phase3": 14.792736010173723,
+        "phase1_duration": 0.015049999999998342,
+        "phase2_duration": 0.0299499999999967,
+        "phase3_duration": 0.5000499999999449,
+        "settling_phase1": 0.0005999999999999998,
+        "settling_phase2": 0.0007999999999999986,
+        "settling_phase3": 0.0007500000000000007,
+        "state1_duration": 0.015099999999998337
+      },
+      "scenario": "short_18v",
+      "verdict": "pass"
+    },
+    {
+      "checks": [
+        {
+          "actual": 23.852438305406075,
+          "id": "pass_through_voltage",
+          "metric": "mean_vout",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0,
+          "id": "normal_never_trips",
+          "metric": "max_state",
+          "op": "eq",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0,
+          "id": "normal_remains_pass",
+          "metric": "final_state",
+          "op": "eq",
+          "severity": "blocking",
+          "status": "pass"
+        }
+      ],
+      "execution": {
+        "design_name": "normal_24v_nonideal_final_validation",
+        "status": "OK",
+        "wall_time_s": 0.5858471000101417
+      },
+      "metadata": {
+        "base_load_ohm": 1.18,
+        "control_mode": "mil_closed_loop",
+        "initial_inductor_current_a": 20.33898305084746,
+        "initial_output_voltage_v": 24.0,
+        "input_voltage_v": 24.0,
+        "scenario": "normal_24v",
+        "stage": "nonideal_final_validation",
+        "system_type": "buck_ocp"
+      },
+      "metrics": {
+        "final_state": 0.0,
+        "max_state": 0.0,
+        "mean_vout": 23.852438305406075
+      },
+      "scenario": "normal_24v",
+      "verdict": "pass"
+    },
+    {
+      "checks": [
+        {
+          "actual": 4.0,
+          "id": "reaches_latch_off",
+          "metric": "final_state",
+          "op": "eq",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 52.74374183106341,
+          "id": "fault_current_bounded",
+          "metric": "max_current",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.5000499999999449,
+          "id": "phase3_duration",
+          "metric": "phase3_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 29.999402110526102,
+          "id": "phase3_current",
+          "metric": "mean_phase3",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 25.209023728742004,
+          "id": "phase3_undershoot",
+          "metric": "min_phase3",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.004050000000000001,
+          "id": "phase3_settling",
+          "metric": "settling_phase3",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 9.999999999998899e-05,
+          "id": "classification_duration",
+          "metric": "state1_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 9.999999999998899e-05,
+          "id": "phase1_detection_duration",
+          "metric": "phase1_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0,
+          "id": "phase2_skipped",
+          "metric": "phase2_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        }
+      ],
+      "execution": {
+        "design_name": "a40_24v_nonideal_final_validation",
+        "status": "OK",
+        "wall_time_s": 84.02590900001815
+      },
+      "metadata": {
+        "base_load_ohm": 1.18,
+        "control_mode": "mil_closed_loop",
+        "initial_inductor_current_a": 20.33898305084746,
+        "initial_output_voltage_v": 24.0,
+        "input_voltage_v": 24.0,
+        "scenario": "a40_24v",
+        "stage": "nonideal_final_validation",
+        "system_type": "buck_ocp"
+      },
+      "metrics": {
+        "final_state": 4.0,
+        "max_current": 52.74374183106341,
+        "mean_phase3": 29.999402110526102,
+        "min_phase3": 25.209023728742004,
+        "phase1_duration": 9.999999999998899e-05,
+        "phase2_duration": 0.0,
+        "phase3_duration": 0.5000499999999449,
+        "settling_phase3": 0.004050000000000001,
+        "state1_duration": 9.999999999998899e-05
+      },
+      "scenario": "a40_24v",
+      "verdict": "pass"
+    },
+    {
+      "checks": [
+        {
+          "actual": 4.0,
+          "id": "reaches_latch_off",
+          "metric": "final_state",
+          "op": "eq",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 108.29708865157008,
+          "id": "fault_current_bounded",
+          "metric": "max_current",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.5000499999999449,
+          "id": "phase3_duration",
+          "metric": "phase3_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 29.998666624063464,
+          "id": "phase3_current",
+          "metric": "mean_phase3",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 15.884945169629379,
+          "id": "phase3_undershoot",
+          "metric": "min_phase3",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.004299999999999998,
+          "id": "phase3_settling",
+          "metric": "settling_phase3",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 9.999999999998899e-05,
+          "id": "classification_duration",
+          "metric": "state1_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 9.999999999998899e-05,
+          "id": "phase1_detection_duration",
+          "metric": "phase1_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.029999999999996696,
+          "id": "phase2_duration",
+          "metric": "phase2_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 60.01103703702782,
+          "id": "phase2_current",
+          "metric": "mean_phase2",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0029000000000000007,
+          "id": "phase2_settling",
+          "metric": "settling_phase2",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        }
+      ],
+      "execution": {
+        "design_name": "b80_24v_nonideal_final_validation",
+        "status": "OK",
+        "wall_time_s": 95.57741199998418
+      },
+      "metadata": {
+        "base_load_ohm": 1.18,
+        "control_mode": "mil_closed_loop",
+        "initial_inductor_current_a": 20.33898305084746,
+        "initial_output_voltage_v": 24.0,
+        "input_voltage_v": 24.0,
+        "scenario": "b80_24v",
+        "stage": "nonideal_final_validation",
+        "system_type": "buck_ocp"
+      },
+      "metrics": {
+        "final_state": 4.0,
+        "max_current": 108.29708865157008,
+        "mean_phase2": 60.01103703702782,
+        "mean_phase3": 29.998666624063464,
+        "min_phase3": 15.884945169629379,
+        "phase1_duration": 9.999999999998899e-05,
+        "phase2_duration": 0.029999999999996696,
+        "phase3_duration": 0.5000499999999449,
+        "settling_phase2": 0.0029000000000000007,
+        "settling_phase3": 0.004299999999999998,
+        "state1_duration": 9.999999999998899e-05
+      },
+      "scenario": "b80_24v",
+      "verdict": "pass"
+    },
+    {
+      "checks": [
+        {
+          "actual": 4.0,
+          "id": "reaches_latch_off",
+          "metric": "final_state",
+          "op": "eq",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 145.17283646653345,
+          "id": "fault_current_bounded",
+          "metric": "max_current",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.015049999999998342,
+          "id": "phase1_duration",
+          "metric": "phase1_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0299499999999967,
+          "id": "phase2_duration",
+          "metric": "phase2_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.5000499999999449,
+          "id": "phase3_duration",
+          "metric": "phase3_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 120.00606175172668,
+          "id": "phase1_current",
+          "metric": "mean_phase1",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 98.3791608117721,
+          "id": "phase1_undershoot",
+          "metric": "min_phase1",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0004999999999999996,
+          "id": "phase1_settling",
+          "metric": "settling_phase1",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 59.97621430556427,
+          "id": "phase2_current",
+          "metric": "mean_phase2",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 46.80447800604084,
+          "id": "phase2_undershoot",
+          "metric": "min_phase2",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0007999999999999986,
+          "id": "phase2_settling",
+          "metric": "settling_phase2",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 29.998753733439298,
+          "id": "phase3_current",
+          "metric": "mean_phase3",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 15.049450555886581,
+          "id": "phase3_undershoot",
+          "metric": "min_phase3",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0006999999999999992,
+          "id": "phase3_settling",
+          "metric": "settling_phase3",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        }
+      ],
+      "execution": {
+        "design_name": "short_24v_nonideal_final_validation",
+        "status": "OK",
+        "wall_time_s": 107.38882390002254
+      },
+      "metadata": {
+        "base_load_ohm": 1.18,
+        "control_mode": "mil_closed_loop",
+        "initial_inductor_current_a": 20.33898305084746,
+        "initial_output_voltage_v": 24.0,
+        "input_voltage_v": 24.0,
+        "scenario": "short_24v",
+        "stage": "nonideal_final_validation",
+        "system_type": "buck_ocp"
+      },
+      "metrics": {
+        "final_state": 4.0,
+        "max_current": 145.17283646653345,
+        "mean_phase1": 120.00606175172668,
+        "mean_phase2": 59.97621430556427,
+        "mean_phase3": 29.998753733439298,
+        "min_phase1": 98.3791608117721,
+        "min_phase2": 46.80447800604084,
+        "min_phase3": 15.049450555886581,
+        "phase1_duration": 0.015049999999998342,
+        "phase2_duration": 0.0299499999999967,
+        "phase3_duration": 0.5000499999999449,
+        "settling_phase1": 0.0004999999999999996,
+        "settling_phase2": 0.0007999999999999986,
+        "settling_phase3": 0.0006999999999999992,
+        "state1_duration": 0.015099999999998337
+      },
+      "scenario": "short_24v",
+      "verdict": "pass"
+    },
+    {
+      "checks": [
+        {
+          "actual": 29.8155478817576,
+          "id": "pass_through_voltage",
+          "metric": "mean_vout",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0,
+          "id": "normal_never_trips",
+          "metric": "max_state",
+          "op": "eq",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0,
+          "id": "normal_remains_pass",
+          "metric": "final_state",
+          "op": "eq",
+          "severity": "blocking",
+          "status": "pass"
+        }
+      ],
+      "execution": {
+        "design_name": "normal_30v_nonideal_final_validation",
+        "status": "OK",
+        "wall_time_s": 0.5241170999943279
+      },
+      "metadata": {
+        "base_load_ohm": 1.18,
+        "control_mode": "mil_closed_loop",
+        "initial_inductor_current_a": 25.423728813559322,
+        "initial_output_voltage_v": 30.0,
+        "input_voltage_v": 30.0,
+        "scenario": "normal_30v",
+        "stage": "nonideal_final_validation",
+        "system_type": "buck_ocp"
+      },
+      "metrics": {
+        "final_state": 0.0,
+        "max_state": 0.0,
+        "mean_vout": 29.8155478817576
+      },
+      "scenario": "normal_30v",
+      "verdict": "pass"
+    },
+    {
+      "checks": [
+        {
+          "actual": 4.0,
+          "id": "reaches_latch_off",
+          "metric": "final_state",
+          "op": "eq",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 65.92967728882833,
+          "id": "fault_current_bounded",
+          "metric": "max_current",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.5000499999999449,
+          "id": "phase3_duration",
+          "metric": "phase3_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 29.997718342600237,
+          "id": "phase3_current",
+          "metric": "mean_phase3",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 20.413911570273605,
+          "id": "phase3_undershoot",
+          "metric": "min_phase3",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.006299999999999999,
+          "id": "phase3_settling",
+          "metric": "settling_phase3",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 9.999999999998899e-05,
+          "id": "classification_duration",
+          "metric": "state1_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 9.999999999998899e-05,
+          "id": "phase1_detection_duration",
+          "metric": "phase1_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0,
+          "id": "phase2_skipped",
+          "metric": "phase2_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        }
+      ],
+      "execution": {
+        "design_name": "a40_30v_nonideal_final_validation",
+        "status": "OK",
+        "wall_time_s": 87.32549199997447
+      },
+      "metadata": {
+        "base_load_ohm": 1.18,
+        "control_mode": "mil_closed_loop",
+        "initial_inductor_current_a": 25.423728813559322,
+        "initial_output_voltage_v": 30.0,
+        "input_voltage_v": 30.0,
+        "scenario": "a40_30v",
+        "stage": "nonideal_final_validation",
+        "system_type": "buck_ocp"
+      },
+      "metrics": {
+        "final_state": 4.0,
+        "max_current": 65.92967728882833,
+        "mean_phase3": 29.997718342600237,
+        "min_phase3": 20.413911570273605,
+        "phase1_duration": 9.999999999998899e-05,
+        "phase2_duration": 0.0,
+        "phase3_duration": 0.5000499999999449,
+        "settling_phase3": 0.006299999999999999,
+        "state1_duration": 9.999999999998899e-05
+      },
+      "scenario": "a40_30v",
+      "verdict": "pass"
+    },
+    {
+      "checks": [
+        {
+          "actual": 4.0,
+          "id": "reaches_latch_off",
+          "metric": "final_state",
+          "op": "eq",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 135.3713608144594,
+          "id": "fault_current_bounded",
+          "metric": "max_current",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.5000499999999449,
+          "id": "phase3_duration",
+          "metric": "phase3_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 29.997942143273537,
+          "id": "phase3_current",
+          "metric": "mean_phase3",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 16.388959837222032,
+          "id": "phase3_undershoot",
+          "metric": "min_phase3",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.004499999999999997,
+          "id": "phase3_settling",
+          "metric": "settling_phase3",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 9.999999999998899e-05,
+          "id": "classification_duration",
+          "metric": "state1_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 9.999999999998899e-05,
+          "id": "phase1_detection_duration",
+          "metric": "phase1_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.029999999999996696,
+          "id": "phase2_duration",
+          "metric": "phase2_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 60.01539155320033,
+          "id": "phase2_current",
+          "metric": "mean_phase2",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.004299999999999999,
+          "id": "phase2_settling",
+          "metric": "settling_phase2",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        }
+      ],
+      "execution": {
+        "design_name": "b80_30v_nonideal_final_validation",
+        "status": "OK",
+        "wall_time_s": 96.18904919998022
+      },
+      "metadata": {
+        "base_load_ohm": 1.18,
+        "control_mode": "mil_closed_loop",
+        "initial_inductor_current_a": 25.423728813559322,
+        "initial_output_voltage_v": 30.0,
+        "input_voltage_v": 30.0,
+        "scenario": "b80_30v",
+        "stage": "nonideal_final_validation",
+        "system_type": "buck_ocp"
+      },
+      "metrics": {
+        "final_state": 4.0,
+        "max_current": 135.3713608144594,
+        "mean_phase2": 60.01539155320033,
+        "mean_phase3": 29.997942143273537,
+        "min_phase3": 16.388959837222032,
+        "phase1_duration": 9.999999999998899e-05,
+        "phase2_duration": 0.029999999999996696,
+        "phase3_duration": 0.5000499999999449,
+        "settling_phase2": 0.004299999999999999,
+        "settling_phase3": 0.004499999999999997,
+        "state1_duration": 9.999999999998899e-05
+      },
+      "scenario": "b80_30v",
+      "verdict": "pass"
+    },
+    {
+      "checks": [
+        {
+          "actual": 4.0,
+          "id": "reaches_latch_off",
+          "metric": "final_state",
+          "op": "eq",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 145.211212497214,
+          "id": "fault_current_bounded",
+          "metric": "max_current",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.015049999999998342,
+          "id": "phase1_duration",
+          "metric": "phase1_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0299499999999967,
+          "id": "phase2_duration",
+          "metric": "phase2_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.5000499999999449,
+          "id": "phase3_duration",
+          "metric": "phase3_duration",
+          "op": "between",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 119.97065881956247,
+          "id": "phase1_current",
+          "metric": "mean_phase1",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 98.76537614628518,
+          "id": "phase1_undershoot",
+          "metric": "min_phase1",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0005500000000000001,
+          "id": "phase1_settling",
+          "metric": "settling_phase1",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 59.978364772857894,
+          "id": "phase2_current",
+          "metric": "mean_phase2",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 46.6960267007873,
+          "id": "phase2_undershoot",
+          "metric": "min_phase2",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0007999999999999986,
+          "id": "phase2_settling",
+          "metric": "settling_phase2",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 30.000005512544785,
+          "id": "phase3_current",
+          "metric": "mean_phase3",
+          "op": "abs_lte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 15.383856944623108,
+          "id": "phase3_undershoot",
+          "metric": "min_phase3",
+          "op": "gte",
+          "severity": "blocking",
+          "status": "pass"
+        },
+        {
+          "actual": 0.0007500000000000007,
+          "id": "phase3_settling",
+          "metric": "settling_phase3",
+          "op": "lte",
+          "severity": "blocking",
+          "status": "pass"
+        }
+      ],
+      "execution": {
+        "design_name": "short_30v_nonideal_final_validation",
+        "status": "OK",
+        "wall_time_s": 109.68798160000006
+      },
+      "metadata": {
+        "base_load_ohm": 1.18,
+        "control_mode": "mil_closed_loop",
+        "initial_inductor_current_a": 25.423728813559322,
+        "initial_output_voltage_v": 30.0,
+        "input_voltage_v": 30.0,
+        "scenario": "short_30v",
+        "stage": "nonideal_final_validation",
+        "system_type": "buck_ocp"
+      },
+      "metrics": {
+        "final_state": 4.0,
+        "max_current": 145.211212497214,
+        "mean_phase1": 119.97065881956247,
+        "mean_phase2": 59.978364772857894,
+        "mean_phase3": 30.000005512544785,
+        "min_phase1": 98.76537614628518,
+        "min_phase2": 46.6960267007873,
+        "min_phase3": 15.383856944623108,
+        "phase1_duration": 0.015049999999998342,
+        "phase2_duration": 0.0299499999999967,
+        "phase3_duration": 0.5000499999999449,
+        "settling_phase1": 0.0005500000000000001,
+        "settling_phase2": 0.0007999999999999986,
+        "settling_phase3": 0.0007500000000000007,
+        "state1_duration": 0.015099999999998337
+      },
+      "scenario": "short_30v",
+      "verdict": "pass"
+    }
+  ]
+}

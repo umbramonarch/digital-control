@@ -11,6 +11,9 @@ id = "ideal_closed_loop_recovery"
 component_profile = "ideal_numeric"
 control_mode = "mil_closed_loop"
 
+[stage.solver]
+time_step_s = 1e-7
+
 [system_overrides.protection]
 phase_one_duration_s = 0.005
 phase_two_duration_s = 0.01
@@ -28,6 +31,7 @@ end_time_s = 0.12
 fault_resistance_ohm = 0.01
 fault_inductance_h = 0.000001
 fault_events = [{ time_s = 0.005, value = 1.0 }, { time_s = 0.015, value = 0.0 }]
+solver = { time_step_s = 2.5e-8 }
 
 [[scenarios.metrics]]
 id = "final_state"
@@ -87,6 +91,7 @@ end_time_s = 0.12
 fault_resistance_ohm = 0.01
 fault_inductance_h = 0.000001
 fault_events = [{ time_s = 0.005, value = 1.0 }, { time_s = 0.05, value = 0.0 }]
+solver = { time_step_s = 2.5e-8 }
 
 [[scenarios.metrics]]
 id = "final_state"
@@ -140,6 +145,7 @@ end_time_s = 0.12
 fault_resistance_ohm = 0.01
 fault_inductance_h = 0.000001
 fault_events = [{ time_s = 0.005, value = 1.0 }]
+solver = { time_step_s = 2.5e-8 }
 
 [[scenarios.metrics]]
 id = "final_state"
@@ -171,6 +177,14 @@ type = "transition_count"
 signal = "state"
 value = 5.0
 
+[[scenarios.metrics]]
+id = "reentry_phase1_duration"
+type = "duration_eq"
+signal = "phase"
+start_s = 0.06
+end_s = 0.075
+value = 1.0
+
 [[scenarios.checks]]
 id = "off_entered"
 metric = "state4_entries"
@@ -182,6 +196,13 @@ id = "state1_entries"
 metric = "state1_entries"
 op = "gte"
 value = 2.0
+
+[[scenarios.checks]]
+id = "reentry_phase1_enters_class_one"
+metric = "reentry_phase1_duration"
+op = "between"
+min = 0.0048
+max = 0.0052
 
 [[scenarios.checks]]
 id = "final_fault_state"
