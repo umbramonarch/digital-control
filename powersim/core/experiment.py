@@ -12,7 +12,7 @@ from typing import Any
 
 from powersim.backends.simba_backend import SimbaBackend
 from powersim.core.analysis import evaluate_checks, extract_metrics, verdict_from_checks
-from powersim.core.spec import load_toml, merge_dicts, write_json
+from powersim.core.spec import expand_experiment, load_toml, merge_dicts, write_json
 
 
 def load_plugin(reference: str) -> Any:
@@ -57,7 +57,9 @@ def run_scenario_task(task: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("unknown signal_keys: " + ",".join(unknown))
         blueprint = replace(blueprint, signals=tuple(binding for binding in blueprint.signals if binding.key in wanted))
     run_dir = root / "runs" / scenario["id"]
-    raw = backend.run(blueprint, run_dir, experiment.get("artifact_max_points"))
+    export_svg = bool(scenario.get("export_svg", experiment.get("export_svg", True)))
+    export_jsimba = bool(scenario.get("export_jsimba", experiment.get("export_jsimba", True)))
+    raw = backend.run(blueprint, run_dir, experiment.get("artifact_max_points"), export_svg=export_svg, export_jsimba=export_jsimba)
     if raw["signals"]:
         metrics = extract_metrics(scenario.get("metrics", []), raw["signals"])
         checks = evaluate_checks(scenario.get("checks", []), metrics)
@@ -92,7 +94,7 @@ def result_row(result: dict[str, Any]) -> dict[str, Any]:
 
 
 def run_experiment(config_path: str | Path) -> dict[str, Any]:
-    experiment = load_toml(config_path)
+    experiment = expand_experiment(load_toml(config_path))
     system = load_toml(experiment["system_config"])
     backend = SimbaBackend(experiment["backend_catalog"])
     root = Path(experiment.get("artifact_root", "artifacts")) / experiment_id(experiment)

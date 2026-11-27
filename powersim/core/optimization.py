@@ -9,7 +9,7 @@ from typing import Any
 
 from powersim.backends.simba_backend import SimbaBackend
 from powersim.core.experiment import experiment_id, run_scenario_task
-from powersim.core.spec import load_toml, write_json
+from powersim.core.spec import expand_experiment, load_toml, merge_dicts, write_json
 
 
 def nested_patch(path: str, value: Any) -> dict[str, Any]:
@@ -23,16 +23,6 @@ def nested_patch(path: str, value: Any) -> dict[str, Any]:
     return result
 
 
-def merge_patch(base: dict[str, Any], patch: dict[str, Any]) -> dict[str, Any]:
-    result = dict(base)
-    for key, value in patch.items():
-        if isinstance(value, dict) and isinstance(result.get(key), dict):
-            result[key] = merge_patch(result[key], value)
-        else:
-            result[key] = value
-    return result
-
-
 def candidate_grid(parameters: list[dict[str, Any]]) -> list[dict[str, Any]]:
     paths = [item["path"] for item in parameters]
     values = [item["values"] for item in parameters]
@@ -41,7 +31,7 @@ def candidate_grid(parameters: list[dict[str, Any]]) -> list[dict[str, Any]]:
         patch: dict[str, Any] = {}
         values_map = {}
         for path, value in zip(paths, combination):
-            patch = merge_patch(patch, nested_patch(path, value))
+            patch = merge_dicts(patch, nested_patch(path, value))
             values_map[path] = value
         candidates.append({"patch": patch, "values": values_map})
     return candidates
@@ -65,7 +55,7 @@ def scenario_cost(scenario: dict[str, Any], result: dict[str, Any], failed_cost:
 
 
 def run_optimization(config_path: str | Path) -> dict[str, Any]:
-    experiment = load_toml(config_path)
+    experiment = expand_experiment(load_toml(config_path))
     system = load_toml(experiment["system_config"])
     backend = SimbaBackend(experiment["backend_catalog"])
     optimization = experiment["optimization"]
@@ -78,7 +68,9 @@ def run_optimization(config_path: str | Path) -> dict[str, Any]:
     for candidate_index, candidate in enumerate(candidates):
         for scenario in experiment["scenarios"]:
             candidate_experiment = dict(experiment)
-            candidate_experiment["system_overrides"] = merge_patch(experiment.get("system_overrides", {}), candidate["patch"])
+            candidate_experiment["export_svg"] = False
+            candidate_experiment["export_jsimba"] = False
+            candidate_experiment["system_overrides"] = merge_dicts(experiment.get("system_overrides", {}), candidate["patch"])
             tasks.append({
                 "experiment": candidate_experiment,
                 "system": system,

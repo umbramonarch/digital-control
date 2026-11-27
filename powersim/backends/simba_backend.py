@@ -164,18 +164,53 @@ class SimbaBackend:
         target.parent.mkdir(parents=True, exist_ok=True)
         design.Circuit.SaveAsSvg(str(target))
 
-    def _sequence(self, value: Any) -> list[float]:
-        if hasattr(value, "Count"):
-            count = int(value.Count)
-            return [float(value[index]) for index in range(count)]
-        return [float(item) for item in value]
+    def export_jsimba(self, design: Any, path: str | Path) -> None:
+        target = Path(path)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if target.exists():
+            target.unlink()
+        repo = self.simba.JsonProjectRepository(str(target))
+        existing = list(repo.GetDesigns())
+        repo.AddDesign(design)
+        for stale in existing:
+            repo.RemoveDesign(stale)
+        repo.Save()
 
-    def _signal_points(self, signal: Any) -> tuple[list[float], list[float]]:
-        values = self._sequence(signal.DataPoints)
-        times = self._sequence(signal.TimePoints)
+    def _array(self, value: Any) -> np.ndarray:
+        if value is None:
+            return np.empty(0, dtype=float)
+        try:
+            array = np.asarray(value, dtype=float)
+            if array.dtype != object:
+                return array
+        except (TypeError, ValueError):
+            pass
+        return np.fromiter(value, dtype=float)
+
+    def _signal_points(self, signal: Any) -> tuple[np.ndarray, np.ndarray]:
+        values = self._array(signal.DataPoints)
+        times = self._array(signal.TimePoints)
         if len(times) != len(values):
-            times = []
+            times = np.empty(0, dtype=float)
         return times, values
+
+    def _decimate_envelope(self, times: np.ndarray, values: np.ndarray, max_points: int) -> tuple[np.ndarray, np.ndarray]:
+        count = len(values)
+        if count <= max_points or max_points < 4:
+            return times, values
+        buckets = max(1, (max_points - 2) // 2)
+        edges = np.linspace(1, count - 1, buckets + 1, dtype=int)
+        selected = [0, count - 1]
+        for idx in range(buckets):
+            start = int(edges[idx])
+            stop = int(edges[idx + 1])
+            if stop <= start:
+                continue
+            segment = values[start:stop]
+            selected.append(start + int(np.argmin(segment)))
+            selected.append(start + int(np.argmax(segment)))
+        unique_indices = np.unique(np.asarray(selected, dtype=int))
+        return times[unique_indices], values[unique_indices]
 
     def extract(self, job: Any, blueprint: CircuitBlueprint) -> dict[str, dict[str, Any]]:
         available = {str(signal.Name): signal for signal in job.Signals}
@@ -190,28 +225,38 @@ class SimbaBackend:
                 raise KeyError("missing signal " + binding.simba_name + "; available: " + ",".join(sorted(available)))
             times, values = self._signal_points(signal)
             time_source = "solver_timepoints"
-            if not times:
+            if len(times) == 0:
                 if binding.uniform_sampling_time_s is not None:
-                    times = (np.arange(len(values), dtype=float) * float(binding.uniform_sampling_time_s)).tolist()
+                    times = np.arange(len(values), dtype=float) * float(binding.uniform_sampling_time_s)
                     time_source = "uniform_sampling_grid"
                 else:
-                    times = np.linspace(0.0, float(blueprint.solver["end_time_s"]), len(values)).tolist()
+                    times = np.linspace(0.0, float(blueprint.solver["end_time_s"]), len(values))
                     time_source = "endpoint_reconstructed_grid"
             result[binding.key] = {
                 "time": times,
                 "values": values,
                 "unit": binding.unit,
                 "source_signal": str(signal.Name),
-                "points": len(values),
+                "points": int(len(values)),
                 "time_source": time_source,
             }
         return result
 
-    def run(self, blueprint: CircuitBlueprint, artifact_dir: str | Path, artifact_max_points: int | None = None) -> dict[str, Any]:
+    def run(
+        self,
+        blueprint: CircuitBlueprint,
+        artifact_dir: str | Path,
+        artifact_max_points: int | None = None,
+        export_svg: bool = True,
+        export_jsimba: bool = False,
+    ) -> dict[str, Any]:
         target = Path(artifact_dir)
         target.mkdir(parents=True, exist_ok=True)
         design = self.build(blueprint)
-        self.export_svg(design, target / "schematic.svg")
+        if export_svg:
+            self.export_svg(design, target / "schematic.svg")
+        if export_jsimba:
+            self.export_jsimba(design, target / "design.jsimba")
         started = time.perf_counter()
         job = design.TransientAnalysis.NewJob()
         status = job.Run()
@@ -227,20 +272,15 @@ class SimbaBackend:
         signals = self.extract(job, blueprint)
         index = {}
         for key, signal in signals.items():
-            times = np.asarray(signal["time"], dtype=float)
-            values = np.asarray(signal["values"], dtype=float)
-            artifact_points = len(values)
+            times = signal["time"]
+            values = signal["values"]
+            artifact_points = int(len(values))
             if artifact_max_points is not None and len(values) > int(artifact_max_points):
-                stride = int(math.ceil(len(values) / int(artifact_max_points)))
-                selected = np.arange(0, len(values), stride)
-                if selected[-1] != len(values) - 1:
-                    selected = np.append(selected, len(values) - 1)
-                times = times[selected]
-                values = values[selected]
-                artifact_points = len(values)
+                times, values = self._decimate_envelope(times, values, int(artifact_max_points))
+                artifact_points = int(len(values))
             array = np.column_stack([times, values])
             filename = key + ".csv"
-            np.savetxt(target / filename, array, delimiter=",", header="time,value", comments="")
+            np.savetxt(target / filename, array, delimiter=",", fmt="%.10g", header="time,value", comments="")
             index[key] = {
                 "file": filename,
                 "unit": signal["unit"],

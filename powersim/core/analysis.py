@@ -14,34 +14,6 @@ def window_mask(time: np.ndarray, start: float | None, end: float | None) -> np.
     return mask
 
 
-def window_values(signal: dict[str, Any], start: float | None, end: float | None, samples: int | None = None) -> np.ndarray:
-    time = np.asarray(signal["time"], dtype=float)
-    values = np.asarray(signal["values"], dtype=float)
-    if len(time) == 0:
-        raise ValueError("empty signal")
-    start_value = float(time[0]) if start is None else float(start)
-    end_value = float(time[-1]) if end is None else float(end)
-    if end_value < start_value:
-        raise ValueError("inverted analysis window")
-    count = int(samples or 128)
-    grid = np.linspace(start_value, end_value, count)
-    return np.interp(grid, time, values)
-
-
-def window_grid(signal: dict[str, Any], start: float | None, end: float | None, samples: int | None = None) -> tuple[np.ndarray, np.ndarray]:
-    time = np.asarray(signal["time"], dtype=float)
-    values = np.asarray(signal["values"], dtype=float)
-    if len(time) == 0:
-        raise ValueError("empty signal")
-    start_value = float(time[0]) if start is None else float(start)
-    end_value = float(time[-1]) if end is None else float(end)
-    if end_value < start_value:
-        raise ValueError("inverted analysis window")
-    count = int(samples or 128)
-    grid = np.linspace(start_value, end_value, count)
-    return grid, np.interp(grid, time, values)
-
-
 def raw_window(signal: dict[str, Any], start: float | None, end: float | None) -> tuple[np.ndarray, np.ndarray]:
     time = np.asarray(signal["time"], dtype=float)
     values = np.asarray(signal["values"], dtype=float)
@@ -105,6 +77,17 @@ def extract_metric(spec: dict[str, Any], signals: dict[str, dict[str, Any]]) -> 
         raw = raw_window_values(signal, spec.get("start_s"), spec.get("end_s"))
         entered = (raw[:-1] != target) & (raw[1:] == target)
         return float(np.count_nonzero(entered))
+    if kind == "settling_time_s":
+        raw_time, raw = raw_window(signal, spec.get("start_s"), spec.get("end_s"))
+        target = float(spec["target"])
+        tolerance = float(spec["tolerance"])
+        outside = np.where(np.abs(raw - target) > tolerance)[0]
+        if len(outside) == 0:
+            return 0.0
+        last_out = int(outside[-1])
+        if last_out >= len(raw) - 1:
+            return float(raw_time[-1] - raw_time[0])
+        return float(raw_time[last_out + 1] - raw_time[0])
     raise ValueError("unknown metric type " + kind)
 
 

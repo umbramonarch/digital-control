@@ -28,16 +28,56 @@ def merge_dicts(base: dict[str, Any], overlay: dict[str, Any]) -> dict[str, Any]
     return result
 
 
-def require_keys(mapping: dict[str, Any], keys: list[str], context: str) -> None:
-    missing = [key for key in keys if key not in mapping]
-    if missing:
-        raise ValueError(context + " missing keys: " + ",".join(missing))
+def _substitute_value(value: Any, variables: dict[str, Any]) -> Any:
+    if isinstance(value, str):
+        if len(value) >= 3 and value.startswith("{") and value.endswith("}"):
+            key = value[1:-1]
+            if key in variables:
+                return copy.deepcopy(variables[key])
+        rendered = value
+        for key, replacement in variables.items():
+            token = "{" + key + "}"
+            if token in rendered:
+                rendered = rendered.replace(token, str(replacement))
+        return rendered
+    if isinstance(value, list):
+        return [_substitute_value(item, variables) for item in value]
+    if isinstance(value, dict):
+        return {k: _substitute_value(v, variables) for k, v in value.items()}
+    return copy.deepcopy(value)
 
 
-def path_value(mapping: dict[str, Any], dotted: str) -> Any:
-    node: Any = mapping
-    for part in dotted.split("."):
-        if not isinstance(node, dict) or part not in node:
-            raise KeyError(dotted)
-        node = node[part]
-    return node
+def _preset_items(presets: dict[str, Any], name: str, kind: str) -> list[dict[str, Any]]:
+    if name not in presets:
+        raise KeyError("unknown " + kind + " preset: " + name)
+    entry = presets[name]
+    if isinstance(entry, list):
+        return entry
+    if isinstance(entry, dict) and isinstance(entry.get("items"), list):
+        return entry["items"]
+    raise ValueError("invalid " + kind + " preset format: " + name)
+
+
+def expand_experiment(experiment: dict[str, Any]) -> dict[str, Any]:
+    expanded = copy.deepcopy(experiment)
+    metric_presets = expanded.get("metric_presets", {})
+    check_presets = expanded.get("check_presets", {})
+    scenarios = []
+    for scenario in expanded.get("scenarios", []):
+        item = copy.deepcopy(scenario)
+        variables = item.get("preset_vars", {})
+        metrics: list[dict[str, Any]] = []
+        for preset_name in item.get("metric_presets", []):
+            for template in _preset_items(metric_presets, preset_name, "metric"):
+                metrics.append(_substitute_value(template, variables))
+        metrics.extend(item.get("metrics", []))
+        checks: list[dict[str, Any]] = []
+        for preset_name in item.get("check_presets", []):
+            for template in _preset_items(check_presets, preset_name, "check"):
+                checks.append(_substitute_value(template, variables))
+        checks.extend(item.get("checks", []))
+        item["metrics"] = metrics
+        item["checks"] = checks
+        scenarios.append(item)
+    expanded["scenarios"] = scenarios
+    return expanded
