@@ -69,7 +69,7 @@ def build_buck_afe(
         gate_cmd = builder.net("gate_command")
         builder.add_device("AND_gate_oc", "and_gate", {"SamplingTime": sampling_zero}, pins={"In1": pwm_enabled, "In2": oc_release_net, "Out": gate_cmd}, position=(200, 220), section="afe")
 
-    builder.connect(gate_cmd, "S_main", "In")
+    builder.connect(gate_cmd, power_bus.gate_target_device, power_bus.gate_target_pin)
     builder.add_device("SCOPE_gate", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": gate_cmd}, position=(248, 220), section="afe")
     builder.add_signal("gate", "SCOPE_gate - Value", "1")
 

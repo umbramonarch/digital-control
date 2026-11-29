@@ -324,6 +324,80 @@ def _stress_scenario(sid, fault_r, fault_l):
     return scenario
 
 
+def _stress_detailed_scenario(sid, fault_r, fault_l):
+    end_t = 0.003
+    t0 = 0.0001
+    sw_v_lim = _BOM["switch"]["acceptance_derated_voltage_v"]
+    sw_i_lim = _BOM["switch"]["continuous_current_at_case_100c_a"]
+    diode_v_lim = _BOM["freewheeling_diode"]["acceptance_derated_voltage_v"]
+    diode_i_lim = _BOM["freewheeling_diode"]["module_average_current_a"]
+    clamp_v_lim = _BOM["output_reverse_clamp"]["acceptance_derated_voltage_v"]
+    clamp_i_lim = _BOM["output_reverse_clamp"]["single_pulse_current_per_diode_a"]
+    cap_v_min = _BOM["output_capacitor"]["acceptance_min_voltage_v"]
+    cap_v_max = _BOM["output_capacitor"]["acceptance_max_surge_v"]
+    sw_node_min = _BOM["layout_limits"]["min_switch_node_voltage_v"]
+    out_node_min = _BOM["layout_limits"]["min_output_terminal_voltage_v"]
+
+    scenario = {
+        "id": sid,
+        "input_voltage_v": _V_MAX,
+        "base_load_ohm": _BASE_LOAD,
+        "initial_duty": 1.0,
+        "initialize_from_duty": True,
+        "end_time_s": end_t,
+        "fault_resistance_ohm": fault_r,
+        "fault_events": [{"time_s": 0.001, "value": 1.0}],
+        "metrics": [
+            _m_max("max_switch_voltage", "switch_voltage", t0, end_t),
+            _m_max("max_switch_current", "switch_current", t0, end_t),
+            _m_min("min_switch_current", "switch_current", t0, end_t),
+            _m_max("max_diode_current", "diode_current", t0, end_t),
+            _m_min("min_diode_current", "diode_current", t0, end_t),
+            _m_max("max_inductor_current", "inductor_current", t0, end_t),
+            _m_min("min_inductor_current", "inductor_current", t0, end_t),
+            _m_max("max_diode_reverse_voltage", "diode_cathode_voltage", t0, end_t),
+            _m_min("min_switch_node_voltage", "switch_node_voltage", t0, end_t),
+            _m_min("min_output_node_voltage", "output_node_voltage", t0, end_t),
+            _m_max("max_output_node_voltage", "output_node_voltage", t0, end_t),
+            _m_min("min_output_capacitor_voltage", "output_voltage", t0, end_t),
+            _m_max("max_output_capacitor_voltage", "output_voltage", t0, end_t),
+            _m_max("max_fault_current", "fault_current", t0, end_t),
+            _m_max("max_output_clamp_current", "output_clamp_current", 0.0, end_t),
+        ],
+        "checks": [
+            _c_lte("mosfet_voltage_derated_margin", "max_switch_voltage", sw_v_lim),
+            _c_lte("mosfet_conservative_forward_current_screen", "max_switch_current", sw_i_lim),
+            _c_gte("mosfet_conservative_reverse_current_screen", "min_switch_current", -sw_i_lim),
+            _c_lte("diode_conservative_forward_current_screen", "max_diode_current", diode_i_lim),
+            _c_lte("inductor_derated_positive_bias_limit", "max_inductor_current", _I_LIMIT_PEAK),
+            _c_gte("inductor_derated_negative_bias_limit", "min_inductor_current", -_I_LIMIT_PEAK),
+            _c_lte("diode_reverse_voltage_derated_margin", "max_diode_reverse_voltage", diode_v_lim),
+            _c_gte("design_switch_node_negative_ring_limit", "min_switch_node_voltage", sw_node_min),
+            _c_gte("design_output_terminal_reverse_limit", "min_output_node_voltage", out_node_min),
+            _c_gte("output_capacitor_reverse_limit_unverified", "min_output_capacitor_voltage", cap_v_min),
+            _c_lte("output_capacitor_surge_limit_unverified", "max_output_capacitor_voltage", cap_v_max),
+            _c_lte("output_clamp_reverse_voltage_derated_margin", "max_output_node_voltage", clamp_v_lim),
+            _c_lte("output_clamp_single_pulse_peak_screen", "max_output_clamp_current", clamp_i_lim),
+        ],
+    }
+    if fault_l != None:
+        scenario["fault_inductance_h"] = fault_l
+    return scenario
+
+
+def _stress_detailed_schottky_scenario(sid, fault_r, fault_l):
+    scenario = _stress_detailed_scenario(sid, fault_r, fault_l)
+    scenario["solver"] = {"time_step_s": 0.000000005}
+    scenario["system_overrides"] = {
+        "component_profiles": {
+            "real_detailed": {
+                "diode_model_type": "detailed_diode",
+            },
+        },
+    }
+    return scenario
+
+
 def _fault_timing_scenarios():
     offsets = [
         ("m1us", -0.000001),
@@ -767,6 +841,27 @@ SUITES = {
             _stress_scenario("a40_30v_stress", _FAULT_A40_OHM, None),
             _stress_scenario("b80_30v_stress", _FAULT_B80_OHM, None),
             _stress_scenario("short_30v_stress", _FAULT_SHORT_OHM, _FAULT_SHORT_L_H),
+        ],
+    },
+    "stress_detailed": {
+        "id": "stress_detailed",
+        "max_workers": 1,
+        "artifact_max_points": 20000,
+        "stage": {
+            "id": "detailed_semi_stress_audit",
+            "plant_plugin": "buck_nonsync_detailed",
+            "controller_plugin": "c_sil",
+            "sil_tier": "float",
+            "component_profile": "real_detailed",
+            "include_stress_signals": True,
+            "include_power_diagnostics": True,
+            "solver": {"time_step_s": 0.000000002},
+        },
+        "scenarios": [
+            _stress_detailed_scenario("a40_30v_stress_detailed", _FAULT_A40_OHM, None),
+            _stress_detailed_scenario("b80_30v_stress_detailed", _FAULT_B80_OHM, None),
+            _stress_detailed_scenario("short_30v_stress_detailed", _FAULT_SHORT_OHM, _FAULT_SHORT_L_H),
+            _stress_detailed_schottky_scenario("short_30v_schottky_detailed", _FAULT_SHORT_OHM, _FAULT_SHORT_L_H),
         ],
     },
     "recovery": {

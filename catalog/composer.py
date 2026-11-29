@@ -7,6 +7,7 @@ from catalog.afe.buck_afe import build_buck_afe
 from catalog.controllers.c_sil import build_c_sil
 from catalog.controllers.open_loop import build_open_loop
 from catalog.plants.buck_nonsync import build_buck_nonsync
+from catalog.plants.buck_nonsync_detailed import build_buck_nonsync_detailed
 from catalog.stimuli.fault_load import build_fault_load
 from powersim.ir import CircuitBlueprint, CircuitBuilder
 from powersim.schema import LayoutSpec, ProjectSpec, ScenarioSpec, StageSpec
@@ -40,6 +41,8 @@ def compile_scenario(
 
     if stage.plant_plugin == "buck_nonsync":
         power_bus = build_buck_nonsync(builder, spec, stage, scenario)
+    elif stage.plant_plugin == "buck_nonsync_detailed":
+        power_bus = build_buck_nonsync_detailed(builder, spec, stage, scenario)
     else:
         raise ValueError("unsupported plant plugin " + stage.plant_plugin)
 
