@@ -16,6 +16,7 @@ _ENV_LOADED: bool = False
 _POWER_PINS: frozenset[str] = frozenset({"P", "N", "G", "Anode", "Cathode", "Drain", "Source", "Gate"})
 _CCODE_FIRST_PARAMS: tuple[str, ...] = ("NumberOfInputs", "NumberOfOutputs")
 _PASS_STATUSES: frozenset[str] = frozenset({"OK", "Finished"})
+_CONTROL_OUT: str = "ControlOut"
 
 
 def _load_dotenv_once(repo_root: Path) -> None:
@@ -120,29 +121,31 @@ class SimbaBackend:
                 return True
         return False
 
-    def _create_label(self, circuit: Any, library: str, name: str, pin: Any, source_side: bool) -> None:
+    def _create_label(self, circuit: Any, library: str, name: str, pin: Any) -> None:
         simba = self.simba
         label = simba.Device.CreateDeviceFromName(library)
         if label is None:
             raise RuntimeError("connector label creation failed for " + library)
         circuit.Devices.Add(label)
         label.Circuit = circuit
-        width = int(label.UnrotatedWidth)
-        if source_side:
-            label.UnrotatedLeft = int(pin.Position.X) - width
-        else:
-            label.UnrotatedLeft = int(pin.Position.X)
-        label.UnrotatedTop = int(pin.Position.Y) - 1
+        label_pin = next(iter(label.Pins))
+        offset_x = int(label_pin.Position.X) - int(label.UnrotatedLeft)
+        offset_y = int(label_pin.Position.Y) - int(label.UnrotatedTop)
+        label.UnrotatedLeft = int(pin.Position.X) - offset_x
+        label.UnrotatedTop = int(pin.Position.Y) - offset_y
         label.SetName(name)
 
     def _connect_control_net(self, circuit: Any, pins: list[Any], net_key: str) -> None:
         if len(pins) < 2:
             return
-        output_library = self.catalog.devices["control_output_connector_label"].library
-        input_library = self.catalog.devices["control_input_connector_label"].library
-        self._create_label(circuit, output_library, net_key, pins[0], True)
-        for target in pins[1:]:
-            self._create_label(circuit, input_library, net_key, target, False)
+        drivers = [pin for pin in pins if str(pin.Type) == _CONTROL_OUT]
+        if len(drivers) > 1:
+            raise RuntimeError("control net " + net_key + " has multiple driving output pins")
+        driver_label = self.catalog.devices["control_input_connector_label"].library
+        receiver_label = self.catalog.devices["control_output_connector_label"].library
+        for pin in pins:
+            library = driver_label if str(pin.Type) == _CONTROL_OUT else receiver_label
+            self._create_label(circuit, library, net_key, pin)
 
     def _apply_parameters(self, device: Any, key: str, parameters: dict[str, Any]) -> None:
         ordered_keys = [name for name in _CCODE_FIRST_PARAMS if name in parameters]

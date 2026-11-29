@@ -217,6 +217,43 @@
         "switch_on_resistance_ohm": 0.0015,
         "switch_output_capacitance_esr_ohm": 0.0,
         "switch_output_capacitance_f": 5.7e-09
+      },
+      "real_macro": {
+        "cable_inductance_h": 0.0,
+        "cable_resistance_ohm": 0.005,
+        "diode_forward_voltage_v": 0.57,
+        "diode_resistance_ohm": 0.00065,
+        "diode_series_inductance_h": 0.0,
+        "fault_switch_on_resistance_ohm": 0.001,
+        "gate_drive_time_constant_s": 5e-08,
+        "include_gate_drive_dynamics": false,
+        "include_local_decoupling": false,
+        "include_output_reverse_clamp": true,
+        "include_snubbers": false,
+        "include_switch_output_capacitance": false,
+        "input_capacitance_f": 0.00108,
+        "input_capacitor_esl_h": 0.0,
+        "input_capacitor_esr_ohm": 0.003,
+        "local_decoupling_capacitance_f": 2e-05,
+        "local_decoupling_esl_h": 5e-10,
+        "local_decoupling_esr_ohm": 0.0015,
+        "output_capacitance_f": 0.00054,
+        "output_capacitor_esl_h": 0.0,
+        "output_capacitor_esr_ohm": 0.005,
+        "output_clamp_diode_forward_voltage_v": 0.57,
+        "output_clamp_diode_resistance_ohm": 0.00065,
+        "output_clamp_series_inductance_h": 0.0,
+        "output_inductance_h": 4.5e-06,
+        "output_inductor_dcr_ohm": 0.0003,
+        "shunt_inductance_h": 0.0,
+        "shunt_resistance_ohm": 0.0005,
+        "snubber_capacitance_f": 1.5e-08,
+        "snubber_resistance_ohm": 1.0,
+        "switch_control_off_threshold": 0.4,
+        "switch_control_on_threshold": 0.6,
+        "switch_on_resistance_ohm": 0.0015,
+        "switch_output_capacitance_esr_ohm": 0.0,
+        "switch_output_capacitance_f": 5.7e-09
       }
     },
     "control": {
@@ -237,8 +274,8 @@
       "pwm_carrier_phase_shift": 0.0,
       "pwm_carrier_symmetry": 0.5,
       "tuning": {
-        "integral_gain": 6.0,
-        "proportional_gain": 0.0014
+        "integral_gain": 3.5,
+        "proportional_gain": 0.0016
       },
       "voltage_probe_gain": 1.0
     },
@@ -311,19 +348,37 @@
             "part_number": "IPT015N10N5",
             "pulsed_current_a": 1412.0
           }
+        },
+        "real_macro": {
+          "confidence": "estimate",
+          "derived_from": "real_estimate",
+          "fidelity_limitation": "switching-edge voltage overshoot, ringing, and snubber losses are not represented; do not use for semiconductor voltage-stress acceptance",
+          "intended_use": "long control-loop validation runs where nanosecond switching-edge ringing does not affect averaged current regulation; stress, sensitivity, classification, and fault-timing suites stay on real_estimate",
+          "removed": "cable, input and output capacitor ESL, shunt, freewheeling diode, and clamp series inductances set to zero so the plugins wire the nodes directly; local decoupling, RC snubbers, and gate-drive first-order dynamics disabled",
+          "retained": "all DC and low-frequency AC loss elements of real_estimate: cable resistance, input and output capacitance with ESR, switch on-resistance, freewheeling and clamp diode forward voltage and resistance, output inductance with DCR, shunt resistance, and fault switch on-resistance",
+          "source": "real_estimate_bom_with_nanohenry_parasitics_removed"
         }
       },
       "control": {
         "tuning": {
-          "confidence": "validated_at_nominal_input_and_across_18_to_30v_corners",
-          "source": "end_to_end_simulation_optimization"
+          "confidence": "validated_at_18_24_30v_float_and_24v_mcu_quantized",
+          "previous": {
+            "integral_gain": 6.0,
+            "proportional_gain": 0.0014
+          },
+          "rationale": "previous PI zero at 682 Hz sat too close to the 1.2 kHz current-loop crossover behind roughly 1.5 control samples of delay, leaving about 3.6 dB integral-side gain margin and a 50 percent undershoot on the 60 to 30 A step; the new PI zero at 2188 rad/s (348 Hz) keeps 6.3 dB proportional-side margin against the output LC resonance and 9.5 dB integral-side margin",
+          "source": "averaged_firmware_in_the_loop_grid_search_confirmed_in_simba_real_macro"
         }
+      },
+      "plant": {
+        "consumers": "fast C-SIL firmware configuration in verify-sil; matches the real_estimate and real_macro output capacitance used by the SIMBA C Code controller",
+        "source": "real_estimate_selected_bom"
       }
     },
     "plant": {
-      "input_capacitance_f": 0.00094,
-      "output_capacitance_f": 0.00044,
-      "output_inductance_h": 4.7e-06
+      "input_capacitance_f": 0.00108,
+      "output_capacitance_f": 0.00054,
+      "output_inductance_h": 4.5e-06
     },
     "protection": {
       "classification_class_one_current_a": 115.0,
@@ -4099,15 +4154,13 @@
               "signal": "measured_current",
               "start_s": 0.0505,
               "target": 30.0,
-              "tolerance": 2.5,
+              "tolerance": 1.5,
               "type": "settling_time_s",
               "value": null
             }
           ],
           "signal_keys": null,
-          "solver": {
-            "time_step_s": 2.5e-08
-          },
+          "solver": {},
           "system_overrides": {}
         },
         {
@@ -5029,15 +5082,13 @@
               "signal": "measured_current",
               "start_s": 0.0505,
               "target": 30.0,
-              "tolerance": 2.5,
+              "tolerance": 1.5,
               "type": "settling_time_s",
               "value": null
             }
           ],
           "signal_keys": null,
-          "solver": {
-            "time_step_s": 2.5e-08
-          },
+          "solver": {},
           "system_overrides": {}
         },
         {
@@ -5959,15 +6010,13 @@
               "signal": "measured_current",
               "start_s": 0.0505,
               "target": 30.0,
-              "tolerance": 2.5,
+              "tolerance": 1.5,
               "type": "settling_time_s",
               "value": null
             }
           ],
           "signal_keys": null,
-          "solver": {
-            "time_step_s": 2.5e-08
-          },
+          "solver": {},
           "system_overrides": {}
         }
       ],
@@ -5980,7 +6029,7 @@
       ],
       "stage": {
         "afe_plugin": "buck_afe",
-        "component_profile": "real_estimate",
+        "component_profile": "real_macro",
         "controller_plugin": "c_sil",
         "id": "nonideal_final_validation",
         "include_power_diagnostics": false,
@@ -5988,7 +6037,7 @@
         "plant_plugin": "buck_nonsync",
         "sil_tier": "float",
         "solver": {
-          "time_step_s": 2.5e-08
+          "time_step_s": 5e-09
         },
         "stimulus_plugin": "fault_load"
       },
@@ -9737,6 +9786,7 @@
           "system_overrides": {
             "component_profiles": {
               "real_estimate": {
+                "include_switch_output_capacitance": true,
                 "switch_output_capacitance_f": 3.4e-09
               }
             }
@@ -10166,6 +10216,7 @@
           "system_overrides": {
             "component_profiles": {
               "real_estimate": {
+                "include_switch_output_capacitance": true,
                 "snubber_capacitance_f": 6.8e-09,
                 "switch_output_capacitance_f": 3.4e-09
               }
@@ -11118,15 +11169,13 @@
               "signal": "measured_current",
               "start_s": 0.0505,
               "target": 30.0,
-              "tolerance": 2.5,
+              "tolerance": 1.5,
               "type": "settling_time_s",
               "value": null
             }
           ],
           "signal_keys": null,
-          "solver": {
-            "time_step_s": 2.5e-08
-          },
+          "solver": {},
           "system_overrides": {}
         }
       ],
@@ -11139,7 +11188,7 @@
       ],
       "stage": {
         "afe_plugin": "buck_afe",
-        "component_profile": "real_estimate",
+        "component_profile": "real_macro",
         "controller_plugin": "c_sil",
         "id": "sil_mcu_quantized",
         "include_power_diagnostics": false,
@@ -11147,7 +11196,7 @@
         "plant_plugin": "buck_nonsync",
         "sil_tier": "mcu",
         "solver": {
-          "time_step_s": 2.5e-08
+          "time_step_s": 5e-09
         },
         "stimulus_plugin": "fault_load"
       },

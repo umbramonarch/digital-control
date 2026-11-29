@@ -21,8 +21,9 @@ def build_buck_afe(
     oc_center = (oc_on + oc_release) * 0.5
     oc_width = oc_on - oc_release
 
+    has_shunt_l = float(profile.shunt_inductance_h) > 0.0
     shunt_series = builder.power("shunt_series")
-    shunt_probe = builder.power("shunt_probe")
+    shunt_probe = builder.power("shunt_probe") if has_shunt_l else shunt_series
     raw_il = builder.net("raw_current")
     raw_vin = builder.net("raw_vin")
     raw_vout = builder.net("raw_vout")
@@ -31,7 +32,8 @@ def build_buck_afe(
     avg_vout = builder.net("avg_vout")
 
     builder.add_device("R_shunt", "resistor", {"Value": profile.shunt_resistance_ohm}, pins={"P": power_bus.inductor_out, "N": shunt_series}, position=(148, 16), section="afe")
-    builder.add_device("L_shunt", "inductor", {"Value": profile.shunt_inductance_h, "Iinit": power_bus.initial_il_a}, pins={"P": shunt_series, "N": shunt_probe}, position=(160, 16), section="afe")
+    if has_shunt_l:
+        builder.add_device("L_shunt", "inductor", {"Value": profile.shunt_inductance_h, "Iinit": power_bus.initial_il_a}, pins={"P": shunt_series, "N": shunt_probe}, position=(160, 16), section="afe")
     builder.add_device("I_probe", "current_probe", {"Gain": control.current_probe_gain, "SamplingTime": sampling_zero}, pins={"P": shunt_probe, "N": power_bus.vout, "Out": raw_il}, position=(172, 16), section="afe")
     builder.add_device("VP_in", "voltage_probe", {"Gain": control.voltage_probe_gain, "SamplingTime": sampling_zero}, pins={"P": power_bus.vbus, "Out": raw_vin}, position=(36, 26), section="afe")
     builder.add_device("VP_out", "voltage_probe", {"Gain": control.voltage_probe_gain, "SamplingTime": sampling_zero}, pins={"P": power_bus.vout, "Out": raw_vout}, position=(184, 26), section="afe")

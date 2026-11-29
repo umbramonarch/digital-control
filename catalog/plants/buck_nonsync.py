@@ -37,29 +37,39 @@ def build_buck_nonsync(
     sampling_zero = float(control.continuous_sampling_time)
     v_gain = float(control.voltage_probe_gain)
 
+    has_cable_l = float(profile.cable_inductance_h) > 0.0
+    has_cin_esl = float(profile.input_capacitor_esl_h) > 0.0
+    has_diode_l = float(profile.diode_series_inductance_h) > 0.0
+    has_cout_esl = float(profile.output_capacitor_esl_h) > 0.0
+    has_clamp_l = float(profile.output_clamp_series_inductance_h) > 0.0
+
     input_pos = builder.power("input_source_positive")
     gnd = builder.ground("input_source_return")
-    cable_series = builder.power("cable_series")
+    cable_series = builder.power("cable_series") if has_cable_l else None
     vbus = builder.power("vbus")
     cin_a = builder.power("input_capacitor_series_a")
-    cin_b = builder.power("input_capacitor_series_b")
+    cin_b = builder.power("input_capacitor_series_b") if has_cin_esl else cin_a
     cin_ret = builder.ground("input_capacitor_return")
     switch_node = builder.power("switch_node")
-    diode_series = builder.power("diode_series")
+    diode_series = builder.power("diode_series") if has_diode_l else switch_node
     inductor_dcr = builder.power("inductor_dcr")
     inductor_out = builder.power("inductor_out")
     vout = builder.power("vout")
     cout_esr = builder.power("output_capacitor_esr")
-    cout_series = builder.power("output_capacitor_series")
+    cout_series = builder.power("output_capacitor_series") if has_cout_esl else cout_esr
     cout_ret = builder.ground("output_capacitor_return")
     base_ret = builder.ground("base_load_return")
+    if cable_series is None:
+        cable_series = vbus
 
     builder.add_device("V_in", "dc_voltage_source", {"Voltage": vin}, pins={"P": input_pos, "N": gnd}, position=(0, 18), section="power")
     builder.add_device("GND_in", "ground", pins={"G": gnd}, position=(1, 34), section="power")
     builder.add_device("R_cable", "resistor", {"Value": profile.cable_resistance_ohm}, pins={"P": input_pos, "N": cable_series}, position=(12, 16), section="power")
-    builder.add_device("L_cable", "inductor", {"Value": profile.cable_inductance_h, "Iinit": initial_inductor_a}, pins={"P": cable_series, "N": vbus}, position=(24, 16), section="power")
+    if has_cable_l:
+        builder.add_device("L_cable", "inductor", {"Value": profile.cable_inductance_h, "Iinit": initial_inductor_a}, pins={"P": cable_series, "N": vbus}, position=(24, 16), section="power")
     builder.add_device("R_cin_esr", "resistor", {"Value": profile.input_capacitor_esr_ohm}, pins={"P": vbus, "N": cin_a}, position=(36, 36), section="power")
-    builder.add_device("L_cin_esl", "inductor", {"Value": profile.input_capacitor_esl_h, "Iinit": 0.0}, pins={"P": cin_a, "N": cin_b}, position=(46, 36), section="power")
+    if has_cin_esl:
+        builder.add_device("L_cin_esl", "inductor", {"Value": profile.input_capacitor_esl_h, "Iinit": 0.0}, pins={"P": cin_a, "N": cin_b}, position=(46, 36), section="power")
     builder.add_device("C_in", "capacitor", {"Value": profile.input_capacitance_f, "Vinit": vin}, pins={"P": cin_b, "N": cin_ret}, position=(56, 36), section="power")
     builder.add_device("GND_cin", "ground", pins={"G": cin_ret}, position=(65, 42), section="power")
 
@@ -76,18 +86,20 @@ def build_buck_nonsync(
         section="power",
     )
     builder.add_device("D_free", "ideal_diode", {"Rd": profile.diode_resistance_ohm, "Vf": profile.diode_forward_voltage_v}, pins={"Anode": gnd, "Cathode": diode_series}, position=(82, 56), section="power")
-    builder.add_device("L_diode", "inductor", {"Value": profile.diode_series_inductance_h, "Iinit": 0.0}, pins={"P": switch_node, "N": diode_series}, position=(92, 56), section="power")
+    if has_diode_l:
+        builder.add_device("L_diode", "inductor", {"Value": profile.diode_series_inductance_h, "Iinit": 0.0}, pins={"P": switch_node, "N": diode_series}, position=(92, 56), section="power")
     builder.add_device("L_out", "inductor", {"Value": profile.output_inductance_h, "Iinit": initial_inductor_a}, pins={"P": switch_node, "N": inductor_dcr}, position=(124, 16), section="power")
     builder.add_device("R_dcr", "resistor", {"Value": profile.output_inductor_dcr_ohm}, pins={"P": inductor_dcr, "N": inductor_out}, position=(136, 16), section="power")
     builder.add_device("R_cout_esr", "resistor", {"Value": profile.output_capacitor_esr_ohm}, pins={"P": vout, "N": cout_esr}, position=(184, 36), section="power")
-    builder.add_device("L_cout_esl", "inductor", {"Value": profile.output_capacitor_esl_h, "Iinit": 0.0}, pins={"P": cout_esr, "N": cout_series}, position=(194, 36), section="power")
+    if has_cout_esl:
+        builder.add_device("L_cout_esl", "inductor", {"Value": profile.output_capacitor_esl_h, "Iinit": 0.0}, pins={"P": cout_esr, "N": cout_series}, position=(194, 36), section="power")
     builder.add_device("C_out", "capacitor", {"Value": profile.output_capacitance_f, "Vinit": initial_output_v}, pins={"P": cout_series, "N": cout_ret}, position=(204, 36), section="power")
     builder.add_device("GND_cout", "ground", pins={"G": cout_ret}, position=(213, 42), section="power")
     builder.add_device("R_base", "resistor", {"Value": base_load}, pins={"P": vout, "N": base_ret}, position=(184, 46), section="power")
     builder.add_device("GND_base", "ground", pins={"G": base_ret}, position=(193, 52), section="power")
 
     if profile.include_output_reverse_clamp:
-        clamp_series = builder.power("output_clamp_series")
+        clamp_series = builder.power("output_clamp_series") if has_clamp_l else vout
         builder.add_device(
             "D_clamp",
             "ideal_diode",
@@ -96,14 +108,15 @@ def build_buck_nonsync(
             position=(184, 56),
             section="power",
         )
-        builder.add_device(
-            "L_clamp",
-            "inductor",
-            {"Value": profile.output_clamp_series_inductance_h, "Iinit": 0.0},
-            pins={"P": clamp_series, "N": vout},
-            position=(194, 56),
-            section="power",
-        )
+        if has_clamp_l:
+            builder.add_device(
+                "L_clamp",
+                "inductor",
+                {"Value": profile.output_clamp_series_inductance_h, "Iinit": 0.0},
+                pins={"P": clamp_series, "N": vout},
+                position=(194, 56),
+                section="power",
+            )
 
     if profile.include_local_decoupling:
         dec_esr = builder.power("decoupling_esr")

@@ -16,6 +16,7 @@ _FAULT_SHORT_OHM = 0.01
 _FAULT_SHORT_L_H = 0.000001
 _FAULT_130A_OHM = 0.22
 _FAULT_50MOHM_OHM = 0.05
+_MACRO_PWM_EDGE_STEP_S = 0.000000005
 
 
 def _m_mean(mid, signal, start_s, end_s):
@@ -90,7 +91,7 @@ def _fault_scenario_cfg(fault_kind):
     if fault_kind == "b80":
         return {"r": _FAULT_B80_OHM, "l": None, "solver": {}}
     if fault_kind == "short":
-        return {"r": _FAULT_SHORT_OHM, "l": _FAULT_SHORT_L_H, "solver": {"time_step_s": 0.000000025}}
+        return {"r": _FAULT_SHORT_OHM, "l": _FAULT_SHORT_L_H, "solver": {}}
     fail("unknown fault_kind: " + fault_kind)
 
 
@@ -200,7 +201,7 @@ def _final_scenario(vin, fault_kind):
             _m_settle("settling_phase2", "measured_current", p2_start, p2_end, i2, i2 * 0.05),
             _m_mean("mean_phase3", "measured_current", p2_end + 0.07, p3_end - 0.05),
             _m_min("min_phase3", "measured_current", p3_start, p3_end),
-            _m_settle("settling_phase3", "measured_current", p3_start, p3_end, i3, 2.5),
+            _m_settle("settling_phase3", "measured_current", p3_start, p3_end, i3, i3 * 0.05),
         ]
         checks = common_checks + [
             _c_between("phase1_duration", "phase1_duration", t1 - dur_tol, t1 + dur_tol),
@@ -458,9 +459,9 @@ def _sensitivity_scenarios():
         ("snubber_c10n", {"snubber_capacitance_f": 0.00000001}, True),
         ("diode_l25n", {"diode_series_inductance_h": 0.0000000025}, True),
         ("diode_l10n", {"diode_series_inductance_h": 0.00000001}, True),
-        ("coss_energy_equiv", {"switch_output_capacitance_f": 0.0000000034}, True),
+        ("coss_energy_equiv", {"include_switch_output_capacitance": True, "switch_output_capacitance_f": 0.0000000034}, True),
         ("no_clamp", {"include_output_reverse_clamp": False}, False),
-        ("combined_sn_c68", {"snubber_capacitance_f": 0.0000000068, "switch_output_capacitance_f": 0.0000000034}, True),
+        ("combined_sn_c68", {"snubber_capacitance_f": 0.0000000068, "include_switch_output_capacitance": True, "switch_output_capacitance_f": 0.0000000034}, True),
     ]
     return [_sensitivity_scenario(cid, ov, clamp) for cid, ov, clamp in cases]
 
@@ -957,8 +958,8 @@ SUITES = {
             "id": "nonideal_final_validation",
             "controller_plugin": "c_sil",
             "sil_tier": "float",
-            "component_profile": "real_estimate",
-            "solver": {"time_step_s": 0.000000025},
+            "component_profile": "real_macro",
+            "solver": {"time_step_s": _MACRO_PWM_EDGE_STEP_S},
         },
         "scenarios": [_final_scenario(vin, fk) for vin in _FINAL_VOLTAGES for fk in _FINAL_FAULTS],
     },
@@ -971,8 +972,8 @@ SUITES = {
             "id": "sil_mcu_quantized",
             "controller_plugin": "c_sil",
             "sil_tier": "mcu",
-            "component_profile": "real_estimate",
-            "solver": {"time_step_s": 0.000000025},
+            "component_profile": "real_macro",
+            "solver": {"time_step_s": _MACRO_PWM_EDGE_STEP_S},
         },
         "scenarios": [_final_scenario(_V_NOM, fk) for fk in _FINAL_FAULTS],
     },
