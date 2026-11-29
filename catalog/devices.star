@@ -51,5 +51,11 @@ CATALOG = {
         "control_output_connector_label": {"library": "Control Output Connector Label"},
         "first_order_transfer_function": {"library": "First-Order Transfer Function"},
         "c_code": {"library": "C Code"},
+        "detailed_mosfet_datasheet": {"library": "Detailed MOSFET (Datasheet)"},
+        "detailed_diode": {"library": "Detailed Diode"},
+        "diode_reverse_recovery": {"library": "Diode with Reverse Recovery"},
+        "saturable_inductor": {"library": "Saturable Inductor"},
+        "controlled_voltage_source": {"library": "Controlled Voltage Source"},
+        "differential_voltage_probe": {"library": "Differential Voltage Probe"},
     },
 }

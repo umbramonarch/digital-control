@@ -31,6 +31,8 @@ class PowerBus:
     vin_v: float
     initial_vout_v: float
     initial_il_a: float
+    gate_target_device: str = "S_main"
+    gate_target_pin: str = "In"
 
 
 @dataclass(frozen=True)

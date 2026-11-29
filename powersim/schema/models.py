@@ -258,6 +258,26 @@ class ComponentProfileSpec(BaseModel):
     output_clamp_diode_resistance_ohm: float = 0.0
     output_clamp_diode_forward_voltage_v: float = 0.0
     output_clamp_series_inductance_h: float = 0.0
+    gate_drive_high_voltage_v: float = 0.0
+    gate_drive_external_resistance_ohm: float = 0.0
+    mosfet_internal_gate_resistance_ohm: float = 0.0
+    mosfet_vds_id_matrix: str = ""
+    mosfet_vds_id_matrix_vgs_v: float = 0.0
+    mosfet_vgs_id_matrix: str = ""
+    mosfet_vgs_id_matrix_vds_v: float = 0.0
+    mosfet_body_diode_matrix: str = ""
+    mosfet_ciss: str = ""
+    mosfet_coss: str = ""
+    mosfet_crss: str = ""
+    diode_model_type: Literal["detailed_diode", "diode_reverse_recovery"] = "detailed_diode"
+    diode_vf_if_matrix: str = ""
+    diode_c_vr_matrix: str = ""
+    diode_rr_trr_s: float = 0.0
+    diode_rr_irrm_a: float = 0.0
+    diode_rr_qrr_c: float = 0.0
+    diode_rr_di_dt_a_per_s: float = 0.0
+    diode_rr_lrr_h: float = 0.0
+    inductor_apparent_inductance_matrix: str = ""
 
 
 class ProjectSpec(BaseModel):
