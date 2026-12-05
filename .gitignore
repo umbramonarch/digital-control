@@ -11,3 +11,10 @@ artifacts/
 *.log
 scratch/
 logs/
+hardware/.pcb/
+hardware/vendor/
+hardware/eda/*-backups/
+hardware/eda/fp-info-cache
+hardware/eda/*.lck
+hardware/eda/*.kicad_prl
+

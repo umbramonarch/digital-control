@@ -241,9 +241,9 @@
         "c_c1_f": 2.7e-08,
         "c_c2_f": 3.6e-10,
         "c_cc1_f": 1e-08,
-        "c_cc2_f": 3.9e-10,
-        "c_cv1_f": 1.2e-08,
-        "c_cv2_f": 2.4e-10,
+        "c_cc2_f": 2.7e-09,
+        "c_cv1_f": 1.8e-08,
+        "c_cv2_f": 1.8e-09,
         "c_diff_f": 2.2e-10,
         "c_imon1_f": 1e-08,
         "c_imon2_f": 3.9e-10,
@@ -292,12 +292,12 @@
         "override_diode_vf_v": 0.3,
         "r_c1_ohm": 9760.0,
         "r_cc_iso_ohm": 200.0,
-        "r_cc_ohm": 5620.0,
+        "r_cc_ohm": 4750.0,
         "r_cfg_ohm": 3830.0,
         "r_cv_bot_boost_ohm": 4120.0,
         "r_cv_bot_float_ohm": 4020.0,
         "r_cv_iso_ohm": 200.0,
-        "r_cv_ohm": 16200.0,
+        "r_cv_ohm": 10000.0,
         "r_cv_top_boost_ohm": 115000.0,
         "r_cv_top_float_ohm": 107000.0,
         "r_diff1_ohm": 10.0,
@@ -2436,6 +2436,17 @@
               "target": null,
               "tolerance": null,
               "value": 50.0
+            },
+            {
+              "id": "S11_mains_return_discharge_to_charge_il_neg_ocp",
+              "max": null,
+              "metric": "il_min",
+              "min": null,
+              "op": "gt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": -55.0
             }
           ],
           "cost_terms": [],
@@ -2495,6 +2506,17 @@
               "target": null,
               "tolerance": null,
               "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.005,
+              "id": "il_min",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.0,
+              "target": null,
+              "tolerance": null,
+              "type": "min",
               "value": null
             }
           ],

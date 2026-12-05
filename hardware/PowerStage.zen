@@ -1,0 +1,132 @@
+"""
+4-Switch Buck-Boost Power Stage (Orientation A: VIN=Battery, VOUT=DC Bus).
+Inline TI Fig 9-20 flow: J_BAT -> R_ISNS -> C_IN -> Q1/Q2 -> R_CS -> L1 -> Q3/Q4 -> C_OUT -> J_BUS.
+"""
+
+load("bom_locked.zen", "BOM")
+
+Capacitor = Module("@stdlib/generics/Capacitor.zen")
+
+VBAT = io(Power)
+VIN = io(Power)
+VBUS = io(Power)
+PGND = io(Ground)
+
+SW1 = io(Net)
+CS_L = io(Net)
+SW2 = io(Net)
+SW1_K = io(Net)
+CS_L_K = io(Net)
+ISNSP = io(Net)
+ISNSN = io(Net)
+HO1 = io(Net)
+LO1 = io(Net)
+HO2 = io(Net)
+LO2 = io(Net)
+
+Component(
+    name="J_BAT",
+    symbol=Symbol(library="components/PowerStage/Conn_Power_M4.kicad_sym", name="Conn_Power_M4"),
+    footprint=File("components/PowerStage/TerminalBlock_HighCurrent_2Pin_P10mm.kicad_mod"),
+    part=Part(mpn="MKDS-5-2-9.5-30A", manufacturer="Phoenix Contact"),
+    pins={"POS": VBAT, "NEG": PGND},
+)
+
+Component(
+    name="J_BUS",
+    symbol=Symbol(library="components/PowerStage/Conn_Power_M4.kicad_sym", name="Conn_Power_M4"),
+    footprint=File("components/PowerStage/TerminalBlock_HighCurrent_2Pin_P10mm.kicad_mod"),
+    part=Part(mpn="MKDS-5-2-9.5-30A", manufacturer="Phoenix Contact"),
+    pins={"POS": VBUS, "NEG": PGND},
+)
+
+Component(
+    name="R_ISNS",
+    symbol=Symbol(library="components/PowerStage/Shunt_4Term_2512.kicad_sym", name="Shunt_4Term_2512"),
+    footprint=File("components/PowerStage/Resistor_SMD_2512_4Term_Kelvin.kicad_mod"),
+    part=Part(mpn="WSK25122L000FEA", manufacturer="Vishay"),
+    properties={"resistance": BOM["R_ISNS"], "value": BOM["R_ISNS"]},
+    pins={"P1": VBAT, "P2": VIN, "S1": ISNSP, "S2": ISNSN},
+)
+
+for idx in range(1, BOM["C_IN_BULK_QTY"] + 1):
+    Component(
+        name="C_IN_BULK_" + str(idx),
+        symbol=Symbol(library="components/PowerStage/Cap_Elec_10mm.kicad_sym", name="Cap_Elec_10mm"),
+        footprint=File("components/PowerStage/CP_Elec_10x10.5mm.kicad_mod"),
+        part=Part(mpn="EEH-ZC1H151P", manufacturer="Panasonic"),
+        properties={"capacitance": BOM["C_IN_BULK"], "value": BOM["C_IN_BULK"]},
+        pins={"P": VIN, "N": PGND},
+    )
+
+for idx in range(1, BOM["C_IN_MLCC_QTY"] + 1):
+    Capacitor(name="C_IN_MLCC_" + str(idx), value=BOM["C_IN_MLCC"], package="1210", P1=VIN, P2=PGND)
+
+for idx in range(1, BOM["C_IN_HF_QTY"] + 1):
+    Capacitor(name="C_IN_HF_" + str(idx), value=BOM["C_IN_HF"], package="0805", P1=VIN, P2=PGND)
+
+Component(
+    name="Q1_HO1",
+    symbol=Symbol(library="components/PowerStage/NMOS_DFN5x6.kicad_sym", name="NMOS_DFN5x6"),
+    footprint=File("components/PowerStage/TDSON-8_DFN5x6_PowerPAK_SO8.kicad_mod"),
+    part=Part(mpn="NMOS-60V-DFN5X6-PLACEHOLDER", manufacturer="TBD-Tier1"),
+    pins={"D": VIN, "S": SW1, "G": HO1},
+)
+
+Component(
+    name="Q2_LO1",
+    symbol=Symbol(library="components/PowerStage/NMOS_DFN5x6.kicad_sym", name="NMOS_DFN5x6"),
+    footprint=File("components/PowerStage/TDSON-8_DFN5x6_PowerPAK_SO8.kicad_mod"),
+    part=Part(mpn="NMOS-60V-DFN5X6-PLACEHOLDER", manufacturer="TBD-Tier1"),
+    pins={"D": SW1, "S": PGND, "G": LO1},
+)
+
+Component(
+    name="R_CS",
+    symbol=Symbol(library="components/PowerStage/Shunt_4Term_2512.kicad_sym", name="Shunt_4Term_2512"),
+    footprint=File("components/PowerStage/Resistor_SMD_2512_4Term_Kelvin.kicad_mod"),
+    part=Part(mpn="WSK25121L000FEA", manufacturer="Vishay"),
+    properties={"resistance": BOM["R_CS"], "value": BOM["R_CS"]},
+    pins={"P1": SW1, "P2": CS_L, "S1": SW1_K, "S2": CS_L_K},
+)
+
+Component(
+    name="L1",
+    symbol=Symbol(library="components/PowerStage/IND_13x13.kicad_sym", name="IND_13x13"),
+    footprint=File("components/PowerStage/Inductor_SMD_13x13mm_HighCurrent.kicad_mod"),
+    part=Part(mpn="XAL1510-472ME-PLACEHOLDER", manufacturer="TBD-Tier1"),
+    properties={"inductance": BOM["L1"], "value": BOM["L1"]},
+    pins={"P1": CS_L, "P2": SW2},
+)
+
+Component(
+    name="Q3_HO2",
+    symbol=Symbol(library="components/PowerStage/NMOS_DFN5x6.kicad_sym", name="NMOS_DFN5x6"),
+    footprint=File("components/PowerStage/TDSON-8_DFN5x6_PowerPAK_SO8.kicad_mod"),
+    part=Part(mpn="NMOS-60V-DFN5X6-PLACEHOLDER", manufacturer="TBD-Tier1"),
+    pins={"D": VBUS, "S": SW2, "G": HO2},
+)
+
+Component(
+    name="Q4_LO2",
+    symbol=Symbol(library="components/PowerStage/NMOS_DFN5x6.kicad_sym", name="NMOS_DFN5x6"),
+    footprint=File("components/PowerStage/TDSON-8_DFN5x6_PowerPAK_SO8.kicad_mod"),
+    part=Part(mpn="NMOS-60V-DFN5X6-PLACEHOLDER", manufacturer="TBD-Tier1"),
+    pins={"D": SW2, "S": PGND, "G": LO2},
+)
+
+for idx in range(1, BOM["C_OUT_BULK_QTY"] + 1):
+    Component(
+        name="C_OUT_BULK_" + str(idx),
+        symbol=Symbol(library="components/PowerStage/Cap_Elec_10mm.kicad_sym", name="Cap_Elec_10mm"),
+        footprint=File("components/PowerStage/CP_Elec_10x10.5mm.kicad_mod"),
+        part=Part(mpn="EEH-ZC1H271P", manufacturer="Panasonic"),
+        properties={"capacitance": BOM["C_OUT_BULK"], "value": BOM["C_OUT_BULK"]},
+        pins={"P": VBUS, "N": PGND},
+    )
+
+for idx in range(1, BOM["C_OUT_MLCC_QTY"] + 1):
+    Capacitor(name="C_OUT_MLCC_" + str(idx), value=BOM["C_OUT_MLCC"], package="1210", P1=VBUS, P2=PGND)
+
+for idx in range(1, BOM["C_OUT_HF_QTY"] + 1):
+    Capacitor(name="C_OUT_HF_" + str(idx), value=BOM["C_OUT_HF"], package="0805", P1=VBUS, P2=PGND)

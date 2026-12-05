@@ -626,7 +626,7 @@ int lm51770_step(const Lm51770Config* cfg, Lm51770State* st, const Lm51770Inputs
             v_ramp_cmp = cfg->a_cs_v_per_v * in_vals->v_cs_diff + v_slope;
         }
 
-        in_mag = ((st->regime == 3 && st->state == 1) || (st->regime == 1 && st->state == 2) || (st->regime == 2 && st->state == 1)) ? 1 : 0;
+        in_mag = ((st->regime == 3 && st->state == 1 && st->tripped != 5) || (st->regime == 1 && st->state == 2) || (st->regime == 2 && st->state == 1 && st->tripped != 5)) ? 1 : 0;
         if (dt > LM_LEARN_MIN_DT_S && !changed && in_mag && t_mag > LM_LEARN_MIN_TMAG_S) {
             double slope_now = cfg->a_cs_v_per_v * (in_vals->v_cs_diff - st->prev_vcs) / dt;
             if (slope_now > 0.0) {
@@ -634,7 +634,7 @@ int lm51770_step(const Lm51770Config* cfg, Lm51770State* st, const Lm51770Inputs
             }
         }
 
-        if (st->regime == 3 && st->state == 1) {
+        if (st->regime == 3 && st->state == 1 && st->tripped != 5) {
             int ocp_pos = (in_vals->v_cs_diff >= cfg->v_cs_lim_v - LM_V_EPS) ? 1 : 0;
             int cmp_hit = (v_ramp_cmp >= v_cmd - LM_V_EPS) ? 1 : 0;
             if (ocp_pos && in_vals->v_vin >= in_vals->v_vout) {
@@ -662,6 +662,12 @@ int lm51770_step(const Lm51770Config* cfg, Lm51770State* st, const Lm51770Inputs
                 st->tripped = 4;
                 st->ocp_cycle = 1;
                 changed = 1;
+            } else if (in_vals->v_cs_diff <= -cfg->v_cs_lim_v + LM_V_EPS && in_vals->v_vout > in_vals->v_vin) {
+                st->state = 1;
+                st->t_state_enter = time_s;
+                st->tripped = 5;
+                st->ocp_cycle = 1;
+                changed = 1;
             }
         } else if (st->regime == 1 && st->state == 2) {
             int ocp_pos = (in_vals->v_cs_diff >= cfg->v_cs_lim_v - LM_V_EPS) ? 1 : 0;
@@ -675,7 +681,7 @@ int lm51770_step(const Lm51770Config* cfg, Lm51770State* st, const Lm51770Inputs
                 st->t_state_enter = time_s;
                 changed = 1;
             }
-        } else if (st->regime == 2 && st->state == 1) {
+        } else if (st->regime == 2 && st->state == 1 && st->tripped != 5) {
             int ocp_pos = (in_vals->v_cs_diff >= cfg->v_cs_lim_v - LM_V_EPS) ? 1 : 0;
             int cmp_hit = (v_ramp_cmp >= v_cmd - LM_V_EPS) ? 1 : 0;
             if (ocp_pos || cmp_hit || tau >= st->t_sw_cur - LM_BB_S1_GUARD_S - LM_T_EPS) {
@@ -686,6 +692,14 @@ int lm51770_step(const Lm51770Config* cfg, Lm51770State* st, const Lm51770Inputs
                 st->state = 3;
                 st->t_state_enter = time_s;
                 st->tripped = (ocp_pos || cmp_hit) ? 1 : 3;
+                changed = 1;
+            }
+        } else if (st->state == 3) {
+            if (in_vals->v_cs_diff <= -cfg->v_cs_lim_v + LM_V_EPS) {
+                st->state = 1;
+                st->t_state_enter = time_s;
+                st->tripped = 5;
+                st->ocp_cycle = 1;
                 changed = 1;
             }
         }
@@ -708,11 +722,19 @@ int lm51770_step(const Lm51770Config* cfg, Lm51770State* st, const Lm51770Inputs
             }
         }
         if (st->regime == 3 && st->state == 2) {
-            if (cfg->l_est_h > 0.0 && cfg->r_cs_est_ohm > 0.0 && in_vals->v_vin > in_vals->v_vout && in_vals->v_cs_diff < cfg->v_cs_lim_v) {
+            if (cfg->l_est_h > 0.0 && cfg->r_cs_est_ohm > 0.0) {
                 double dv_s2 = cfg->r_cs_est_ohm * (in_vals->v_vin - in_vals->v_vout) / cfg->l_est_h;
-                if (dv_s2 > 0.0) {
-                    lm_add_event(&ev, time_s + (cfg->v_cs_lim_v - in_vals->v_cs_diff) / dv_s2, time_s);
+                if (dv_s2 > 0.0 && in_vals->v_cs_diff < cfg->v_cs_lim_v) {
+                    lm_add_event(&ev, time_s + lm_max((cfg->v_cs_lim_v - in_vals->v_cs_diff) / dv_s2, LM_PRED_FLOOR_S), time_s);
+                } else if (dv_s2 < 0.0 && in_vals->v_cs_diff > -cfg->v_cs_lim_v) {
+                    lm_add_event(&ev, time_s + lm_max((-cfg->v_cs_lim_v - in_vals->v_cs_diff) / dv_s2, LM_PRED_FLOOR_S), time_s);
                 }
+            }
+        }
+        if (st->state == 3 && cfg->l_est_h > 0.0 && cfg->r_cs_est_ohm > 0.0 && in_vals->v_vout > 0.0 && in_vals->v_cs_diff > -cfg->v_cs_lim_v) {
+            double dv_s3 = -cfg->r_cs_est_ohm * in_vals->v_vout / cfg->l_est_h;
+            if (dv_s3 < 0.0) {
+                lm_add_event(&ev, time_s + lm_max((-cfg->v_cs_lim_v - in_vals->v_cs_diff) / dv_s3, LM_PRED_FLOOR_S), time_s);
             }
         }
         if (st->regime == 1 && st->state == 2) {
@@ -725,7 +747,7 @@ int lm51770_step(const Lm51770Config* cfg, Lm51770State* st, const Lm51770Inputs
         if (st->regime == 2 && st->state == 1) {
             lm_add_event(&ev, st->t_clk + st->t_sw_cur - LM_BB_S1_GUARD_S, time_s);
         }
-        in_mag = ((st->regime == 3 && st->state == 1) || (st->regime == 1 && st->state == 2) || (st->regime == 2 && st->state == 1)) ? 1 : 0;
+        in_mag = ((st->regime == 3 && st->state == 1 && st->tripped != 5) || (st->regime == 1 && st->state == 2) || (st->regime == 2 && st->state == 1 && st->tripped != 5)) ? 1 : 0;
         if (in_mag) {
             double v_l = (st->state == 1) ? in_vals->v_vin : (in_vals->v_vin - in_vals->v_vout);
             double dv_analytic = 0.0;

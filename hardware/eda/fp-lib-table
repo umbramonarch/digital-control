@@ -1,0 +1,8 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "4sbb_lm51770_4sbb_components_AnalogLoops") (type "KiCad") (uri "${KIPRJMOD}/../components/AnalogLoops") (options "") (descr ""))
+  (lib (name "4sbb_lm51770_4sbb_components_LM51770") (type "KiCad") (uri "${KIPRJMOD}/../components/LM51770") (options "") (descr ""))
+  (lib (name "4sbb_lm51770_4sbb_components_PowerStage") (type "KiCad") (uri "${KIPRJMOD}/../components/PowerStage") (options "") (descr ""))
+  (lib (name "stdlib_kicad-footprints_Capacitor_SMD") (type "KiCad") (uri "${KIPRJMOD}/../.pcb/stdlib/kicad-footprints/Capacitor_SMD.pretty") (options "") (descr ""))
+  (lib (name "stdlib_kicad-footprints_Resistor_SMD") (type "KiCad") (uri "${KIPRJMOD}/../.pcb/stdlib/kicad-footprints/Resistor_SMD.pretty") (options "") (descr ""))
+)

@@ -282,6 +282,9 @@ class SimbaBackend:
             raise RuntimeError(
                 "SubcircuitSymbol validation failed for " + sub_spec.name + ": " + "; ".join(errors)
             )
+        sub.Definition.Symbol = sym
+        sub.Symbol = sym
+        sub.DefinitionUpdated()
 
     def _build_subcircuit_object(self, sub_spec: SubsystemSpec) -> Any:
         simba = self.simba

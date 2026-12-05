@@ -1,0 +1,94 @@
+"""
+Loop 4 Battery CV Controller (D-07: REF3425 2.5V Precision Reference, 27.6V Float / 28.8V Boost Switchable,
+OPA2192 Dual Rail-to-Rail Op-Amp, and BAT54C Dual Schottky OR-ing Override onto COMP).
+"""
+
+load("bom_locked.zen", "BOM")
+
+Resistor = Module("@stdlib/generics/Resistor.zen")
+Capacitor = Module("@stdlib/generics/Capacitor.zen")
+
+VBAT = io(Power)
+VCC = io(Power)
+VREF_2V5 = io(Power)
+AGND = io(Ground)
+
+COMP = io(Net)
+CV_SEL = io(Net)
+CC_INP = io(Net)
+CC_INN = io(Net)
+CC_OUT = io(Net)
+CC_ANO = io(Net)
+
+VBAT_DIV = Net()
+CV_TRIM_D = Net()
+CV_REF_1V = Net()
+CV_INN = Net()
+CV_OUT = Net()
+CV_FB_MID = Net()
+CV_ANO = Net()
+
+Component(
+    name="U_VREF",
+    symbol=Symbol(library="components/AnalogLoops/REF3425.kicad_sym", name="REF3425"),
+    footprint=File("components/AnalogLoops/SOT-23-6.kicad_mod"),
+    part=Part(mpn="REF3425IDBVR", manufacturer="Texas Instruments"),
+    pins={
+        "VIN": VCC,
+        "EN": VCC,
+        "VOUT": VREF_2V5,
+        "GND_S": AGND,
+        "GND_F": AGND,
+    },
+)
+
+Capacitor(name="C_VREF_IN", value=BOM["C_VREF_BYP"], package="0603", P1=VCC, P2=AGND)
+Capacitor(name="C_VREF_OUT", value=BOM["C_VREF_BYP"], package="0603", P1=VREF_2V5, P2=AGND)
+
+Resistor(name="R_CV_REF_TOP", value=BOM["R_CV_REF_TOP"], package="0603", P1=VREF_2V5, P2=CV_REF_1V)
+Resistor(name="R_CV_REF_BOT", value=BOM["R_CV_REF_BOT"], package="0603", P1=CV_REF_1V, P2=AGND)
+
+Resistor(name="R_CV_TOP", value=BOM["R_CV_TOP_FLOAT"], package="0603", P1=VBAT, P2=VBAT_DIV)
+Resistor(name="R_CV_BOT", value=BOM["R_CV_BOT_FLOAT"], package="0603", P1=VBAT_DIV, P2=AGND)
+Resistor(name="R_CV_TRIM", value=BOM["R_CV_TRIM_BOOST"], package="0603", P1=VBAT_DIV, P2=CV_TRIM_D)
+
+Component(
+    name="Q_CV_SEL",
+    symbol=Symbol(library="components/AnalogLoops/BSS138.kicad_sym", name="BSS138"),
+    footprint=File("components/AnalogLoops/SOT-23-3.kicad_mod"),
+    part=Part(mpn="BSS138LT1G", manufacturer="onsemi"),
+    pins={"G": CV_SEL, "D": CV_TRIM_D, "S": AGND},
+)
+
+Component(
+    name="U_OPAMP",
+    symbol=Symbol(library="components/AnalogLoops/OPA2192.kicad_sym", name="OPA2192"),
+    footprint=File("components/AnalogLoops/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod"),
+    part=Part(mpn="OPA2192IDR", manufacturer="Texas Instruments"),
+    pins={
+        "VP": VCC,
+        "VN": AGND,
+        "INA_P": CC_INP,
+        "INA_N": CC_INN,
+        "OUTA": CC_OUT,
+        "INB_P": VBAT_DIV,
+        "INB_N": CV_INN,
+        "OUTB": CV_OUT,
+    },
+)
+
+Capacitor(name="C_OPAMP_BYP", value=BOM["C_BYPASS_IC"], package="0603", P1=VCC, P2=AGND)
+
+Resistor(name="R_CV_IN", value=BOM["R_CV_IN"], package="0603", P1=CV_REF_1V, P2=CV_INN)
+Resistor(name="R_CV", value=BOM["R_CV"], package="0603", P1=CV_OUT, P2=CV_FB_MID)
+Capacitor(name="C_CV1", value=BOM["C_CV1"], package="0603", P1=CV_FB_MID, P2=CV_INN)
+Capacitor(name="C_CV2", value=BOM["C_CV2"], package="0603", P1=CV_OUT, P2=CV_INN)
+Resistor(name="R_CV_ISO", value=BOM["R_CV_ISO"], package="0603", P1=CV_OUT, P2=CV_ANO)
+
+Component(
+    name="D_OVERRIDE",
+    symbol=Symbol(library="components/AnalogLoops/BAT54C.kicad_sym", name="BAT54C"),
+    footprint=File("components/AnalogLoops/SOT-23-3.kicad_mod"),
+    part=Part(mpn="BAT54C-7-F", manufacturer="Diodes Incorporated"),
+    pins={"A1": CC_ANO, "A2": CV_ANO, "K": COMP},
+)

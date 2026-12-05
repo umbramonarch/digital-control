@@ -255,12 +255,14 @@ def _mains_return(sid):
             _metric("post_ibat", "mean", "battery_current", 0.0042, t_end),
             _metric("vbus_max", "max", "bus_voltage", 0.0, t_end),
             _metric("il_max", "max", "inductor_current", 0.0, t_end),
+            _metric("il_min", "min", "inductor_current", 0.0, t_end),
         ],
         "checks": [
             _gt(sid + "_pre_discharge", "pre_il", _I_DIS),
             _abs(sid + "_post_cc", "post_ibat", -_I_CHG, 0.3),
             _lt(sid + "_vbus_surge", "vbus_max", _V_BUS_MAX),
             _lt(sid + "_il_peak", "il_max", 50.0),
+            _gt(sid + "_il_neg_ocp", "il_min", -55.0),
         ],
     }
 

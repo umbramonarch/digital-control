@@ -1,0 +1,71 @@
+"""
+MCU Supervisory & DTRK 2x5 Interface Header, Standalone Strap Resistors, Corner Mounting Holes, and Power Test Points.
+"""
+
+load("bom_locked.zen", "BOM")
+
+Resistor = Module("@stdlib/generics/Resistor.zen")
+
+VBAT = io(Power)
+VIN = io(Power)
+VBUS = io(Power)
+VCC = io(Power)
+PGND = io(Ground)
+AGND = io(Ground)
+
+DTRK = io(Net)
+MODE = io(Net)
+SYNC = io(Net)
+EN_UVLO = io(Net)
+NFLT = io(Net)
+IMONOUT = io(Net)
+INA_OUT = io(Net)
+CV_SEL = io(Net)
+
+Component(
+    name="J_CTRL",
+    symbol=Symbol(library="components/AnalogLoops/Header_2x05.kicad_sym", name="Header_2x05"),
+    footprint=File("components/AnalogLoops/PinHeader_2x05_P2.54mm_Vertical.kicad_mod"),
+    part=Part(mpn="TSW-105-07-G-D", manufacturer="Samtec"),
+    pins={
+        "DTRK": DTRK,
+        "MODE": MODE,
+        "SYNC": SYNC,
+        "EN_UVLO": EN_UVLO,
+        "NFLT": NFLT,
+        "IMONOUT": IMONOUT,
+        "INA_OUT": INA_OUT,
+        "CV_SEL": CV_SEL,
+        "VCC": VCC,
+        "AGND": AGND,
+    },
+)
+
+Resistor(name="R_DTRK_PU", value=BOM["R_PULLUP_LOGIC"], package="0603", P1=VCC, P2=DTRK)
+Resistor(name="R_MODE_PU", value=BOM["R_PULLUP_LOGIC"], package="0603", P1=VCC, P2=MODE)
+Resistor(name="R_SYNC_PU", value=BOM["R_PULLUP_LOGIC"], package="0603", P1=VCC, P2=SYNC)
+Resistor(name="R_CVSEL_PD", value=BOM["R_PULLUP_LOGIC"], package="0603", P1=CV_SEL, P2=AGND)
+
+for corner in ("TL", "TR", "BL", "BR"):
+    Component(
+        name="H_M3_" + corner,
+        symbol=Symbol(library="components/AnalogLoops/MountingHole_M3.kicad_sym", name="MountingHole_M3"),
+        footprint=File("components/AnalogLoops/MountingHole_3.2mm_M3_Pad.kicad_mod"),
+        part=Part(mpn="MH-M3-3.2MM", manufacturer="Mechanical"),
+        pins={"PAD": PGND},
+    )
+
+for tp_name, rail in (
+    ("TP_VBAT", VBAT),
+    ("TP_VIN", VIN),
+    ("TP_VBUS", VBUS),
+    ("TP_PGND", PGND),
+    ("TP_AGND", AGND),
+):
+    Component(
+        name=tp_name,
+        symbol=Symbol(library="components/AnalogLoops/PWR_FLAG_TP.kicad_sym", name="PWR_FLAG_TP"),
+        footprint=File("components/AnalogLoops/TestPoint_Pad_1.5mm.kicad_mod"),
+        part=Part(mpn="TP-SMD-1.5MM", manufacturer="PCB-TestPoint"),
+        pins={"PWR": rail},
+    )

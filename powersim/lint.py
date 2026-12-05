@@ -3,6 +3,7 @@ from __future__ import annotations
 import ast
 import importlib
 import io
+import json
 import os
 import tokenize
 from pathlib import Path
@@ -639,6 +640,7 @@ def _check_starlark_schema_and_erc(
     try:
         from pydantic import ValidationError
 
+        from powersim.hardware_parity import audit_hardware_parity
         from powersim.ir.inspector import inspect_blueprint
         from powersim.schema.loader import apply_overrides, check_lockfile, load_project, write_lockfile
     except Exception as exc:
@@ -705,6 +707,7 @@ def _check_starlark_schema_and_erc(
                     "Run 'powersim check --fix-lock' to regenerate lock/spec.lock.json.",
                 )
             )
+        hardware_blueprint: Any | None = None
         for suite in bundle.suites.values():
             for scenario in suite.scenarios:
                 try:
@@ -716,6 +719,8 @@ def _check_starlark_schema_and_erc(
                         bundle.root,
                         bundle.catalog.layout,
                     )
+                    if bundle.name == "lm51770_4sbb" and suite.id == "smoke" and hardware_blueprint is None:
+                        hardware_blueprint = blueprint
                     report = inspect_blueprint(blueprint, bundle.catalog)
                 except Exception as exc:
                     errors.append(
@@ -746,6 +751,17 @@ def _check_starlark_schema_and_erc(
                             "Fix circuit net connections, device parameters, or catalog entries.",
                         )
                     )
+        if bundle.name == "lm51770_4sbb" and hardware_blueprint is not None:
+            lock_path = project_dir / "lock" / "spec.lock.json"
+            if lock_path.is_file():
+                spec_lock = json.loads(lock_path.read_text(encoding="utf-8"))
+                hw_report = audit_hardware_parity(
+                    repo_root,
+                    spec_lock,
+                    hardware_blueprint,
+                    fix_lock=fix_lock,
+                )
+                errors.extend(hw_report.get("diagnostics", []))
     return errors
 
 
