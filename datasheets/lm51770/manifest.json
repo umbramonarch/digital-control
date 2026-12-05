@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "part_number": "LM51770",
+  "variants": [
+    "LM51770",
+    "LM517701"
+  ],
+  "manufacturer": "Texas Instruments",
+  "ti_lit_number": "SNVSCL2A",
+  "revision": "A",
+  "release_date": "2025-08",
+  "initial_release_date": "2024-12",
+  "source_url": "https://www.ti.com/lit/ds/symlink/lm51770.pdf",
+  "pdf_sha256": "4a7a20fd8c564dc642f00bc4ba4b27f206050c0d83608f43ce626077741917b3",
+  "page_count": 70,
+  "files": {
+    "raw_pdf": "raw/lm51770.pdf",
+    "raw_pages": "raw/pages.jsonl",
+    "index": "index.md",
+    "pins": "structured/pins.json",
+    "electrical_specs": "structured/electrical_specs.json",
+    "equations": "structured/equations.json",
+    "tables": "structured/tables.json",
+    "functional_modes": "structured/functional_modes.json"
+  },
+  "section_map": [
+    {
+      "section_number": "1-4",
+      "title": "Overview, Features, Applications, and Device Comparison",
+      "start_page": 1,
+      "end_page": 3,
+      "markdown_file": "sections/01_overview_and_comparison.md"
+    },
+    {
+      "section_number": "5",
+      "title": "Pin Configuration and Functions",
+      "start_page": 4,
+      "end_page": 6,
+      "markdown_file": "sections/02_pin_configuration.md"
+    },
+    {
+      "section_number": "6-7",
+      "title": "Specifications and Parameter Measurement Information",
+      "start_page": 7,
+      "end_page": 19,
+      "markdown_file": "sections/03_specifications.md"
+    },
+    {
+      "section_number": "8",
+      "title": "Detailed Description and Device Functional Modes",
+      "start_page": 20,
+      "end_page": 43,
+      "markdown_file": "sections/04_detailed_description.md"
+    },
+    {
+      "section_number": "9.1-9.4",
+      "title": "Application, Detailed Design Procedure, and Bidirectional Power Backup",
+      "start_page": 44,
+      "end_page": 58,
+      "markdown_file": "sections/05_application_and_implementation.md"
+    },
+    {
+      "section_number": "9.5-12",
+      "title": "Layout, Support, Revision History, and Packaging",
+      "start_page": 59,
+      "end_page": 70,
+      "markdown_file": "sections/06_layout_packaging_and_revisions.md"
+    }
+  ]
+}

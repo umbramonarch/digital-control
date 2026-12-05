@@ -1,0 +1,353 @@
+[
+  {
+    "pin_number": 1,
+    "name": "BIAS",
+    "io_type": "I",
+    "domain": "power_supply",
+    "role": "bias_ldo_input",
+    "page": 4,
+    "description": "Optional input to the VCC bias regulator. Powering VCC from an external supply instead of VIN can reduce power loss at high VIN. If the bias pin supply is not used in the application connect the pin GND."
+  },
+  {
+    "pin_number": 2,
+    "name": "NC",
+    "io_type": "NC",
+    "domain": "no_connect",
+    "role": "no_connect",
+    "page": 5,
+    "description": "No internal connection"
+  },
+  {
+    "pin_number": 3,
+    "name": "VIN",
+    "io_type": "I",
+    "domain": "power_supply",
+    "role": "input_supply_and_sense",
+    "page": 6,
+    "description": "The input supply and sense input of the device. Connect VIN to the supply voltage of the power stage."
+  },
+  {
+    "pin_number": 4,
+    "name": "EN/UVLO",
+    "io_type": "I",
+    "domain": "enable_protection",
+    "role": "enable_and_uvlo",
+    "page": 5,
+    "description": "Enable pin. The pin enables or disables the device. If the pin is less than 0.6 V, the device shuts down. Raise the pin above 0.65 V to enable the device. This pin is the enable pin for the device internal reference circuit and input voltage UVLO comparator input."
+  },
+  {
+    "pin_number": 5,
+    "name": "NC",
+    "io_type": "NC",
+    "domain": "no_connect",
+    "role": "no_connect",
+    "page": 5,
+    "description": "No internal connection"
+  },
+  {
+    "pin_number": 6,
+    "name": "IMONOUT",
+    "io_type": "O",
+    "domain": "current_monitor_limit",
+    "role": "avg_current_monitor_or_limit_comp",
+    "page": 5,
+    "description": "Current monitor output pin. Output of the voltage-controlled current source of the optional current monitor. Connect the pin to a resistor to sense the voltage across. If the output or input current sense amplifier is configured as current limiter, an external RC network connected between IMONOUT and AGND compensates the regulator of the current feedback loop. Connect the IMONOUT pin to VCC to disable the block and reduce the quiescent current."
+  },
+  {
+    "pin_number": 7,
+    "name": "nFLT",
+    "io_type": "O",
+    "domain": "enable_protection",
+    "role": "fault_and_pgood_open_drain",
+    "page": 5,
+    "description": "Open-drain output pin for fault indication or power good. This pin is pulled low when FB is outside a +/-10% regulation window around the nominal output voltage. If the nFLT pin function is not used the pin can be kept floating."
+  },
+  {
+    "pin_number": 8,
+    "name": "HO1_LL",
+    "io_type": "O",
+    "domain": "gate_drive",
+    "role": "buck_high_side_logic_level_pwm",
+    "page": 5,
+    "description": "Logic level output of the HO1 gate signal. Connect this ground reference PWM signal to an optional external gate-driver input. If the function is not used, make no external connection to this pin."
+  },
+  {
+    "pin_number": 9,
+    "name": "HO2_LL",
+    "io_type": "O",
+    "domain": "gate_drive",
+    "role": "boost_high_side_logic_level_pwm",
+    "page": 5,
+    "description": "Logic level output of the HO2 gate signal. Connect this ground reference PWM signal to an optional external gate-driver input. If the function is not used, make no external connection to this pin."
+  },
+  {
+    "pin_number": 10,
+    "name": "DTRK",
+    "io_type": "I",
+    "domain": "voltage_control",
+    "role": "digital_pwm_vout_tracking",
+    "page": 4,
+    "description": "Digital PWM input pin for the dynamical output voltage tracking. Do not leave this pin floating. If this function is not used, connect the pin to VCC or GND."
+  },
+  {
+    "pin_number": 11,
+    "name": "SYNC",
+    "io_type": "I",
+    "domain": "timing_config",
+    "role": "clock_sync_and_ilim_polarity_strap",
+    "page": 6,
+    "description": "Synchronization clock input. The internal oscillator can be synchronized to an external clock during operation. If the output or input current sense amplifier is configured as a current limiter, pulling this pin low during start-up switches the current limit direction to a negative polarity. Do not leave this pin floating. If this function is not used, connect the pin to VCC."
+  },
+  {
+    "pin_number": 12,
+    "name": "MODE",
+    "io_type": "I",
+    "domain": "timing_config",
+    "role": "psm_or_fpwm_mode_select",
+    "page": 5,
+    "description": "Digital input to select device operation mode. If the pin is pulled low, power save mode (PSM) is enabled. If the pin is pulled high, the forced PWM or CCM operation is enabled. The configuration can be changed dynamically during operation. Do not leave this pin floating."
+  },
+  {
+    "pin_number": 13,
+    "name": "CFG",
+    "io_type": "I/O",
+    "domain": "timing_config",
+    "role": "r2d_configuration_strap",
+    "page": 4,
+    "description": "Device configuration pin. Connect a resistor between the CFG pin and AGND to select the device operation for spread spectrum (DRSS), short circuit protection (hiccup mode), PSM entry threshold, and current limit or current monitor."
+  },
+  {
+    "pin_number": 14,
+    "name": "SLOPE",
+    "io_type": "I",
+    "domain": "current_loop",
+    "role": "slope_compensation_resistor",
+    "page": 5,
+    "description": "A resistor connected between the SLOPE pin and AGND provides the slope compensation ramp for stable current mode operation in both buck and boost mode."
+  },
+  {
+    "pin_number": 15,
+    "name": "RT",
+    "io_type": "I/O",
+    "domain": "timing_config",
+    "role": "oscillator_frequency_programming",
+    "page": 5,
+    "description": "Switching frequency programming pin. An external resistor is connected to the RT pin and AGND to set the switching frequency."
+  },
+  {
+    "pin_number": 16,
+    "name": "SS/ATRK",
+    "io_type": "I/O",
+    "domain": "voltage_control",
+    "role": "soft_start_and_analog_vout_tracking",
+    "page": 6,
+    "description": "Soft-start programming pin. A capacitor between the SS pin and AGND pin programs soft-start time. Analog output voltage tracking pin. The VOUT regulation target can be programmed by connecting the pin to a variable voltage reference (for example, through a digital to analog converter). The internal circuit selects the lowest voltage applied to the pin."
+  },
+  {
+    "pin_number": 17,
+    "name": "AGND",
+    "io_type": "G",
+    "domain": "ground",
+    "role": "analog_ground",
+    "page": 4,
+    "description": "Analog ground of the device"
+  },
+  {
+    "pin_number": 18,
+    "name": "COMP",
+    "io_type": "O",
+    "domain": "voltage_control",
+    "role": "error_amplifier_output_and_ipeak_cmd",
+    "page": 4,
+    "description": "Output of the error amplifier. An external RC network connected between COMP and AGND compensates the regulator of the output voltage feedback loop. COMP voltage accurately sets the bidirectional nominal peak inductor current command."
+  },
+  {
+    "pin_number": 19,
+    "name": "FB",
+    "io_type": "I",
+    "domain": "voltage_control",
+    "role": "output_voltage_feedback",
+    "page": 5,
+    "description": "Feedback pin for output voltage regulation. Connect a resistor divider network from the output of the converter to the FB pin. Connecting FB above VT+(SEL,iFB) (2.5 V typ, e.g. to VCC) at start-up latches internal 1/20 feedback divider mode (24 V typ on LM517701)."
+  },
+  {
+    "pin_number": 20,
+    "name": "VOUT",
+    "io_type": "I",
+    "domain": "power_sense",
+    "role": "output_voltage_sense_and_ovp2",
+    "page": 6,
+    "description": "VOUT sense input. Connect to the power stage output rail."
+  },
+  {
+    "pin_number": 21,
+    "name": "NC",
+    "io_type": "NC",
+    "domain": "no_connect",
+    "role": "no_connect",
+    "page": 5,
+    "description": "No internal connection"
+  },
+  {
+    "pin_number": 22,
+    "name": "ISNSN",
+    "io_type": "I",
+    "domain": "current_monitor_limit",
+    "role": "avg_current_sense_negative",
+    "page": 5,
+    "description": "Negative sense input of the output or input current sense amplifier. An optional current sense resistor connected between ISNSN and ISNSP can be located either on the input side or on the output side of the power stage. In case the current monitor is disabled connect ISNSN to ground."
+  },
+  {
+    "pin_number": 23,
+    "name": "ISNSP",
+    "io_type": "I",
+    "domain": "current_monitor_limit",
+    "role": "avg_current_sense_positive",
+    "page": 5,
+    "description": "Positive sense input of the output or input current sense amplifier. An optional current sense resistor connected between ISNSN and ISNSP can be located either on the input side or on the output side of the power stage. In case the current monitor is disabled connect ISNSP (datasheet prints ISNSN) to ground."
+  },
+  {
+    "pin_number": 24,
+    "name": "NC",
+    "io_type": "NC",
+    "domain": "no_connect",
+    "role": "no_connect",
+    "page": 5,
+    "description": "No internal connection"
+  },
+  {
+    "pin_number": 25,
+    "name": "SW2",
+    "io_type": "P",
+    "domain": "gate_drive",
+    "role": "boost_half_bridge_switch_node",
+    "page": 6,
+    "description": "Inductor switch node for the boost half-bridge"
+  },
+  {
+    "pin_number": 26,
+    "name": "HB2",
+    "io_type": "P",
+    "domain": "gate_drive",
+    "role": "boost_bootstrap_supply",
+    "page": 5,
+    "description": "Bootstrap supply pin for boost half-bridge. An external capacitor is required between the HB2 pin and the SW2 pin, respectively, to provide bias to the high-side MOSFET gate driver."
+  },
+  {
+    "pin_number": 27,
+    "name": "HO2",
+    "io_type": "O",
+    "domain": "gate_drive",
+    "role": "boost_high_side_gate_driver",
+    "page": 5,
+    "description": "High-side gate driver output for the boost half-bridge"
+  },
+  {
+    "pin_number": 28,
+    "name": "NC",
+    "io_type": "NC",
+    "domain": "no_connect",
+    "role": "no_connect",
+    "page": 5,
+    "description": "No internal connection"
+  },
+  {
+    "pin_number": 29,
+    "name": "LO2",
+    "io_type": "O",
+    "domain": "gate_drive",
+    "role": "boost_low_side_gate_driver",
+    "page": 5,
+    "description": "Low-side gate driver output for the boost half-bridge"
+  },
+  {
+    "pin_number": 30,
+    "name": "PGND",
+    "io_type": "G",
+    "domain": "ground",
+    "role": "power_ground",
+    "page": 5,
+    "description": "Power ground. This pin is the high current ground connection to the low-side gate drivers and for the internal VCC regulator."
+  },
+  {
+    "pin_number": 31,
+    "name": "VCC",
+    "io_type": "P",
+    "domain": "power_supply",
+    "role": "internal_5v_ldo_output",
+    "page": 6,
+    "description": "Internal linear bias regulator output. Connect a ceramic decoupling capacitor (>=10 uF effective) from VCC to PGND."
+  },
+  {
+    "pin_number": 32,
+    "name": "LO1",
+    "io_type": "O",
+    "domain": "gate_drive",
+    "role": "buck_low_side_gate_driver",
+    "page": 5,
+    "description": "Low-side gate driver output for the buck half-bridge"
+  },
+  {
+    "pin_number": 33,
+    "name": "NC",
+    "io_type": "NC",
+    "domain": "no_connect",
+    "role": "no_connect",
+    "page": 5,
+    "description": "No internal connection"
+  },
+  {
+    "pin_number": 34,
+    "name": "HO1",
+    "io_type": "O",
+    "domain": "gate_drive",
+    "role": "buck_high_side_gate_driver",
+    "page": 5,
+    "description": "High-side gate driver output for the buck half-bridge"
+  },
+  {
+    "pin_number": 35,
+    "name": "HB1",
+    "io_type": "P",
+    "domain": "gate_drive",
+    "role": "buck_bootstrap_supply",
+    "page": 5,
+    "description": "Bootstrap supply pin for buck half-bridge. An external capacitor is required between the HB1 pin and the SW1 pin, respectively, to provide bias to the high-side MOSFET gate driver (and supplies internal peak current sense amplifier)."
+  },
+  {
+    "pin_number": 36,
+    "name": "SW1",
+    "io_type": "P",
+    "domain": "gate_drive",
+    "role": "buck_half_bridge_switch_node",
+    "page": 6,
+    "description": "Inductor switch node for the buck half-bridge"
+  },
+  {
+    "pin_number": 37,
+    "name": "CSA",
+    "io_type": "I",
+    "domain": "current_loop",
+    "role": "inductor_peak_current_sense_positive",
+    "page": 4,
+    "description": "Inductor peak current sensor positive input. Connect CSA to the positive (SW1) side of the external current sense resistor using a low-current Kelvin connection."
+  },
+  {
+    "pin_number": 38,
+    "name": "CSB",
+    "io_type": "I",
+    "domain": "current_loop",
+    "role": "inductor_peak_current_sense_negative",
+    "page": 4,
+    "description": "Inductor peak current sensor negative input. Connect CSB to the negative (inductor) side of the external current sense resistor using a low-current Kelvin connection."
+  },
+  {
+    "pin_number": "PAD",
+    "name": "PowerPAD",
+    "io_type": "G",
+    "domain": "ground",
+    "role": "exposed_thermal_pad",
+    "page": 5,
+    "description": "Connect the PowerPAD to the analog ground. Use thermal vias to connect to a PCB ground plane for improved power dissipation."
+  }
+]

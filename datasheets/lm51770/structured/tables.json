@@ -1,0 +1,855 @@
+[
+  {
+    "id": "table_package_info",
+    "ti_table_number": "Package Information",
+    "title": "Package Information",
+    "section": "3 Description",
+    "page": 1,
+    "columns": [
+      "Part Number",
+      "Package",
+      "Body Size (NOM)"
+    ],
+    "rows": [
+      {
+        "Part Number": "LM51770",
+        "Package": "DCP038 (38-pin HTSSOP)",
+        "Body Size (NOM)": "9.7mm x 4.4mm"
+      },
+      {
+        "Part Number": "LM517701",
+        "Package": "DCP038 (38-pin HTSSOP)",
+        "Body Size (NOM)": "9.7mm x 4.4mm"
+      }
+    ],
+    "notes": "See Section 12 orderable addendum (p.62-70) for complete package details."
+  },
+  {
+    "id": "table_4_1",
+    "ti_table_number": "4-1",
+    "title": "Device Comparison",
+    "section": "4 Device Comparison",
+    "page": 3,
+    "columns": [
+      "FUNCTION",
+      "LM51770",
+      "LM517701",
+      "LM5177",
+      "LM251772",
+      "LM51772"
+    ],
+    "rows": [
+      {
+        "FUNCTION": "Maximum Recommended Input Voltage",
+        "LM51770": "78V",
+        "LM517701": "78V",
+        "LM5177": "60V",
+        "LM251772": "36V",
+        "LM51772": "55V"
+      },
+      {
+        "FUNCTION": "Absolute Maximum Input Voltage",
+        "LM51770": "85V",
+        "LM517701": "85V",
+        "LM5177": "85V",
+        "LM251772": "48V",
+        "LM51772": "59V"
+      },
+      {
+        "FUNCTION": "Maximum Recommended Switching Frequency",
+        "LM51770": "1.8MHz",
+        "LM517701": "1.8MHz",
+        "LM5177": "600kHz",
+        "LM251772": "600kHz",
+        "LM51772": "2.2MHz"
+      },
+      {
+        "FUNCTION": "Peak current sense threshold",
+        "LM51770": "50mV",
+        "LM517701": "75mV",
+        "LM5177": "50mV",
+        "LM251772": "50mV",
+        "LM51772": "50mV"
+      },
+      {
+        "FUNCTION": "Default Output Voltage Value",
+        "LM51770": "n/a",
+        "LM517701": "24V",
+        "LM5177": "n/a",
+        "LM251772": "5.1V",
+        "LM51772": "12V"
+      },
+      {
+        "FUNCTION": "Default Output Current Limit Value",
+        "LM51770": "n/a",
+        "LM517701": "n/a",
+        "LM5177": "n/a",
+        "LM251772": "900mA",
+        "LM51772": "5A"
+      },
+      {
+        "FUNCTION": "I2C interface",
+        "LM51770": "no",
+        "LM517701": "no",
+        "LM5177": "no",
+        "LM251772": "yes",
+        "LM51772": "yes"
+      },
+      {
+        "FUNCTION": "Output Start-up State Without Programming",
+        "LM51770": "Enabled",
+        "LM517701": "Enabled",
+        "LM5177": "Enabled",
+        "LM251772": "Disabled",
+        "LM51772": "Enabled"
+      },
+      {
+        "FUNCTION": "PSM - Automatic Conduction Mode",
+        "LM51770": "yes",
+        "LM517701": "no",
+        "LM5177": "no",
+        "LM251772": "yes",
+        "LM51772": "yes"
+      },
+      {
+        "FUNCTION": "PSM - Programmable Conduction Mode",
+        "LM51770": "no",
+        "LM517701": "no",
+        "LM5177": "no",
+        "LM251772": "no",
+        "LM51772": "yes"
+      },
+      {
+        "FUNCTION": "Output Discharge",
+        "LM51770": "no",
+        "LM517701": "no",
+        "LM5177": "no",
+        "LM251772": "yes",
+        "LM51772": "yes"
+      },
+      {
+        "FUNCTION": "Input voltage regulation",
+        "LM51770": "with external circuit",
+        "LM517701": "with external circuit",
+        "LM5177": "with external circuit",
+        "LM251772": "yes",
+        "LM51772": "yes"
+      },
+      {
+        "FUNCTION": "Logic output pins for external gate driver",
+        "LM51770": "yes",
+        "LM517701": "yes",
+        "LM5177": "yes",
+        "LM251772": "no",
+        "LM51772": "no"
+      },
+      {
+        "FUNCTION": "Analog Current Limit Setting Pin",
+        "LM51770": "no",
+        "LM517701": "no",
+        "LM5177": "no",
+        "LM251772": "no",
+        "LM51772": "yes"
+      },
+      {
+        "FUNCTION": "Tj Temperature Range",
+        "LM51770": "-40°C to 125°C",
+        "LM517701": "-40°C to 125°C",
+        "LM5177": "-40°C to 125°C",
+        "LM251772": "0°C to 70°C",
+        "LM51772": "-40°C to 125°C"
+      }
+    ],
+    "notes": "Key LM51770 vs LM517701 differences: 50 mV vs 75 mV peak sense threshold, PSM ACM yes vs no, internal default FB n/a vs 24 V."
+  },
+  {
+    "id": "table_8_0_switching_states",
+    "ti_table_number": "8-0 (unnumbered, Fig 8-1)",
+    "title": "Buck-Boost Active Switching States",
+    "section": "8.3.2 Buck-Boost Control Scheme",
+    "page": 22,
+    "columns": [
+      "Switch (Fig 8-1)",
+      "Switch (Fig 9-1 / Sec 9.2)",
+      "Gate Pin",
+      "Position",
+      "State I (Boost Mag)",
+      "State II (Pass-Through / Buck Mag / Boost Demag)",
+      "State III (Buck Demag)"
+    ],
+    "rows": [
+      {
+        "Switch (Fig 8-1)": "Q1",
+        "Switch (Fig 9-1 / Sec 9.2)": "Q1 (QH1)",
+        "Gate Pin": "HO1",
+        "Position": "Buck High-Side (VIN to SW1)",
+        "State I (Boost Mag)": "ON",
+        "State II (Pass-Through / Buck Mag / Boost Demag)": "ON",
+        "State III (Buck Demag)": "OFF"
+      },
+      {
+        "Switch (Fig 8-1)": "Q2",
+        "Switch (Fig 9-1 / Sec 9.2)": "Q2 (QL1)",
+        "Gate Pin": "LO1",
+        "Position": "Buck Low-Side (SW1 to PGND)",
+        "State I (Boost Mag)": "OFF",
+        "State II (Pass-Through / Buck Mag / Boost Demag)": "OFF",
+        "State III (Buck Demag)": "ON"
+      },
+      {
+        "Switch (Fig 8-1)": "Q3",
+        "Switch (Fig 9-1 / Sec 9.2)": "Q4 (QL2)",
+        "Gate Pin": "LO2",
+        "Position": "Boost Low-Side (SW2 to PGND)",
+        "State I (Boost Mag)": "ON",
+        "State II (Pass-Through / Buck Mag / Boost Demag)": "OFF",
+        "State III (Buck Demag)": "OFF"
+      },
+      {
+        "Switch (Fig 8-1)": "Q4",
+        "Switch (Fig 9-1 / Sec 9.2)": "Q3 (QH2)",
+        "Gate Pin": "HO2",
+        "Position": "Boost High-Side (SW2 to VOUT)",
+        "State I (Boost Mag)": "OFF",
+        "State II (Pass-Through / Buck Mag / Boost Demag)": "ON",
+        "State III (Buck Demag)": "ON"
+      }
+    ],
+    "notes": "IMPORTANT: TI Fig 8-1 (p.22) labels boost low-side as Q3 and boost high-side as Q4, whereas Fig 9-1 (p.44) and Sec 9.2.2.11 (p.48) label boost high-side as Q3 (QH2, HO2) and boost low-side as Q4 (QL2, LO2). Always use gate pin names HO1/LO1/LO2/HO2 for unambiguous modeling."
+  },
+  {
+    "id": "table_8_1",
+    "ti_table_number": "8-1",
+    "title": "CFG Pin Configuration Overview",
+    "section": "8.3.16 Device Configuration Pin",
+    "page": [
+      14,
+      38
+    ],
+    "columns": [
+      "#",
+      "R2D_Setting",
+      "R(CFG)_Table8_1_kOhm",
+      "R(CFG)_EC_TYP_kOhm",
+      "R(CFG)_EC_MIN_kOhm",
+      "R(CFG)_EC_MAX_kOhm",
+      "DRSS",
+      "SCP_Hiccup_Mode",
+      "PSM_Entry_Threshold",
+      "Current_Limit"
+    ],
+    "rows": [
+      {
+        "#": 1,
+        "R2D_Setting": 0,
+        "R(CFG)_Table8_1_kOhm": 0.0,
+        "R(CFG)_EC_TYP_kOhm": 0.0,
+        "R(CFG)_EC_MIN_kOhm": null,
+        "R(CFG)_EC_MAX_kOhm": 0.1,
+        "DRSS": "DISABLED",
+        "SCP_Hiccup_Mode": "DISABLED",
+        "PSM_Entry_Threshold": "10%",
+        "Current_Limit": "DISABLED"
+      },
+      {
+        "#": 2,
+        "R2D_Setting": 1,
+        "R(CFG)_Table8_1_kOhm": 0.511,
+        "R(CFG)_EC_TYP_kOhm": 0.511,
+        "R(CFG)_EC_MIN_kOhm": 0.49567,
+        "R(CFG)_EC_MAX_kOhm": 0.52633,
+        "DRSS": "ENABLED",
+        "SCP_Hiccup_Mode": "DISABLED",
+        "PSM_Entry_Threshold": "10%",
+        "Current_Limit": "DISABLED"
+      },
+      {
+        "#": 3,
+        "R2D_Setting": 2,
+        "R(CFG)_Table8_1_kOhm": 1.15,
+        "R(CFG)_EC_TYP_kOhm": 1.15,
+        "R(CFG)_EC_MIN_kOhm": 1.1155,
+        "R(CFG)_EC_MAX_kOhm": 1.1845,
+        "DRSS": "DISABLED",
+        "SCP_Hiccup_Mode": "ENABLED",
+        "PSM_Entry_Threshold": "10%",
+        "Current_Limit": "DISABLED"
+      },
+      {
+        "#": 4,
+        "R2D_Setting": 3,
+        "R(CFG)_Table8_1_kOhm": 1.9,
+        "R(CFG)_EC_TYP_kOhm": 1.87,
+        "R(CFG)_EC_MIN_kOhm": 1.8139,
+        "R(CFG)_EC_MAX_kOhm": 1.9261,
+        "DRSS": "ENABLED",
+        "SCP_Hiccup_Mode": "ENABLED",
+        "PSM_Entry_Threshold": "10%",
+        "Current_Limit": "DISABLED"
+      },
+      {
+        "#": 5,
+        "R2D_Setting": 4,
+        "R(CFG)_Table8_1_kOhm": 2.7,
+        "R(CFG)_EC_TYP_kOhm": 2.74,
+        "R(CFG)_EC_MIN_kOhm": 2.6578,
+        "R(CFG)_EC_MAX_kOhm": 2.8222,
+        "DRSS": "DISABLED",
+        "SCP_Hiccup_Mode": "DISABLED",
+        "PSM_Entry_Threshold": "10%",
+        "Current_Limit": "ENABLED"
+      },
+      {
+        "#": 6,
+        "R2D_Setting": 5,
+        "R(CFG)_Table8_1_kOhm": 3.8,
+        "R(CFG)_EC_TYP_kOhm": 3.83,
+        "R(CFG)_EC_MIN_kOhm": 3.7151,
+        "R(CFG)_EC_MAX_kOhm": 3.9449,
+        "DRSS": "ENABLED",
+        "SCP_Hiccup_Mode": "DISABLED",
+        "PSM_Entry_Threshold": "10%",
+        "Current_Limit": "ENABLED"
+      },
+      {
+        "#": 7,
+        "R2D_Setting": 6,
+        "R(CFG)_Table8_1_kOhm": 5.1,
+        "R(CFG)_EC_TYP_kOhm": 5.11,
+        "R(CFG)_EC_MIN_kOhm": 4.9567,
+        "R(CFG)_EC_MAX_kOhm": 5.2633,
+        "DRSS": "DISABLED",
+        "SCP_Hiccup_Mode": "ENABLED",
+        "PSM_Entry_Threshold": "10%",
+        "Current_Limit": "ENABLED"
+      },
+      {
+        "#": 8,
+        "R2D_Setting": 7,
+        "R(CFG)_Table8_1_kOhm": 6.5,
+        "R(CFG)_EC_TYP_kOhm": 6.49,
+        "R(CFG)_EC_MIN_kOhm": 6.2953,
+        "R(CFG)_EC_MAX_kOhm": 6.6847,
+        "DRSS": "ENABLED",
+        "SCP_Hiccup_Mode": "ENABLED",
+        "PSM_Entry_Threshold": "10%",
+        "Current_Limit": "ENABLED"
+      },
+      {
+        "#": 9,
+        "R2D_Setting": 8,
+        "R(CFG)_Table8_1_kOhm": 8.3,
+        "R(CFG)_EC_TYP_kOhm": 8.25,
+        "R(CFG)_EC_MIN_kOhm": 8.0025,
+        "R(CFG)_EC_MAX_kOhm": 8.4975,
+        "DRSS": "DISABLED",
+        "SCP_Hiccup_Mode": "DISABLED",
+        "PSM_Entry_Threshold": "15%",
+        "Current_Limit": "DISABLED"
+      },
+      {
+        "#": 10,
+        "R2D_Setting": 9,
+        "R(CFG)_Table8_1_kOhm": 10.5,
+        "R(CFG)_EC_TYP_kOhm": 10.5,
+        "R(CFG)_EC_MIN_kOhm": 10.185,
+        "R(CFG)_EC_MAX_kOhm": 10.815,
+        "DRSS": "ENABLED",
+        "SCP_Hiccup_Mode": "DISABLED",
+        "PSM_Entry_Threshold": "15%",
+        "Current_Limit": "DISABLED"
+      },
+      {
+        "#": 11,
+        "R2D_Setting": 10,
+        "R(CFG)_Table8_1_kOhm": 13.3,
+        "R(CFG)_EC_TYP_kOhm": 13.3,
+        "R(CFG)_EC_MIN_kOhm": 12.901,
+        "R(CFG)_EC_MAX_kOhm": 13.699,
+        "DRSS": "DISABLED",
+        "SCP_Hiccup_Mode": "ENABLED",
+        "PSM_Entry_Threshold": "15%",
+        "Current_Limit": "DISABLED"
+      },
+      {
+        "#": 12,
+        "R2D_Setting": 11,
+        "R(CFG)_Table8_1_kOhm": 16.2,
+        "R(CFG)_EC_TYP_kOhm": 16.2,
+        "R(CFG)_EC_MIN_kOhm": 15.714,
+        "R(CFG)_EC_MAX_kOhm": 16.686,
+        "DRSS": "ENABLED",
+        "SCP_Hiccup_Mode": "ENABLED",
+        "PSM_Entry_Threshold": "15%",
+        "Current_Limit": "DISABLED"
+      },
+      {
+        "#": 13,
+        "R2D_Setting": 12,
+        "R(CFG)_Table8_1_kOhm": 20.5,
+        "R(CFG)_EC_TYP_kOhm": 20.5,
+        "R(CFG)_EC_MIN_kOhm": 19.885,
+        "R(CFG)_EC_MAX_kOhm": 21.115,
+        "DRSS": "DISABLED",
+        "SCP_Hiccup_Mode": "DISABLED",
+        "PSM_Entry_Threshold": "15%",
+        "Current_Limit": "ENABLED"
+      },
+      {
+        "#": 14,
+        "R2D_Setting": 13,
+        "R(CFG)_Table8_1_kOhm": 24.9,
+        "R(CFG)_EC_TYP_kOhm": 24.9,
+        "R(CFG)_EC_MIN_kOhm": 24.153,
+        "R(CFG)_EC_MAX_kOhm": 25.647,
+        "DRSS": "ENABLED",
+        "SCP_Hiccup_Mode": "DISABLED",
+        "PSM_Entry_Threshold": "15%",
+        "Current_Limit": "ENABLED"
+      },
+      {
+        "#": 15,
+        "R2D_Setting": 14,
+        "R(CFG)_Table8_1_kOhm": 30.1,
+        "R(CFG)_EC_TYP_kOhm": 30.1,
+        "R(CFG)_EC_MIN_kOhm": 29.197,
+        "R(CFG)_EC_MAX_kOhm": 31.003,
+        "DRSS": "DISABLED",
+        "SCP_Hiccup_Mode": "ENABLED",
+        "PSM_Entry_Threshold": "15%",
+        "Current_Limit": "ENABLED"
+      },
+      {
+        "#": 16,
+        "R2D_Setting": 15,
+        "R(CFG)_Table8_1_kOhm": 36.5,
+        "R(CFG)_EC_TYP_kOhm": 36.5,
+        "R(CFG)_EC_MIN_kOhm": 35.405,
+        "R(CFG)_EC_MAX_kOhm": 37.595,
+        "DRSS": "ENABLED",
+        "SCP_Hiccup_Mode": "ENABLED",
+        "PSM_Entry_Threshold": "15%",
+        "Current_Limit": "ENABLED"
+      }
+    ],
+    "notes": "CFG resistor is read and latched during power-up (READ_R2D -> HOLD_R2D). Table 8-1 rounds several E96 values compared to the exact EC R2D table on p.14; both are preserved. When Current Limit = DISABLED, ISNSP/ISNSN/IMONOUT acts as a current monitor (IMON_LIMITER_EN=0b0); when ENABLED, it acts as an average current limiter (IMON_LIMITER_EN=0b1)."
+  },
+  {
+    "id": "table_9_1",
+    "ti_table_number": "9-1",
+    "title": "Design Parameters (Typical Application Example)",
+    "section": "9.2.1 Design Requirements",
+    "page": 45,
+    "columns": [
+      "Parameter",
+      "Value"
+    ],
+    "rows": [
+      {
+        "Parameter": "VI minimum",
+        "Value": "6V"
+      },
+      {
+        "Parameter": "VI typical = VI start-up",
+        "Value": "13.5V"
+      },
+      {
+        "Parameter": "VI maximum",
+        "Value": "36V"
+      },
+      {
+        "Parameter": "VO nominal",
+        "Value": "16V"
+      },
+      {
+        "Parameter": "PO maximum",
+        "Value": "128W"
+      }
+    ],
+    "notes": "Implies IOUT(MAX) = 128 W / 16 V = 8.0 A, ROUT = 2.0 Ohm, fSW = 400 kHz."
+  },
+  {
+    "id": "table_9_2",
+    "ti_table_number": "9-2",
+    "title": "FB Pin Resistor Divider Examples with RFB,top = 71.5kΩ",
+    "section": "9.2.2.3 Feedback Divider",
+    "page": [
+      45,
+      46
+    ],
+    "columns": [
+      "VO - Target",
+      "RFB,bot - Calculation",
+      "RFB,bot - E48 Series",
+      "VO Nominal",
+      "Error from FB Resistor"
+    ],
+    "rows": [
+      {
+        "VO - Target": "5V",
+        "RFB,bot - Calculation": "17.9kΩ",
+        "RFB,bot - E48 Series": "17.8kΩ",
+        "VO Nominal": "5.02V",
+        "Error from FB Resistor": "0.3%"
+      },
+      {
+        "VO - Target": "9V",
+        "RFB,bot - Calculation": "8.94kΩ",
+        "RFB,bot - E48 Series": "9.09kΩ",
+        "VO Nominal": "8.87V",
+        "Error from FB Resistor": "-1.5%"
+      },
+      {
+        "VO - Target": "12V",
+        "RFB,bot - Calculation": "6.50kΩ",
+        "RFB,bot - E48 Series": "6.49kΩ",
+        "VO Nominal": "12.02V",
+        "Error from FB Resistor": "0.1%"
+      },
+      {
+        "VO - Target": "16V",
+        "RFB,bot - Calculation": "4.77kΩ",
+        "RFB,bot - E48 Series": "4.87kΩ",
+        "VO Nominal": "15.68V",
+        "Error from FB Resistor": "-2.0%"
+      },
+      {
+        "VO - Target": "24V",
+        "RFB,bot - Calculation": "3.11kΩ",
+        "RFB,bot - E48 Series": "3.16kΩ",
+        "VO Nominal": "23.63V",
+        "Error from FB Resistor": "-1.6%"
+      },
+      {
+        "VO - Target": "28V",
+        "RFB,bot - Calculation": "2.65kΩ",
+        "RFB,bot - E48 Series": "2.61kΩ",
+        "VO Nominal": "28.39V",
+        "Error from FB Resistor": "1.4%"
+      },
+      {
+        "VO - Target": "36V",
+        "RFB,bot - Calculation": "2.04kΩ",
+        "RFB,bot - E48 Series": "2.05kΩ",
+        "VO Nominal": "35.88V",
+        "Error from FB Resistor": "-0.3%"
+      },
+      {
+        "VO - Target": "42V",
+        "RFB,bot - Calculation": "1.74kΩ",
+        "RFB,bot - E48 Series": "1.78kΩ",
+        "VO Nominal": "41.17V",
+        "Error from FB Resistor": "-2.0%"
+      },
+      {
+        "VO - Target": "48V",
+        "RFB,bot - Calculation": "1.5kΩ",
+        "RFB,bot - E48 Series": "1.5kΩ",
+        "VO Nominal": "47.43V",
+        "Error from FB Resistor": "-1.2%"
+      },
+      {
+        "VO - Target": "60V",
+        "RFB,bot - Calculation": "1.2kΩ",
+        "RFB,bot - E48 Series": "1.2kΩ",
+        "VO Nominal": "60.09V",
+        "Error from FB Resistor": "0.2%"
+      }
+    ],
+    "notes": "Computed with VREF = 1.0 V and RFB,top = 71.5 kΩ."
+  },
+  {
+    "id": "table_9_3",
+    "ti_table_number": "9-3",
+    "title": "Components Example for Typical Application",
+    "section": "9.2.2.13 External Component Selection",
+    "page": 51,
+    "columns": [
+      "Reference",
+      "Description",
+      "Part Number"
+    ],
+    "rows": [
+      {
+        "Reference": "RCOMP",
+        "Description": "1.91kΩ",
+        "Part Number": ""
+      },
+      {
+        "Reference": "CCOMP1",
+        "Description": "47nF, 50V Ceramic Capacitor",
+        "Part Number": ""
+      },
+      {
+        "Reference": "CCOMP2",
+        "Description": "1.8nF, 50V Ceramic Capacitor",
+        "Part Number": ""
+      },
+      {
+        "Reference": "CSS",
+        "Description": "18nF, 50V Ceramic Capacitor or 20nF, 80V Ceramic Capacitor",
+        "Part Number": "GCM21B5C1H183JA16 or GCM21B5C1K203JA16"
+      },
+      {
+        "Reference": "RFB,top",
+        "Description": "71.5kΩ",
+        "Part Number": ""
+      },
+      {
+        "Reference": "RFB,bot",
+        "Description": "4.7kΩ",
+        "Part Number": ""
+      },
+      {
+        "Reference": "RnFLT",
+        "Description": "10kΩ",
+        "Part Number": ""
+      },
+      {
+        "Reference": "RIMONOUT",
+        "Description": "82kΩ",
+        "Part Number": ""
+      },
+      {
+        "Reference": "CIN1",
+        "Description": "2x 10µF, 50V Ceramic Capacitor",
+        "Part Number": "GCM32EC71H106KA03"
+      },
+      {
+        "Reference": "CIN2",
+        "Description": "1x 100µF, 63V Aluminum Capacitor",
+        "Part Number": "PCR1J101MCL1GS"
+      },
+      {
+        "Reference": "M1",
+        "Description": "N-Channel 40V MOSFET, RDS(on) = 4.3mΩ",
+        "Part Number": "SQJ422EP"
+      },
+      {
+        "Reference": "M2",
+        "Description": "N-Channel 40V MOSFET, RDS(on) = 4.3mΩ",
+        "Part Number": "SQJ422EP"
+      },
+      {
+        "Reference": "M3",
+        "Description": "N-Channel 40V MOSFET, RDS(on) = 4.3mΩ",
+        "Part Number": "SQJ422EP"
+      },
+      {
+        "Reference": "M4",
+        "Description": "N-Channel 40V MOSFET, RDS(on) = 4.3mΩ",
+        "Part Number": "SQJ422EP"
+      },
+      {
+        "Reference": "RCS",
+        "Description": "1.00mΩ",
+        "Part Number": "3xKRL2012E-C-R003-F"
+      },
+      {
+        "Reference": "L1",
+        "Description": "1.8µH, DCR = 3.2mΩ",
+        "Part Number": "IHLP-5050FD-A1"
+      },
+      {
+        "Reference": "COUT1",
+        "Description": "5x 10µF, 50V Ceramic Capacitor",
+        "Part Number": "GCM32EC71H106KA03"
+      },
+      {
+        "Reference": "COUT2",
+        "Description": "1x 100µF, 63V Aluminum Capacitor",
+        "Part Number": "PCR1J101MCL1GS"
+      },
+      {
+        "Reference": "RISNS",
+        "Description": "4mΩ",
+        "Part Number": "KRL2012E-C-R004-F"
+      },
+      {
+        "Reference": "CBST1",
+        "Description": "0.1µF, 35V Ceramic Capacitor",
+        "Part Number": "GRT033R6YA104KE01"
+      },
+      {
+        "Reference": "CBST2",
+        "Description": "0.1µF, 35V Ceramic Capacitor",
+        "Part Number": "GRT033R6YA104KE01"
+      },
+      {
+        "Reference": "CVCC",
+        "Description": "47µF, 6.3V Ceramic Capacitor",
+        "Part Number": "GRM188R60J476ME15D"
+      },
+      {
+        "Reference": "RUVLO,top",
+        "Description": "75kΩ",
+        "Part Number": ""
+      },
+      {
+        "Reference": "RUVLO,bot",
+        "Description": "20.5kΩ",
+        "Part Number": ""
+      },
+      {
+        "Reference": "RSLOPE",
+        "Description": "69.8kΩ",
+        "Part Number": ""
+      },
+      {
+        "Reference": "RCFG",
+        "Description": "13.3kΩ",
+        "Part Number": ""
+      },
+      {
+        "Reference": "RRT",
+        "Description": "75kΩ",
+        "Part Number": ""
+      }
+    ],
+    "notes": "Note: Section 9.2.2.2 mentions 78.7 kΩ for 400 kHz, while Table 9-3 lists RRT = 75 kΩ (which per Eq 18 gives ~401 kHz: 1/(75k/30.3G + 20ns) = 400.75 kHz; 78.7 kΩ gives 382 kHz)."
+  },
+  {
+    "id": "table_min_on_off_vs_fsw",
+    "ti_table_number": "Fig 6-12 / Fig 6-13 / Sec 6.5",
+    "title": "Minimum Controllable On-Time and Off-Time vs Switching Frequency",
+    "section": "6.5 Electrical Characteristics & 6.7 Typical Characteristics",
+    "page": [
+      10,
+      16,
+      17
+    ],
+    "columns": [
+      "fsw_kHz",
+      "ton_min_boost_ns",
+      "ton_min_buck_ns",
+      "toff_min_boost_ns",
+      "toff_min_buck_ns",
+      "source"
+    ],
+    "rows": [
+      {
+        "fsw_kHz": 100,
+        "ton_min_boost_ns": 440,
+        "ton_min_buck_ns": 510,
+        "toff_min_boost_ns": 500,
+        "toff_min_buck_ns": 500,
+        "source": "Digitized from Fig 6-12 & Fig 6-13 (approx)"
+      },
+      {
+        "fsw_kHz": 200,
+        "ton_min_boost_ns": 300,
+        "ton_min_buck_ns": 360,
+        "toff_min_boost_ns": 355,
+        "toff_min_buck_ns": 355,
+        "source": "Digitized from Fig 6-12 & Fig 6-13 (approx)"
+      },
+      {
+        "fsw_kHz": 300,
+        "ton_min_boost_ns": 235,
+        "ton_min_buck_ns": 290,
+        "toff_min_boost_ns": 290,
+        "toff_min_buck_ns": 290,
+        "source": "Digitized from Fig 6-12 & Fig 6-13 (approx)"
+      },
+      {
+        "fsw_kHz": 400,
+        "ton_min_boost_ns": 195,
+        "ton_min_buck_ns": 245,
+        "toff_min_boost_ns": 250,
+        "toff_min_buck_ns": 250,
+        "source": "Digitized from Fig 6-12 & Fig 6-13 (approx)"
+      },
+      {
+        "fsw_kHz": 500,
+        "ton_min_boost_ns": 170,
+        "ton_min_buck_ns": 220,
+        "toff_min_boost_ns": 225,
+        "toff_min_buck_ns": 225,
+        "source": "Digitized from Fig 6-12 & Fig 6-13 (approx)"
+      },
+      {
+        "fsw_kHz": 1000,
+        "ton_min_boost_ns": 100,
+        "ton_min_buck_ns": 140,
+        "toff_min_boost_ns": 152,
+        "toff_min_buck_ns": 150,
+        "source": "Digitized from Fig 6-12 & Fig 6-13 (approx)"
+      },
+      {
+        "fsw_kHz": 1800,
+        "ton_min_boost_ns": 88,
+        "ton_min_buck_ns": 128,
+        "toff_min_boost_ns": 152,
+        "toff_min_buck_ns": 148,
+        "source": "EC Table 6.5 (exact typ, RRT=16.2 kOhm)"
+      }
+    ],
+    "notes": "Crucial for Buck-Boost mode transition boundaries: LM51770 enters Buck-Boost mode whenever Boost t_on < t_on,min(boost) or Buck t_off < t_off,min(buck) (Sec 8.3.2.3 p.23). Values at 100-1000 kHz are visual readings from Figs 6-12 and 6-13; 1800 kHz is exact EC typ."
+  },
+  {
+    "id": "table_11_1_rev_history",
+    "ti_table_number": "11 (Revision History)",
+    "title": "Revision History (Rev * Dec 2024 to Rev A Aug 2025)",
+    "section": "11 Revision History",
+    "page": 62,
+    "columns": [
+      "Change",
+      "Page"
+    ],
+    "rows": [
+      {
+        "Change": "Added LM517701 throughout the document",
+        "Page": 1
+      },
+      {
+        "Change": "Add LM517701 to device comparison table",
+        "Page": 3
+      },
+      {
+        "Change": "Added differential rating for ISNSP/N",
+        "Page": 7
+      },
+      {
+        "Change": "Added Symbol Vth+(CSB-CSA)",
+        "Page": 9
+      },
+      {
+        "Change": "Added Symbol Vth-(CSB-CSA)",
+        "Page": 9
+      },
+      {
+        "Change": "Changed TBD to 22us for Minimum time low EN toggle",
+        "Page": 14
+      },
+      {
+        "Change": "Added internal feedback divider description",
+        "Page": 29
+      },
+      {
+        "Change": "Added details about Hiccup",
+        "Page": 34
+      },
+      {
+        "Change": "Added description for external gate driver outputs",
+        "Page": 39
+      },
+      {
+        "Change": "Added design requirements section",
+        "Page": 45
+      },
+      {
+        "Change": "Added missing denominator in Formula",
+        "Page": 45
+      },
+      {
+        "Change": "Updated formula with over current sense limits",
+        "Page": 46
+      },
+      {
+        "Change": "Added system examples",
+        "Page": 54
+      }
+    ],
+    "notes": "SNVSCL2A — DECEMBER 2024 — REVISED AUGUST 2025."
+  }
+]

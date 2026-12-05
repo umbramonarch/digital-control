@@ -1,0 +1,409 @@
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import dataclass, field
+from typing import Any, Literal
+
+from powersim.schema.models import LayoutSpec
+
+SectionKind = Literal["power", "afe", "control", "stimulus"]
+NetKind = Literal["signal", "power", "ground"]
+
+
+def endpoint(device: str, pin: str) -> str:
+    return device + "." + pin
+
+
+@dataclass(frozen=True)
+class Net:
+    name: str
+    kind: NetKind = "signal"
+
+
+@dataclass(frozen=True)
+class PowerBus:
+    ports: dict[str, Net]
+    nodes: dict[str, Net]
+    gnd: Net
+    gate_targets: dict[str, tuple[str, str]]
+    initial_values: dict[str, float] = field(default_factory=dict)
+    metadata: dict[str, Any] = field(default_factory=dict)
+
+    def port(self, name: str) -> Net:
+        return self.ports[name]
+
+    def node(self, name: str) -> Net:
+        return self.nodes[name]
+
+    def gate_target(self, name: str) -> tuple[str, str]:
+        return self.gate_targets[name]
+
+    def initial(self, name: str, default: float = 0.0) -> float:
+        return float(self.initial_values.get(name, default))
+
+
+@dataclass(frozen=True)
+class SenseBus:
+    nets: dict[str, Net]
+    metadata: dict[str, Any] = field(default_factory=dict)
+
+    def net(self, name: str) -> Net:
+        return self.nets[name]
+
+
+@dataclass(frozen=True)
+class GateBus:
+    channels: dict[str, Net]
+    metadata: dict[str, Any] = field(default_factory=dict)
+
+    def channel(self, name: str) -> Net:
+        return self.channels[name]
+
+
+@dataclass(frozen=True)
+class DeviceSpec:
+    key: str
+    type: str
+    parameters: dict[str, Any] = field(default_factory=dict)
+    position: tuple[float, float] | None = None
+    rotation: float | None = None
+
+
+@dataclass(frozen=True)
+class NetSpec:
+    key: str
+    endpoints: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class ScopeSpec:
+    device: str
+    names: tuple[str, ...] | None = None
+
+
+@dataclass(frozen=True)
+class SignalBinding:
+    key: str
+    simba_name: str
+    unit: str
+    uniform_sampling_time_s: float | None = None
+
+
+@dataclass(frozen=True)
+class SubsystemPinSpec:
+    name: str
+    kind: NetKind = "power"
+    side: Literal["left", "right", "top", "bottom"] = "left"
+
+
+@dataclass(frozen=True)
+class SubsystemSpec:
+    key: str
+    name: str
+    pins: tuple[SubsystemPinSpec, ...] = ()
+    devices: tuple[DeviceSpec, ...] = ()
+    nets: tuple[NetSpec, ...] = ()
+    parameters: dict[str, Any] = field(default_factory=dict)
+    metadata: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class CircuitBlueprint:
+    design_name: str
+    devices: tuple[DeviceSpec, ...]
+    nets: tuple[NetSpec, ...]
+    scopes: tuple[ScopeSpec, ...]
+    signals: tuple[SignalBinding, ...]
+    solver: dict[str, Any]
+    metadata: dict[str, Any] = field(default_factory=dict)
+    subsystems: tuple[SubsystemSpec, ...] = ()
+
+    def blueprint_hash(self) -> str:
+        payload = {
+            "devices": [
+                {
+                    "key": dev.key,
+                    "type": dev.type,
+                    "parameters": dev.parameters,
+                    "position": list(dev.position) if dev.position is not None else None,
+                    "rotation": dev.rotation,
+                }
+                for dev in self.devices
+            ],
+            "nets": [
+                {
+                    "key": net.key,
+                    "endpoints": list(net.endpoints),
+                }
+                for net in self.nets
+            ],
+            "scopes": [
+                {
+                    "device": scope.device,
+                    "names": list(scope.names) if scope.names is not None else None,
+                }
+                for scope in self.scopes
+            ],
+            "signals": [
+                {
+                    "key": sig.key,
+                    "simba_name": sig.simba_name,
+                    "unit": sig.unit,
+                    "uniform_sampling_time_s": sig.uniform_sampling_time_s,
+                }
+                for sig in self.signals
+            ],
+            "subsystems": [
+                {
+                    "key": sub.key,
+                    "name": sub.name,
+                    "pins": [{"name": p.name, "kind": p.kind, "side": p.side} for p in sub.pins],
+                    "devices": [
+                        {
+                            "key": d.key,
+                            "type": d.type,
+                            "parameters": d.parameters,
+                            "position": list(d.position) if d.position is not None else None,
+                            "rotation": d.rotation,
+                        }
+                        for d in sub.devices
+                    ],
+                    "nets": [{"key": n.key, "endpoints": list(n.endpoints)} for n in sub.nets],
+                    "parameters": sub.parameters,
+                }
+                for sub in self.subsystems
+            ],
+            "solver": self.solver,
+        }
+        canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str)
+        return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+@dataclass
+class _PendingDevice:
+    key: str
+    type: str
+    parameters: dict[str, Any]
+    position: tuple[float, float] | None
+    rotation: float | None
+    section: SectionKind
+    col: int | None
+    row: int | None
+
+
+class CircuitBuilder:
+    def __init__(self) -> None:
+        self._devices: list[_PendingDevice] = []
+        self._device_keys: set[str] = set()
+        self._net_kinds: dict[str, NetKind] = {}
+        self._net_endpoints: dict[str, list[str]] = {}
+        self._scopes: list[ScopeSpec] = []
+        self._signals: list[SignalBinding] = []
+        self._subsystems: list[SubsystemSpec] = []
+        self._subsystem_keys: set[str] = set()
+
+    def _register_net(self, name: str, kind: NetKind) -> Net:
+        existing_kind = self._net_kinds.get(name)
+        if existing_kind is not None:
+            if existing_kind != kind:
+                raise ValueError("net " + name + " already registered as " + existing_kind)
+            return Net(name=name, kind=kind)
+        self._net_kinds[name] = kind
+        self._net_endpoints[name] = []
+        return Net(name=name, kind=kind)
+
+    def net(self, name: str) -> Net:
+        return self._register_net(name, "signal")
+
+    def power(self, name: str) -> Net:
+        return self._register_net(name, "power")
+
+    def ground(self, name: str) -> Net:
+        return self._register_net(name, "ground")
+
+    def connect(self, net: Net, device: str, pin: str) -> None:
+        if net.name not in self._net_kinds:
+            self._register_net(net.name, net.kind)
+        ep = endpoint(device, pin)
+        endpoints = self._net_endpoints[net.name]
+        if ep not in endpoints:
+            endpoints.append(ep)
+
+    def add_device(
+        self,
+        key: str,
+        type: str,
+        parameters: dict[str, Any] | None = None,
+        pins: dict[str, Net] | None = None,
+        position: tuple[float, float] | None = None,
+        rotation: float | None = None,
+        section: SectionKind = "power",
+        col: int | None = None,
+        row: int | None = None,
+    ) -> str:
+        if key in self._device_keys:
+            raise ValueError("duplicate device key: " + key)
+        self._device_keys.add(key)
+        self._devices.append(
+            _PendingDevice(
+                key=key,
+                type=type,
+                parameters=dict(parameters) if parameters is not None else {},
+                position=position,
+                rotation=rotation,
+                section=section,
+                col=col,
+                row=row,
+            )
+        )
+        if pins is not None:
+            for pin_name, target_net in pins.items():
+                self.connect(target_net, key, pin_name)
+        return key
+
+    def add_scope(self, device: str, names: tuple[str, ...] | None = None) -> None:
+        self._scopes.append(ScopeSpec(device=device, names=names))
+
+    def add_signal(
+        self,
+        key: str,
+        simba_name: str,
+        unit: str,
+        uniform_sampling_time_s: float | None = None,
+    ) -> None:
+        self._signals.append(
+            SignalBinding(
+                key=key,
+                simba_name=simba_name,
+                unit=unit,
+                uniform_sampling_time_s=uniform_sampling_time_s,
+            )
+        )
+
+    def add_subsystem(self, subsystem: SubsystemSpec) -> str:
+        if subsystem.key in self._subsystem_keys:
+            raise ValueError("duplicate subsystem key: " + subsystem.key)
+        self._subsystem_keys.add(subsystem.key)
+        self._subsystems.append(subsystem)
+        return subsystem.key
+
+    def _assign_positions(self, layout: LayoutSpec | None) -> dict[str, tuple[float, float]]:
+        cols = layout.columns if layout is not None else 8
+        x_spacing = layout.x_spacing if layout is not None else float(16)
+        y_spacing = layout.y_spacing if layout is not None else float(16)
+        x_origin = layout.x_origin if layout is not None else 0.0
+        y_origin = layout.y_origin if layout is not None else 0.0
+
+        section_grid: dict[SectionKind, dict[str, tuple[int, int]]] = {
+            "power": {},
+            "stimulus": {},
+            "afe": {},
+            "control": {},
+        }
+        occupied_local: dict[SectionKind, set[tuple[int, int]]] = {
+            "power": set(),
+            "stimulus": set(),
+            "afe": set(),
+            "control": set(),
+        }
+        next_idx: dict[SectionKind, int] = {
+            "power": 0,
+            "stimulus": 0,
+            "afe": 0,
+            "control": 0,
+        }
+
+        for dev in self._devices:
+            if dev.position is not None:
+                continue
+            if dev.col is not None and dev.row is not None:
+                coord = (dev.col, dev.row)
+                section_grid[dev.section][dev.key] = coord
+                occupied_local[dev.section].add(coord)
+
+        for dev in self._devices:
+            if dev.position is not None or dev.key in section_grid[dev.section]:
+                continue
+            sec = dev.section
+            sec_cols = max(1, cols // 2) if sec == "stimulus" else cols
+            idx = next_idx[sec]
+            while True:
+                coord = (idx % sec_cols, idx // sec_cols)
+                idx += 1
+                if coord not in occupied_local[sec]:
+                    break
+            next_idx[sec] = idx
+            section_grid[sec][dev.key] = coord
+            occupied_local[sec].add(coord)
+
+        power_rows = max((r for _, r in section_grid["power"].values()), default=0) + 1
+        power_cols = max((c for c, _ in section_grid["power"].values()), default=cols - 1) + 1
+        stimulus_rows = max((r for _, r in section_grid["stimulus"].values()), default=0) + 1
+        afe_rows = max((r for _, r in section_grid["afe"].values()), default=0) + 1
+
+        stimulus_col_offset = max(cols, power_cols + 1)
+        afe_row_offset = max(power_rows, stimulus_rows) + 1
+        control_row_offset = afe_row_offset + afe_rows + 1
+
+        band_offsets: dict[SectionKind, tuple[int, int]] = {
+            "power": (0, 0),
+            "stimulus": (stimulus_col_offset, 0),
+            "afe": (0, afe_row_offset),
+            "control": (0, control_row_offset),
+        }
+
+        placed: dict[str, tuple[float, float]] = {}
+        used_points: set[tuple[int, int]] = set()
+        for dev in self._devices:
+            if dev.position is not None:
+                px, py = float(dev.position[0]), float(dev.position[1])
+                placed[dev.key] = (px, py)
+                used_points.add((round(px), round(py)))
+
+        for dev in self._devices:
+            if dev.position is not None:
+                continue
+            local_col, local_row = section_grid[dev.section][dev.key]
+            col_off, row_off = band_offsets[dev.section]
+            px = x_origin + float(col_off + local_col) * x_spacing
+            py = y_origin + float(row_off + local_row) * y_spacing
+            while (round(px), round(py)) in used_points:
+                py += y_spacing
+            placed[dev.key] = (px, py)
+            used_points.add((round(px), round(py)))
+
+        return placed
+
+    def build(
+        self,
+        design_name: str,
+        solver: dict[str, Any],
+        metadata: dict[str, Any] | None = None,
+        layout: LayoutSpec | None = None,
+    ) -> CircuitBlueprint:
+        positions = self._assign_positions(layout)
+        devices = tuple(
+            DeviceSpec(
+                key=dev.key,
+                type=dev.type,
+                parameters=dict(dev.parameters),
+                position=positions[dev.key],
+                rotation=dev.rotation,
+            )
+            for dev in self._devices
+        )
+        nets = tuple(
+            NetSpec(key=name, endpoints=tuple(endpoints))
+            for name, endpoints in self._net_endpoints.items()
+        )
+        return CircuitBlueprint(
+            design_name=design_name,
+            devices=devices,
+            nets=nets,
+            scopes=tuple(self._scopes),
+            signals=tuple(self._signals),
+            solver=dict(solver),
+            metadata=dict(metadata) if metadata is not None else {},
+            subsystems=tuple(self._subsystems),
+        )
