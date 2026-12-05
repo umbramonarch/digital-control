@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import inspect
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +28,17 @@ def _merge_solver(spec: ProjectSpec, stage: StageSpec, scenario: ScenarioSpec) -
     return solver
 
 
+def _positional_arity(fn: Callable[..., Any]) -> int:
+    params = inspect.signature(fn).parameters.values()
+    if any(p.kind == inspect.Parameter.VAR_POSITIONAL for p in params):
+        return len(tuple(params)) + 1
+    return sum(
+        1
+        for p in params
+        if p.kind in (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
+    )
+
+
 def compile_scenario(
     spec: ProjectSpec,
     stage: StageSpec,
@@ -39,10 +52,17 @@ def compile_scenario(
     power_bus = plant_fn(builder, spec, stage, scenario)
 
     afe_fn = get_plugin("afe", stage.afe_plugin)
-    sense_bus, gate_bus = afe_fn(builder, spec, stage, power_bus)
+    if _positional_arity(afe_fn) >= 5:
+        sense_bus, gate_bus = afe_fn(builder, spec, stage, scenario, power_bus)
+    else:
+        sense_bus, gate_bus = afe_fn(builder, spec, stage, power_bus)
 
     stimulus_fn = get_plugin("stimulus", stage.stimulus_plugin)
     stimulus_fn(builder, spec, stage, scenario, power_bus)
+
+    if stage.ic_plugin is not None:
+        ic_fn = get_plugin("ic", stage.ic_plugin)
+        ic_fn(builder, spec, stage, scenario, sense_bus, project_root)
 
     controller_fn = get_plugin("controller", stage.controller_plugin)
     controller_fn(builder, spec, stage, scenario, sense_bus, gate_bus, project_root)
@@ -59,6 +79,7 @@ def compile_scenario(
         "afe_plugin": stage.afe_plugin,
         "controller_plugin": stage.controller_plugin,
         "stimulus_plugin": stage.stimulus_plugin,
+        "ic_plugin": stage.ic_plugin,
         "sil_tier": stage.sil_tier,
         "component_profile": stage.component_profile,
         "initial_bus_voltage_v": power_bus.initial("vbus_v"),

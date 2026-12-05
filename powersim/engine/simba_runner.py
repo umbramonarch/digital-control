@@ -8,15 +8,22 @@ from typing import Any
 
 import numpy as np
 
-from powersim.ir.builder import CircuitBlueprint
+from powersim.ir.builder import CircuitBlueprint, DeviceSpec, NetSpec, ScopeSpec, SubsystemPinSpec, SubsystemSpec
 from powersim.schema.models import DeviceCatalogSpec
 
 _SIMBA_SINGLETON: Any = None
+_SIMBA_DATA_SINGLETON: Any = None
 _ENV_LOADED: bool = False
-_POWER_PINS: frozenset[str] = frozenset({"P", "N", "G", "Anode", "Cathode", "Drain", "Source", "Gate"})
-_CCODE_FIRST_PARAMS: tuple[str, ...] = ("NumberOfInputs", "NumberOfOutputs")
+_FIRST_PARAMS: tuple[str, ...] = (
+    "NumberOfInputs",
+    "NumberOfOutputs",
+    "NumberOfVoltageVariables",
+    "NumberOfCurrentVariables",
+)
 _PASS_STATUSES: frozenset[str] = frozenset({"OK", "Finished"})
 _CONTROL_OUT: str = "ControlOut"
+_CONTROL_PIN_TYPES: frozenset[str] = frozenset({"ControlIn", "ControlOut"})
+_DEFAULT_LIBRARY_NAME: str = "PowerICs_4SBB"
 
 
 def _load_dotenv_once(repo_root: Path) -> None:
@@ -50,6 +57,15 @@ def _get_simba_module() -> Any:
     return _SIMBA_SINGLETON
 
 
+def _get_simba_data_module() -> Any:
+    global _SIMBA_DATA_SINGLETON
+    if _SIMBA_DATA_SINGLETON is None:
+        _get_simba_module()
+        import Simba.Data as simba_data_mod
+        _SIMBA_DATA_SINGLETON = simba_data_mod
+    return _SIMBA_DATA_SINGLETON
+
+
 def _write_json_atomic(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.parent / (f".{path.name}.{os.getpid()}.tmp")
@@ -69,12 +85,20 @@ class SimbaBackend:
         self.catalog = catalog
         self.cache_dir = cache_dir
         self._simba: Any = None
+        self._simba_data: Any = None
+        self._design_libraries: dict[int, list[Any]] = {}
 
     @property
     def simba(self) -> Any:
         if self._simba is None:
             self._simba = _get_simba_module()
         return self._simba
+
+    @property
+    def simba_data(self) -> Any:
+        if self._simba_data is None:
+            self._simba_data = _get_simba_data_module()
+        return self._simba_data
 
     def license_status(self) -> dict[str, Any]:
         simba = self.simba
@@ -105,23 +129,39 @@ class SimbaBackend:
         pb = getattr(second, "Position", None)
         return pa is not None and str(pa) == str(pb)
 
+    def _connect_electrical_labels(self, circuit: Any, pins: list[Any], net_key: str) -> None:
+        library = self.catalog.devices["electrical_connector_label"].library
+        placed: set[tuple[int, int]] = set()
+        for pin in pins:
+            pos = (int(pin.Position.X), int(pin.Position.Y))
+            if pos in placed:
+                continue
+            placed.add(pos)
+            self._create_label(circuit, library, net_key, pin)
+
     def _connect(self, circuit: Any, pins: list[Any], net_key: str) -> None:
         if len(pins) < 2:
             return
+        if len(pins) > 3:
+            self._connect_electrical_labels(circuit, pins, net_key)
+            return
         source = pins[0]
+        source_labeled = False
+        library = self.catalog.devices["electrical_connector_label"].library
         for target in pins[1:]:
             connection = circuit.AddConnection(source, target)
             if connection is None and not self._same_position(source, target):
-                raise RuntimeError(
-                    "connection failed in net " + net_key + ": " + str(source.Name) + " -> " + str(target.Name)
-                )
+                if not source_labeled:
+                    self._create_label(circuit, library, net_key, source)
+                    source_labeled = True
+                self._create_label(circuit, library, net_key, target)
 
-    def _is_control_net(self, endpoints: tuple[str, ...]) -> bool:
-        for item in endpoints:
-            pin_name = item.split(".", 1)[1]
-            if pin_name not in _POWER_PINS:
-                return True
-        return False
+    def _is_control_net(self, pins: list[Any], net_key: str) -> bool:
+        has_control = any(str(pin.Type) in _CONTROL_PIN_TYPES for pin in pins)
+        has_electrical = any(str(pin.Type) not in _CONTROL_PIN_TYPES for pin in pins)
+        if has_control and has_electrical:
+            raise RuntimeError("net " + net_key + " mixes electrical and control pins")
+        return has_control
 
     def _create_label(self, circuit: Any, library: str, name: str, pin: Any) -> None:
         simba = self.simba
@@ -150,8 +190,8 @@ class SimbaBackend:
             self._create_label(circuit, library, net_key, pin)
 
     def _apply_parameters(self, device: Any, key: str, parameters: dict[str, Any]) -> None:
-        ordered_keys = [name for name in _CCODE_FIRST_PARAMS if name in parameters]
-        ordered_keys.extend(name for name in parameters if name not in _CCODE_FIRST_PARAMS)
+        ordered_keys = [name for name in _FIRST_PARAMS if name in parameters]
+        ordered_keys.extend(name for name in parameters if name not in _FIRST_PARAMS)
         for parameter in ordered_keys:
             value = parameters[parameter]
             if parameter == "Code":
@@ -169,13 +209,123 @@ class SimbaBackend:
                 raise AttributeError(key + " has no parameter " + parameter)
             setattr(device, parameter, value)
 
-    def build(self, blueprint: CircuitBlueprint) -> Any:
+    def _resolve_symbol_geometry(
+        self,
+        sub_spec: SubsystemSpec,
+    ) -> tuple[int, int, dict[str, tuple[str, int, int, bool]]]:
+        side_groups: dict[str, list[SubsystemPinSpec]] = {
+            "left": [],
+            "right": [],
+            "top": [],
+            "bottom": [],
+        }
+        for pin in sub_spec.pins:
+            side_groups[pin.side].append(pin)
+
+        if sub_spec.symbol_size is not None:
+            width, height = int(sub_spec.symbol_size[0]), int(sub_spec.symbol_size[1])
+        else:
+            horiz_count = max(len(side_groups["top"]), len(side_groups["bottom"]), 2)
+            vert_count = max(len(side_groups["left"]), len(side_groups["right"]), 2)
+            width = max(8, (horiz_count + 1) * 2)
+            height = max(8, (vert_count + 1) * 2)
+
+        pin_layout: dict[str, tuple[str, int, int, bool]] = {}
+        for side, group in side_groups.items():
+            for idx, pin in enumerate(group):
+                if pin.location is not None:
+                    px, py = int(pin.location[0]), int(pin.location[1])
+                elif side == "left":
+                    px = 0
+                    py = min(height - 1, (idx + 1) * 2)
+                elif side == "right":
+                    px = width
+                    py = min(height - 1, (idx + 1) * 2)
+                elif side == "top":
+                    px = min(width - 1, (idx + 1) * 2)
+                    py = 0
+                else:
+                    px = min(width - 1, (idx + 1) * 2)
+                    py = height
+                pin_layout[pin.name] = (side, px, py, bool(pin.show_label))
+        return width, height, pin_layout
+
+    def _direction_for_side(self, side: str) -> Any:
+        sdata = self.simba_data
+        mapping = {
+            "left": sdata.Direction.West,
+            "right": sdata.Direction.East,
+            "top": sdata.Direction.North,
+            "bottom": sdata.Direction.South,
+        }
+        return mapping[side]
+
+    def _configure_subcircuit_symbol(self, sub: Any, sub_spec: SubsystemSpec) -> None:
+        sdata = self.simba_data
+        sym = sub.EnsureEditableSymbol()
+        width, height, pin_layout = self._resolve_symbol_geometry(sub_spec)
+        sym.Width = width
+        sym.Height = height
+        for sym_pin in sym.Pins:
+            pname = str(sym_pin.PinName)
+            if pname in pin_layout:
+                side, px, py, show_label = pin_layout[pname]
+                sym_pin.Direction = self._direction_for_side(side)
+                sym_pin.Location = sdata.PointI(px, py)
+                sym_pin.ShowLabel = show_label
+        if sub_spec.custom_svg_markup:
+            sym.ContentMode = sdata.SubcircuitSymbolContentMode.CustomSvg
+            sym.CustomSvgMarkup = sub_spec.custom_svg_markup
+        validation = sdata.SubcircuitSymbolService.Validate(sub.Definition, sym)
+        if bool(validation.HasErrors):
+            errors = [str(item) for item in validation.Errors]
+            raise RuntimeError(
+                "SubcircuitSymbol validation failed for " + sub_spec.name + ": " + "; ".join(errors)
+            )
+
+    def _build_subcircuit_object(self, sub_spec: SubsystemSpec) -> Any:
         simba = self.simba
-        design = simba.Design()
-        design.SetName(blueprint.design_name)
-        circuit = design.Circuit
+        sub_circuit = simba.Circuit()
+        sub_circuit.Name = sub_spec.name
+        for var_name, var_value in sub_spec.variables.items():
+            sub_circuit.SetVariableValue(str(var_name), str(var_value))
+        self._populate_circuit(
+            sub_circuit,
+            sub_spec.devices,
+            sub_spec.nets,
+            sub_spec.scopes,
+            (),
+        )
+        sub = simba.Subcircuit(sub_circuit)
+        self._configure_subcircuit_symbol(sub, sub_spec)
+        return sub
+
+    def _build_subsystem(self, parent_circuit: Any, sub_spec: SubsystemSpec, index: int) -> Any:
+        sub = self._build_subcircuit_object(sub_spec)
+        parent_circuit.Devices.Add(sub)
+        sub.Circuit = parent_circuit
+        x, y = sub_spec.position if sub_spec.position is not None else self._position(index)
+        sub.UnrotatedLeft = int(round(x))
+        sub.UnrotatedTop = int(round(y))
+        if sub_spec.rotation is not None:
+            sub.RotationAngle = sub_spec.rotation
+        sub.SetName(sub_spec.key)
+        for param_name, param_value in sub_spec.parameters.items():
+            sub.SetVariableValue(str(param_name), str(param_value))
+        return sub
+
+    def _populate_circuit(
+        self,
+        circuit: Any,
+        devices: tuple[DeviceSpec, ...],
+        nets: tuple[NetSpec, ...],
+        scopes: tuple[ScopeSpec, ...],
+        subsystems: tuple[SubsystemSpec, ...],
+    ) -> tuple[dict[str, Any], list[tuple[SubsystemSpec, Any]]]:
+        simba = self.simba
         instances: dict[str, Any] = {}
-        for index, spec in enumerate(blueprint.devices):
+        built_subsystems: list[tuple[SubsystemSpec, Any]] = []
+        for index, spec in enumerate(devices):
             entry = self.catalog.devices.get(spec.type)
             if entry is None:
                 raise KeyError("unknown SIMBA device type " + spec.type)
@@ -192,22 +342,66 @@ class SimbaBackend:
             device.SetName(spec.key)
             instances[spec.key] = device
             self._apply_parameters(device, spec.key, spec.parameters)
-        for net in blueprint.nets:
+        base_index = len(devices)
+        for offset, sub_spec in enumerate(subsystems):
+            sub = self._build_subsystem(circuit, sub_spec, base_index + offset)
+            instances[sub_spec.key] = sub
+            built_subsystems.append((sub_spec, sub))
+        for net in nets:
             pins = []
-            for endpoint in net.endpoints:
-                device_key, pin_name = endpoint.split(".", 1)
+            for ep in net.endpoints:
+                device_key, pin_name = ep.split(".", 1)
                 if device_key not in instances:
                     raise KeyError("unknown device in net " + net.key + ": " + device_key)
                 pins.append(self._pin(instances[device_key], pin_name))
-            if self._is_control_net(net.endpoints):
+            if self._is_control_net(pins, net.key):
                 self._connect_control_net(circuit, pins, net.key)
             else:
                 self._connect(circuit, pins, net.key)
-        for scope_spec in blueprint.scopes:
+        for scope_spec in scopes:
             device = instances[scope_spec.device]
             for scope in device.Scopes:
                 if scope_spec.names is None or str(scope.Name) in scope_spec.names:
                     scope.Enabled = True
+        return instances, built_subsystems
+
+    def _build_libraries(self, built_subsystems: list[tuple[SubsystemSpec, Any]]) -> list[Any]:
+        if not built_subsystems:
+            return []
+        simba = self.simba
+        sdata = self.simba_data
+        grouped: dict[str, dict[str, Any]] = {}
+        for sub_spec, sub in built_subsystems:
+            lib_name = sub_spec.library_name or _DEFAULT_LIBRARY_NAME
+            bucket = grouped.setdefault(lib_name, {})
+            if sub_spec.name not in bucket:
+                bucket[sub_spec.name] = sub.Definition
+        libraries: list[Any] = []
+        for lib_name, defs in grouped.items():
+            lib = sdata.Library()
+            lib.LibraryItemName = lib_name
+            for def_name, definition in defs.items():
+                lib_item = simba.Subcircuit(definition)
+                lib_item.SetName(def_name)
+                lib.Devices.Add(lib_item)
+            libraries.append(lib)
+        return libraries
+
+    def build(self, blueprint: CircuitBlueprint) -> Any:
+        simba = self.simba
+        design = simba.Design()
+        design.SetName(blueprint.design_name)
+        circuit = design.Circuit
+        _, built_subsystems = self._populate_circuit(
+            circuit,
+            blueprint.devices,
+            blueprint.nets,
+            blueprint.scopes,
+            blueprint.subsystems,
+        )
+        libraries = self._build_libraries(built_subsystems)
+        if libraries:
+            self._design_libraries[id(design)] = libraries
         analysis = design.TransientAnalysis
         solver = blueprint.solver
         analysis.FixedTimeStep = bool(solver["fixed_time_step"])
@@ -219,12 +413,36 @@ class SimbaBackend:
             setattr(analysis, key, value)
         return design
 
+    def export_library(
+        self,
+        sub_spec: SubsystemSpec,
+        path: str | Path,
+        library_name: str | None = None,
+    ) -> Path:
+        simba = self.simba
+        sdata = self.simba_data
+        target = Path(path)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        sub = self._build_subcircuit_object(sub_spec)
+        lib = sdata.Library()
+        lib.LibraryItemName = library_name or sub_spec.library_name or _DEFAULT_LIBRARY_NAME
+        lib_item = simba.Subcircuit(sub.Definition)
+        lib_item.SetName(sub_spec.name)
+        lib.Devices.Add(lib_item)
+        sdata.LibrarySerializer.Save(lib, str(target))
+        return target
+
     def export_svg(self, design: Any, path: str | Path) -> None:
         target = Path(path)
         target.parent.mkdir(parents=True, exist_ok=True)
         design.Circuit.SaveAsSvg(str(target))
 
-    def export_jsimba(self, design: Any, path: str | Path) -> None:
+    def export_jsimba(
+        self,
+        design: Any,
+        path: str | Path,
+        libraries: list[Any] | None = None,
+    ) -> None:
         target = Path(path)
         target.parent.mkdir(parents=True, exist_ok=True)
         if target.exists():
@@ -234,6 +452,9 @@ class SimbaBackend:
         repo.AddDesign(design)
         for stale in existing:
             repo.RemoveDesign(stale)
+        libs = libraries if libraries is not None else self._design_libraries.get(id(design), [])
+        for lib in libs:
+            repo.AddLibrary(lib)
         repo.Save()
 
     def export_design(
@@ -242,6 +463,7 @@ class SimbaBackend:
         out_dir: Path,
         export_svg: bool = True,
         export_jsimba: bool = True,
+        export_jsimbalib: bool = False,
     ) -> dict[str, str]:
         target = Path(out_dir)
         target.mkdir(parents=True, exist_ok=True)
@@ -255,6 +477,15 @@ class SimbaBackend:
             jsimba_path = target / "design.jsimba"
             self.export_jsimba(design, jsimba_path)
             exported["jsimba"] = str(jsimba_path)
+        if export_jsimbalib and blueprint.subsystems:
+            seen_names: set[str] = set()
+            for sub_spec in blueprint.subsystems:
+                if sub_spec.name in seen_names:
+                    continue
+                seen_names.add(sub_spec.name)
+                lib_path = target / (sub_spec.name.lower() + ".jsimbalib")
+                self.export_library(sub_spec, lib_path)
+                exported["jsimbalib_" + sub_spec.name.lower()] = str(lib_path)
         return exported
 
     def _array(self, value: Any) -> np.ndarray:

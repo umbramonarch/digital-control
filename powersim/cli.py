@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -152,13 +153,21 @@ def _cmd_export(args: argparse.Namespace, repo_root: Path) -> int:
     bundle = load_project(args.project, repo_root=repo_root)
     suite, scenarios = _select_scenarios(bundle, args.suite, args.scenario, first_only=False)
     base_out = Path(args.out).resolve() if args.out else (repo_root / "artifacts" / "exports" / bundle.name / suite.id)
+    lib_out = Path(args.lib_out).resolve() if args.lib_out else (repo_root / "artifacts" / "libraries")
     backend = SimbaBackend(bundle.catalog)
     exported: list[dict[str, str]] = []
     for scenario in scenarios:
         eff_spec = apply_overrides(bundle.spec, suite.system_overrides, scenario.system_overrides)
         blueprint = compile_scenario(eff_spec, suite.stage, scenario, bundle.root, bundle.catalog.layout)
         target_dir = base_out if len(scenarios) == 1 else (base_out / scenario.id)
-        files = backend.export_design(blueprint, target_dir, export_svg=True, export_jsimba=True)
+        files = backend.export_design(
+            blueprint, target_dir, export_svg=True, export_jsimba=True, export_jsimbalib=True
+        )
+        for key in [name for name in files if name.startswith("jsimbalib_")]:
+            lib_out.mkdir(parents=True, exist_ok=True)
+            copied = lib_out / Path(files[key]).name
+            shutil.copyfile(files[key], copied)
+            files[key + "_copy"] = str(copied)
         exported.append({"scenario": scenario.id, **files})
     print(json.dumps({"suite": suite.id, "exports": exported}, indent=2))
     return 0
@@ -320,7 +329,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p_exp.add_argument("--suite", required=True)
     p_exp.add_argument("--scenario", default=None)
     p_exp.add_argument("--out", default=None)
-
+    p_exp.add_argument("--lib-out", default=None)
     p_calc = subparsers.add_parser("calculate")
     p_calc.add_argument("project", nargs="?", default=DEFAULT_PROJECT)
     p_calc.add_argument("--plugin", default=None)

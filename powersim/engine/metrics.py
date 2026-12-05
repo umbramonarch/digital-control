@@ -26,10 +26,52 @@ def window_mask(time: np.ndarray, start: float | None, end: float | None) -> np.
 def raw_window(signal: dict[str, Any], start: float | None, end: float | None) -> tuple[np.ndarray, np.ndarray]:
     time = np.asarray(signal["time"], dtype=float)
     values = np.asarray(signal["values"], dtype=float)
+    if len(time) == 0:
+        raise ValueError("empty analysis window")
     mask = window_mask(time, start, end)
     if not np.any(mask):
-        raise ValueError("empty analysis window")
-    return time[mask], values[mask]
+        lo = float(time[0]) if start is None else float(start)
+        hi = float(time[-1]) if end is None else float(end)
+        prior = np.flatnonzero(time <= lo)
+        index = int(prior[-1]) if len(prior) else 0
+        held = float(values[index])
+        return np.array([lo, hi], dtype=float), np.array([held, held], dtype=float)
+    win_time = time[mask]
+    win_values = values[mask]
+    if start is not None and win_time[0] > start:
+        prior = np.flatnonzero(time < start)
+        if len(prior):
+            win_time = np.concatenate((np.array([float(start)]), win_time))
+            win_values = np.concatenate((np.array([float(values[int(prior[-1])])]), win_values))
+    return win_time, win_values
+
+
+def interval_duration(raw_time: np.ndarray, selected: np.ndarray) -> float:
+    if len(raw_time) < 2:
+        return 0.0
+    widths = np.diff(raw_time)
+    return float(np.sum(widths[selected[:-1]]))
+
+
+def subharmonic_ratio_db(raw_time: np.ndarray, raw: np.ndarray, f_sw_hz: float) -> float:
+    points_per_cycle = 16
+    band_fraction = 3 / 20
+    cycles = int(np.floor((raw_time[-1] - raw_time[0]) * f_sw_hz))
+    cycles -= cycles % 2
+    if cycles < 2:
+        raise ValueError("subharmonic_ratio_db window must span at least two switching cycles")
+    count = cycles * points_per_cycle
+    grid = raw_time[0] + np.arange(count) / (points_per_cycle * f_sw_hz)
+    resampled = np.interp(grid, raw_time, raw)
+    resampled = resampled - np.mean(resampled)
+    spectrum = np.abs(np.fft.rfft(resampled * np.hanning(count)))
+    freqs = np.fft.rfftfreq(count, d=1.0 / (points_per_cycle * f_sw_hz))
+    half_band = np.abs(freqs - f_sw_hz / 2.0) <= band_fraction * f_sw_hz / 2.0
+    fund_band = np.abs(freqs - f_sw_hz) <= band_fraction * f_sw_hz
+    mag_half = float(np.max(spectrum[half_band]))
+    mag_fund = float(np.max(spectrum[fund_band]))
+    tiny = float(np.finfo(float).tiny)
+    return float(20 * np.log10(max(mag_half, tiny) / max(mag_fund, tiny)))
 
 
 def raw_window_values(signal: dict[str, Any], start: float | None, end: float | None) -> np.ndarray:
@@ -75,6 +117,16 @@ def extract_metric(spec: Any, signals: dict[str, dict[str, Any]]) -> float:
             return float(matches[0])
         missing = item.get("missing_value")
         return float(raw_time[-1] if missing is None else missing)
+    if kind == "first_lte_time":
+        raw_time, raw = raw_window(signal, start_s, end_s)
+        matches = raw_time[raw <= float(item["value"])]
+        if len(matches):
+            return float(matches[0])
+        missing = item.get("missing_value")
+        return float(raw_time[-1] if missing is None else missing)
+    if kind == "subharmonic_ratio_db":
+        raw_time, raw = raw_window(signal, start_s, end_s)
+        return subharmonic_ratio_db(raw_time, raw, float(item["value"]))
     if kind == "first_eq_time":
         raw_time, raw = raw_window(signal, start_s, end_s)
         matches = raw_time[raw == float(item["value"])]
@@ -84,12 +136,10 @@ def extract_metric(spec: Any, signals: dict[str, dict[str, Any]]) -> float:
         return float(raw_time[-1] if missing is None else missing)
     if kind == "duration_eq":
         raw_time, raw = raw_window(signal, start_s, end_s)
-        sample_s = float(np.median(np.diff(raw_time))) if len(raw_time) > 1 else 0.0
-        return float(np.count_nonzero(raw == float(item["value"])) * sample_s)
+        return interval_duration(raw_time, raw == float(item["value"]))
     if kind == "duration_gte":
         raw_time, raw = raw_window(signal, start_s, end_s)
-        sample_s = float(np.median(np.diff(raw_time))) if len(raw_time) > 1 else 0.0
-        return float(np.count_nonzero(raw >= float(item["value"])) * sample_s)
+        return interval_duration(raw_time, raw >= float(item["value"]))
     if kind == "transition_count":
         target = float(item["value"])
         raw = raw_window_values(signal, start_s, end_s)

@@ -14,11 +14,13 @@ MetricKind = Literal[
     "rms",
     "mean_absolute",
     "first_gte_time",
+    "first_lte_time",
     "first_eq_time",
     "duration_eq",
     "duration_gte",
     "transition_count",
     "settling_time_s",
+    "subharmonic_ratio_db",
 ]
 
 CheckOp = Literal["between", "lt", "lte", "gt", "gte", "eq", "abs_lte"]
@@ -345,6 +347,8 @@ class MetricSpec(BaseModel):
             raise ValueError("metric start_s must be strictly less than end_s")
         value_required = {
             "first_gte_time",
+            "first_lte_time",
+            "subharmonic_ratio_db",
             "first_eq_time",
             "duration_eq",
             "duration_gte",
@@ -352,6 +356,8 @@ class MetricSpec(BaseModel):
         }
         if self.type in value_required and self.value is None:
             raise ValueError("metric type " + self.type + " requires value")
+        if self.type == "subharmonic_ratio_db" and self.value is not None and self.value <= 0.0:
+            raise ValueError("subharmonic_ratio_db value (f_sw_hz) must be positive")
         if self.type == "settling_time_s":
             if self.target is None or self.tolerance is None or self.tolerance < 0.0:
                 raise ValueError("settling_time_s requires target and non-negative tolerance")
@@ -445,6 +451,7 @@ class StageSpec(BaseModel):
     controller_plugin: str
     stimulus_plugin: str
     component_profile: str
+    ic_plugin: str | None = None
     sil_tier: Literal["float", "mcu"] = "float"
     include_power_diagnostics: bool = False
     include_stress_signals: bool = False
@@ -463,6 +470,8 @@ class StageSpec(BaseModel):
         )
         if any(not val.strip() for val in fields):
             raise ValueError("stage id, plugin names, and component_profile must be non-empty")
+        if self.ic_plugin is not None and not self.ic_plugin.strip():
+            raise ValueError("ic_plugin must be non-empty when set")
         return self
 
 

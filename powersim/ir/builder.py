@@ -95,6 +95,8 @@ class SubsystemPinSpec:
     name: str
     kind: NetKind = "power"
     side: Literal["left", "right", "top", "bottom"] = "left"
+    location: tuple[int, int] | None = None
+    show_label: bool = True
 
 
 @dataclass(frozen=True)
@@ -104,7 +106,14 @@ class SubsystemSpec:
     pins: tuple[SubsystemPinSpec, ...] = ()
     devices: tuple[DeviceSpec, ...] = ()
     nets: tuple[NetSpec, ...] = ()
+    scopes: tuple[ScopeSpec, ...] = ()
     parameters: dict[str, Any] = field(default_factory=dict)
+    variables: dict[str, Any] = field(default_factory=dict)
+    position: tuple[float, float] | None = None
+    rotation: float | None = None
+    symbol_size: tuple[int, int] | None = None
+    custom_svg_markup: str | None = None
+    library_name: str | None = None
     metadata: dict[str, Any] = field(default_factory=dict)
 
 
@@ -158,7 +167,16 @@ class CircuitBlueprint:
                 {
                     "key": sub.key,
                     "name": sub.name,
-                    "pins": [{"name": p.name, "kind": p.kind, "side": p.side} for p in sub.pins],
+                    "pins": [
+                        {
+                            "name": p.name,
+                            "kind": p.kind,
+                            "side": p.side,
+                            "location": list(p.location) if p.location is not None else None,
+                            "show_label": p.show_label,
+                        }
+                        for p in sub.pins
+                    ],
                     "devices": [
                         {
                             "key": d.key,
@@ -170,7 +188,20 @@ class CircuitBlueprint:
                         for d in sub.devices
                     ],
                     "nets": [{"key": n.key, "endpoints": list(n.endpoints)} for n in sub.nets],
+                    "scopes": [
+                        {
+                            "device": s.device,
+                            "names": list(s.names) if s.names is not None else None,
+                        }
+                        for s in sub.scopes
+                    ],
                     "parameters": sub.parameters,
+                    "variables": sub.variables,
+                    "position": list(sub.position) if sub.position is not None else None,
+                    "rotation": sub.rotation,
+                    "symbol_size": list(sub.symbol_size) if sub.symbol_size is not None else None,
+                    "custom_svg_markup": sub.custom_svg_markup,
+                    "library_name": sub.library_name,
                 }
                 for sub in self.subsystems
             ],
@@ -242,7 +273,7 @@ class CircuitBuilder:
         col: int | None = None,
         row: int | None = None,
     ) -> str:
-        if key in self._device_keys:
+        if key in self._device_keys or key in self._subsystem_keys:
             raise ValueError("duplicate device key: " + key)
         self._device_keys.add(key)
         self._devices.append(
@@ -281,11 +312,18 @@ class CircuitBuilder:
             )
         )
 
-    def add_subsystem(self, subsystem: SubsystemSpec) -> str:
-        if subsystem.key in self._subsystem_keys:
+    def add_subsystem(
+        self,
+        subsystem: SubsystemSpec,
+        pins: dict[str, Net] | None = None,
+    ) -> str:
+        if subsystem.key in self._subsystem_keys or subsystem.key in self._device_keys:
             raise ValueError("duplicate subsystem key: " + subsystem.key)
         self._subsystem_keys.add(subsystem.key)
         self._subsystems.append(subsystem)
+        if pins is not None:
+            for pin_name, target_net in pins.items():
+                self.connect(target_net, subsystem.key, pin_name)
         return subsystem.key
 
     def _assign_positions(self, layout: LayoutSpec | None) -> dict[str, tuple[float, float]]:

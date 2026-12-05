@@ -65,19 +65,29 @@ def register_builtin_plugins() -> None:
     global _BUILTINS_LOADED
     if _BUILTINS_LOADED:
         return
+    from catalog.afe.lm51770_board_afe import build_lm51770_board_afe
     from catalog.afe.sbb_ideal_afe import build_sbb_ideal_afe
     from catalog.calculators.lm51770_ti import calculate_lm51770_ti
     from catalog.controllers.c_sil import build_c_sil
+    from catalog.controllers.lm51770_supervisor import build_lm51770_supervisor
     from catalog.controllers.open_loop import build_open_loop
+    from catalog.ics.lm51770 import build_lm51770_ic
     from catalog.plants.sbb_4switch_ideal import build_sbb_4switch_ideal
+    from catalog.plants.sbb_4switch_lm51770 import build_sbb_4switch_lm51770
     from catalog.stimuli.ups_bidirectional import build_ups_bidirectional
+    from catalog.stimuli.ups_lm51770_stimulus import build_ups_lm51770_stimulus
 
     register_plant("sbb_4switch_ideal", build_sbb_4switch_ideal, overwrite=True)
+    register_plant("sbb_4switch_lm51770", build_sbb_4switch_lm51770, overwrite=True)
     register_afe("sbb_ideal_afe", build_sbb_ideal_afe, overwrite=True)
+    register_afe("lm51770_board_afe", build_lm51770_board_afe, overwrite=True)
     register_controller("open_loop", build_open_loop, overwrite=True)
     register_controller("c_sil", build_c_sil, overwrite=True)
+    register_controller("lm51770_supervisor", build_lm51770_supervisor, overwrite=True)
     register_stimulus("ups_bidirectional", build_ups_bidirectional, overwrite=True)
+    register_stimulus("ups_lm51770_stimulus", build_ups_lm51770_stimulus, overwrite=True)
     register_calculator("lm51770_ti", calculate_lm51770_ti, overwrite=True)
+    register_ic("lm51770", build_lm51770_ic, overwrite=True)
     _BUILTINS_LOADED = True
 
 

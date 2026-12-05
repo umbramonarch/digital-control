@@ -25,8 +25,14 @@
       "constant": {
         "library": "Constant"
       },
+      "control_in_pin": {
+        "library": "Control In Pin"
+      },
       "control_input_connector_label": {
         "library": "Control Input Connector Label"
+      },
+      "control_out_pin": {
+        "library": "Control Out Pin"
       },
       "control_output_connector_label": {
         "library": "Control Output Connector Label"
@@ -58,6 +64,9 @@
       "dc_voltage_source": {
         "library": "DC Voltage Source"
       },
+      "dead_time": {
+        "library": "Dead time"
+      },
       "delay": {
         "library": "Delay"
       },
@@ -85,6 +94,9 @@
       "electrical_connector_label": {
         "library": "Electrical Connector Label"
       },
+      "electrical_pin": {
+        "library": "Electrical Pin"
+      },
       "first_order_transfer_function": {
         "library": "First-Order Transfer Function"
       },
@@ -100,6 +112,9 @@
       "ideal_diode": {
         "library": "Ideal Diode"
       },
+      "ideal_mosfet_with_diode": {
+        "library": "Ideal MOSFET with Diode"
+      },
       "inductor": {
         "library": "Inductor"
       },
@@ -112,8 +127,14 @@
       "monostable": {
         "library": "Monostable"
       },
+      "nonlinear_current_source_generic": {
+        "library": "Nonlinear Current Source (Generic)"
+      },
       "not_gate": {
         "library": "Not"
+      },
+      "opamp_internal_supplies": {
+        "library": "Operational Amplifier (Internal Supplies)"
       },
       "or_gate": {
         "library": "OR"
@@ -133,8 +154,14 @@
       "saturable_inductor": {
         "library": "Saturable Inductor"
       },
+      "sawtooth_wave": {
+        "library": "Sawtooth Wave"
+      },
       "signal_selector": {
         "library": "Signal Selector"
+      },
+      "square_wave": {
+        "library": "Square Wave"
       },
       "sr_flipflop": {
         "library": "Set-Reset Flip-Flop"
@@ -147,6 +174,12 @@
       },
       "user_defined_expression": {
         "library": "User-Defined Expression"
+      },
+      "voltage_controlled_current_source": {
+        "library": "Voltage Controlled Current Source"
+      },
+      "voltage_controlled_switch": {
+        "library": "Voltage Controlled Switch"
       },
       "voltage_probe": {
         "library": "Voltage Probe"
@@ -170,36 +203,122 @@
     "calculator_plugin": "lm51770_ti",
     "component_profiles": {
       "ideal_numeric": {
-        "battery_capacitance_f": 0.00047,
+        "battery_capacitance_f": 0.00022,
         "battery_capacitor_esl_h": 0.0,
         "battery_capacitor_esr_ohm": 0.0001,
         "battery_internal_resistance_ohm": 0.0005,
-        "battery_shunt_resistance_ohm": 0.0001,
-        "bus_capacitance_f": 0.00047,
+        "battery_shunt_resistance_ohm": 0.002,
+        "bus_capacitance_f": 0.00066,
         "bus_capacitor_esl_h": 0.0,
         "bus_capacitor_esr_ohm": 0.0001,
         "bus_shunt_resistance_ohm": 0.0001,
         "bus_source_resistance_ohm": 0.0005,
-        "extra": {},
+        "extra": {
+          "vcs_hysteresis_v": 0.2,
+          "vcs_off_resistance_ohm": 10000000.0,
+          "vcs_on_resistance_ohm": 0.001,
+          "vcs_threshold_v": 2.5
+        },
         "gate_drive_time_constant_s": 0.0,
         "include_gate_drive_dynamics": false,
-        "inductance_h": 1e-05,
+        "inductance_h": 4.7e-06,
         "inductor_dcr_ohm": 0.0001,
-        "inductor_shunt_resistance_ohm": 0.0001,
+        "inductor_shunt_resistance_ohm": 0.001,
         "load_switch_on_resistance_ohm": 0.0001,
         "switch_control_off_threshold": 0.4,
         "switch_control_on_threshold": 0.6,
-        "switch_on_resistance_ohm": 0.0001
+        "switch_on_resistance_ohm": 0.001
       }
     },
     "control": {
-      "buck_boost_transition_margin": 0.1,
+      "buck_boost_transition_margin": 0.071,
       "continuous_sampling_time": 0.0,
       "current_probe_gain": 1.0,
       "dead_time_s": 0.0,
       "duty_saturation_tolerance": 0.001,
       "event_edge_s": 1e-09,
-      "extra": {},
+      "extra": {
+        "c_c1_f": 2.7e-08,
+        "c_c2_f": 3.6e-10,
+        "c_cc1_f": 1e-08,
+        "c_cc2_f": 3.9e-10,
+        "c_cv1_f": 1.2e-08,
+        "c_cv2_f": 2.4e-10,
+        "c_diff_f": 2.2e-10,
+        "c_imon1_f": 1e-08,
+        "c_imon2_f": 3.9e-10,
+        "c_ss_f": 2.2e-08,
+        "cc_architecture": "ext_opt2_ina240_diode",
+        "cc_clamp_hi_v": 1.8,
+        "cc_clamp_lo_v": 0.3,
+        "cc_gm_s": 5e-05,
+        "cc_i_max_a": 0.00015,
+        "cc_vref_v": 0.2,
+        "cv_aw_ceiling_v": 1.2,
+        "cv_aw_floor_v": 0.4,
+        "cv_aw_gate_frac": 0.94,
+        "cv_aw_offset_v": 0.24,
+        "cv_clamp_hi_v": 1.8,
+        "cv_clamp_lo_v": 0.05,
+        "cv_gm_s": 0.0015,
+        "cv_i_max_a": 0.002,
+        "cv_vref_v": 1.0,
+        "drss_fmod_hz": 2000.0,
+        "drss_hf_amp_frac": 0.02,
+        "drss_lf_amp_frac": 0.058,
+        "dtrk_charge_duty": 0.65,
+        "dtrk_discharge_level_v": 5.0,
+        "dtrk_pwm_frequency_hz": 500000.0,
+        "f_bw_target_hz": 4500.0,
+        "hf_pole_bw_multiplier": 10.0,
+        "ic_architecture": "approach_b_c99",
+        "ic_bst_diode_rd_ohm": 2.0,
+        "ic_bst_diode_vf_v": 0.5,
+        "ic_ea_rolloff_v": 0.005,
+        "ic_ipeak_clamp_rd_ohm": 5.0,
+        "ic_ldo_r_out_ohm": 1.0,
+        "ic_nflt_roff_ohm": 10000000.0,
+        "ic_nflt_ron_ohm": 20.0,
+        "ic_r_clamp_ohm": 200.0,
+        "ic_r_drv_ohm": 1.0,
+        "ic_ss_disch_r_ohm": 23.0,
+        "ic_v_sense_bias_v": 1.0,
+        "ic_vcc_supply_v": 5.0,
+        "ina_gain_v_per_v": 20.0,
+        "mode_strap": "VCC",
+        "ota_clamp_r_ohm": 1000.0,
+        "ota_rolloff_v": 0.005,
+        "override_diode_rd_ohm": 5.0,
+        "override_diode_vf_v": 0.3,
+        "r_c1_ohm": 9760.0,
+        "r_cc_iso_ohm": 200.0,
+        "r_cc_ohm": 5620.0,
+        "r_cfg_ohm": 3830.0,
+        "r_cv_bot_boost_ohm": 4120.0,
+        "r_cv_bot_float_ohm": 4020.0,
+        "r_cv_iso_ohm": 200.0,
+        "r_cv_ohm": 16200.0,
+        "r_cv_top_boost_ohm": 115000.0,
+        "r_cv_top_float_ohm": 107000.0,
+        "r_diff1_ohm": 10.0,
+        "r_diff2_ohm": 10.0,
+        "r_fb_bot_ohm": 4990.0,
+        "r_fb_top_ohm": 115000.0,
+        "r_imon_mon_ohm": 10000.0,
+        "r_imon_ohm": 5620.0,
+        "r_nflt_pullup_ohm": 10000.0,
+        "r_rt_ohm": 150000.0,
+        "r_slope_margin_factor": 0.78,
+        "r_slope_ohm": 182000.0,
+        "r_uvlo_bot_ohm": 7870.0,
+        "r_uvlo_top_ohm": 100000.0,
+        "s07_c_bat_f": 0.015,
+        "s07_r_bat_ohm": 0.02,
+        "s10_r_bat_ohm": 0.005,
+        "s10_r_mains_ohm": 0.005,
+        "sync_strap": "VCC",
+        "t_ss_target_s": 0.002
+      },
       "maximum_duty": 0.95,
       "mcu_quantization": {
         "adc_bits": 12,
@@ -246,24 +365,28 @@
         "nominal_current_a": 20.0,
         "nominal_voltage_v": 24.0
       },
-      "extra": {},
+      "extra": {
+        "bias_connection": "vout_bus",
+        "design_efficiency": 0.95,
+        "silicon_variant": "LM51770"
+      },
       "inactive_branch_resistance_ohm": 1000000000.0,
       "nominal_bus_load_ohm": 1.2,
-      "port_orientation": "vin_bus_vout_battery",
+      "port_orientation": "vin_battery_vout_bus",
       "switching_frequency_hz": 200000.0
     },
     "id": "lm51770_4sbb",
     "parameter_metadata": {
       "design_decisions_locked": {
         "d01_port_orientation": "vin_battery_vout_bus (Orientation A: VIN=Battery, VOUT=DC Bus, BIAS=V_BUS)",
+        "d02_bus_capacitance_f": "660 uF C_OUT (S10 droop <1.5 V with margin)",
         "d02_switching_frequency_hz": 200000.0,
-        "d03_risns_cc_architecture": "2.0 mOhm shunt + external 5x INA CC loop from Tier 0 (alternative)",
-        "d04_low_mains_charge_tracking": "DTRK pin 10 (250 kHz PWM, D=0.65 charge / VCC discharge)",
+        "d03_risns_cc_architecture": "Option 2: 2.0 mOhm R_ISNS + INA240-class x20 gain + diode override into COMP (ext_opt2_ina240_diode, 15 kHz BW CC loop)",
+        "d04_low_mains_charge_tracking": "DTRK pin 10 (500 kHz PWM, D=0.65 charge / VCC discharge, 6 us 3-cycle timeout)",
         "d05_silicon_variant": "LM51770 default (+/-50 mV CS, external FB), LM517701 parameterized",
         "d06_simba_ic_architecture": "Approach B: all-in-C99 C Code core with analytical ramp prediction inside reusable Subcircuit/.jsimbalib (alternative)",
         "d07_battery_cv_loop4": "linear compensated external Loop 4 CV amp + pull-up diode on COMP (27.6 V float default / 28.8 V boost)",
-        "d08_cfg_pin_setting": "R_CFG=3.83 kOhm (R2D #5: DRSS ON, Hiccup OFF, PSM 10%, Current Limit ON) (alternative)",
-        "scaffold_note": "electrical.port_orientation and starter L/C remain baseline scaffold values until Step 4 implementation session",
+        "d08_cfg_pin_setting": "R_CFG=3.83 kOhm (R2D #5: DRSS ON +/-7.8%, Hiccup OFF, PSM 10%, Current Limit ON) (alternative)",
         "source": "reports/lm51770_simba_integration_brainstorm.md"
       },
       "system_requirements": {
@@ -285,157 +408,91 @@
       }
     },
     "plant": {
-      "battery_capacitance_f": 0.00047,
-      "bus_capacitance_f": 0.00047,
-      "extra": {},
-      "inductance_h": 1e-05
+      "battery_capacitance_f": 0.00022,
+      "bus_capacitance_f": 0.00066,
+      "extra": {
+        "c_bst_f": 1e-07,
+        "c_vcc_f": 4.7e-05,
+        "mosfet_qg_c": 3.5e-08,
+        "mosfet_rds_on_ohm": 0.0043,
+        "mosfet_tf_s": 1.2e-08,
+        "mosfet_tr_s": 1.2e-08,
+        "output_cap_esr_design_ohm": 0.002,
+        "r_cs_ohm": 0.001,
+        "r_isns_ohm": 0.002
+      },
+      "inductance_h": 4.7e-06
     },
     "schema_version": 1,
     "solver": {
       "end_time_s": 0.002,
       "extra": {},
       "fixed_time_step": false,
-      "time_step_s": 5e-08
+      "time_step_s": 2.5e-08
     },
     "topology": "sbb_4switch"
   },
   "suites": {
-    "open_loop": {
+    "lm51770_core": {
       "artifact_max_points": 20000,
       "export_jsimba": false,
       "export_svg": true,
-      "id": "open_loop",
+      "id": "lm51770_core",
       "kind": "validation",
       "max_workers": 2,
       "optimization": null,
       "scenarios": [
         {
-          "battery_load_ohm": 3.6,
-          "battery_voltage_v": 18.0,
-          "bus_load_ohm": null,
-          "bus_voltage_v": 30.0,
-          "charge_current_limit_a": null,
-          "charge_voltage_target_v": null,
-          "checks": [
-            {
-              "id": "charge_buck_vbat_target",
-              "max": null,
-              "metric": "mean_vbat",
-              "min": null,
-              "op": "abs_lte",
-              "severity": "blocking",
-              "target": 18.0,
-              "tolerance": 0.6,
-              "value": null
-            },
-            {
-              "id": "charge_buck_il_target",
-              "max": null,
-              "metric": "mean_il",
-              "min": null,
-              "op": "abs_lte",
-              "severity": "blocking",
-              "target": 5.0,
-              "tolerance": 0.5,
-              "value": null
-            },
-            {
-              "id": "charge_buck_ripple_present",
-              "max": null,
-              "metric": "il_ripple",
-              "min": null,
-              "op": "gt",
-              "severity": "blocking",
-              "target": null,
-              "tolerance": null,
-              "value": 0.1
-            }
-          ],
-          "cost_terms": [],
-          "discharge_current_limit_a": null,
-          "discharge_voltage_target_v": null,
-          "duty_boost_events": [],
-          "duty_buck_events": [],
-          "end_time_s": 0.002,
-          "id": "charge_buck_30v_to_18v",
-          "initial_battery_voltage_v": null,
-          "initial_bus_voltage_v": null,
-          "initial_duty_boost": 0.0,
-          "initial_duty_buck": 0.6,
-          "initial_inductor_current_a": 0.0,
-          "initialize_from_operating_point": true,
-          "load_events": [],
-          "metrics": [
-            {
-              "end_s": 0.002,
-              "id": "mean_vbat",
-              "missing_value": null,
-              "signal": "battery_voltage",
-              "start_s": 0.0015,
-              "target": null,
-              "tolerance": null,
-              "type": "mean",
-              "value": null
-            },
-            {
-              "end_s": 0.002,
-              "id": "mean_il",
-              "missing_value": null,
-              "signal": "inductor_current",
-              "start_s": 0.0015,
-              "target": null,
-              "tolerance": null,
-              "type": "mean",
-              "value": null
-            },
-            {
-              "end_s": 0.002,
-              "id": "il_ripple",
-              "missing_value": null,
-              "signal": "inductor_current",
-              "start_s": 0.0015,
-              "target": null,
-              "tolerance": null,
-              "type": "peak_to_peak",
-              "value": null
-            }
-          ],
-          "mode": "charge",
-          "mode_events": [],
-          "params": {},
-          "signal_keys": null,
-          "solver": {},
-          "system_overrides": {}
-        },
-        {
-          "battery_load_ohm": 4.8,
+          "battery_load_ohm": null,
           "battery_voltage_v": 24.0,
-          "bus_load_ohm": null,
+          "bus_load_ohm": 1.2,
           "bus_voltage_v": 24.0,
           "charge_current_limit_a": null,
           "charge_voltage_target_v": null,
           "checks": [
             {
-              "id": "charge_bb_vbat_target",
+              "id": "S01_discharge_d2_bb_24v_vbus",
               "max": null,
-              "metric": "mean_vbat",
+              "metric": "vbus_mean",
               "min": null,
               "op": "abs_lte",
               "severity": "blocking",
-              "target": 24.0,
-              "tolerance": 0.8,
+              "target": 24.04609218436874,
+              "tolerance": 0.25,
               "value": null
             },
             {
-              "id": "charge_bb_il_positive",
-              "max": 8.0,
-              "metric": "mean_il",
-              "min": 4.0,
-              "op": "between",
+              "id": "S01_discharge_d2_bb_24v_regime",
+              "max": null,
+              "metric": "regime",
+              "min": null,
+              "op": "eq",
               "severity": "blocking",
               "target": null,
               "tolerance": null,
-              "value": null
+              "value": 2.0
+            },
+            {
+              "id": "S01_discharge_d2_bb_24v_nflt_high",
+              "max": null,
+              "metric": "nflt_min",
+              "min": null,
+              "op": "gt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 4.0
+            },
+            {
+              "id": "S01_discharge_d2_bb_24v_vbus_ripple",
+              "max": null,
+              "metric": "vbus_ripple",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 0.15
             }
           ],
           "cost_terms": [],
@@ -443,118 +500,886 @@
           "discharge_voltage_target_v": null,
           "duty_boost_events": [],
           "duty_buck_events": [],
-          "end_time_s": 0.002,
-          "id": "charge_buck_boost_24v_to_24v",
+          "end_time_s": 0.003,
+          "id": "S01_discharge_d2_bb_24v",
           "initial_battery_voltage_v": null,
-          "initial_bus_voltage_v": null,
-          "initial_duty_boost": 0.2,
-          "initial_duty_buck": 0.8,
-          "initial_inductor_current_a": 0.0,
-          "initialize_from_operating_point": true,
-          "load_events": [],
-          "metrics": [
-            {
-              "end_s": 0.002,
-              "id": "mean_vbat",
-              "missing_value": null,
-              "signal": "battery_voltage",
-              "start_s": 0.0015,
-              "target": null,
-              "tolerance": null,
-              "type": "mean",
-              "value": null
-            },
-            {
-              "end_s": 0.002,
-              "id": "mean_il",
-              "missing_value": null,
-              "signal": "inductor_current",
-              "start_s": 0.0015,
-              "target": null,
-              "tolerance": null,
-              "type": "mean",
-              "value": null
-            }
-          ],
-          "mode": "charge",
-          "mode_events": [],
-          "params": {},
-          "signal_keys": null,
-          "solver": {},
-          "system_overrides": {}
-        },
-        {
-          "battery_load_ohm": 5.76,
-          "battery_voltage_v": 28.8,
-          "bus_load_ohm": null,
-          "bus_voltage_v": 18.0,
-          "charge_current_limit_a": null,
-          "charge_voltage_target_v": null,
-          "checks": [
-            {
-              "id": "charge_boost_vbat_target",
-              "max": null,
-              "metric": "mean_vbat",
-              "min": null,
-              "op": "abs_lte",
-              "severity": "blocking",
-              "target": 28.8,
-              "tolerance": 1.0,
-              "value": null
-            },
-            {
-              "id": "charge_boost_il_target",
-              "max": 9.5,
-              "metric": "mean_il",
-              "min": 6.5,
-              "op": "between",
-              "severity": "blocking",
-              "target": null,
-              "tolerance": null,
-              "value": null
-            }
-          ],
-          "cost_terms": [],
-          "discharge_current_limit_a": null,
-          "discharge_voltage_target_v": null,
-          "duty_boost_events": [],
-          "duty_buck_events": [],
-          "end_time_s": 0.002,
-          "id": "charge_boost_18v_to_28p8v",
-          "initial_battery_voltage_v": null,
-          "initial_bus_voltage_v": null,
-          "initial_duty_boost": 0.375,
+          "initial_bus_voltage_v": 24.04609218436874,
+          "initial_duty_boost": 0.0,
           "initial_duty_buck": 1.0,
           "initial_inductor_current_a": 0.0,
           "initialize_from_operating_point": true,
           "load_events": [],
           "metrics": [
             {
-              "end_s": 0.002,
-              "id": "mean_vbat",
+              "end_s": 0.003,
+              "id": "vbus_mean",
               "missing_value": null,
-              "signal": "battery_voltage",
-              "start_s": 0.0015,
+              "signal": "bus_voltage",
+              "start_s": 0.002,
               "target": null,
               "tolerance": null,
               "type": "mean",
               "value": null
             },
             {
-              "end_s": 0.002,
-              "id": "mean_il",
+              "end_s": 0.003,
+              "id": "vbus_ripple",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "peak_to_peak",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "il_mean",
               "missing_value": null,
               "signal": "inductor_current",
-              "start_s": 0.0015,
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "il_ripple",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "peak_to_peak",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "regime",
+              "missing_value": null,
+              "signal": "ic_regime",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "final",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "nflt_min",
+              "missing_value": null,
+              "signal": "v_nflt",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "min",
+              "value": null
+            }
+          ],
+          "mode": "discharge",
+          "mode_events": [],
+          "params": {
+            "init_vcomp_v": 1.06
+          },
+          "signal_keys": null,
+          "solver": {},
+          "system_overrides": {}
+        },
+        {
+          "battery_load_ohm": null,
+          "battery_voltage_v": 18.0,
+          "bus_load_ohm": 1.2,
+          "bus_voltage_v": 24.0,
+          "charge_current_limit_a": null,
+          "charge_voltage_target_v": null,
+          "checks": [
+            {
+              "id": "S02_discharge_d1_boost_18v_vbus",
+              "max": null,
+              "metric": "vbus_mean",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 24.04609218436874,
+              "tolerance": 0.25,
+              "value": null
+            },
+            {
+              "id": "S02_discharge_d1_boost_18v_regime",
+              "max": null,
+              "metric": "regime",
+              "min": null,
+              "op": "eq",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 3.0
+            },
+            {
+              "id": "S02_discharge_d1_boost_18v_nflt_high",
+              "max": null,
+              "metric": "nflt_min",
+              "min": null,
+              "op": "gt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 4.0
+            },
+            {
+              "id": "S02_discharge_d1_boost_18v_il_mean",
+              "max": null,
+              "metric": "il_mean",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 26.9,
+              "tolerance": 0.8,
+              "value": null
+            },
+            {
+              "id": "S02_discharge_d1_boost_18v_il_ripple",
+              "max": null,
+              "metric": "il_ripple",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 4.8,
+              "tolerance": 0.8,
+              "value": null
+            },
+            {
+              "id": "S02_discharge_d1_boost_18v_no_subharmonic",
+              "max": null,
+              "metric": "subharmonic_db",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": -30.0
+            }
+          ],
+          "cost_terms": [],
+          "discharge_current_limit_a": null,
+          "discharge_voltage_target_v": null,
+          "duty_boost_events": [],
+          "duty_buck_events": [],
+          "end_time_s": 0.003,
+          "id": "S02_discharge_d1_boost_18v",
+          "initial_battery_voltage_v": null,
+          "initial_bus_voltage_v": 24.04609218436874,
+          "initial_duty_boost": 0.0,
+          "initial_duty_buck": 1.0,
+          "initial_inductor_current_a": 0.0,
+          "initialize_from_operating_point": true,
+          "load_events": [],
+          "metrics": [
+            {
+              "end_s": 0.003,
+              "id": "vbus_mean",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "vbus_ripple",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "peak_to_peak",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "il_mean",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "il_ripple",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "peak_to_peak",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "regime",
+              "missing_value": null,
+              "signal": "ic_regime",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "final",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "nflt_min",
+              "missing_value": null,
+              "signal": "v_nflt",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "min",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "subharmonic_db",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "subharmonic_ratio_db",
+              "value": 200000.0
+            }
+          ],
+          "mode": "discharge",
+          "mode_events": [],
+          "params": {
+            "init_vcomp_v": 1.12
+          },
+          "signal_keys": null,
+          "solver": {},
+          "system_overrides": {}
+        },
+        {
+          "battery_load_ohm": null,
+          "battery_voltage_v": 27.15,
+          "bus_load_ohm": null,
+          "bus_voltage_v": 24.0,
+          "charge_current_limit_a": 5.0,
+          "charge_voltage_target_v": 27.6,
+          "checks": [
+            {
+              "id": "S07_cc_cv_float_27p6v_cc",
+              "max": null,
+              "metric": "cc_ibat",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": -5.0,
+              "tolerance": 0.25,
+              "value": null
+            },
+            {
+              "id": "S07_cc_cv_float_27p6v_overshoot",
+              "max": null,
+              "metric": "vbat_peak",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 27.76691542288557
+            },
+            {
+              "id": "S07_cc_cv_float_27p6v_vbat_final",
+              "max": null,
+              "metric": "vbat_final",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 27.616915422885572,
+              "tolerance": 0.1,
+              "value": null
+            },
+            {
+              "id": "S07_cc_cv_float_27p6v_ibat_taper",
+              "max": null,
+              "metric": "ibat_final_abs",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 0.3
+            }
+          ],
+          "cost_terms": [],
+          "discharge_current_limit_a": null,
+          "discharge_voltage_target_v": null,
+          "duty_boost_events": [],
+          "duty_buck_events": [],
+          "end_time_s": 0.0045,
+          "id": "S07_cc_cv_float_27p6v",
+          "initial_battery_voltage_v": null,
+          "initial_bus_voltage_v": null,
+          "initial_duty_boost": 0.0,
+          "initial_duty_buck": 1.0,
+          "initial_inductor_current_a": 0.0,
+          "initialize_from_operating_point": true,
+          "load_events": [],
+          "metrics": [
+            {
+              "end_s": 0.0008,
+              "id": "cc_ibat",
+              "missing_value": null,
+              "signal": "battery_current",
+              "start_s": 0.0003,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.0045,
+              "id": "vbat_peak",
+              "missing_value": null,
+              "signal": "battery_voltage",
+              "start_s": 0.0004,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.0045,
+              "id": "vbat_final",
+              "missing_value": null,
+              "signal": "battery_voltage",
+              "start_s": 0.0035,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.0045,
+              "id": "ibat_final_abs",
+              "missing_value": null,
+              "signal": "battery_current",
+              "start_s": 0.0035,
+              "target": null,
+              "tolerance": null,
+              "type": "mean_absolute",
+              "value": null
+            }
+          ],
+          "mode": "charge",
+          "mode_events": [],
+          "params": {
+            "battery_cap_test_f": 0.015,
+            "init_vcomp_v": 0.69
+          },
+          "signal_keys": null,
+          "solver": {},
+          "system_overrides": {}
+        },
+        {
+          "battery_load_ohm": null,
+          "battery_voltage_v": 24.0,
+          "bus_load_ohm": 1.2,
+          "bus_voltage_v": 24.0,
+          "charge_current_limit_a": 5.0,
+          "charge_voltage_target_v": 27.6,
+          "checks": [
+            {
+              "id": "S10_mains_drop_charge_to_discharge_pre_cc",
+              "max": null,
+              "metric": "pre_ibat",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": -5.0,
+              "tolerance": 0.25,
+              "value": null
+            },
+            {
+              "id": "S10_mains_drop_charge_to_discharge_droop",
+              "max": null,
+              "metric": "vbus_min",
+              "min": null,
+              "op": "gt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 22.54609218436874
+            },
+            {
+              "id": "S10_mains_drop_charge_to_discharge_recovery",
+              "max": null,
+              "metric": "vbus_settle",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 0.002
+            },
+            {
+              "id": "S10_mains_drop_charge_to_discharge_post_vbus",
+              "max": null,
+              "metric": "post_vbus",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 24.04609218436874,
+              "tolerance": 0.25,
+              "value": null
+            },
+            {
+              "id": "S10_mains_drop_charge_to_discharge_post_il",
+              "max": null,
+              "metric": "post_il",
+              "min": null,
+              "op": "gt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 20.0
+            }
+          ],
+          "cost_terms": [],
+          "discharge_current_limit_a": null,
+          "discharge_voltage_target_v": null,
+          "duty_boost_events": [],
+          "duty_buck_events": [],
+          "end_time_s": 0.005,
+          "id": "S10_mains_drop_charge_to_discharge",
+          "initial_battery_voltage_v": null,
+          "initial_bus_voltage_v": null,
+          "initial_duty_boost": 0.0,
+          "initial_duty_buck": 1.0,
+          "initial_inductor_current_a": -5.15,
+          "initialize_from_operating_point": true,
+          "load_events": [],
+          "metrics": [
+            {
+              "end_s": 0.0019,
+              "id": "pre_ibat",
+              "missing_value": null,
+              "signal": "battery_current",
+              "start_s": 0.0012,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.005,
+              "id": "vbus_min",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "min",
+              "value": null
+            },
+            {
+              "end_s": 0.005,
+              "id": "vbus_settle",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.002,
+              "target": 24.04609218436874,
+              "tolerance": 0.25,
+              "type": "settling_time_s",
+              "value": null
+            },
+            {
+              "end_s": 0.005,
+              "id": "post_vbus",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.0042,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.005,
+              "id": "post_il",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.0042,
               "target": null,
               "tolerance": null,
               "type": "mean",
               "value": null
             }
           ],
-          "mode": "charge",
+          "mode": "bidirectional",
+          "mode_events": [
+            {
+              "time_s": 0.002,
+              "value": 2.0
+            }
+          ],
+          "params": {
+            "init_vcomp_v": 0.72,
+            "initial_mode_code": 1.0
+          },
+          "signal_keys": null,
+          "solver": {},
+          "system_overrides": {}
+        }
+      ],
+      "signal_keys": null,
+      "stage": {
+        "afe_plugin": "lm51770_board_afe",
+        "component_profile": "ideal_numeric",
+        "controller_plugin": "lm51770_supervisor",
+        "ic_plugin": "lm51770",
+        "id": "lm51770_board",
+        "include_power_diagnostics": false,
+        "include_stress_signals": false,
+        "plant_plugin": "sbb_4switch_lm51770",
+        "plugin_params": {},
+        "sil_tier": "float",
+        "solver": {},
+        "stimulus_plugin": "ups_lm51770_stimulus"
+      },
+      "system_overrides": {}
+    },
+    "lm51770_full": {
+      "artifact_max_points": 20000,
+      "export_jsimba": false,
+      "export_svg": true,
+      "id": "lm51770_full",
+      "kind": "validation",
+      "max_workers": 2,
+      "optimization": null,
+      "scenarios": [
+        {
+          "battery_load_ohm": null,
+          "battery_voltage_v": 24.0,
+          "bus_load_ohm": 1.2,
+          "bus_voltage_v": 24.0,
+          "charge_current_limit_a": null,
+          "charge_voltage_target_v": null,
+          "checks": [
+            {
+              "id": "S01_discharge_d2_bb_24v_vbus",
+              "max": null,
+              "metric": "vbus_mean",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 24.04609218436874,
+              "tolerance": 0.25,
+              "value": null
+            },
+            {
+              "id": "S01_discharge_d2_bb_24v_regime",
+              "max": null,
+              "metric": "regime",
+              "min": null,
+              "op": "eq",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 2.0
+            },
+            {
+              "id": "S01_discharge_d2_bb_24v_nflt_high",
+              "max": null,
+              "metric": "nflt_min",
+              "min": null,
+              "op": "gt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 4.0
+            },
+            {
+              "id": "S01_discharge_d2_bb_24v_vbus_ripple",
+              "max": null,
+              "metric": "vbus_ripple",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 0.15
+            }
+          ],
+          "cost_terms": [],
+          "discharge_current_limit_a": null,
+          "discharge_voltage_target_v": null,
+          "duty_boost_events": [],
+          "duty_buck_events": [],
+          "end_time_s": 0.003,
+          "id": "S01_discharge_d2_bb_24v",
+          "initial_battery_voltage_v": null,
+          "initial_bus_voltage_v": 24.04609218436874,
+          "initial_duty_boost": 0.0,
+          "initial_duty_buck": 1.0,
+          "initial_inductor_current_a": 0.0,
+          "initialize_from_operating_point": true,
+          "load_events": [],
+          "metrics": [
+            {
+              "end_s": 0.003,
+              "id": "vbus_mean",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "vbus_ripple",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "peak_to_peak",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "il_mean",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "il_ripple",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "peak_to_peak",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "regime",
+              "missing_value": null,
+              "signal": "ic_regime",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "final",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "nflt_min",
+              "missing_value": null,
+              "signal": "v_nflt",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "min",
+              "value": null
+            }
+          ],
+          "mode": "discharge",
           "mode_events": [],
-          "params": {},
+          "params": {
+            "init_vcomp_v": 1.06
+          },
+          "signal_keys": null,
+          "solver": {},
+          "system_overrides": {}
+        },
+        {
+          "battery_load_ohm": null,
+          "battery_voltage_v": 18.0,
+          "bus_load_ohm": 1.2,
+          "bus_voltage_v": 24.0,
+          "charge_current_limit_a": null,
+          "charge_voltage_target_v": null,
+          "checks": [
+            {
+              "id": "S02_discharge_d1_boost_18v_vbus",
+              "max": null,
+              "metric": "vbus_mean",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 24.04609218436874,
+              "tolerance": 0.25,
+              "value": null
+            },
+            {
+              "id": "S02_discharge_d1_boost_18v_regime",
+              "max": null,
+              "metric": "regime",
+              "min": null,
+              "op": "eq",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 3.0
+            },
+            {
+              "id": "S02_discharge_d1_boost_18v_nflt_high",
+              "max": null,
+              "metric": "nflt_min",
+              "min": null,
+              "op": "gt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 4.0
+            },
+            {
+              "id": "S02_discharge_d1_boost_18v_il_mean",
+              "max": null,
+              "metric": "il_mean",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 26.9,
+              "tolerance": 0.8,
+              "value": null
+            },
+            {
+              "id": "S02_discharge_d1_boost_18v_il_ripple",
+              "max": null,
+              "metric": "il_ripple",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 4.8,
+              "tolerance": 0.8,
+              "value": null
+            },
+            {
+              "id": "S02_discharge_d1_boost_18v_no_subharmonic",
+              "max": null,
+              "metric": "subharmonic_db",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": -30.0
+            }
+          ],
+          "cost_terms": [],
+          "discharge_current_limit_a": null,
+          "discharge_voltage_target_v": null,
+          "duty_boost_events": [],
+          "duty_buck_events": [],
+          "end_time_s": 0.003,
+          "id": "S02_discharge_d1_boost_18v",
+          "initial_battery_voltage_v": null,
+          "initial_bus_voltage_v": 24.04609218436874,
+          "initial_duty_boost": 0.0,
+          "initial_duty_buck": 1.0,
+          "initial_inductor_current_a": 0.0,
+          "initialize_from_operating_point": true,
+          "load_events": [],
+          "metrics": [
+            {
+              "end_s": 0.003,
+              "id": "vbus_mean",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "vbus_ripple",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "peak_to_peak",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "il_mean",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "il_ripple",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "peak_to_peak",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "regime",
+              "missing_value": null,
+              "signal": "ic_regime",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "final",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "nflt_min",
+              "missing_value": null,
+              "signal": "v_nflt",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "min",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "subharmonic_db",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "subharmonic_ratio_db",
+              "value": 200000.0
+            }
+          ],
+          "mode": "discharge",
+          "mode_events": [],
+          "params": {
+            "init_vcomp_v": 1.12
+          },
           "signal_keys": null,
           "solver": {},
           "system_overrides": {}
@@ -568,274 +1393,20 @@
           "charge_voltage_target_v": null,
           "checks": [
             {
-              "id": "discharge_buck_vbus_target",
+              "id": "S03_discharge_d4_buck_30v_vbus",
               "max": null,
-              "metric": "mean_vbus",
+              "metric": "vbus_mean",
               "min": null,
               "op": "abs_lte",
               "severity": "blocking",
-              "target": 24.0,
-              "tolerance": 0.8,
+              "target": 24.04609218436874,
+              "tolerance": 0.25,
               "value": null
             },
             {
-              "id": "discharge_buck_il_target",
+              "id": "S03_discharge_d4_buck_30v_regime",
               "max": null,
-              "metric": "mean_il",
-              "min": null,
-              "op": "abs_lte",
-              "severity": "blocking",
-              "target": -20.0,
-              "tolerance": 1.5,
-              "value": null
-            }
-          ],
-          "cost_terms": [],
-          "discharge_current_limit_a": null,
-          "discharge_voltage_target_v": null,
-          "duty_boost_events": [],
-          "duty_buck_events": [],
-          "end_time_s": 0.002,
-          "id": "discharge_buck_30v_to_24v",
-          "initial_battery_voltage_v": null,
-          "initial_bus_voltage_v": null,
-          "initial_duty_boost": 0.0,
-          "initial_duty_buck": 0.8,
-          "initial_inductor_current_a": 0.0,
-          "initialize_from_operating_point": true,
-          "load_events": [],
-          "metrics": [
-            {
-              "end_s": 0.002,
-              "id": "mean_vbus",
-              "missing_value": null,
-              "signal": "bus_voltage",
-              "start_s": 0.0015,
-              "target": null,
-              "tolerance": null,
-              "type": "mean",
-              "value": null
-            },
-            {
-              "end_s": 0.002,
-              "id": "mean_il",
-              "missing_value": null,
-              "signal": "inductor_current",
-              "start_s": 0.0015,
-              "target": null,
-              "tolerance": null,
-              "type": "mean",
-              "value": null
-            }
-          ],
-          "mode": "discharge",
-          "mode_events": [],
-          "params": {},
-          "signal_keys": null,
-          "solver": {},
-          "system_overrides": {}
-        },
-        {
-          "battery_load_ohm": null,
-          "battery_voltage_v": 24.0,
-          "bus_load_ohm": 1.2,
-          "bus_voltage_v": 24.0,
-          "charge_current_limit_a": null,
-          "charge_voltage_target_v": null,
-          "checks": [
-            {
-              "id": "discharge_bb_vbus_target",
-              "max": null,
-              "metric": "mean_vbus",
-              "min": null,
-              "op": "abs_lte",
-              "severity": "blocking",
-              "target": 24.0,
-              "tolerance": 1.0,
-              "value": null
-            },
-            {
-              "id": "discharge_bb_il_negative",
-              "max": -20.0,
-              "metric": "mean_il",
-              "min": -28.0,
-              "op": "between",
-              "severity": "blocking",
-              "target": null,
-              "tolerance": null,
-              "value": null
-            }
-          ],
-          "cost_terms": [],
-          "discharge_current_limit_a": null,
-          "discharge_voltage_target_v": null,
-          "duty_boost_events": [],
-          "duty_buck_events": [],
-          "end_time_s": 0.002,
-          "id": "discharge_buck_boost_24v_to_24v",
-          "initial_battery_voltage_v": null,
-          "initial_bus_voltage_v": null,
-          "initial_duty_boost": 0.2,
-          "initial_duty_buck": 0.8,
-          "initial_inductor_current_a": 0.0,
-          "initialize_from_operating_point": true,
-          "load_events": [],
-          "metrics": [
-            {
-              "end_s": 0.002,
-              "id": "mean_vbus",
-              "missing_value": null,
-              "signal": "bus_voltage",
-              "start_s": 0.0015,
-              "target": null,
-              "tolerance": null,
-              "type": "mean",
-              "value": null
-            },
-            {
-              "end_s": 0.002,
-              "id": "mean_il",
-              "missing_value": null,
-              "signal": "inductor_current",
-              "start_s": 0.0015,
-              "target": null,
-              "tolerance": null,
-              "type": "mean",
-              "value": null
-            }
-          ],
-          "mode": "discharge",
-          "mode_events": [],
-          "params": {},
-          "signal_keys": null,
-          "solver": {},
-          "system_overrides": {}
-        },
-        {
-          "battery_load_ohm": null,
-          "battery_voltage_v": 18.0,
-          "bus_load_ohm": 1.2,
-          "bus_voltage_v": 24.0,
-          "charge_current_limit_a": null,
-          "charge_voltage_target_v": null,
-          "checks": [
-            {
-              "id": "discharge_boost_vbus_target",
-              "max": null,
-              "metric": "mean_vbus",
-              "min": null,
-              "op": "abs_lte",
-              "severity": "blocking",
-              "target": 24.0,
-              "tolerance": 1.2,
-              "value": null
-            },
-            {
-              "id": "discharge_boost_il_target",
-              "max": -24.0,
-              "metric": "mean_il",
-              "min": -29.0,
-              "op": "between",
-              "severity": "blocking",
-              "target": null,
-              "tolerance": null,
-              "value": null
-            }
-          ],
-          "cost_terms": [],
-          "discharge_current_limit_a": null,
-          "discharge_voltage_target_v": null,
-          "duty_boost_events": [],
-          "duty_buck_events": [],
-          "end_time_s": 0.002,
-          "id": "discharge_boost_18v_to_24v",
-          "initial_battery_voltage_v": null,
-          "initial_bus_voltage_v": null,
-          "initial_duty_boost": 0.25,
-          "initial_duty_buck": 1.0,
-          "initial_inductor_current_a": 0.0,
-          "initialize_from_operating_point": true,
-          "load_events": [],
-          "metrics": [
-            {
-              "end_s": 0.002,
-              "id": "mean_vbus",
-              "missing_value": null,
-              "signal": "bus_voltage",
-              "start_s": 0.0015,
-              "target": null,
-              "tolerance": null,
-              "type": "mean",
-              "value": null
-            },
-            {
-              "end_s": 0.002,
-              "id": "mean_il",
-              "missing_value": null,
-              "signal": "inductor_current",
-              "start_s": 0.0015,
-              "target": null,
-              "tolerance": null,
-              "type": "mean",
-              "value": null
-            }
-          ],
-          "mode": "discharge",
-          "mode_events": [],
-          "params": {},
-          "signal_keys": null,
-          "solver": {},
-          "system_overrides": {}
-        }
-      ],
-      "signal_keys": null,
-      "stage": {
-        "afe_plugin": "sbb_ideal_afe",
-        "component_profile": "ideal_numeric",
-        "controller_plugin": "open_loop",
-        "id": "sbb_ideal_open_loop",
-        "include_power_diagnostics": true,
-        "include_stress_signals": false,
-        "plant_plugin": "sbb_4switch_ideal",
-        "plugin_params": {},
-        "sil_tier": "float",
-        "solver": {},
-        "stimulus_plugin": "ups_bidirectional"
-      },
-      "system_overrides": {}
-    },
-    "smoke": {
-      "artifact_max_points": 20000,
-      "export_jsimba": false,
-      "export_svg": true,
-      "id": "smoke",
-      "kind": "validation",
-      "max_workers": 2,
-      "optimization": null,
-      "scenarios": [
-        {
-          "battery_load_ohm": null,
-          "battery_voltage_v": 24.0,
-          "bus_load_ohm": 1.2,
-          "bus_voltage_v": 24.0,
-          "charge_current_limit_a": null,
-          "charge_voltage_target_v": null,
-          "checks": [
-            {
-              "id": "smoke_discharge_mode",
-              "max": null,
-              "metric": "final_mode",
-              "min": null,
-              "op": "eq",
-              "severity": "blocking",
-              "target": null,
-              "tolerance": null,
-              "value": 2.0
-            },
-            {
-              "id": "smoke_discharge_enabled",
-              "max": null,
-              "metric": "final_enable",
+              "metric": "regime",
               "min": null,
               "op": "eq",
               "severity": "blocking",
@@ -844,69 +1415,126 @@
               "value": 1.0
             },
             {
-              "id": "smoke_discharge_vbus_bounded",
-              "max": 30.0,
-              "metric": "mean_vbus",
-              "min": 18.0,
-              "op": "between",
+              "id": "S03_discharge_d4_buck_30v_nflt_high",
+              "max": null,
+              "metric": "nflt_min",
+              "min": null,
+              "op": "gt",
               "severity": "blocking",
               "target": null,
               "tolerance": null,
+              "value": 4.0
+            },
+            {
+              "id": "S03_discharge_d4_buck_30v_il_mean",
+              "max": null,
+              "metric": "il_mean",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 20.0,
+              "tolerance": 0.8,
+              "value": null
+            },
+            {
+              "id": "S03_discharge_d4_buck_30v_il_ripple",
+              "max": null,
+              "metric": "il_ripple",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 5.1,
+              "tolerance": 0.8,
               "value": null
             }
           ],
           "cost_terms": [],
-          "discharge_current_limit_a": 20.0,
-          "discharge_voltage_target_v": 24.0,
+          "discharge_current_limit_a": null,
+          "discharge_voltage_target_v": null,
           "duty_boost_events": [],
           "duty_buck_events": [],
-          "end_time_s": 0.002,
-          "id": "smoke_discharge_24v_20a",
+          "end_time_s": 0.003,
+          "id": "S03_discharge_d4_buck_30v",
           "initial_battery_voltage_v": null,
-          "initial_bus_voltage_v": null,
-          "initial_duty_boost": 0.15,
-          "initial_duty_buck": 0.85,
+          "initial_bus_voltage_v": 24.04609218436874,
+          "initial_duty_boost": 0.0,
+          "initial_duty_buck": 1.0,
           "initial_inductor_current_a": 0.0,
           "initialize_from_operating_point": true,
           "load_events": [],
           "metrics": [
             {
-              "end_s": 0.002,
-              "id": "mean_vbus",
+              "end_s": 0.003,
+              "id": "vbus_mean",
               "missing_value": null,
               "signal": "bus_voltage",
-              "start_s": 0.0015,
+              "start_s": 0.002,
               "target": null,
               "tolerance": null,
               "type": "mean",
               "value": null
             },
             {
-              "end_s": 0.002,
-              "id": "final_mode",
+              "end_s": 0.003,
+              "id": "vbus_ripple",
               "missing_value": null,
-              "signal": "mode",
-              "start_s": 0.0015,
+              "signal": "bus_voltage",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "peak_to_peak",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "il_mean",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "il_ripple",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "peak_to_peak",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "regime",
+              "missing_value": null,
+              "signal": "ic_regime",
+              "start_s": 0.002,
               "target": null,
               "tolerance": null,
               "type": "final",
               "value": null
             },
             {
-              "end_s": 0.002,
-              "id": "final_enable",
+              "end_s": 0.003,
+              "id": "nflt_min",
               "missing_value": null,
-              "signal": "enable",
-              "start_s": 0.0015,
+              "signal": "v_nflt",
+              "start_s": 0.002,
               "target": null,
               "tolerance": null,
-              "type": "final",
+              "type": "min",
               "value": null
             }
           ],
           "mode": "discharge",
           "mode_events": [],
-          "params": {},
+          "params": {
+            "init_vcomp_v": 0.95
+          },
           "signal_keys": null,
           "solver": {},
           "system_overrides": {}
@@ -920,9 +1548,120 @@
           "charge_voltage_target_v": 27.6,
           "checks": [
             {
-              "id": "smoke_charge_mode",
+              "id": "S04_charge_c5_nom_24v_ibat_cc",
               "max": null,
-              "metric": "final_mode",
+              "metric": "ibat_mean",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": -5.0,
+              "tolerance": 0.25,
+              "value": null
+            },
+            {
+              "id": "S04_charge_c5_nom_24v_regime",
+              "max": null,
+              "metric": "regime",
+              "min": null,
+              "op": "eq",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 2.0
+            }
+          ],
+          "cost_terms": [],
+          "discharge_current_limit_a": null,
+          "discharge_voltage_target_v": null,
+          "duty_boost_events": [],
+          "duty_buck_events": [],
+          "end_time_s": 0.003,
+          "id": "S04_charge_c5_nom_24v",
+          "initial_battery_voltage_v": null,
+          "initial_bus_voltage_v": null,
+          "initial_duty_boost": 0.0,
+          "initial_duty_buck": 1.0,
+          "initial_inductor_current_a": 0.0,
+          "initialize_from_operating_point": true,
+          "load_events": [],
+          "metrics": [
+            {
+              "end_s": 0.003,
+              "id": "ibat_mean",
+              "missing_value": null,
+              "signal": "battery_current",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "il_mean",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "regime",
+              "missing_value": null,
+              "signal": "ic_regime",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "final",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "nflt_max",
+              "missing_value": null,
+              "signal": "v_nflt",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            }
+          ],
+          "mode": "charge",
+          "mode_events": [],
+          "params": {
+            "init_vcomp_v": 0.72
+          },
+          "signal_keys": null,
+          "solver": {},
+          "system_overrides": {}
+        },
+        {
+          "battery_load_ohm": null,
+          "battery_voltage_v": 27.6,
+          "bus_load_ohm": null,
+          "bus_voltage_v": 18.0,
+          "charge_current_limit_a": 5.0,
+          "charge_voltage_target_v": 27.6,
+          "checks": [
+            {
+              "id": "S05_charge_c2_low_mains_float_ibat_cc",
+              "max": null,
+              "metric": "ibat_mean",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": -5.0,
+              "tolerance": 0.25,
+              "value": null
+            },
+            {
+              "id": "S05_charge_c2_low_mains_float_regime",
+              "max": null,
+              "metric": "regime",
               "min": null,
               "op": "eq",
               "severity": "blocking",
@@ -931,25 +1670,14 @@
               "value": 1.0
             },
             {
-              "id": "smoke_charge_enabled",
+              "id": "S05_charge_c2_low_mains_float_il_mean",
               "max": null,
-              "metric": "final_enable",
+              "metric": "il_mean",
               "min": null,
-              "op": "eq",
+              "op": "abs_lte",
               "severity": "blocking",
-              "target": null,
-              "tolerance": null,
-              "value": 1.0
-            },
-            {
-              "id": "smoke_charge_vbat_bounded",
-              "max": 30.0,
-              "metric": "mean_vbat",
-              "min": 18.0,
-              "op": "between",
-              "severity": "blocking",
-              "target": null,
-              "tolerance": null,
+              "target": -7.67,
+              "tolerance": 0.6,
               "value": null
             }
           ],
@@ -958,53 +1686,551 @@
           "discharge_voltage_target_v": null,
           "duty_boost_events": [],
           "duty_buck_events": [],
-          "end_time_s": 0.002,
-          "id": "smoke_charge_24v_float",
+          "end_time_s": 0.003,
+          "id": "S05_charge_c2_low_mains_float",
           "initial_battery_voltage_v": null,
           "initial_bus_voltage_v": null,
-          "initial_duty_boost": 0.15,
-          "initial_duty_buck": 0.85,
+          "initial_duty_boost": 0.0,
+          "initial_duty_buck": 1.0,
           "initial_inductor_current_a": 0.0,
           "initialize_from_operating_point": true,
           "load_events": [],
           "metrics": [
             {
-              "end_s": 0.002,
-              "id": "mean_vbat",
+              "end_s": 0.003,
+              "id": "ibat_mean",
               "missing_value": null,
-              "signal": "battery_voltage",
-              "start_s": 0.0015,
+              "signal": "battery_current",
+              "start_s": 0.002,
               "target": null,
               "tolerance": null,
               "type": "mean",
               "value": null
             },
             {
-              "end_s": 0.002,
-              "id": "final_mode",
+              "end_s": 0.003,
+              "id": "il_mean",
               "missing_value": null,
-              "signal": "mode",
-              "start_s": 0.0015,
+              "signal": "inductor_current",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "regime",
+              "missing_value": null,
+              "signal": "ic_regime",
+              "start_s": 0.002,
               "target": null,
               "tolerance": null,
               "type": "final",
               "value": null
             },
             {
-              "end_s": 0.002,
-              "id": "final_enable",
+              "end_s": 0.003,
+              "id": "nflt_max",
               "missing_value": null,
-              "signal": "enable",
-              "start_s": 0.0015,
+              "signal": "v_nflt",
+              "start_s": 0.002,
               "target": null,
               "tolerance": null,
-              "type": "final",
+              "type": "max",
               "value": null
             }
           ],
           "mode": "charge",
           "mode_events": [],
-          "params": {},
+          "params": {
+            "init_vcomp_v": 0.64
+          },
+          "signal_keys": null,
+          "solver": {},
+          "system_overrides": {}
+        },
+        {
+          "battery_load_ohm": null,
+          "battery_voltage_v": 18.0,
+          "bus_load_ohm": null,
+          "bus_voltage_v": 30.0,
+          "charge_current_limit_a": 5.0,
+          "charge_voltage_target_v": 27.6,
+          "checks": [
+            {
+              "id": "S06_charge_c8_high_mains_low_bat_ibat_cc",
+              "max": null,
+              "metric": "ibat_mean",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": -5.0,
+              "tolerance": 0.25,
+              "value": null
+            },
+            {
+              "id": "S06_charge_c8_high_mains_low_bat_regime",
+              "max": null,
+              "metric": "regime",
+              "min": null,
+              "op": "eq",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 3.0
+            },
+            {
+              "id": "S06_charge_c8_high_mains_low_bat_ovp1_nflt_low",
+              "max": null,
+              "metric": "nflt_max",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 0.5
+            }
+          ],
+          "cost_terms": [],
+          "discharge_current_limit_a": null,
+          "discharge_voltage_target_v": null,
+          "duty_boost_events": [],
+          "duty_buck_events": [],
+          "end_time_s": 0.003,
+          "id": "S06_charge_c8_high_mains_low_bat",
+          "initial_battery_voltage_v": null,
+          "initial_bus_voltage_v": null,
+          "initial_duty_boost": 0.0,
+          "initial_duty_buck": 1.0,
+          "initial_inductor_current_a": 0.0,
+          "initialize_from_operating_point": true,
+          "load_events": [],
+          "metrics": [
+            {
+              "end_s": 0.003,
+              "id": "ibat_mean",
+              "missing_value": null,
+              "signal": "battery_current",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "il_mean",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "regime",
+              "missing_value": null,
+              "signal": "ic_regime",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "final",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "nflt_max",
+              "missing_value": null,
+              "signal": "v_nflt",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            }
+          ],
+          "mode": "charge",
+          "mode_events": [],
+          "params": {
+            "init_vcomp_v": 0.7
+          },
+          "signal_keys": null,
+          "solver": {},
+          "system_overrides": {}
+        },
+        {
+          "battery_load_ohm": null,
+          "battery_voltage_v": 27.15,
+          "bus_load_ohm": null,
+          "bus_voltage_v": 24.0,
+          "charge_current_limit_a": 5.0,
+          "charge_voltage_target_v": 27.6,
+          "checks": [
+            {
+              "id": "S07_cc_cv_float_27p6v_cc",
+              "max": null,
+              "metric": "cc_ibat",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": -5.0,
+              "tolerance": 0.25,
+              "value": null
+            },
+            {
+              "id": "S07_cc_cv_float_27p6v_overshoot",
+              "max": null,
+              "metric": "vbat_peak",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 27.76691542288557
+            },
+            {
+              "id": "S07_cc_cv_float_27p6v_vbat_final",
+              "max": null,
+              "metric": "vbat_final",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 27.616915422885572,
+              "tolerance": 0.1,
+              "value": null
+            },
+            {
+              "id": "S07_cc_cv_float_27p6v_ibat_taper",
+              "max": null,
+              "metric": "ibat_final_abs",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 0.3
+            }
+          ],
+          "cost_terms": [],
+          "discharge_current_limit_a": null,
+          "discharge_voltage_target_v": null,
+          "duty_boost_events": [],
+          "duty_buck_events": [],
+          "end_time_s": 0.0045,
+          "id": "S07_cc_cv_float_27p6v",
+          "initial_battery_voltage_v": null,
+          "initial_bus_voltage_v": null,
+          "initial_duty_boost": 0.0,
+          "initial_duty_buck": 1.0,
+          "initial_inductor_current_a": 0.0,
+          "initialize_from_operating_point": true,
+          "load_events": [],
+          "metrics": [
+            {
+              "end_s": 0.0008,
+              "id": "cc_ibat",
+              "missing_value": null,
+              "signal": "battery_current",
+              "start_s": 0.0003,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.0045,
+              "id": "vbat_peak",
+              "missing_value": null,
+              "signal": "battery_voltage",
+              "start_s": 0.0004,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.0045,
+              "id": "vbat_final",
+              "missing_value": null,
+              "signal": "battery_voltage",
+              "start_s": 0.0035,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.0045,
+              "id": "ibat_final_abs",
+              "missing_value": null,
+              "signal": "battery_current",
+              "start_s": 0.0035,
+              "target": null,
+              "tolerance": null,
+              "type": "mean_absolute",
+              "value": null
+            }
+          ],
+          "mode": "charge",
+          "mode_events": [],
+          "params": {
+            "battery_cap_test_f": 0.015,
+            "init_vcomp_v": 0.69
+          },
+          "signal_keys": null,
+          "solver": {},
+          "system_overrides": {}
+        },
+        {
+          "battery_load_ohm": null,
+          "battery_voltage_v": 28.45,
+          "bus_load_ohm": null,
+          "bus_voltage_v": 24.0,
+          "charge_current_limit_a": 5.0,
+          "charge_voltage_target_v": 28.8,
+          "checks": [
+            {
+              "id": "S08_cc_cv_boost_28p8v_cc",
+              "max": null,
+              "metric": "cc_ibat",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": -5.0,
+              "tolerance": 0.25,
+              "value": null
+            },
+            {
+              "id": "S08_cc_cv_boost_28p8v_overshoot",
+              "max": null,
+              "metric": "vbat_peak",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 29.0626213592233
+            },
+            {
+              "id": "S08_cc_cv_boost_28p8v_vbat_final",
+              "max": null,
+              "metric": "vbat_final",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 28.9126213592233,
+              "tolerance": 0.15,
+              "value": null
+            },
+            {
+              "id": "S08_cc_cv_boost_28p8v_ibat_taper",
+              "max": null,
+              "metric": "ibat_final_abs",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 0.3
+            }
+          ],
+          "cost_terms": [],
+          "discharge_current_limit_a": null,
+          "discharge_voltage_target_v": null,
+          "duty_boost_events": [],
+          "duty_buck_events": [],
+          "end_time_s": 0.0045,
+          "id": "S08_cc_cv_boost_28p8v",
+          "initial_battery_voltage_v": null,
+          "initial_bus_voltage_v": null,
+          "initial_duty_boost": 0.0,
+          "initial_duty_buck": 1.0,
+          "initial_inductor_current_a": 0.0,
+          "initialize_from_operating_point": true,
+          "load_events": [],
+          "metrics": [
+            {
+              "end_s": 0.0008,
+              "id": "cc_ibat",
+              "missing_value": null,
+              "signal": "battery_current",
+              "start_s": 0.0003,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.0045,
+              "id": "vbat_peak",
+              "missing_value": null,
+              "signal": "battery_voltage",
+              "start_s": 0.0004,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.0045,
+              "id": "vbat_final",
+              "missing_value": null,
+              "signal": "battery_voltage",
+              "start_s": 0.0035,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.0045,
+              "id": "ibat_final_abs",
+              "missing_value": null,
+              "signal": "battery_current",
+              "start_s": 0.0035,
+              "target": null,
+              "tolerance": null,
+              "type": "mean_absolute",
+              "value": null
+            }
+          ],
+          "mode": "charge",
+          "mode_events": [],
+          "params": {
+            "battery_cap_test_f": 0.015,
+            "init_vcomp_v": 0.685
+          },
+          "signal_keys": null,
+          "solver": {},
+          "system_overrides": {}
+        },
+        {
+          "battery_load_ohm": null,
+          "battery_voltage_v": 24.0,
+          "bus_load_ohm": 4.809218436873747,
+          "bus_voltage_v": 24.0,
+          "charge_current_limit_a": null,
+          "charge_voltage_target_v": null,
+          "checks": [
+            {
+              "id": "S09_black_start_dead_bus_overshoot",
+              "max": null,
+              "metric": "vbus_peak",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 24.527014028056115
+            },
+            {
+              "id": "S09_black_start_dead_bus_startup_time",
+              "max": null,
+              "metric": "t_rise_23v",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 0.0045
+            },
+            {
+              "id": "S09_black_start_dead_bus_vbus_final",
+              "max": null,
+              "metric": "vbus_final",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 24.04609218436874,
+              "tolerance": 0.3,
+              "value": null
+            },
+            {
+              "id": "S09_black_start_dead_bus_nflt_released",
+              "max": null,
+              "metric": "nflt_final",
+              "min": null,
+              "op": "gt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 4.0
+            }
+          ],
+          "cost_terms": [],
+          "discharge_current_limit_a": null,
+          "discharge_voltage_target_v": null,
+          "duty_boost_events": [],
+          "duty_buck_events": [],
+          "end_time_s": 0.0065,
+          "id": "S09_black_start_dead_bus",
+          "initial_battery_voltage_v": null,
+          "initial_bus_voltage_v": 0.0,
+          "initial_duty_boost": 0.0,
+          "initial_duty_buck": 1.0,
+          "initial_inductor_current_a": 0.0,
+          "initialize_from_operating_point": true,
+          "load_events": [
+            {
+              "time_s": 0.005,
+              "value": 1.0
+            }
+          ],
+          "metrics": [
+            {
+              "end_s": 0.0065,
+              "id": "vbus_peak",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.0,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.0065,
+              "id": "t_rise_23v",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.0,
+              "target": null,
+              "tolerance": null,
+              "type": "first_gte_time",
+              "value": 23.0
+            },
+            {
+              "end_s": 0.0065,
+              "id": "vbus_final",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.006,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.0065,
+              "id": "nflt_final",
+              "missing_value": null,
+              "signal": "v_nflt",
+              "start_s": 0.006,
+              "target": null,
+              "tolerance": null,
+              "type": "min",
+              "value": null
+            }
+          ],
+          "mode": "discharge",
+          "mode_events": [],
+          "params": {
+            "cold_start": true,
+            "step_load_ohm": 1.5989783453636868
+          },
           "signal_keys": null,
           "solver": {},
           "system_overrides": {}
@@ -1018,60 +2244,126 @@
           "charge_voltage_target_v": 27.6,
           "checks": [
             {
-              "id": "smoke_bidir_switches_to_discharge",
+              "id": "S10_mains_drop_charge_to_discharge_pre_cc",
               "max": null,
-              "metric": "final_mode",
+              "metric": "pre_ibat",
               "min": null,
-              "op": "eq",
+              "op": "abs_lte",
               "severity": "blocking",
-              "target": null,
-              "tolerance": null,
-              "value": 2.0
+              "target": -5.0,
+              "tolerance": 0.25,
+              "value": null
             },
             {
-              "id": "smoke_bidir_vbus_supported",
-              "max": 30.0,
-              "metric": "mean_vbus_after_drop",
-              "min": 18.0,
-              "op": "between",
+              "id": "S10_mains_drop_charge_to_discharge_droop",
+              "max": null,
+              "metric": "vbus_min",
+              "min": null,
+              "op": "gt",
               "severity": "blocking",
               "target": null,
               "tolerance": null,
+              "value": 22.54609218436874
+            },
+            {
+              "id": "S10_mains_drop_charge_to_discharge_recovery",
+              "max": null,
+              "metric": "vbus_settle",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 0.002
+            },
+            {
+              "id": "S10_mains_drop_charge_to_discharge_post_vbus",
+              "max": null,
+              "metric": "post_vbus",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 24.04609218436874,
+              "tolerance": 0.25,
               "value": null
+            },
+            {
+              "id": "S10_mains_drop_charge_to_discharge_post_il",
+              "max": null,
+              "metric": "post_il",
+              "min": null,
+              "op": "gt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 20.0
             }
           ],
           "cost_terms": [],
-          "discharge_current_limit_a": 20.0,
-          "discharge_voltage_target_v": 24.0,
+          "discharge_current_limit_a": null,
+          "discharge_voltage_target_v": null,
           "duty_boost_events": [],
           "duty_buck_events": [],
-          "end_time_s": 0.002,
-          "id": "smoke_bidirectional_mains_drop",
+          "end_time_s": 0.005,
+          "id": "S10_mains_drop_charge_to_discharge",
           "initial_battery_voltage_v": null,
           "initial_bus_voltage_v": null,
-          "initial_duty_boost": 0.15,
-          "initial_duty_buck": 0.85,
-          "initial_inductor_current_a": 0.0,
+          "initial_duty_boost": 0.0,
+          "initial_duty_buck": 1.0,
+          "initial_inductor_current_a": -5.15,
           "initialize_from_operating_point": true,
           "load_events": [],
           "metrics": [
             {
-              "end_s": 0.002,
-              "id": "final_mode",
+              "end_s": 0.0019,
+              "id": "pre_ibat",
               "missing_value": null,
-              "signal": "mode",
-              "start_s": 0.0015,
+              "signal": "battery_current",
+              "start_s": 0.0012,
               "target": null,
               "tolerance": null,
-              "type": "final",
+              "type": "mean",
               "value": null
             },
             {
-              "end_s": 0.002,
-              "id": "mean_vbus_after_drop",
+              "end_s": 0.005,
+              "id": "vbus_min",
               "missing_value": null,
               "signal": "bus_voltage",
-              "start_s": 0.0015,
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "min",
+              "value": null
+            },
+            {
+              "end_s": 0.005,
+              "id": "vbus_settle",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.002,
+              "target": 24.04609218436874,
+              "tolerance": 0.25,
+              "type": "settling_time_s",
+              "value": null
+            },
+            {
+              "end_s": 0.005,
+              "id": "post_vbus",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.0042,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.005,
+              "id": "post_il",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.0042,
               "target": null,
               "tolerance": null,
               "type": "mean",
@@ -1081,11 +2373,481 @@
           "mode": "bidirectional",
           "mode_events": [
             {
-              "time_s": 0.001,
+              "time_s": 0.002,
               "value": 2.0
             }
           ],
-          "params": {},
+          "params": {
+            "init_vcomp_v": 0.72,
+            "initial_mode_code": 1.0
+          },
+          "signal_keys": null,
+          "solver": {},
+          "system_overrides": {}
+        },
+        {
+          "battery_load_ohm": null,
+          "battery_voltage_v": 24.0,
+          "bus_load_ohm": 1.2,
+          "bus_voltage_v": 26.0,
+          "charge_current_limit_a": 5.0,
+          "charge_voltage_target_v": 27.6,
+          "checks": [
+            {
+              "id": "S11_mains_return_discharge_to_charge_pre_discharge",
+              "max": null,
+              "metric": "pre_il",
+              "min": null,
+              "op": "gt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 20.0
+            },
+            {
+              "id": "S11_mains_return_discharge_to_charge_post_cc",
+              "max": null,
+              "metric": "post_ibat",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": -5.0,
+              "tolerance": 0.3,
+              "value": null
+            },
+            {
+              "id": "S11_mains_return_discharge_to_charge_vbus_surge",
+              "max": null,
+              "metric": "vbus_max",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 30.0
+            },
+            {
+              "id": "S11_mains_return_discharge_to_charge_il_peak",
+              "max": null,
+              "metric": "il_max",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 50.0
+            }
+          ],
+          "cost_terms": [],
+          "discharge_current_limit_a": null,
+          "discharge_voltage_target_v": null,
+          "duty_boost_events": [],
+          "duty_buck_events": [],
+          "end_time_s": 0.005,
+          "id": "S11_mains_return_discharge_to_charge",
+          "initial_battery_voltage_v": null,
+          "initial_bus_voltage_v": 24.04609218436874,
+          "initial_duty_boost": 0.0,
+          "initial_duty_buck": 1.0,
+          "initial_inductor_current_a": 0.0,
+          "initialize_from_operating_point": true,
+          "load_events": [],
+          "metrics": [
+            {
+              "end_s": 0.0019,
+              "id": "pre_il",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.0012,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.005,
+              "id": "post_ibat",
+              "missing_value": null,
+              "signal": "battery_current",
+              "start_s": 0.0042,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.005,
+              "id": "vbus_max",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.0,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.005,
+              "id": "il_max",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.0,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            }
+          ],
+          "mode": "bidirectional",
+          "mode_events": [
+            {
+              "time_s": 0.002,
+              "value": 1.0
+            }
+          ],
+          "params": {
+            "init_vcomp_v": 1.06,
+            "initial_mains_present": 0.0,
+            "initial_mode_code": 2.0
+          },
+          "signal_keys": null,
+          "solver": {},
+          "system_overrides": {}
+        },
+        {
+          "battery_load_ohm": null,
+          "battery_voltage_v": 18.0,
+          "bus_load_ohm": 12.02304609218437,
+          "bus_voltage_v": 24.0,
+          "charge_current_limit_a": null,
+          "charge_voltage_target_v": null,
+          "checks": [
+            {
+              "id": "S12a_load_step_d1_droop",
+              "max": null,
+              "metric": "vbus_min",
+              "min": null,
+              "op": "gt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 22.8437875751503
+            },
+            {
+              "id": "S12a_load_step_d1_settle",
+              "max": null,
+              "metric": "vbus_settle",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 0.001
+            },
+            {
+              "id": "S12a_load_step_d1_release_overshoot",
+              "max": null,
+              "metric": "vbus_max_release",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 25.248396793587176
+            },
+            {
+              "id": "S12a_load_step_d1_recovered",
+              "max": null,
+              "metric": "vbus_final",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 24.04609218436874,
+              "tolerance": 0.25,
+              "value": null
+            }
+          ],
+          "cost_terms": [],
+          "discharge_current_limit_a": null,
+          "discharge_voltage_target_v": null,
+          "duty_boost_events": [],
+          "duty_buck_events": [],
+          "end_time_s": 0.005,
+          "id": "S12a_load_step_d1",
+          "initial_battery_voltage_v": null,
+          "initial_bus_voltage_v": 24.04609218436874,
+          "initial_duty_boost": 0.0,
+          "initial_duty_buck": 1.0,
+          "initial_inductor_current_a": 0.0,
+          "initialize_from_operating_point": true,
+          "load_events": [
+            {
+              "time_s": 0.002,
+              "value": 1.0
+            },
+            {
+              "time_s": 0.0035,
+              "value": 0.0
+            }
+          ],
+          "metrics": [
+            {
+              "end_s": 0.0035,
+              "id": "vbus_min",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "min",
+              "value": null
+            },
+            {
+              "end_s": 0.0035,
+              "id": "vbus_settle",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.002,
+              "target": 24.04609218436874,
+              "tolerance": 0.25,
+              "type": "settling_time_s",
+              "value": null
+            },
+            {
+              "end_s": 0.005,
+              "id": "vbus_max_release",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.0035,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.005,
+              "id": "vbus_final",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.0045,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            }
+          ],
+          "mode": "discharge",
+          "mode_events": [],
+          "params": {
+            "init_vcomp_v": 0.88,
+            "step_load_ohm": 1.3330494195196918
+          },
+          "signal_keys": null,
+          "solver": {},
+          "system_overrides": {}
+        },
+        {
+          "battery_load_ohm": null,
+          "battery_voltage_v": 18.0,
+          "bus_load_ohm": 1.2,
+          "bus_voltage_v": 24.0,
+          "charge_current_limit_a": null,
+          "charge_voltage_target_v": null,
+          "checks": [
+            {
+              "id": "S12b_uvlo_hysteresis_cutoff",
+              "max": null,
+              "metric": "t_shutdown",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 0.0026
+            },
+            {
+              "id": "S12b_uvlo_hysteresis_uvlo_flag",
+              "max": null,
+              "metric": "fault_peak",
+              "min": null,
+              "op": "gte",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 1.0
+            },
+            {
+              "id": "S12b_uvlo_hysteresis_restart",
+              "max": null,
+              "metric": "vbus_final",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 24.04609218436874,
+              "tolerance": 0.5,
+              "value": null
+            }
+          ],
+          "cost_terms": [],
+          "discharge_current_limit_a": null,
+          "discharge_voltage_target_v": null,
+          "duty_boost_events": [],
+          "duty_buck_events": [],
+          "end_time_s": 0.008,
+          "id": "S12b_uvlo_hysteresis",
+          "initial_battery_voltage_v": null,
+          "initial_bus_voltage_v": 24.04609218436874,
+          "initial_duty_boost": 0.0,
+          "initial_duty_buck": 1.0,
+          "initial_inductor_current_a": 0.0,
+          "initialize_from_operating_point": true,
+          "load_events": [],
+          "metrics": [
+            {
+              "end_s": 0.003,
+              "id": "t_shutdown",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.001,
+              "target": null,
+              "tolerance": null,
+              "type": "first_lte_time",
+              "value": 12.0
+            },
+            {
+              "end_s": 0.003,
+              "id": "fault_peak",
+              "missing_value": null,
+              "signal": "ic_fault_mask",
+              "start_s": 0.001,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.008,
+              "id": "vbus_final",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.007,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            }
+          ],
+          "mode": "discharge",
+          "mode_events": [],
+          "params": {
+            "init_vcomp_v": 1.12,
+            "vbat_pwl_events": [
+              [
+                0.0,
+                18.0
+              ],
+              [
+                0.001,
+                18.0
+              ],
+              [
+                0.0015,
+                15.5
+              ],
+              [
+                0.0025,
+                15.5
+              ],
+              [
+                0.003,
+                18.5
+              ]
+            ]
+          },
+          "signal_keys": null,
+          "solver": {},
+          "system_overrides": {}
+        },
+        {
+          "battery_load_ohm": null,
+          "battery_voltage_v": 24.0,
+          "bus_load_ohm": 1.2,
+          "bus_voltage_v": 24.0,
+          "charge_current_limit_a": null,
+          "charge_voltage_target_v": null,
+          "checks": [
+            {
+              "id": "S12c_peak_ocp_50a_peak_clamped",
+              "max": 56.0,
+              "metric": "il_peak",
+              "min": 45.0,
+              "op": "between",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": null
+            },
+            {
+              "id": "S12c_peak_ocp_50a_ocp_flag",
+              "max": null,
+              "metric": "fault_peak",
+              "min": null,
+              "op": "gte",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 16.0
+            }
+          ],
+          "cost_terms": [],
+          "discharge_current_limit_a": null,
+          "discharge_voltage_target_v": null,
+          "duty_boost_events": [],
+          "duty_buck_events": [],
+          "end_time_s": 0.004,
+          "id": "S12c_peak_ocp_50a",
+          "initial_battery_voltage_v": null,
+          "initial_bus_voltage_v": 24.04609218436874,
+          "initial_duty_boost": 0.0,
+          "initial_duty_buck": 1.0,
+          "initial_inductor_current_a": 0.0,
+          "initialize_from_operating_point": true,
+          "load_events": [
+            {
+              "time_s": 0.002,
+              "value": 1.0
+            }
+          ],
+          "metrics": [
+            {
+              "end_s": 0.004,
+              "id": "il_peak",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.004,
+              "id": "fault_peak",
+              "missing_value": null,
+              "signal": "ic_fault_mask",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            }
+          ],
+          "mode": "discharge",
+          "mode_events": [],
+          "params": {
+            "init_vcomp_v": 1.06,
+            "step_load_ohm": 0.4
+          },
           "signal_keys": null,
           "solver": {},
           "system_overrides": {}
@@ -1093,17 +2855,189 @@
       ],
       "signal_keys": null,
       "stage": {
-        "afe_plugin": "sbb_ideal_afe",
+        "afe_plugin": "lm51770_board_afe",
         "component_profile": "ideal_numeric",
-        "controller_plugin": "c_sil",
-        "id": "sbb_c_sil_smoke",
-        "include_power_diagnostics": true,
+        "controller_plugin": "lm51770_supervisor",
+        "ic_plugin": "lm51770",
+        "id": "lm51770_board",
+        "include_power_diagnostics": false,
         "include_stress_signals": false,
-        "plant_plugin": "sbb_4switch_ideal",
+        "plant_plugin": "sbb_4switch_lm51770",
         "plugin_params": {},
         "sil_tier": "float",
         "solver": {},
-        "stimulus_plugin": "ups_bidirectional"
+        "stimulus_plugin": "ups_lm51770_stimulus"
+      },
+      "system_overrides": {}
+    },
+    "smoke": {
+      "artifact_max_points": 20000,
+      "export_jsimba": false,
+      "export_svg": true,
+      "id": "smoke",
+      "kind": "validation",
+      "max_workers": 1,
+      "optimization": null,
+      "scenarios": [
+        {
+          "battery_load_ohm": null,
+          "battery_voltage_v": 24.0,
+          "bus_load_ohm": 1.2,
+          "bus_voltage_v": 24.0,
+          "charge_current_limit_a": null,
+          "charge_voltage_target_v": null,
+          "checks": [
+            {
+              "id": "S01_discharge_d2_bb_24v_vbus",
+              "max": null,
+              "metric": "vbus_mean",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 24.04609218436874,
+              "tolerance": 0.25,
+              "value": null
+            },
+            {
+              "id": "S01_discharge_d2_bb_24v_regime",
+              "max": null,
+              "metric": "regime",
+              "min": null,
+              "op": "eq",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 2.0
+            },
+            {
+              "id": "S01_discharge_d2_bb_24v_nflt_high",
+              "max": null,
+              "metric": "nflt_min",
+              "min": null,
+              "op": "gt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 4.0
+            },
+            {
+              "id": "S01_discharge_d2_bb_24v_vbus_ripple",
+              "max": null,
+              "metric": "vbus_ripple",
+              "min": null,
+              "op": "lt",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 0.15
+            }
+          ],
+          "cost_terms": [],
+          "discharge_current_limit_a": null,
+          "discharge_voltage_target_v": null,
+          "duty_boost_events": [],
+          "duty_buck_events": [],
+          "end_time_s": 0.003,
+          "id": "S01_discharge_d2_bb_24v",
+          "initial_battery_voltage_v": null,
+          "initial_bus_voltage_v": 24.04609218436874,
+          "initial_duty_boost": 0.0,
+          "initial_duty_buck": 1.0,
+          "initial_inductor_current_a": 0.0,
+          "initialize_from_operating_point": true,
+          "load_events": [],
+          "metrics": [
+            {
+              "end_s": 0.003,
+              "id": "vbus_mean",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "vbus_ripple",
+              "missing_value": null,
+              "signal": "bus_voltage",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "peak_to_peak",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "il_mean",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "il_ripple",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "peak_to_peak",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "regime",
+              "missing_value": null,
+              "signal": "ic_regime",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "final",
+              "value": null
+            },
+            {
+              "end_s": 0.003,
+              "id": "nflt_min",
+              "missing_value": null,
+              "signal": "v_nflt",
+              "start_s": 0.002,
+              "target": null,
+              "tolerance": null,
+              "type": "min",
+              "value": null
+            }
+          ],
+          "mode": "discharge",
+          "mode_events": [],
+          "params": {
+            "init_vcomp_v": 1.06
+          },
+          "signal_keys": null,
+          "solver": {},
+          "system_overrides": {}
+        }
+      ],
+      "signal_keys": null,
+      "stage": {
+        "afe_plugin": "lm51770_board_afe",
+        "component_profile": "ideal_numeric",
+        "controller_plugin": "lm51770_supervisor",
+        "ic_plugin": "lm51770",
+        "id": "lm51770_board",
+        "include_power_diagnostics": false,
+        "include_stress_signals": false,
+        "plant_plugin": "sbb_4switch_lm51770",
+        "plugin_params": {},
+        "sil_tier": "float",
+        "solver": {},
+        "stimulus_plugin": "ups_lm51770_stimulus"
       },
       "system_overrides": {}
     }
