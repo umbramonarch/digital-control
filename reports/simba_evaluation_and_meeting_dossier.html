@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIMBA Evaluation Report — 3-Phase Buck-OCP Benchmark</title>
+<style>
+  :root {
+    --ink: #111827;
+    --ink-2: #1f2937;
+    --body: #334155;
+    --muted: #4b5563;
+    --rule: #334155;
+    --rule-soft: #64748b;
+    --hair: #cfcac0;
+    --paper: #fbfaf7;
+    --paper-2: #f3f1ec;
+    --desk: #d9d6cf;
+    --navy: #1e3a5f;
+    --navy-deep: #172554;
+    --forest: #14532d;
+    --burgundy: #7f1d1d;
+    --ochre: #78350f;
+    --serif: "Source Serif Pro", "Source Serif 4", Charter, "Bitstream Charter", Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Courier New", monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { background: var(--desk); }
+
+  body {
+    margin: 0;
+    padding: 28px 18px 48px 18px;
+    font-family: var(--sans);
+    font-size: 13.2px;
+    line-height: 1.55;
+    color: var(--body);
+    background: var(--desk);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .toolbar {
+    max-width: 960px;
+    margin: 0 auto 12px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ink-2);
+    border-bottom: 1px solid var(--rule-soft);
+    padding: 0 2px 8px 2px;
+  }
+  .toolbar button {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--paper);
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    padding: 6px 16px;
+    cursor: pointer;
+  }
+  .toolbar button:hover { background: var(--navy); border-color: var(--navy); }
+
+  .doc {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--paper);
+    padding: 44px 54px 52px 54px;
+    border: 1px solid #b9b4aa;
+  }
+
+  .masthead {
+    border-top: 5px solid var(--ink);
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--sans);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+  .masthead .docno { font-family: var(--mono); letter-spacing: 0.02em; text-transform: none; font-weight: 500; }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 29px;
+    line-height: 1.18;
+    color: var(--ink);
+    margin: 18px 0 8px 0;
+    letter-spacing: -0.005em;
+  }
+  .lede {
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    margin: 0 0 18px 0;
+    max-width: 760px;
+  }
+
+  table.docctl {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    margin: 0 0 18px 0;
+    font-size: 11.5px;
+  }
+  table.docctl td {
+    padding: 6px 10px 6px 0;
+    border-bottom: 1px solid var(--hair);
+    vertical-align: top;
+    background: transparent;
+  }
+  table.docctl tr:last-child td { border-bottom: none; }
+  table.docctl td.k {
+    width: 16%;
+    font-size: 9.8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .contents {
+    columns: 2;
+    column-gap: 36px;
+    font-size: 12px;
+    margin: 0 0 6px 0;
+    padding: 10px 0 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .contents div { break-inside: avoid; padding: 2px 0; border-bottom: 1px dotted var(--hair); display: flex; justify-content: space-between; }
+  .contents span.n { font-family: var(--mono); color: var(--navy); width: 26px; display: inline-block; }
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.25;
+    color: var(--ink);
+    margin: 34px 0 12px 0;
+    padding: 9px 0 6px 0;
+    border-top: 1.5px solid var(--ink);
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  h2 .sec {
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--navy);
+    margin-right: 10px;
+    vertical-align: 2px;
+  }
+  h3 {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin: 20px 0 8px 0;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  p { margin: 0 0 10px 0; }
+  ul, ol { margin: 0 0 11px 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  strong { color: var(--ink); }
+
+  code, .mono {
+    font-family: var(--mono);
+    font-size: 11.6px;
+    color: var(--ink);
+    background: none;
+    padding: 0;
+  }
+
+  .note {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 10px 0 10px 0;
+    margin: 14px 0 16px 0;
+    display: grid;
+    grid-template-columns: 118px 1fr;
+    gap: 14px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .note .lbl {
+    font-size: 9.8px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--navy);
+    padding-top: 2px;
+  }
+  .note.warn .lbl { color: var(--burgundy); }
+  .note.ok .lbl { color: var(--forest); }
+  .note.ochre .lbl { color: var(--ochre); }
+  .note p:last-child, .note ol:last-child, .note ul:last-child { margin-bottom: 0; }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 9.6px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0 4px;
+    border: 1px solid currentColor;
+    line-height: 1.45;
+    white-space: nowrap;
+    vertical-align: 1px;
+  }
+  .t-pass { color: var(--forest); }
+  .t-open { color: var(--burgundy); }
+  .t-part { color: var(--ochre); }
+  .t-info { color: var(--navy); }
+
+  table.data {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 16px 0;
+    font-size: 11.8px;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+  }
+  table.data th {
+    background: var(--ink);
+    color: #f5f3ee;
+    text-align: left;
+    font-weight: 600;
+    font-size: 10.6px;
+    letter-spacing: 0.04em;
+    padding: 6px 8px;
+    vertical-align: bottom;
+  }
+  table.data th.r, table.data td.r { text-align: right; }
+  table.data td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--hair);
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+  table.data td.num { font-family: var(--mono); font-size: 11.0px; color: var(--ink); }
+  table.data td.r { font-family: var(--mono); font-size: 11.2px; color: var(--ink); white-space: nowrap; }
+  table.data.compact {
+    table-layout: fixed;
+    font-size: 10.8px;
+  }
+  table.data.compact th {
+    font-size: 9.8px;
+    letter-spacing: 0.02em;
+    padding: 5px 5px;
+    line-height: 1.25;
+  }
+  table.data.compact td {
+    padding: 5px 5px;
+  }
+  table.data.compact td.r, table.data.compact td.num {
+    font-size: 10.1px;
+    white-space: normal;
+  }
+  table.data.compact code { font-size: 10.0px; }
+  table.data .sub {
+    display: block;
+    font-size: 9.2px;
+    color: var(--muted);
+    font-weight: 400;
+    line-height: 1.25;
+  }
+  table.data tbody tr:nth-child(even) td { background: var(--paper-2); }
+  table.data tr { page-break-inside: avoid; break-inside: avoid; }
+  table.data td.k { font-weight: 600; color: var(--ink); }
+  table.data caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    padding: 0 0 6px 0;
+  }
+
+  figure {
+    margin: 16px 0 20px 0;
+    padding: 12px 0 10px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption {
+    font-size: 11.5px;
+    color: var(--body);
+    margin-top: 8px;
+    line-height: 1.45;
+  }
+  figcaption b {
+    font-family: var(--sans);
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-right: 4px;
+  }
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    font-size: 10.8px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .key i {
+    display: inline-block;
+    width: 22px;
+    height: 0;
+    border-top: 2px solid;
+    vertical-align: 3px;
+    margin-right: 6px;
+  }
+  .key i.dash { border-top-style: dashed; }
+
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0;
+    margin: 6px 0 14px 0;
+  }
+  .steps > li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--hair);
+    margin: 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .steps > li::before {
+    content: counter(step);
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1;
+    color: var(--navy);
+    font-weight: 600;
+    padding-top: 1px;
+  }
+  .steps > li .h { font-weight: 700; color: var(--ink); display: block; margin-bottom: 2px; }
+
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+    margin: 8px 0 12px 0;
+  }
+  .cols > div { page-break-inside: avoid; break-inside: avoid; }
+  .cols h4 {
+    font-family: var(--serif);
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 6px 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .checklist { list-style: none; padding-left: 0; margin: 4px 0 12px 0; }
+  .checklist li {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 6px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--hair);
+    margin: 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .checklist li::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border: 1.3px solid var(--ink);
+    margin-top: 3px;
+  }
+  .checklist .q { font-family: var(--serif); font-style: italic; color: var(--ink-2); }
+  .checklist .ans {
+    display: block;
+    margin-top: 6px;
+    height: 20px;
+    border-bottom: 1px dotted var(--rule-soft);
+  }
+
+  .notes {
+    margin-top: 8px;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    height: 300px;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, #b9b4aa 27px, #b9b4aa 28px);
+    position: relative;
+  }
+  .notes span {
+    position: absolute;
+    top: 6px;
+    left: 0;
+    font-size: 9.8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--paper);
+    padding-right: 8px;
+  }
+
+  .foot {
+    margin-top: 26px;
+    padding-top: 8px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .page-break { page-break-before: always; break-before: page; }
+
+  @media print {
+    @page { size: A4; margin: 13mm 12mm 14mm 12mm; }
+    html, body { background: #ffffff; }
+    body { padding: 0; font-size: 10.6px; line-height: 1.45; color: #1f2937; }
+    .toolbar { display: none !important; }
+    .doc { max-width: none; padding: 0; border: none; background: #ffffff; }
+    h1 { font-size: 23px; margin-top: 12px; }
+    .lede { font-size: 12.5px; }
+    h2 { font-size: 16px; margin-top: 22px; }
+    h3 { font-size: 9.8px; }
+    table.data { font-size: 9.8px; }
+    table.data td.num, table.data td.r { font-size: 9.4px; }
+    table.data th { font-size: 9.2px; }
+    table.data.compact { font-size: 8.8px; }
+    table.data.compact th { font-size: 8.2px; padding: 4px 3px; }
+    table.data.compact td { padding: 4px 3px; }
+    table.data.compact td.r, table.data.compact td.num { font-size: 8.3px; }
+    table.data.compact code { font-size: 8.2px; }
+    table.data .sub { font-size: 7.6px; }
+    code, .mono { font-size: 9.6px; }
+    figure { margin: 10px 0 12px 0; }
+    figcaption { font-size: 9.6px; }
+    .notes { height: 250px; }
+    table.data th, table.data tbody tr:nth-child(even) td, .notes, .masthead {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span>Printable dossier &mdash; A4, turn on &ldquo;Background graphics&rdquo; for table headers.</span>
+  <button onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<div class="doc">
+
+  <div class="masthead">
+    <span>Engineering Evaluation Report &middot; Power Electronics Simulation</span>
+    <span class="docno">SIMBA-EVAL-001 &middot; 2026-11-29</span>
+  </div>
+
+  <h1>SIMBA Evaluation for Power Electronics: 3-Phase Buck-OCP Benchmark</h1>
+  <p class="lede">An overall engineering review of SIMBA (<code>aesim.simba</code>) evaluated on a 24 V / 20 A nonsynchronous buck converter with three-step digital overcurrent protection: the test circuit, how the digital control works in plain terms, SIMBA&rsquo;s physical semiconductor and inductor models, solver speed and verification performance, comparison against SIMPLIS, LTspice and Simulink, and a meeting playbook.</p>
+
+  <table class="docctl">
+    <tr><td class="k">Benchmark</td><td>Nonsynchronous buck, 18&ndash;30 V in, 20 A nominal, 100 kHz switching, 20 kHz digital control</td><td class="k">Simulator</td><td><code>aesim.simba</code> 2026.11.12 (Python API, 4 seats)</td></tr>
+    <tr><td class="k">Firmware</td><td><code>projects/buck_ocp/firmware/ocp_control.c</code> (portable C99)</td><td class="k">Compared with</td><td>SIMPLIS, LTspice, MATLAB/Simulink</td></tr>
+    <tr><td class="k">Purpose</td><td>Colleague sync and SIMBA vendor meeting</td><td class="k">Scope</td><td>34 SIMBA scenarios &amp; 7 C-SIL checks verified</td></tr>
+  </table>
+
+  <div class="contents">
+    <div><span><span class="n">1</span>Executive evaluation of SIMBA</span></div>
+    <div><span><span class="n">2</span>How the circuit works</span></div>
+    <div><span><span class="n">3</span>How our digital control works, in simple terms</span></div>
+    <div><span><span class="n">4</span>Real SIMBA semiconductor and inductor models</span></div>
+    <div><span><span class="n">5</span>SIMBA speed and verification performance</span></div>
+    <div><span><span class="n">6</span>SIMBA vs. SIMPLIS, LTspice and Simulink</span></div>
+    <div><span><span class="n">7</span>Meeting playbook and notes</span></div>
+  </div>
+
+  <h2><span class="sec">&sect;1</span>Executive evaluation of SIMBA</h2>
+
+  <table class="data">
+    <caption>Overall SIMBA evaluation scorecard across the buck-OCP benchmark</caption>
+    <thead>
+      <tr><th style="width:24%">Evaluation area</th><th style="width:16%">Rating</th><th>How SIMBA performed (measured evidence)</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="k">Python API &amp; AI / Claude Code workflow</td>
+        <td><span class="tag t-pass">Best in class</span></td>
+        <td>Pure Python circuit assembly, typed <code>.pyi</code> stubs, text JSON <code>.jsimba</code> files, headless parallel runs and SVG export make SIMBA far easier to automate with Claude Code and Git/CI than SIMPLIS or LTspice. Main gap: no programmatic schematic auto-layout/router.</td>
+      </tr>
+      <tr>
+        <td class="k">Digital C99 firmware co-simulation</td>
+        <td><span class="tag t-pass">Strong</span></td>
+        <td>SIMBA&rsquo;s native <code>C Code</code> block runs the exact production C99 firmware (<code>ocp_control.c</code>) with only <strong>~2.3%</strong> runtime overhead. All <strong>30/30</strong> control scenarios pass across 18 / 24 / 30 V and 12-bit ADC / 11-bit PWM quantization, tracking 120.00 A / 59.99 A / 30.00 A (&plusmn;0.05%) with <strong>0.35 ms</strong> short-circuit settling.</td>
+      </tr>
+      <tr>
+        <td class="k">Solver speed &amp; modeling sensitivity</td>
+        <td><span class="tag t-part">Tier-dependent</span></td>
+        <td>SIMBA&rsquo;s raw engine is fast on clean topologies (bare 100 kHz buck: <strong>2.75 s</strong> for 0.56 s; closed-loop <code>real_macro</code>: <strong>13.1&ndash;19.1 s</strong>). Mixing tiny nH parasitics and snubbers into half-second runs slows it <strong>5.4&ndash;6.4&times;</strong> (84&ndash;107 s). Narrow PWM pulses (3.7% duty) require small time steps (5 ns), long idle off-times (60 s) take 302 s, and Python.NET array copying adds 3&ndash;15 s.</td>
+      </tr>
+      <tr>
+        <td class="k">Native physical semiconductor &amp; magnetic models</td>
+        <td><span class="tag t-pass">Capable (quirks)</span></td>
+        <td>SIMBA&rsquo;s <code>Detailed MOSFET (Datasheet)</code>, <code>Detailed Diode</code> / <code>Diode with Reverse Recovery</code> and <code>Saturable Inductor</code> run 3 ms / 30 V fault stress in <strong>3.6&ndash;6.2 s</strong> (4/4 PASS) and reveal real switching loss (15.4&ndash;16.3 W MOSFET, 71.8 W diode) and real V_DS spikes (46&ndash;65 V vs. 74.2 V ideal-switch artifact). Requires charge-equivalent scalar capacitances and external probes.</td>
+      </tr>
+      <tr>
+        <td class="k">Vendor SPICE <code>.SUBCKT</code> import</td>
+        <td><span class="tag t-open">Not reliable</span></td>
+        <td>Testing official Infineon <code>IPT015N10N5</code> SPICE subcircuits in SIMBA&rsquo;s <code>SPICE Netlist</code> block showed: Level 0 rejected (<code>VTO=0</code>); Level 1 computes 2.2&times; too high <code>R_DS(on)</code> (3.3 m&Omega;); Level 3 diverges to 9.5&times;10<sup>14</sup> &deg;C while silently reporting <code>status=OK</code>. Keep LTspice for vendor transistor SPICE models.</td>
+      </tr>
+      <tr>
+        <td class="k">Role at work alongside existing tools</td>
+        <td><span class="tag t-info">Strong addition</span></td>
+        <td>Best adopted as our <strong>Python + Claude Code + C-firmware verification layer</strong> alongside SIMPLIS (instant POP steady state and fast AC Bode plots) and LTspice (unmodified vendor SPICE models).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note ok">
+    <div class="lbl">Bottom line</div>
+    <div>
+      <p><strong>1. SIMBA excels at automated system and digital-control verification.</strong> Running portable C99 firmware directly inside a switching converter from Python works cleanly (<strong>34/34 SIMBA scenarios</strong> and <strong>7/7 host C-SIL checks</strong> pass across 18&ndash;30 V, MCU quantization and physical stress).</p>
+      <p><strong>2. Speed depends heavily on separating modeling tiers.</strong> Keeping nanosecond PCB parasitics and physical semiconductors in short 3 ms stress runs (3.6&ndash;6.2 s) and using a clean lossy macro model for 0.56 s control sweeps (13&ndash;19 s) delivers practical turnaround; without tiering, half-second runs take 84&ndash;107 s and 60 s idle cool-downs take 302 s.</p>
+      <p><strong>3. SIMBA complements SIMPLIS and LTspice rather than replacing them.</strong> Use SIMBA where it clearly leads (AI-assisted Python workflows, C firmware SIL, multi-corner CI regression, electro-thermal checks); keep SIMPLIS for fast POP/Bode loop shaping and LTspice for complex vendor SPICE <code>.SUBCKT</code> validation.</p>
+    </div>
+  </div>
+
+  <h2 class="page-break"><span class="sec">&sect;2</span>How the circuit works</h2>
+  <p>In normal use the converter carries 20 A and the top switch stays <strong>fully on</strong>: the 24 V input simply passes through to the load. When an overload or short circuit pushes the current to <strong>30 A or more</strong>, the controller starts switching at <strong>100 kHz</strong>. Now the circuit works as a buck converter whose only job is to hold the current at a safe level, step by step, before it turns off for 60 seconds to cool down.</p>
+  <p>There is only one power switch. When it is off, the inductor current keeps flowing through the freewheeling diode (<code>D_free</code>). There is no second switch and no dead-time to manage.</p>
+
+  <figure>
+    <svg viewBox="0 0 920 470" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+      <defs>
+        <marker id="f1-nav" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#1e3a5f"/></marker>
+        <marker id="f1-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#7f1d1d"/></marker>
+      </defs>
+
+      <rect x="4" y="4" width="912" height="256" fill="none" stroke="#64748b" stroke-width="1"/>
+      <text x="14" y="20" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#111827">A · POWER STAGE  (18–30 V in → 100 kHz nonsynchronous buck → load and fault switch)</text>
+
+      <rect x="4" y="270" width="452" height="194" fill="none" stroke="#64748b" stroke-width="1"/>
+      <text x="14" y="286" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#1e3a5f">B · DIGITAL CONTROLLER  (ocp_control.c, 20 kHz)</text>
+
+      <rect x="464" y="270" width="452" height="194" fill="none" stroke="#64748b" stroke-width="1"/>
+      <text x="474" y="286" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#7f1d1d">C · PWM, HARDWARE OVERCURRENT AND GATE DRIVE</text>
+
+      <line x1="46" y1="95" x2="46" y2="146" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="46" cy="166" r="20" fill="#fbfaf7" stroke="#0f172a" stroke-width="1.8"/>
+      <text x="46" y="161" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">+</text>
+      <text x="46" y="180" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">−</text>
+      <line x1="46" y1="186" x2="46" y2="236" stroke="#0f172a" stroke-width="1.8"/>
+      <text x="82" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">V_in</text>
+      <text x="82" y="218" text-anchor="middle" font-size="8.5" fill="#334155">18–30 V</text>
+
+      <line x1="46" y1="95" x2="82" y2="95" stroke="#0f172a" stroke-width="1.8"/>
+      <polyline points="82,95 86,89 92,101 98,89 104,101 110,89 114,95" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/>
+      <text x="98" y="81" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">R_cable</text>
+      <text x="98" y="113" text-anchor="middle" font-size="8" fill="#334155">5 mΩ</text>
+      <line x1="114" y1="95" x2="128" y2="95" stroke="#0f172a" stroke-width="1.8"/>
+      <path d="M 128 95 A 6 6 0 0 1 140 95 A 6 6 0 0 1 152 95 A 6 6 0 0 1 164 95" fill="none" stroke="#78350f" stroke-width="1.7" stroke-dasharray="3,2"/>
+      <text x="146" y="81" text-anchor="middle" font-size="8.5" font-weight="700" fill="#78350f">L_cable</text>
+      <text x="146" y="113" text-anchor="middle" font-size="8" fill="#78350f">100 nH</text>
+      <line x1="164" y1="95" x2="282" y2="95" stroke="#0f172a" stroke-width="1.8"/>
+
+      <circle cx="192" cy="95" r="3.2" fill="#0f172a"/>
+      <text x="192" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e3a5f">vbus</text>
+      <line x1="192" y1="95" x2="192" y2="122" stroke="#0f172a" stroke-width="1.6"/>
+      <polyline points="192,122 187,126 197,131 187,136 197,141 192,145" fill="none" stroke="#334155" stroke-width="1.3"/>
+      <line x1="192" y1="145" x2="192" y2="165" stroke="#0f172a" stroke-width="1.6"/>
+      <line x1="178" y1="165" x2="206" y2="165" stroke="#0f172a" stroke-width="2.4"/>
+      <line x1="178" y1="173" x2="206" y2="173" stroke="#0f172a" stroke-width="2.4"/>
+      <line x1="192" y1="173" x2="192" y2="236" stroke="#0f172a" stroke-width="1.6"/>
+      <text x="172" y="166" text-anchor="end" font-size="8.5" font-weight="700" fill="#0f172a">C_in</text>
+      <text x="172" y="177" text-anchor="end" font-size="8" fill="#334155">1080 µF</text>
+      <text x="172" y="188" text-anchor="end" font-size="7.5" fill="#4b5563">3 mΩ ESR</text>
+
+      <circle cx="234" cy="95" r="2.8" fill="#78350f"/>
+      <line x1="234" y1="95" x2="234" y2="124" stroke="#78350f" stroke-width="1.3" stroke-dasharray="3,2"/>
+      <path d="M 234 124 A 4 4 0 0 1 234 132 A 4 4 0 0 1 234 140" fill="none" stroke="#78350f" stroke-width="1.3"/>
+      <line x1="234" y1="140" x2="234" y2="165" stroke="#78350f" stroke-width="1.3"/>
+      <line x1="224" y1="165" x2="244" y2="165" stroke="#78350f" stroke-width="2"/>
+      <line x1="224" y1="172" x2="244" y2="172" stroke="#78350f" stroke-width="2"/>
+      <line x1="234" y1="172" x2="234" y2="236" stroke="#78350f" stroke-width="1.3" stroke-dasharray="3,2"/>
+      <text x="248" y="166" font-size="8" font-weight="700" fill="#78350f">C_dec</text>
+      <text x="248" y="177" font-size="7.5" fill="#78350f">20 µF / 0.5 nH</text>
+
+      <circle cx="268" cy="95" r="2.6" fill="#78350f"/>
+      <line x1="268" y1="95" x2="268" y2="54" stroke="#78350f" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <line x1="268" y1="54" x2="282" y2="54" stroke="#78350f" stroke-width="1.2"/>
+      <polyline points="282,54 285,49 290,59 295,49 300,59 304,54" fill="none" stroke="#78350f" stroke-width="1.3"/>
+      <line x1="304" y1="54" x2="318" y2="54" stroke="#78350f" stroke-width="1.2"/>
+      <line x1="318" y1="45" x2="318" y2="63" stroke="#78350f" stroke-width="1.8"/>
+      <line x1="324" y1="45" x2="324" y2="63" stroke="#78350f" stroke-width="1.8"/>
+      <line x1="324" y1="54" x2="356" y2="54" stroke="#78350f" stroke-width="1.2"/>
+      <line x1="356" y1="54" x2="356" y2="95" stroke="#78350f" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <circle cx="356" cy="95" r="2.6" fill="#78350f"/>
+      <text x="312" y="39" text-anchor="middle" font-size="8" font-weight="700" fill="#78350f">switch snubber 1 Ω + 15 nF</text>
+
+      <line x1="282" y1="95" x2="294" y2="95" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="294" y1="95" x2="294" y2="108" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="330" y1="95" x2="348" y2="95" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="330" y1="95" x2="330" y2="108" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="291" y1="108" x2="301" y2="108" stroke="#0f172a" stroke-width="2.2"/>
+      <line x1="307" y1="108" x2="317" y2="108" stroke="#0f172a" stroke-width="2.2"/>
+      <line x1="323" y1="108" x2="333" y2="108" stroke="#0f172a" stroke-width="2.2"/>
+      <line x1="312" y1="108" x2="312" y2="95" stroke="#0f172a" stroke-width="1.3"/>
+      <line x1="312" y1="95" x2="330" y2="95" stroke="#0f172a" stroke-width="1.3"/>
+      <polygon points="312,107 308,101 316,101" fill="#0f172a"/>
+      <line x1="293" y1="116" x2="331" y2="116" stroke="#0f172a" stroke-width="2.2"/>
+      <line x1="312" y1="116" x2="312" y2="146" stroke="#7f1d1d" stroke-width="1.6"/>
+      <text x="318" y="134" font-size="8" font-weight="700" fill="#0f172a">S_main</text>
+      <text x="318" y="145" font-size="7.5" fill="#334155">IPT015N10N5, 1.5 mΩ</text>
+      <text x="318" y="156" font-size="7.5" fill="#7f1d1d">0-ns in macro · real MOSFET in stress (§4)</text>
+
+      <line x1="348" y1="95" x2="466" y2="95" stroke="#0f172a" stroke-width="1.8"/>
+
+      <circle cx="388" cy="95" r="3.2" fill="#0f172a"/>
+      <text x="388" y="81" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">sw_node</text>
+      <line x1="388" y1="95" x2="388" y2="118" stroke="#0f172a" stroke-width="1.6"/>
+      <path d="M 388 118 A 4.5 4.5 0 0 1 388 127 A 4.5 4.5 0 0 1 388 136 A 4.5 4.5 0 0 1 388 145" fill="none" stroke="#78350f" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="380" y="132" text-anchor="end" font-size="7.5" fill="#78350f">2.5 nH</text>
+      <line x1="388" y1="145" x2="388" y2="168" stroke="#0f172a" stroke-width="1.6"/>
+      <line x1="376" y1="168" x2="400" y2="168" stroke="#0f172a" stroke-width="2.4"/>
+      <polygon points="388,169 376,191 400,191" fill="#fbfaf7" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="388" y1="191" x2="388" y2="236" stroke="#0f172a" stroke-width="1.6"/>
+      <text x="372" y="184" text-anchor="end" font-size="8.5" font-weight="700" fill="#0f172a">D_free</text>
+      <text x="372" y="195" text-anchor="end" font-size="7.5" fill="#334155">0.57 V, 0.65 mΩ</text>
+
+      <circle cx="388" cy="108" r="2.3" fill="#78350f"/>
+      <line x1="388" y1="108" x2="432" y2="108" stroke="#78350f" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <line x1="432" y1="108" x2="432" y2="132" stroke="#78350f" stroke-width="1.2"/>
+      <polyline points="432,132 427,136 437,141 427,146 437,151 432,155" fill="none" stroke="#78350f" stroke-width="1.3"/>
+      <line x1="432" y1="155" x2="432" y2="176" stroke="#78350f" stroke-width="1.2"/>
+      <line x1="423" y1="176" x2="441" y2="176" stroke="#78350f" stroke-width="1.8"/>
+      <line x1="423" y1="182" x2="441" y2="182" stroke="#78350f" stroke-width="1.8"/>
+      <line x1="432" y1="182" x2="432" y2="236" stroke="#78350f" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <text x="444" y="152" font-size="7.5" fill="#78350f">snubber</text>
+      <text x="444" y="162" font-size="7.2" fill="#78350f">1 Ω / 15 nF</text>
+
+      <path d="M 466 95 A 8 8 0 0 1 482 95 A 8 8 0 0 1 498 95 A 8 8 0 0 1 514 95 A 8 8 0 0 1 530 95" fill="none" stroke="#0f172a" stroke-width="2.1"/>
+      <text x="498" y="77" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">L_out 4.5 µH</text>
+      <text x="498" y="114" text-anchor="middle" font-size="7.8" fill="#334155">linear in macro · saturable in §4</text>
+      <line x1="530" y1="95" x2="546" y2="95" stroke="#0f172a" stroke-width="1.8"/>
+      <polyline points="546,95 550,89 556,101 562,89 568,101 574,89 578,95" fill="none" stroke="#14532d" stroke-width="1.6"/>
+      <text x="562" y="79" text-anchor="middle" font-size="8.2" font-weight="700" fill="#14532d">DCR + shunt</text>
+      <text x="562" y="128" text-anchor="middle" font-size="7.8" fill="#14532d">0.3 + 0.5 mΩ</text>
+      <line x1="578" y1="95" x2="862" y2="95" stroke="#0f172a" stroke-width="1.8"/>
+      <ellipse cx="604" cy="95" rx="6" ry="12" fill="none" stroke="#14532d" stroke-width="1.6"/>
+      <text x="604" y="76" text-anchor="middle" font-size="8" font-weight="700" fill="#14532d">i_L probe</text>
+
+      <circle cx="648" cy="95" r="3.2" fill="#0f172a"/>
+      <text x="648" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e3a5f">vout</text>
+      <line x1="648" y1="95" x2="648" y2="122" stroke="#0f172a" stroke-width="1.6"/>
+      <polyline points="648,122 643,126 653,131 643,136 653,141 648,145" fill="none" stroke="#334155" stroke-width="1.3"/>
+      <line x1="648" y1="145" x2="648" y2="166" stroke="#0f172a" stroke-width="1.6"/>
+      <line x1="634" y1="166" x2="662" y2="166" stroke="#0f172a" stroke-width="2.4"/>
+      <line x1="634" y1="174" x2="662" y2="174" stroke="#0f172a" stroke-width="2.4"/>
+      <line x1="648" y1="174" x2="648" y2="236" stroke="#0f172a" stroke-width="1.6"/>
+      <text x="656" y="196" font-size="8.5" font-weight="700" fill="#0f172a">C_out</text>
+      <text x="656" y="207" font-size="7.8" fill="#334155">540 µF, 5 mΩ</text>
+      <text x="656" y="218" font-size="7.5" fill="#7f1d1d">part not chosen yet</text>
+
+      <circle cx="728" cy="95" r="3.2" fill="#14532d"/>
+      <line x1="728" y1="95" x2="728" y2="156" stroke="#14532d" stroke-width="1.6"/>
+      <line x1="716" y1="156" x2="740" y2="156" stroke="#14532d" stroke-width="2.4"/>
+      <polygon points="728,157 716,179 740,179" fill="#fbfaf7" stroke="#14532d" stroke-width="1.8"/>
+      <line x1="728" y1="179" x2="728" y2="236" stroke="#14532d" stroke-width="1.6"/>
+      <text x="736" y="196" font-size="8.5" font-weight="700" fill="#14532d">D_clamp</text>
+      <text x="736" y="207" font-size="7.5" fill="#14532d">stops V_out going</text>
+      <text x="736" y="217" font-size="7.5" fill="#14532d">negative</text>
+
+      <circle cx="804" cy="95" r="3.2" fill="#0f172a"/>
+      <line x1="804" y1="95" x2="804" y2="138" stroke="#0f172a" stroke-width="1.6"/>
+      <polyline points="804,138 797,143 811,151 797,159 811,167 797,175 811,183 804,188" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/>
+      <line x1="804" y1="188" x2="804" y2="236" stroke="#0f172a" stroke-width="1.6"/>
+      <text x="816" y="160" font-size="8.5" font-weight="700" fill="#0f172a">R_base</text>
+      <text x="816" y="171" font-size="7.8" fill="#334155">1.18 Ω</text>
+      <text x="816" y="181" font-size="7.8" fill="#334155">(20 A)</text>
+
+      <line x1="874" y1="95" x2="874" y2="115" stroke="#7f1d1d" stroke-width="1.7"/>
+      <line x1="862" y1="95" x2="874" y2="95" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="874" cy="117" r="2.4" fill="#fbfaf7" stroke="#7f1d1d" stroke-width="1.5"/>
+      <line x1="874" y1="119" x2="887" y2="137" stroke="#7f1d1d" stroke-width="1.9"/>
+      <circle cx="874" cy="141" r="2.4" fill="#fbfaf7" stroke="#7f1d1d" stroke-width="1.5"/>
+      <text x="866" y="128" text-anchor="end" font-size="8" font-weight="700" fill="#7f1d1d">S_fault</text>
+      <line x1="874" y1="143" x2="874" y2="154" stroke="#7f1d1d" stroke-width="1.6"/>
+      <polyline points="874,154 869,158 879,163 869,168 879,173 874,177" fill="none" stroke="#7f1d1d" stroke-width="1.5"/>
+      <line x1="874" y1="177" x2="874" y2="186" stroke="#7f1d1d" stroke-width="1.6"/>
+      <path d="M 874 186 A 5 5 0 0 1 874 196 A 5 5 0 0 1 874 206 A 5 5 0 0 1 874 216" fill="none" stroke="#7f1d1d" stroke-width="1.6"/>
+      <line x1="874" y1="216" x2="874" y2="236" stroke="#7f1d1d" stroke-width="1.6"/>
+      <text x="866" y="170" text-anchor="end" font-size="7.5" fill="#7f1d1d">R_f</text>
+      <text x="866" y="204" text-anchor="end" font-size="7.5" fill="#7f1d1d">L_f</text>
+      <text x="900" y="252" text-anchor="end" font-size="7.5" fill="#7f1d1d">a40: 1.18 Ω · b80: 0.393 Ω · short: 10 mΩ + 1 µH</text>
+
+      <line x1="30" y1="236" x2="890" y2="236" stroke="#0f172a" stroke-width="2"/>
+      <g stroke="#0f172a" stroke-width="1.6">
+        <line x1="46" y1="236" x2="46" y2="243"/><line x1="36" y1="243" x2="56" y2="243"/><line x1="40" y1="247" x2="52" y2="247"/><line x1="43" y1="251" x2="49" y2="251"/>
+        <line x1="388" y1="236" x2="388" y2="243"/><line x1="378" y1="243" x2="398" y2="243"/><line x1="382" y1="247" x2="394" y2="247"/><line x1="385" y1="251" x2="391" y2="251"/>
+        <line x1="648" y1="236" x2="648" y2="243"/><line x1="638" y1="243" x2="658" y2="243"/><line x1="642" y1="247" x2="654" y2="247"/><line x1="645" y1="251" x2="651" y2="251"/>
+      </g>
+
+      <rect x="20" y="304" width="96" height="62" fill="#fbfaf7" stroke="#1e3a5f" stroke-width="1.3"/>
+      <text x="68" y="321" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e3a5f">10 µs average</text>
+      <polyline points="30,342 38,330 46,342 54,330 62,342 70,330 78,342 86,330 94,342 102,330 106,336" fill="none" stroke="#78350f" stroke-width="1"/>
+      <line x1="30" y1="336" x2="106" y2="336" stroke="#1e3a5f" stroke-width="1.8"/>
+      <text x="68" y="359" text-anchor="middle" font-size="7.8" fill="#334155">removes 100 kHz ripple</text>
+      <line x1="116" y1="335" x2="138" y2="335" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#f1-nav)"/>
+      <rect x="140" y="304" width="84" height="62" fill="#fbfaf7" stroke="#1e3a5f" stroke-width="1.3"/>
+      <text x="182" y="321" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e3a5f">Sample</text>
+      <text x="182" y="336" text-anchor="middle" font-size="8" fill="#334155">every 50 µs</text>
+      <text x="182" y="348" text-anchor="middle" font-size="8" fill="#334155">(20 kHz)</text>
+      <text x="182" y="360" text-anchor="middle" font-size="7.5" fill="#4b5563">12-bit in MCU mode</text>
+      <line x1="224" y1="335" x2="246" y2="335" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#f1-nav)"/>
+
+      <rect x="248" y="298" width="196" height="150" fill="#fbfaf7" stroke="#1e3a5f" stroke-width="1.6"/>
+      <rect x="248" y="298" width="196" height="20" fill="#1e3a5f"/>
+      <text x="346" y="312" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f5f3ee">C99 firmware · ocp_step()</text>
+      <text x="258" y="335" font-size="8.6" fill="#111827"><tspan font-weight="700">1 · Estimate fault size</tspan> (100 µs)</text>
+      <text x="258" y="361" font-size="8.6" fill="#111827"><tspan font-weight="700">2 · Step timer</tspan> 120 → 60 → 30 A</text>
+      <text x="266" y="373" font-size="8" fill="#334155">then 60 s off, 3 ms soft-start</text>
+      <text x="258" y="397" font-size="8.6" fill="#111827"><tspan font-weight="700">3 · Duty calculation</tspan></text>
+      <text x="266" y="409" font-size="8" fill="#334155">feedforward + PI + anti-windup</text>
+      <text x="258" y="433" font-size="8" fill="#14532d">Same C file in fast C-SIL and SIMBA</text>
+
+      <rect x="20" y="380" width="204" height="68" fill="none" stroke="#64748b" stroke-width="0.8"/>
+      <text x="30" y="396" font-size="8.6" font-weight="700" fill="#14532d">Measured inputs</text>
+      <text x="30" y="410" font-size="8" fill="#334155">• <tspan font-family="Consolas, monospace" font-weight="700">i_L</tspan> from the shunt current probe</text>
+      <text x="30" y="423" font-size="8" fill="#334155">• <tspan font-family="Consolas, monospace" font-weight="700">V_in</tspan> at <tspan font-family="Consolas, monospace">vbus</tspan></text>
+      <text x="30" y="436" font-size="8" fill="#334155">• <tspan font-family="Consolas, monospace" font-weight="700">V_out</tspan> at <tspan font-family="Consolas, monospace">vout</tspan></text>
+
+      <line x1="444" y1="322" x2="484" y2="322" stroke="#1e3a5f" stroke-width="1.6" marker-end="url(#f1-nav)"/>
+      <text x="462" y="316" text-anchor="middle" font-size="8" font-weight="700" fill="#1e3a5f">duty</text>
+      <rect x="486" y="298" width="92" height="52" fill="#fbfaf7" stroke="#0f172a" stroke-width="1.3"/>
+      <text x="532" y="313" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f172a">100 kHz PWM</text>
+      <polyline points="498,340 498,324 512,324 512,340 528,340 528,324 542,324 542,340 558,340 558,324 566,324" fill="none" stroke="#1e3a5f" stroke-width="1.4"/>
+      <line x1="444" y1="358" x2="624" y2="358" stroke="#1e3a5f" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#f1-nav)"/>
+      <text x="534" y="370" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1e3a5f">enable (0 during the 60 s off-time)</text>
+      <line x1="578" y1="324" x2="624" y2="324" stroke="#0f172a" stroke-width="1.5"/>
+
+      <polygon points="502,382 502,440 558,411" fill="#fbfaf7" stroke="#7f1d1d" stroke-width="1.7"/>
+      <text x="508" y="400" font-size="11" font-weight="700" fill="#7f1d1d">+</text>
+      <text x="508" y="430" font-size="12" font-weight="700" fill="#7f1d1d">−</text>
+      <polyline points="522,418 532,418 532,405 538,405" fill="none" stroke="#7f1d1d" stroke-width="1.1"/>
+      <polyline points="526,418 526,405 536,405" fill="none" stroke="#7f1d1d" stroke-width="1.1"/>
+      <line x1="478" y1="397" x2="502" y2="397" stroke="#14532d" stroke-width="1.4"/>
+      <text x="475" y="400" text-anchor="end" font-size="8" font-weight="700" fill="#14532d">raw i_L</text>
+      <line x1="478" y1="425" x2="502" y2="425" stroke="#7f1d1d" stroke-width="1.4"/>
+      <text x="475" y="428" text-anchor="end" font-size="8" fill="#7f1d1d">140 A</text>
+      <text x="530" y="455" text-anchor="middle" font-size="7.8" font-weight="700" fill="#7f1d1d">comparator: off at 145 A, on again below 135 A</text>
+
+      <line x1="558" y1="411" x2="576" y2="411" stroke="#7f1d1d" stroke-width="1.4"/>
+      <polygon points="576,401 576,421 594,411" fill="#fbfaf7" stroke="#7f1d1d" stroke-width="1.4"/>
+      <circle cx="597" cy="411" r="3" fill="#fbfaf7" stroke="#7f1d1d" stroke-width="1.4"/>
+      <line x1="600" y1="411" x2="614" y2="411" stroke="#7f1d1d" stroke-width="1.4"/>
+      <line x1="614" y1="411" x2="614" y2="344" stroke="#7f1d1d" stroke-width="1.4"/>
+      <line x1="614" y1="344" x2="624" y2="344" stroke="#7f1d1d" stroke-width="1.4"/>
+
+      <path d="M 624 314 L 652 314 A 26 26 0 0 1 652 366 L 624 366 Z" fill="#fbfaf7" stroke="#0f172a" stroke-width="1.8"/>
+      <text x="645" y="344" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">AND</text>
+      <line x1="678" y1="340" x2="718" y2="340" stroke="#0f172a" stroke-width="1.6"/>
+
+      <rect x="712" y="308" width="96" height="96" fill="none" stroke="#78350f" stroke-width="1.1" stroke-dasharray="3,2"/>
+      <polyline points="718,340 723,334 729,346 735,334 741,346 746,340" fill="none" stroke="#78350f" stroke-width="1.5"/>
+      <line x1="746" y1="340" x2="804" y2="340" stroke="#78350f" stroke-width="1.5"/>
+      <circle cx="766" cy="340" r="2.3" fill="#78350f"/>
+      <line x1="766" y1="340" x2="766" y2="360" stroke="#78350f" stroke-width="1.3"/>
+      <line x1="756" y1="360" x2="776" y2="360" stroke="#78350f" stroke-width="2"/>
+      <line x1="756" y1="366" x2="776" y2="366" stroke="#78350f" stroke-width="2"/>
+      <line x1="766" y1="366" x2="766" y2="380" stroke="#78350f" stroke-width="1.3"/>
+      <line x1="758" y1="380" x2="774" y2="380" stroke="#78350f" stroke-width="1.3"/>
+      <line x1="761" y1="384" x2="771" y2="384" stroke="#78350f" stroke-width="1.3"/>
+      <text x="760" y="324" text-anchor="middle" font-size="8" font-weight="700" fill="#78350f">gate lag τ = 50 ns</text>
+      <text x="760" y="398" text-anchor="middle" font-size="7.4" fill="#78350f">delay only (stress runs)</text>
+
+      <line x1="808" y1="340" x2="900" y2="340" stroke="#7f1d1d" stroke-width="1.7" marker-end="url(#f1-red)"/>
+      <text x="858" y="332" text-anchor="middle" font-size="8.2" font-weight="700" fill="#7f1d1d">to S_main gate</text>
+      <text x="858" y="360" text-anchor="middle" font-size="7.6" fill="#334155">gate = PWM AND enable</text>
+      <text x="858" y="371" text-anchor="middle" font-size="7.6" fill="#334155">AND NOT(overcurrent)</text>
+    </svg>
+    <figcaption><b>Figure 1.</b> Complete buck-OCP schematic as simulated: power parts, sensing, the digital controller and the hardware overcurrent path. Real component symbols; values from <code>spec.star</code> (<code>real_estimate</code> profile).</figcaption>
+    <div class="key">
+      <span><i style="border-color:#0f172a"></i>main power path</span>
+      <span><i class="dash" style="border-color:#78350f"></i>nanosecond parasitics and snubbers (active in stress runs; bypassed in fast <code>real_macro</code> control runs)</span>
+      <span><i style="border-color:#1e3a5f"></i>digital controller, 20 kHz</span>
+      <span><i style="border-color:#14532d"></i>sensing and output clamp</span>
+      <span><i style="border-color:#7f1d1d"></i>fault load and 145 A hardware trip</span>
+    </div>
+  </figure>
+
+  <table class="data">
+    <caption>Operating modes at a glance</caption>
+    <thead><tr><th style="width:20%">Mode</th><th style="width:22%">When</th><th>What the switch does</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Normal</td><td>Load below 30 A</td><td>Fully on (duty 100%). Input passes straight through to the load.</td></tr>
+      <tr><td class="k">Limiting</td><td>Current reached 30 A</td><td>Switches at 100 kHz. Duty is set by the controller to hold 120 A, 60 A or 30 A.</td></tr>
+      <tr><td class="k">Off (latch-off)</td><td>After the protection steps end</td><td>Held off for 60 s so parts can cool.</td></tr>
+      <tr><td class="k">Soft-start</td><td>After the 60 s off-time</td><td>Duty ramps from 0 to 98% in 3 ms, then back to normal. A new trip restarts protection.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="page-break"><span class="sec">&sect;3</span>How our digital control works, in simple terms</h2>
+  <p>The controller is one C function, <code>ocp_step()</code>, called every <strong>50 µs</strong> (20 times per millisecond). Each call reads three numbers, decides how serious the fault is, checks how long the fault has lasted, and outputs one number: the duty cycle for the next 50 µs. Separately, a hardware comparator watches the raw current all the time and can switch the transistor off immediately. Figure 2a shows the whole chain.</p>
+
+  <figure>
+    <svg viewBox="0 0 920 600" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+      <defs>
+        <marker id="f2-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#111827"/></marker>
+        <marker id="f2-nav" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#1e3a5f"/></marker>
+        <marker id="f2-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#7f1d1d"/></marker>
+      </defs>
+
+      <rect x="10" y="10" width="216" height="282" fill="none" stroke="#334155" stroke-width="1"/>
+      <rect x="10" y="10" width="216" height="24" fill="#111827"/>
+      <text x="20" y="26" font-size="10" font-weight="700" letter-spacing="1" fill="#f5f3ee">1 · MEASURE</text>
+      <line x1="22" y1="128" x2="214" y2="128" stroke="#64748b" stroke-width="0.8"/>
+      <polyline points="22,108 34,72 46,108 58,72 70,108 82,72 94,108 106,72 118,108 130,72 142,108 154,72 166,108 178,72 190,108 202,72 214,108" fill="none" stroke="#78350f" stroke-width="1.2"/>
+      <line x1="22" y1="90" x2="214" y2="90" stroke="#1e3a5f" stroke-width="2.4"/>
+      <line x1="40" y1="54" x2="40" y2="128" stroke="#14532d" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="160" y1="54" x2="160" y2="128" stroke="#14532d" stroke-width="1" stroke-dasharray="3,2"/>
+      <circle cx="40" cy="90" r="3.6" fill="#14532d"/>
+      <circle cx="160" cy="90" r="3.6" fill="#14532d"/>
+      <line x1="44" y1="138" x2="156" y2="138" stroke="#14532d" stroke-width="1" marker-start="url(#f2-ink)" marker-end="url(#f2-ink)"/>
+      <text x="100" y="150" text-anchor="middle" font-size="8" fill="#14532d">50 µs between samples</text>
+      <line x1="24" y1="162" x2="38" y2="162" stroke="#78350f" stroke-width="1.4"/><text x="42" y="165" font-size="7.6" fill="#334155">raw</text>
+      <line x1="66" y1="162" x2="80" y2="162" stroke="#1e3a5f" stroke-width="2.4"/><text x="84" y="165" font-size="7.6" fill="#334155">averaged</text>
+      <circle cx="136" cy="162" r="3" fill="#14532d"/><text x="142" y="165" font-size="7.6" fill="#334155">sample</text>
+      <text x="20" y="186" font-size="8.6" fill="#111827">Three probes: inductor current <tspan font-family="Consolas, monospace" font-weight="700">i_L</tspan>,</text>
+      <text x="20" y="198" font-size="8.6" fill="#111827">input <tspan font-family="Consolas, monospace" font-weight="700">V_in</tspan> and output <tspan font-family="Consolas, monospace" font-weight="700">V_out</tspan>.</text>
+      <text x="20" y="216" font-size="8.6" fill="#111827">A 10 µs moving average removes the</text>
+      <text x="20" y="228" font-size="8.6" fill="#111827">100 kHz switching ripple.</text>
+      <text x="20" y="246" font-size="8.6" fill="#111827">The firmware reads all three every</text>
+      <text x="20" y="258" font-size="8.6" fill="#111827">50 µs (20 kHz).</text>
+      <text x="20" y="276" font-size="8" fill="#4b5563">MCU mode: rounded to 12-bit steps</text>
+      <text x="20" y="287" font-size="8" fill="#4b5563">(250 A and 60 V full scale).</text>
+
+      <line x1="226" y1="90" x2="236" y2="90" stroke="#111827" stroke-width="1.4" marker-end="url(#f2-ink)"/>
+
+      <rect x="238" y="10" width="216" height="282" fill="none" stroke="#334155" stroke-width="1"/>
+      <rect x="238" y="10" width="216" height="24" fill="#111827"/>
+      <text x="248" y="26" font-size="10" font-weight="700" letter-spacing="1" fill="#f5f3ee">2 · ESTIMATE FAULT SIZE</text>
+      <text x="248" y="56" font-size="9.6" font-family="Consolas, monospace" fill="#111827">I_fault ≈ (i_L − C·ΔV/Δt)</text>
+      <text x="248" y="71" font-size="9.6" font-family="Consolas, monospace" fill="#111827">          × V_in / V_out</text>
+      <rect x="250" y="88" width="74" height="20" fill="#e7e5e4" stroke="#111827" stroke-width="0.8"/>
+      <rect x="324" y="88" width="81" height="20" fill="#a8a29e" stroke="#111827" stroke-width="0.8"/>
+      <rect x="405" y="88" width="47" height="20" fill="#44403c" stroke="#111827" stroke-width="0.8"/>
+      <text x="287" y="102" text-anchor="middle" font-size="8.2" font-weight="700" fill="#111827">Class 3</text>
+      <text x="364" y="102" text-anchor="middle" font-size="8.2" font-weight="700" fill="#111827">Class 2</text>
+      <text x="428" y="102" text-anchor="middle" font-size="8.2" font-weight="700" fill="#f5f3ee">Class 1</text>
+      <text x="250" y="120" font-size="7.6" fill="#334155">0</text>
+      <text x="324" y="120" text-anchor="middle" font-size="7.6" fill="#334155">55 A</text>
+      <text x="405" y="120" text-anchor="middle" font-size="7.6" fill="#334155">115 A</text>
+      <text x="287" y="136" text-anchor="middle" font-size="7.8" fill="#1e3a5f">→ 30 A</text>
+      <text x="364" y="136" text-anchor="middle" font-size="7.8" fill="#78350f">→ 60 A</text>
+      <text x="428" y="136" text-anchor="middle" font-size="7.8" fill="#7f1d1d">→ 120 A</text>
+      <text x="248" y="160" font-size="7.2" fill="#4b5563">example (24 V): a40 → Class 3, b80 → Class 2,</text>
+      <text x="248" y="171" font-size="7.2" fill="#4b5563">short → Class 1</text>
+      <text x="248" y="186" font-size="8.0" fill="#111827">Protection starts at averaged <tspan font-weight="700">i_L ≥ 30 A</tspan>.</text>
+      <text x="248" y="204" font-size="8.0" fill="#111827">Subtract the capacitor&#8217;s share</text>
+      <text x="248" y="216" font-size="8.0" fill="#111827">(C·dV/dt): the rest feeds the load.</text>
+      <text x="248" y="234" font-size="8.0" fill="#111827">Scale by V_in/V_out: current the fault</text>
+      <text x="248" y="246" font-size="8.0" fill="#111827">would draw at full input voltage.</text>
+      <text x="248" y="264" font-size="8.0" fill="#111827">Decision made inside the 100 µs</text>
+      <text x="248" y="276" font-size="8.0" fill="#111827">detection window.</text>
+
+      <line x1="454" y1="90" x2="464" y2="90" stroke="#111827" stroke-width="1.4" marker-end="url(#f2-ink)"/>
+
+      <rect x="466" y="10" width="216" height="282" fill="none" stroke="#334155" stroke-width="1"/>
+      <rect x="466" y="10" width="216" height="24" fill="#111827"/>
+      <text x="476" y="26" font-size="10" font-weight="700" letter-spacing="1" fill="#f5f3ee">3 · STEP-DOWN TIMER</text>
+      <line x1="478" y1="132" x2="674" y2="132" stroke="#64748b" stroke-width="0.8"/>
+      <line x1="478" y1="48" x2="478" y2="132" stroke="#64748b" stroke-width="0.8"/>
+      <polyline points="478,132 482,60 522,60 522,90 562,90 562,112 616,112 616,132 648,132 670,118" fill="none" stroke="#111827" stroke-width="2"/>
+      <text x="502" y="55" text-anchor="middle" font-size="8" font-weight="700" fill="#7f1d1d">120 A</text>
+      <text x="542" y="85" text-anchor="middle" font-size="8" font-weight="700" fill="#78350f">60 A</text>
+      <text x="589" y="107" text-anchor="middle" font-size="8" font-weight="700" fill="#1e3a5f">30 A</text>
+      <text x="632" y="127" text-anchor="middle" font-size="8" font-weight="700" fill="#334155">off</text>
+      <text x="502" y="145" text-anchor="middle" font-size="7.6" fill="#334155">15 ms</text>
+      <text x="542" y="145" text-anchor="middle" font-size="7.6" fill="#334155">30 ms</text>
+      <text x="589" y="145" text-anchor="middle" font-size="7.6" fill="#334155">500 ms</text>
+      <text x="632" y="145" text-anchor="middle" font-size="7.6" fill="#334155">60 s</text>
+      <text x="662" y="145" text-anchor="middle" font-size="7.6" fill="#334155">3 ms</text>
+      <text x="476" y="160" font-size="7.6" fill="#4b5563">current limit vs. time (not to scale)</text>
+      <text x="476" y="186" font-size="8.0" fill="#111827">Class 1 runs all three steps.</text>
+      <text x="476" y="198" font-size="8.0" fill="#111827">Class 2 starts at 60 A, Class 3 at 30 A.</text>
+      <text x="476" y="216" font-size="8.0" fill="#111827">A wall clock: it keeps counting even if</text>
+      <text x="476" y="228" font-size="8.0" fill="#111827">the fault clears early.</text>
+      <text x="476" y="246" font-size="8.0" fill="#111827">Then 60 s off, then a 3 ms soft-start</text>
+      <text x="476" y="258" font-size="8.0" fill="#111827">ramp back to normal.</text>
+      <text x="476" y="276" font-size="7.6" fill="#4b5563">Fault gone early: switch goes fully on,</text>
+      <text x="476" y="287" font-size="7.6" fill="#4b5563">but the clock still runs to the end.</text>
+
+      <line x1="682" y1="90" x2="692" y2="90" stroke="#111827" stroke-width="1.4" marker-end="url(#f2-ink)"/>
+
+      <rect x="694" y="10" width="216" height="282" fill="none" stroke="#334155" stroke-width="1"/>
+      <rect x="694" y="10" width="216" height="24" fill="#111827"/>
+      <text x="704" y="26" font-size="10" font-weight="700" letter-spacing="1" fill="#f5f3ee">4 · SET THE DUTY CYCLE</text>
+      <rect x="702" y="46" width="78" height="22" fill="#fbfaf7" stroke="#1e3a5f" stroke-width="1.1"/>
+      <text x="741" y="61" text-anchor="middle" font-size="8.4" font-family="Consolas, monospace" fill="#111827">V_out / V_in</text>
+      <rect x="702" y="80" width="78" height="22" fill="#fbfaf7" stroke="#1e3a5f" stroke-width="1.1"/>
+      <text x="741" y="95" text-anchor="middle" font-size="8.4" font-family="Consolas, monospace" fill="#111827">PI · 24/V_in</text>
+      <circle cx="796" cy="74" r="8" fill="#fbfaf7" stroke="#111827" stroke-width="1.2"/>
+      <text x="796" y="78" text-anchor="middle" font-size="11" fill="#111827">+</text>
+      <line x1="780" y1="57" x2="790" y2="68" stroke="#111827" stroke-width="1.1"/>
+      <line x1="780" y1="91" x2="790" y2="80" stroke="#111827" stroke-width="1.1"/>
+      <line x1="804" y1="74" x2="812" y2="74" stroke="#111827" stroke-width="1.1" marker-end="url(#f2-ink)"/>
+      <rect x="814" y="64" width="40" height="20" fill="#fbfaf7" stroke="#111827" stroke-width="1.1"/>
+      <text x="834" y="78" text-anchor="middle" font-size="7.8" fill="#111827">0–98%</text>
+      <line x1="854" y1="74" x2="862" y2="74" stroke="#111827" stroke-width="1.1" marker-end="url(#f2-ink)"/>
+      <rect x="864" y="64" width="38" height="20" fill="#fbfaf7" stroke="#111827" stroke-width="1.1"/>
+      <text x="883" y="78" text-anchor="middle" font-size="8.4" font-family="Consolas, monospace" fill="#111827">z⁻¹</text>
+      <text x="704" y="116" font-size="7.6" fill="#4b5563">error = I_limit − i_L</text>
+      <line x1="883" y1="84" x2="883" y2="104" stroke="#111827" stroke-width="1.1" marker-end="url(#f2-ink)"/>
+      <polyline points="770,138 770,120 784,120 784,138 804,138 804,120 818,120 818,138 838,138 838,120 852,120 852,138 872,138 872,120 886,120 886,138 900,138" fill="none" stroke="#1e3a5f" stroke-width="1.4"/>
+      <text x="704" y="132" font-size="7.6" fill="#1e3a5f">100 kHz PWM</text>
+      <text x="704" y="160" font-size="7.6" fill="#4b5563">→ gate of S_main (via step 5)</text>
+      <text x="704" y="186" font-size="8.0" fill="#111827">First guess: duty = V_out / V_in.</text>
+      <text x="704" y="204" font-size="8.0" fill="#111827">PI corrects it from current error,</text>
+      <text x="704" y="216" font-size="8.0" fill="#111827">scaled by 24 V / V_in so 18, 24</text>
+      <text x="704" y="228" font-size="8.0" fill="#111827">and 30 V inputs respond alike.</text>
+      <text x="704" y="246" font-size="8.0" fill="#111827">Anti-windup: integrator pauses</text>
+      <text x="704" y="258" font-size="8.0" fill="#111827">while duty is pinned at 0 or 98%.</text>
+      <text x="704" y="276" font-size="7.6" fill="#4b5563">Applied one tick later (50 µs), like an</text>
+      <text x="704" y="287" font-size="7.6" fill="#4b5563">MCU. 11-bit PWM steps in MCU mode.</text>
+
+      <rect x="10" y="306" width="900" height="126" fill="none" stroke="#7f1d1d" stroke-width="1"/>
+      <rect x="10" y="306" width="900" height="24" fill="#7f1d1d"/>
+      <text x="20" y="322" font-size="10" font-weight="700" letter-spacing="1" fill="#f5f3ee">5 · HARDWARE BACKSTOP  (analog comparator, works without the software)</text>
+      <line x1="30" y1="362" x2="120" y2="362" stroke="#14532d" stroke-width="1.5"/>
+      <text x="30" y="355" font-size="8" font-weight="700" fill="#14532d">raw i_L (not averaged)</text>
+      <line x1="30" y1="392" x2="120" y2="392" stroke="#7f1d1d" stroke-width="1.5"/>
+      <text x="30" y="406" font-size="8" fill="#7f1d1d">threshold 140 A ± 5 A</text>
+      <polygon points="120,348 120,406 170,377" fill="#fbfaf7" stroke="#7f1d1d" stroke-width="1.7"/>
+      <text x="126" y="366" font-size="11" font-weight="700" fill="#7f1d1d">+</text>
+      <text x="126" y="398" font-size="12" font-weight="700" fill="#7f1d1d">−</text>
+      <line x1="170" y1="377" x2="188" y2="377" stroke="#7f1d1d" stroke-width="1.4"/>
+      <polygon points="188,367 188,387 204,377" fill="#fbfaf7" stroke="#7f1d1d" stroke-width="1.4"/>
+      <circle cx="207" cy="377" r="3" fill="#fbfaf7" stroke="#7f1d1d" stroke-width="1.4"/>
+      <line x1="210" y1="377" x2="232" y2="377" stroke="#7f1d1d" stroke-width="1.4"/>
+      <line x1="232" y1="377" x2="232" y2="392" stroke="#7f1d1d" stroke-width="1.4"/>
+      <line x1="232" y1="392" x2="262" y2="392" stroke="#7f1d1d" stroke-width="1.4"/>
+      <line x1="226" y1="356" x2="262" y2="356" stroke="#1e3a5f" stroke-width="1.4"/>
+      <text x="224" y="352" text-anchor="end" font-size="7.6" fill="#1e3a5f">PWM (step 4)</text>
+      <line x1="226" y1="370" x2="262" y2="370" stroke="#1e3a5f" stroke-width="1.4" stroke-dasharray="4,2"/>
+      <text x="222" y="368" text-anchor="end" font-size="7.6" fill="#1e3a5f">enable</text>
+      <path d="M 262 348 L 286 348 A 26 26 0 0 1 286 400 L 262 400 Z" fill="#fbfaf7" stroke="#111827" stroke-width="1.7"/>
+      <text x="280" y="378" text-anchor="middle" font-size="8.6" font-weight="700" fill="#111827">AND</text>
+      <line x1="312" y1="374" x2="372" y2="374" stroke="#7f1d1d" stroke-width="1.6" marker-end="url(#f2-red)"/>
+      <text x="342" y="367" text-anchor="middle" font-size="7.6" fill="#334155">gate</text>
+      <line x1="376" y1="358" x2="376" y2="390" stroke="#111827" stroke-width="2"/>
+      <line x1="382" y1="354" x2="382" y2="364" stroke="#111827" stroke-width="2"/>
+      <line x1="382" y1="369" x2="382" y2="379" stroke="#111827" stroke-width="2"/>
+      <line x1="382" y1="384" x2="382" y2="394" stroke="#111827" stroke-width="2"/>
+      <line x1="382" y1="359" x2="398" y2="359" stroke="#111827" stroke-width="1.6"/>
+      <line x1="398" y1="342" x2="398" y2="359" stroke="#111827" stroke-width="1.6"/>
+      <line x1="382" y1="389" x2="398" y2="389" stroke="#111827" stroke-width="1.6"/>
+      <line x1="398" y1="389" x2="398" y2="410" stroke="#111827" stroke-width="1.6"/>
+      <line x1="382" y1="374" x2="398" y2="374" stroke="#111827" stroke-width="1.2"/>
+      <line x1="398" y1="374" x2="398" y2="389" stroke="#111827" stroke-width="1.2"/>
+      <polygon points="383,374 390,370 390,378" fill="#111827"/>
+      <text x="406" y="378" font-size="8.4" font-weight="700" fill="#111827">S_main</text>
+      <line x1="452" y1="340" x2="452" y2="424" stroke="#cfcac0" stroke-width="1"/>
+      <text x="466" y="350" font-size="8.8" fill="#111827">Watches the <tspan font-weight="700">raw, unfiltered</tspan> inductor current continuously, not only every 50 µs.</text>
+      <text x="466" y="368" font-size="8.8" fill="#111827">At <tspan font-weight="700">145 A</tspan> it forces the gate off at once; below <tspan font-weight="700">135 A</tspan> it lets PWM through again.</text>
+      <text x="466" y="386" font-size="8.8" fill="#111827">Acts switching-cycle by switching-cycle. The firmware timer and PI keep running.</text>
+      <text x="466" y="404" font-size="8.8" fill="#111827">Purpose: catch the first fast spike of a hard short before the next software tick.</text>
+      <text x="466" y="422" font-size="8" fill="#4b5563">Like an airbag: the software is the driver, the comparator is the last line of defence.</text>
+
+      <rect x="10" y="446" width="900" height="146" fill="none" stroke="#334155" stroke-width="1"/>
+      <text x="20" y="464" font-size="10" font-weight="700" letter-spacing="1" fill="#111827">TIMING: ONE CONTROL TICK = 50 µs = 5 SWITCHING PERIODS</text>
+      <line x1="60" y1="476" x2="60" y2="580" stroke="#64748b" stroke-width="0.8" stroke-dasharray="2,2"/>
+      <line x1="330" y1="476" x2="330" y2="580" stroke="#64748b" stroke-width="0.8" stroke-dasharray="2,2"/>
+      <line x1="600" y1="476" x2="600" y2="580" stroke="#64748b" stroke-width="0.8" stroke-dasharray="2,2"/>
+      <line x1="870" y1="476" x2="870" y2="580" stroke="#64748b" stroke-width="0.8" stroke-dasharray="2,2"/>
+      <text x="60" y="476" text-anchor="middle" font-size="7.6" fill="#334155">tick k</text>
+      <text x="330" y="476" text-anchor="middle" font-size="7.6" fill="#334155">k+1</text>
+      <text x="600" y="476" text-anchor="middle" font-size="7.6" fill="#334155">k+2</text>
+      <text x="870" y="476" text-anchor="middle" font-size="7.6" fill="#334155">k+3</text>
+      <polygon points="54,480 66,480 60,488" fill="#14532d"/>
+      <polygon points="324,480 336,480 330,488" fill="#14532d"/>
+      <polygon points="594,480 606,480 600,488" fill="#14532d"/>
+      <rect x="64" y="490" width="52" height="14" fill="#1e3a5f"/>
+      <text x="90" y="500" text-anchor="middle" font-size="7.4" fill="#f5f3ee">compute</text>
+      <rect x="334" y="490" width="52" height="14" fill="#1e3a5f"/>
+      <text x="360" y="500" text-anchor="middle" font-size="7.4" fill="#f5f3ee">compute</text>
+      <rect x="604" y="490" width="52" height="14" fill="#1e3a5f"/>
+      <text x="630" y="500" text-anchor="middle" font-size="7.4" fill="#f5f3ee">compute</text>
+      <path d="M 116 497 C 220 497 300 497 328 508" fill="none" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#f2-nav)"/>
+      <text x="220" y="492" text-anchor="middle" font-size="7.6" fill="#1e3a5f">new duty used from the next tick</text>
+      <text x="56" y="524" text-anchor="end" font-size="7.6" fill="#334155">PWM</text>
+      <polyline points="60,530 60,512 74,512 74,530 114,530 114,512 128,512 128,530 168,530 168,512 182,512 182,530 222,530 222,512 236,512 236,530 276,530 276,512 290,512 290,530 330,530 330,512 357,512 357,530 384,530 384,512 411,512 411,530 438,530 438,512 465,512 465,530 492,530 492,512 519,512 519,530 546,530 546,512 573,512 573,530 600,530 600,512 622,512 622,530 654,530 654,512 676,512 676,530 708,530 708,512 730,512 730,530 762,530 762,512 784,512 784,530 816,530 816,512 838,512 838,530 870,530" fill="none" stroke="#111827" stroke-width="1.3"/>
+      <text x="195" y="544" text-anchor="middle" font-size="7.6" fill="#334155">previous duty (25%)</text>
+      <text x="465" y="544" text-anchor="middle" font-size="7.6" fill="#334155">duty computed at tick k (50%)</text>
+      <text x="735" y="544" text-anchor="middle" font-size="7.6" fill="#334155">duty computed at k+1 (40%)</text>
+      <line x1="60" y1="564" x2="870" y2="564" stroke="#7f1d1d" stroke-width="2"/>
+      <text x="56" y="567" text-anchor="end" font-size="7.6" fill="#7f1d1d">HW trip</text>
+      <text x="465" y="582" text-anchor="middle" font-size="7.8" fill="#7f1d1d">hardware comparator: checks continuously, reacts within the same switching cycle</text>
+    </svg>
+    <figcaption><b>Figure 2a.</b> The digital control chain, step by step. Steps 1&ndash;4 run in software every 50 µs; step 5 is analog hardware that acts immediately. Bottom strip: why there is a one-tick (50 µs) delay between a measurement and its effect on the switch.</figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li><div><span class="h">Measure.</span>Three probes read the inductor current, the input voltage and the output voltage. The inductor current has a sawtooth ripple at 100 kHz; a moving average over one switching period (10 µs) flattens it so the controller sees the true average. The firmware reads these values once every 50 µs. In &ldquo;MCU mode&rdquo; tests the readings are rounded to 12-bit steps, as a real microcontroller ADC would.</div></li>
+    <li><div><span class="h">Estimate how big the fault is.</span>When the averaged current reaches 30 A, protection starts. Part of the inductor current only charges or discharges the output capacitor, so the firmware subtracts it (<code>C &middot; &Delta;V_out / &Delta;t</code>, Kirchhoff&rsquo;s current law). The rest flows into the load. Multiplying by <code>V_in / V_out</code> gives the current the fault would draw if the full input voltage were applied. That number picks the class: <strong>Class 1 &ge; 115 A</strong>, <strong>Class 2 55&ndash;115 A</strong>, <strong>Class 3 &lt; 55 A</strong>, decided within the 100 µs detection window.</div></li>
+    <li><div><span class="h">Run the step-down timer.</span>A wall clock starts at the trip. Class 1 holds 120 A for 15 ms, then 60 A for 30 ms, then 30 A for 500 ms. Class 2 starts at 60 A, Class 3 goes straight to 30 A. Then the switch is held off for 60 s and restarts with a 3 ms soft-start ramp. If the fault clears early (the duty sits at its 98% maximum and the current stays below 27 A for 1 ms), the switch goes fully on again, but the clock keeps running. A new trip resumes limiting at the level for that moment.</div></li>
+    <li><div><span class="h">Calculate the duty cycle.</span>A buck converter&rsquo;s duty is roughly <code>V_out / V_in</code>, so that is the first guess (feedforward). A PI controller adds a correction from the current error. Its gain is multiplied by <code>24 V / V_in</code> so the loop behaves the same at 18 V, 24 V and 30 V. When the duty is pinned at 0% or 98%, the integrator stops adding up (anti-windup), so it does not &ldquo;wind up&rdquo; and overshoot later. The new duty goes out at the next tick, 50 µs later, as on a real MCU. In MCU mode it is rounded to 11-bit PWM steps.</div></li>
+    <li><div><span class="h">Hardware backstop.</span>An analog comparator watches the raw, unaveraged current all the time. If it reaches 145 A, the gate is forced off immediately, without waiting for software. It releases below 135 A. This catches the very first spike of a hard short, which can rise faster than one 50 µs software tick.</div></li>
+  </ol>
+
+  <figure>
+    <svg viewBox="0 0 920 214" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+      <rect x="4" y="4" width="912" height="206" fill="none" stroke="#64748b" stroke-width="1"/>
+      <rect x="160" y="58" width="135" height="104" fill="#ece9e2"/>
+      <rect x="295" y="102" width="155" height="60" fill="#e4e0d7"/>
+      <rect x="450" y="132" width="195" height="30" fill="#ece9e2"/>
+      <rect x="645" y="152" width="135" height="10" fill="#d6d1c6"/>
+      <line x1="65" y1="162" x2="880" y2="162" stroke="#111827" stroke-width="1.3"/>
+      <line x1="65" y1="24" x2="65" y2="162" stroke="#111827" stroke-width="1.3"/>
+      <line x1="65" y1="36" x2="875" y2="36" stroke="#7f1d1d" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="58" y="40" text-anchor="end" font-size="9" font-weight="700" fill="#7f1d1d">145 A</text>
+      <text x="872" y="31" text-anchor="end" font-size="8.4" fill="#7f1d1d">hardware comparator ceiling</text>
+      <line x1="65" y1="58" x2="875" y2="58" stroke="#cfcac0" stroke-width="0.8"/>
+      <text x="58" y="62" text-anchor="end" font-size="9" fill="#111827">120 A</text>
+      <line x1="65" y1="102" x2="875" y2="102" stroke="#cfcac0" stroke-width="0.8"/>
+      <text x="58" y="106" text-anchor="end" font-size="9" fill="#111827">60 A</text>
+      <line x1="65" y1="132" x2="875" y2="132" stroke="#cfcac0" stroke-width="0.8"/>
+      <text x="58" y="136" text-anchor="end" font-size="9" fill="#111827">30 A</text>
+      <text x="58" y="148" text-anchor="end" font-size="8.4" fill="#14532d">20 A</text>
+      <text x="58" y="166" text-anchor="end" font-size="8.4" fill="#111827">0</text>
+      <polyline points="66,143 160,143 160,58 295,58 295,102 450,102 450,132 645,132 645,162 780,162 815,143 875,143" fill="none" stroke="#111827" stroke-width="2.4"/>
+      <text x="113" y="137" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">Normal, 20 A</text>
+      <text x="113" y="178" text-anchor="middle" font-size="8.2" fill="#334155">switch fully on</text>
+      <text x="227" y="52" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7f1d1d">Step 1 · 120 A</text>
+      <text x="227" y="82" text-anchor="middle" font-size="8.6" fill="#7f1d1d">15 ms</text>
+      <text x="227" y="178" text-anchor="middle" font-size="8.2" fill="#7f1d1d">Class 1 enters here</text>
+      <text x="372" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">Step 2 · 60 A</text>
+      <text x="372" y="122" text-anchor="middle" font-size="8.6" fill="#78350f">30 ms</text>
+      <text x="372" y="178" text-anchor="middle" font-size="8.2" fill="#78350f">Class 2 enters here</text>
+      <text x="547" y="126" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a5f">Step 3 · 30 A</text>
+      <text x="547" y="151" text-anchor="middle" font-size="8.6" fill="#1e3a5f">500 ms</text>
+      <text x="547" y="178" text-anchor="middle" font-size="8.2" fill="#1e3a5f">Class 3 enters here</text>
+      <text x="712" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Off · 60 s</text>
+      <text x="712" y="178" text-anchor="middle" font-size="8.2" fill="#334155">cool-down</text>
+      <text x="840" y="136" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">Soft-start</text>
+      <text x="840" y="178" text-anchor="middle" font-size="8.2" fill="#14532d">3 ms ramp</text>
+      <text x="470" y="200" text-anchor="middle" font-size="8.4" fill="#4b5563">Class 2 and 3 first spend the 100 µs detection window at the 120 A limit, then jump to their step. Time axis not to scale.</text>
+    </svg>
+    <figcaption><b>Figure 2b.</b> Current limit over time for a Class 1 (hard short) fault, with the entry points for Class 2 and Class 3.</figcaption>
+  </figure>
+
+  <table class="data">
+    <caption>Controller parameters in <code>spec.star</code></caption>
+    <thead><tr><th style="width:27%">Parameter</th><th style="width:25%">Value</th><th>Plain-English role</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Switching / control rates</td><td class="num">100 kHz / 20 kHz</td><td>5 switching pulses per control tick (10 µs switching, 50 µs tick).</td></tr>
+      <tr><td class="k">Trip / release thresholds</td><td class="num">30 A / 27 A (1 ms)</td><td>Starts protection at 30 A; sees fault cleared if below 27 A at full duty for 1 ms.</td></tr>
+      <tr><td class="k">Fault class cutoffs (100 µs window)</td><td class="num">&ge; 115 A / 55&ndash;115 A / &lt; 55 A</td><td>Class 1 &rarr; 120 A; Class 2 &rarr; 60 A; Class 3 &rarr; 30 A.</td></tr>
+      <tr><td class="k">Step durations</td><td class="num">15 ms / 30 ms / 500 ms</td><td>Followed by 60 s off (latch-off) and a 3 ms soft-start ramp to 98% duty.</td></tr>
+      <tr><td class="k">PI gains</td><td class="num">K_p = 0.0016, K_i = 3.5</td><td>PI zero at 348 Hz; scaled by 24 V / V_in so 18, 24 and 30 V respond alike.</td></tr>
+      <tr><td class="k">MCU quantization (MCU suite)</td><td class="num">12-bit ADC / 11-bit PWM</td><td>ADC full scale 250 A and 60 V; one-tick (50 µs) output delay.</td></tr>
+      <tr><td class="k">Hardware comparator</td><td class="num">Off 145 A / On 135 A</td><td>Watches raw unaveraged i_L continuously; blanks S_main directly.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="page-break"><span class="sec">&sect;4</span>Real SIMBA semiconductor and inductor models</h2>
+  <p>SIMBA supports both idealized switching blocks (fast, 0-ns switch edges, ideal diode, linear inductor) and physical semiconductor and magnetic models. Figure 3 compares both modeling levels side by side, and the table below shows measured results from the same 30 V short-circuit and overload stress test run both ways.</p>
+
+  <figure>
+    <svg viewBox="0 0 920 372" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+      <rect x="6" y="6" width="446" height="24" fill="#111827"/>
+      <text x="16" y="22" font-size="9.8" font-weight="700" letter-spacing="1" fill="#f5f3ee">IDEALIZED BLOCKS  (real_estimate)</text>
+      <rect x="468" y="6" width="446" height="24" fill="#1e3a5f"/>
+      <text x="478" y="22" font-size="9.8" font-weight="700" letter-spacing="1" fill="#f5f3ee">SIMBA PHYSICAL MODELS  (stress_detailed)</text>
+
+      <rect x="6" y="38" width="446" height="104" fill="none" stroke="#64748b" stroke-width="0.9"/>
+      <text x="16" y="54" font-size="9.4" font-weight="700" fill="#111827">1a · Controlled switch with threshold</text>
+      <line x1="24" y1="95" x2="54" y2="95" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="56" cy="95" r="2.6" fill="#fbfaf7" stroke="#0f172a" stroke-width="1.6"/>
+      <line x1="58" y1="93" x2="84" y2="79" stroke="#0f172a" stroke-width="2"/>
+      <circle cx="88" cy="95" r="2.6" fill="#fbfaf7" stroke="#0f172a" stroke-width="1.6"/>
+      <line x1="91" y1="95" x2="108" y2="95" stroke="#0f172a" stroke-width="1.8"/>
+      <polyline points="108,95 112,89 118,101 124,89 130,101 134,95" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+      <line x1="134" y1="95" x2="154" y2="95" stroke="#0f172a" stroke-width="1.8"/>
+      <text x="121" y="114" text-anchor="middle" font-size="8" fill="#334155">1.5 mΩ</text>
+      <text x="72" y="114" text-anchor="middle" font-size="8" fill="#7f1d1d">0 ns edge</text>
+      <text x="166" y="72" font-size="8.2" fill="#111827">• Turns on and off in zero time</text>
+      <text x="166" y="86" font-size="8.2" fill="#111827">• No gate charge, no C_oss / C_rss</text>
+      <text x="166" y="100" font-size="8.2" fill="#111827">• No switching loss, no temperature</text>
+      <text x="166" y="120" font-size="7.8" font-weight="700" fill="#7f1d1d">Short 30 V: V_DS = 74.2 V (+28 V spike), loss 1.5 W</text>
+
+      <rect x="468" y="38" width="446" height="104" fill="none" stroke="#1e3a5f" stroke-width="0.9"/>
+      <text x="478" y="54" font-size="9.4" font-weight="700" fill="#1e3a5f">1b · Detailed MOSFET (Datasheet), IPT015N10N5</text>
+      <line x1="480" y1="98" x2="492" y2="98" stroke="#0f172a" stroke-width="1.4"/>
+      <polyline points="492,98 495,94 499,102 503,94 507,102 510,98" fill="none" stroke="#0f172a" stroke-width="1.3"/>
+      <text x="501" y="114" text-anchor="middle" font-size="7.5" fill="#334155">R_g</text>
+      <line x1="510" y1="98" x2="524" y2="98" stroke="#0f172a" stroke-width="1.6"/>
+      <line x1="524" y1="80" x2="524" y2="116" stroke="#0f172a" stroke-width="2.1"/>
+      <line x1="531" y1="78" x2="531" y2="88" stroke="#0f172a" stroke-width="2"/>
+      <line x1="531" y1="93" x2="531" y2="103" stroke="#0f172a" stroke-width="2"/>
+      <line x1="531" y1="108" x2="531" y2="118" stroke="#0f172a" stroke-width="2"/>
+      <line x1="531" y1="83" x2="552" y2="83" stroke="#0f172a" stroke-width="1.6"/>
+      <line x1="552" y1="64" x2="552" y2="83" stroke="#0f172a" stroke-width="1.6"/>
+      <line x1="531" y1="113" x2="552" y2="113" stroke="#0f172a" stroke-width="1.6"/>
+      <line x1="552" y1="113" x2="552" y2="130" stroke="#0f172a" stroke-width="1.6"/>
+      <line x1="531" y1="98" x2="552" y2="98" stroke="#0f172a" stroke-width="1.2"/>
+      <line x1="552" y1="98" x2="552" y2="113" stroke="#0f172a" stroke-width="1.2"/>
+      <polygon points="532,98 539,94 539,102" fill="#0f172a"/>
+      <line x1="552" y1="70" x2="572" y2="70" stroke="#14532d" stroke-width="1.1" stroke-dasharray="2,2"/>
+      <line x1="572" y1="70" x2="572" y2="92" stroke="#14532d" stroke-width="1.1" stroke-dasharray="2,2"/>
+      <line x1="566" y1="92" x2="578" y2="92" stroke="#14532d" stroke-width="1.6"/>
+      <line x1="566" y1="97" x2="578" y2="97" stroke="#14532d" stroke-width="1.6"/>
+      <line x1="572" y1="97" x2="572" y2="124" stroke="#14532d" stroke-width="1.1" stroke-dasharray="2,2"/>
+      <line x1="552" y1="124" x2="572" y2="124" stroke="#14532d" stroke-width="1.1" stroke-dasharray="2,2"/>
+      <text x="582" y="97" font-size="7.5" font-weight="700" fill="#14532d">C_oss(V)</text>
+      <rect x="580" y="108" width="28" height="15" fill="none" stroke="#7f1d1d" stroke-width="1"/>
+      <text x="594" y="119" text-anchor="middle" font-size="7.5" font-weight="700" fill="#7f1d1d">T_j</text>
+      <text x="620" y="72" font-size="8.2" fill="#111827">• Real gate charge &amp; Miller plateau: finite dv/dt</text>
+      <text x="620" y="86" font-size="8.2" fill="#111827">• Datasheet I_D(V_DS, V_GS), C_iss/C_oss/C_rss</text>
+      <text x="620" y="100" font-size="8.2" fill="#111827">• Real 0 / 12 V gate source through R_g</text>
+      <text x="620" y="120" font-size="7.8" font-weight="700" fill="#14532d">Short 30 V: V_DS = 46.0 V (30 ns), loss 15.4 W (10×)</text>
+
+      <rect x="6" y="150" width="446" height="104" fill="none" stroke="#64748b" stroke-width="0.9"/>
+      <text x="16" y="166" font-size="9.4" font-weight="700" fill="#111827">2a · Ideal diode (piecewise linear)</text>
+      <line x1="24" y1="204" x2="54" y2="204" stroke="#0f172a" stroke-width="1.8"/>
+      <polygon points="54,194 54,214 72,204" fill="#fbfaf7" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="72" y1="194" x2="72" y2="214" stroke="#0f172a" stroke-width="2.2"/>
+      <line x1="72" y1="204" x2="96" y2="204" stroke="#0f172a" stroke-width="1.8"/>
+      <polyline points="96,204 100,198 106,210 112,198 118,210 122,204" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+      <line x1="122" y1="204" x2="150" y2="204" stroke="#0f172a" stroke-width="1.8"/>
+      <text x="63" y="228" text-anchor="middle" font-size="8" fill="#334155">0.57 V</text>
+      <text x="109" y="228" text-anchor="middle" font-size="8" fill="#334155">0.65 mΩ</text>
+      <text x="166" y="184" font-size="8.2" fill="#111827">• Stops conducting the instant current reaches 0</text>
+      <text x="166" y="198" font-size="8.2" fill="#111827">• No stored charge: Q_rr = 0, no reverse current</text>
+      <text x="166" y="212" font-size="8.2" fill="#111827">• Misses current spike when switch turns on</text>
+      <text x="166" y="232" font-size="7.8" font-weight="700" fill="#7f1d1d">Short 30 V: I_diode min = 0.0 A (no reverse spike)</text>
+
+      <rect x="468" y="150" width="446" height="104" fill="none" stroke="#1e3a5f" stroke-width="0.9"/>
+      <text x="478" y="166" font-size="9.4" font-weight="700" fill="#1e3a5f">2b · Diode with reverse recovery</text>
+      <line x1="484" y1="204" x2="508" y2="204" stroke="#0f172a" stroke-width="1.8"/>
+      <polygon points="508,194 508,214 526,204" fill="#fbfaf7" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="526" y1="194" x2="526" y2="214" stroke="#0f172a" stroke-width="2.2"/>
+      <line x1="526" y1="204" x2="546" y2="204" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="554" y1="204" x2="608" y2="204" stroke="#64748b" stroke-width="0.8" stroke-dasharray="2,2"/>
+      <path d="M 556 184 L 572 204 L 581 226 Q 589 208 606 204" fill="none" stroke="#7f1d1d" stroke-width="1.8"/>
+      <text x="584" y="240" text-anchor="middle" font-size="7.5" font-weight="700" fill="#7f1d1d">I_rrm, Q_rr</text>
+      <text x="620" y="184" font-size="8.2" fill="#111827">• Stored charge swept out: Q_rr, t_rr, I_rrm</text>
+      <text x="620" y="198" font-size="8.2" fill="#111827">• Reverse current flows through switch at turn-on</text>
+      <text x="620" y="212" font-size="8.2" fill="#111827">• Captures switch-node ringing and extra loss</text>
+      <text x="620" y="232" font-size="7.8" font-weight="700" fill="#14532d">Schottky C(V): −30.5 A spike, I_sw 175 A, 71.8 W</text>
+
+      <rect x="6" y="262" width="446" height="104" fill="none" stroke="#64748b" stroke-width="0.9"/>
+      <text x="16" y="278" font-size="9.4" font-weight="700" fill="#111827">3a · Linear inductor (fixed L)</text>
+      <line x1="24" y1="316" x2="48" y2="316" stroke="#0f172a" stroke-width="1.8"/>
+      <path d="M 48 316 A 8 8 0 0 1 64 316 A 8 8 0 0 1 80 316 A 8 8 0 0 1 96 316 A 8 8 0 0 1 112 316" fill="none" stroke="#0f172a" stroke-width="2"/>
+      <line x1="112" y1="316" x2="140" y2="316" stroke="#0f172a" stroke-width="1.8"/>
+      <text x="80" y="338" text-anchor="middle" font-size="8.4" fill="#334155">4.5 µH at any current</text>
+      <text x="166" y="296" font-size="8.2" fill="#111827">• Stays 4.5 µH even at 150 A or 300 A</text>
+      <text x="166" y="310" font-size="8.2" fill="#111827">• Never saturates: ripple and di/dt too low</text>
+      <text x="166" y="324" font-size="8.2" fill="#111827">• Hides current runaway when OCP matters</text>
+      <text x="166" y="344" font-size="7.8" font-weight="700" fill="#7f1d1d">Short 30 V @ 120 A: single-cycle ripple = 4.95 A</text>
+
+      <rect x="468" y="262" width="446" height="104" fill="none" stroke="#1e3a5f" stroke-width="0.9"/>
+      <text x="478" y="278" font-size="9.4" font-weight="700" fill="#1e3a5f">3b · Saturable inductor, EK55246-4R5M-330AH</text>
+      <line x1="484" y1="320" x2="498" y2="320" stroke="#0f172a" stroke-width="1.8"/>
+      <path d="M 498 320 A 6.5 6.5 0 0 1 511 320 A 6.5 6.5 0 0 1 524 320 A 6.5 6.5 0 0 1 537 320" fill="none" stroke="#0f172a" stroke-width="2"/>
+      <line x1="537" y1="320" x2="550" y2="320" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="498" y1="306" x2="537" y2="306" stroke="#0f172a" stroke-width="1.5"/>
+      <line x1="498" y1="302" x2="537" y2="302" stroke="#0f172a" stroke-width="1.5"/>
+      <line x1="558" y1="336" x2="610" y2="336" stroke="#64748b" stroke-width="1"/>
+      <line x1="558" y1="292" x2="558" y2="336" stroke="#64748b" stroke-width="1"/>
+      <path d="M 560 298 Q 582 299 592 314 T 608 330" fill="none" stroke="#14532d" stroke-width="2"/>
+      <text x="584" y="350" text-anchor="middle" font-size="7.4" font-weight="700" fill="#14532d">L(I): 4.5 → 2.42 µH</text>
+      <text x="620" y="296" font-size="8.2" fill="#111827">• Vendor L-vs-current curve (−46% at 300 A)</text>
+      <text x="620" y="310" font-size="8.2" fill="#111827">• Real ripple growth &amp; loop-gain shift at 120 A</text>
+      <text x="620" y="324" font-size="8.2" fill="#111827">• Fast to simulate; catches saturation early</text>
+      <text x="620" y="344" font-size="7.8" font-weight="700" fill="#14532d">Short 30 V @ 120 A: ripple 5.43 A (+9.7%, sat.)</text>
+    </svg>
+    <figcaption><b>Figure 3.</b> Idealized switching blocks (left) compared with SIMBA&rsquo;s native physical models in the <code>stress_detailed</code> suite (right). Bold lines show the measured result for each component on the 30 V short-circuit test.</figcaption>
+  </figure>
+
+  <table class="data compact">
+    <caption>Matched 3 ms / 30 V A/B/C stress comparison (<code>--no-cache</code>, 4/4 detailed stress cases PASS)</caption>
+    <colgroup>
+      <col style="width:23%">
+      <col style="width:11%">
+      <col style="width:11%">
+      <col style="width:11%">
+      <col style="width:11%">
+      <col style="width:11%">
+      <col style="width:11%">
+      <col style="width:11%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Metric (30 V, 3 ms,<br>fault at 1 ms)</th>
+        <th class="r">a40<br>Ideal (A)</th>
+        <th class="r">a40<br>Real (B)</th>
+        <th class="r">b80<br>Ideal (A)</th>
+        <th class="r">b80<br>Real (B)</th>
+        <th class="r">short<br>Ideal (A)</th>
+        <th class="r">short<br>RR (B)</th>
+        <th class="r">short<br>Sch. (C)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="k">Stress suite (13 checks)</td><td class="r">PASS</td><td class="r"><strong>PASS</strong></td><td class="r">PASS</td><td class="r"><strong>PASS</strong></td><td class="r">PASS</td><td class="r"><strong>PASS</strong></td><td class="r"><strong>PASS</strong></td></tr>
+      <tr><td class="k">Peak MOSFET V_DS (V)</td><td class="r">39.32</td><td class="r">39.87</td><td class="r">69.94</td><td class="r"><strong>45.63</strong></td><td class="r">74.18</td><td class="r"><strong>45.96</strong></td><td class="r"><strong>65.44</strong></td></tr>
+      <tr><td class="k">Min switch-node V (V)</td><td class="r">&minus;7.54</td><td class="r">&minus;8.85</td><td class="r">&minus;27.62</td><td class="r"><strong>&minus;14.01</strong></td><td class="r">&minus;31.11</td><td class="r"><strong>&minus;14.54</strong></td><td class="r">&minus;33.33</td></tr>
+      <tr><td class="k">Peak MOSFET current (A)</td><td class="r">93.38</td><td class="r">66.36</td><td class="r">144.35</td><td class="r">137.45</td><td class="r">155.02</td><td class="r">145.06</td><td class="r"><strong>174.99</strong></td></tr>
+      <tr><td class="k">Diode I_d max / min (A)</td><td class="r">66.0/0</td><td class="r">73.8/0</td><td class="r">138.4/0</td><td class="r">154.8/0</td><td class="r">149.4/0</td><td class="r">164.2/0</td><td class="r">158.2/<strong>&minus;30.5</strong></td></tr>
+      <tr><td class="k">Inductor peak / ripple (A)</td><td class="r">66.1/17.3</td><td class="r">66.4/17.1</td><td class="r">135.5/17.6</td><td class="r">137.5/17.7</td><td class="r">145.3/4.95</td><td class="r">145.5/<strong>5.43</strong></td><td class="r">145.5/<strong>5.42</strong></td></tr>
+      <tr><td class="k">V_DS 10&ndash;90% rise / fall (ns)</td><td class="r">15.0/5.0</td><td class="r"><strong>38.0/20.5</strong></td><td class="r">5.0/5.0</td><td class="r"><strong>34.0/21.7</strong></td><td class="r">5.0/5.0</td><td class="r"><strong>30.0/23.2</strong></td><td class="r"><strong>35.0/30.0</strong></td></tr>
+      <tr><td class="k">Max dv/dt rise / fall (V/ns)</td><td class="r">4.6/&minus;6.1</td><td class="r">5.2/&minus;15.8</td><td class="r">7.2/&minus;6.1</td><td class="r">6.2/&minus;6.8</td><td class="r">13.4/&minus;6.1</td><td class="r"><strong>0.86/&minus;1.37</strong></td><td class="r"><strong>0.85/&minus;1.04</strong></td></tr>
+      <tr><td class="k">MOSFET cond / sw loss (W)</td><td class="r">0.50/0</td><td class="r">0.48/2.17</td><td class="r">1.63/0</td><td class="r">1.47/4.66</td><td class="r">1.51/0</td><td class="r">1.53/13.88</td><td class="r">1.66/14.61</td></tr>
+      <tr><td class="k">MOSFET total loss (W)</td><td class="r">0.50</td><td class="r"><strong>2.66</strong></td><td class="r">1.63</td><td class="r"><strong>6.13</strong></td><td class="r">1.51</td><td class="r"><strong>15.42</strong></td><td class="r"><strong>16.28</strong></td></tr>
+      <tr><td class="k">Switching energy E_sw (&mu;J/cyc)</td><td class="r">0.0</td><td class="r">21.7</td><td class="r">0.0</td><td class="r">46.6</td><td class="r">0.0</td><td class="r"><strong>138.8</strong></td><td class="r"><strong>146.1</strong></td></tr>
+      <tr><td class="k">Freewheeling diode loss (W)</td><td class="r">5.99</td><td class="r">5.96</td><td class="r">14.50</td><td class="r">14.40</td><td class="r">72.27</td><td class="r"><strong>71.81</strong></td><td class="r"><strong>71.82</strong></td></tr>
+      <tr><td class="k">SIMBA wall time<span class="sub">median dt</span></td><td class="r">1.38 s<span class="sub">120 ns</span></td><td class="r"><strong>4.02 s</strong><span class="sub">30 ns</span></td><td class="r">0.80 s<span class="sub">120 ns</span></td><td class="r"><strong>3.55 s</strong><span class="sub">64 ns</span></td><td class="r">1.11 s<span class="sub">65 ns</span></td><td class="r"><strong>3.63 s</strong><span class="sub">6 ns</span></td><td class="r"><strong>6.22 s</strong><span class="sub">25 ns</span></td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:11.2px; color:#4b5563; margin-top:-10px;"><strong>Models:</strong> <strong>A (Ideal)</strong> = 0-ns controlled switch + ideal diode + linear 4.5 &mu;H inductor (<code>dt=5 ns</code>). <strong>B (Real RR)</strong> = <code>Detailed MOSFET (Datasheet)</code> (IPT015N10N5, 12 V floating drive, R_g = 1.5+3.3 &Omega;) + <code>Diode with Reverse Recovery</code> (t_rr = 120 ns, I_rrm = 15 A) + <code>Saturable Inductor</code> (EK55246-4R5M-330AH, <code>dt=2 ns</code>). <strong>C (Real Schottky)</strong> = same MOSFET &amp; saturable inductor + <code>Detailed Diode</code> matching the actual BOM Vishay <code>VS-QA400FA10</code> 100 V TMBS Schottky (nonlinear C_j 4.0&rarr;1.2 nF, <code>dt=5 ns</code>).</p>
+
+  <div class="note ok">
+    <div class="lbl">Thermal finding</div>
+    <div>
+      <p>Applying the official Infineon 5-stage Cauer <code>Z_thJC</code> network (R_thJC = 0.217 K/W typ / 0.40 K/W max) to the measured 30 V short losses (<strong>Step 1: 15.4&ndash;16.3 W</strong>, Step 2: 7.3&ndash;7.7 W, Step 3: 3.6&ndash;3.8 W) gives a MOSFET junction-to-case rise of only <strong>+2.56 K typ / +3.67 K max</strong> (+2.71 / +3.88 K with the Schottky capacitive spike; +5.5&ndash;6.3 K instantaneous micro-peaks). The real thermal hotspot is the <strong>freewheeling diode</strong>: because duty is only ~6% during a short circuit, the diode conducts 94% of the time and dissipates <strong>71.8 W in Step 1 (4.5&times; the MOSFET)</strong>. Meanwhile, the idealized 0-ns switch overstated peak V_DS by <strong>+28 V</strong> (74.2 vs. 46.0 V) and undercounted MOSFET heat by <strong>more than 10&times;</strong> (1.51 W vs. 15.4&ndash;16.3 W). Core saturation increased 120 A single-cycle inductor ripple by <strong>+9.7%</strong> (4.95 &rarr; 5.43 A).</p>
+    </div>
+  </div>
+
+  <div class="note warn">
+    <div class="lbl">Infineon SPICE test</div>
+    <div>
+      <p>We tested all three official Infineon <code>IPT015N10N5</code> SPICE <code>.SUBCKT</code> models directly in SIMBA&rsquo;s <code>SPICE Netlist</code> block:</p>
+      <ol>
+        <li><strong>Level 0 (simplified empirical):</strong> Rejected at validation (0 s). SIMBA rejects Infineon&rsquo;s auxiliary capacitance switch because <code>VTO = 0</code> and <code>LAMBDA = 0</code>.</li>
+        <li><strong>Level 1 (constant-temperature behavioral):</strong> Parses and runs 100 kHz switching (0.59 s wall), <em>but</em> computes on-resistance as <strong>3.30 m&Omega;</strong> instead of the datasheet 1.25&ndash;1.5 m&Omega; (2.2&ndash;2.6&times; too high).</li>
+        <li><strong>Level 3 (electro-thermal):</strong> Parses and runs DC, <em>but</em> blows up numerically during 100 kHz switching (<code>I_D &rarr; &minus;1.55&times;10<sup>8</sup> A</code>, <code>T_j &rarr; +9.5&times;10<sup>14</sup> &deg;C</code>) while <strong>silently reporting <code>status = OK</code></strong>.</li>
+      </ol>
+      <p><strong>Verdict:</strong> Do not rely on raw Infineon OptiMOS5 <code>.SUBCKT</code> files inside SIMBA for sign-off. SIMBA&rsquo;s native <code>Detailed MOSFET (Datasheet)</code> + <code>Detailed Diode</code> / <code>Diode with Reverse Recovery</code> + <code>Saturable Inductor</code> runs fast (<strong>3.6&ndash;6.2 s</strong> for 3 ms) and gives sound physics&mdash;provided you account for the model quirks listed in &sect;7.4 (charge-equivalent scalar capacitances, external probes, and integrating vendor L_diff(I) into SIMBA&rsquo;s apparent inductance).</p>
+    </div>
+  </div>
+
+  <div class="note ochre">
+    <div class="lbl">Parts choice</div>
+    <div><p>With no size, cost or thermal limits in the spec, the AI handled the 145 A short-circuit stress by picking two <strong>400 A bolted diode modules</strong> (Vishay <code>VS-QA400FA10</code>, SOT-227) and a <strong>330 A inductor</strong> (<code>EK55246-4R5M-330AH</code>) for a 20 A converter, and left C_out unselected even though a short pulls about 549 A out of it. <strong>Lesson:</strong> write package, cost and thermal limits into <code>spec.star</code> before an AI agent picks parts.</p></div>
+  </div>
+
+  <h2 class="page-break"><span class="sec">&sect;5</span>SIMBA speed and verification performance</h2>
+
+  <p>SIMBA&rsquo;s runtime scales strongly with how much high-frequency parasitic detail is placed inside a long transient run. On a clean 100 kHz buck with all real DC/AC losses and the full C99 firmware (<code>real_macro</code>), half-second protection sweeps run in <strong>13.1&ndash;19.1 s</strong>&mdash;even at a 5 ns predictive edge step. Including six nanosecond PCB inductances and two 15 nF snubbers inside the same 0.56 s sweep slows SIMBA by <strong>5.4&times;&ndash;6.4&times;</strong> (84&ndash;107 s), because 26 MHz ringing forces nanosecond steps across all 56,000 switching cycles. Keeping nanosecond parasitics and physical semiconductors in short 3 ms stress suites (3.6&ndash;6.2 s) and checking the 60 s cool-down logic in fast host C-SIL (&lt;0.2 s vs. 302 s in SIMBA) yields fast, repeatable runs.</p>
+
+  <figure>
+    <svg viewBox="0 0 920 292" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+      <rect x="4" y="4" width="912" height="284" fill="none" stroke="#64748b" stroke-width="1"/>
+      <text x="16" y="21" font-size="9.2" font-weight="700" letter-spacing="1" fill="#111827">MEASURED SIMBA WALL-CLOCK RUNTIME  (0.56 s = 56,000 cycles @ 100 kHz, --no-cache)</text>
+
+      <g stroke="#d6d1c6" stroke-width="0.9">
+        <line x1="270" y1="34" x2="270" y2="250"/>
+        <line x1="370" y1="34" x2="370" y2="250"/>
+        <line x1="470" y1="34" x2="470" y2="250"/>
+        <line x1="570" y1="34" x2="570" y2="250"/>
+        <line x1="670" y1="34" x2="670" y2="250"/>
+        <line x1="770" y1="34" x2="770" y2="250"/>
+        <line x1="870" y1="34" x2="870" y2="250"/>
+      </g>
+      <line x1="270" y1="250" x2="870" y2="250" stroke="#111827" stroke-width="1.2"/>
+      <g font-size="8.6" font-family="Consolas, monospace" fill="#334155" text-anchor="middle">
+        <text x="270" y="264">0 s</text><text x="370" y="264">20 s</text><text x="470" y="264">40 s</text>
+        <text x="570" y="264">60 s</text><text x="670" y="264">80 s</text><text x="770" y="264">100 s</text>
+        <text x="870" y="264">120 s</text>
+      </g>
+
+      <text x="260" y="54" text-anchor="end" font-size="9" font-weight="700" fill="#7f1d1d">Full nH + snubbers · short_24v</text>
+      <rect x="270" y="42" width="537" height="16" fill="#7f1d1d"/>
+      <text x="814" y="54" font-size="9" font-family="Consolas, monospace" font-weight="700" fill="#7f1d1d">107.4 s</text>
+
+      <text x="260" y="78" text-anchor="end" font-size="9" font-weight="700" fill="#7f1d1d">Full nH + snubbers · b80_24v</text>
+      <rect x="270" y="66" width="478" height="16" fill="#991b1b"/>
+      <text x="755" y="78" font-size="9" font-family="Consolas, monospace" font-weight="700" fill="#7f1d1d">95.6 s</text>
+
+      <text x="260" y="102" text-anchor="end" font-size="9" font-weight="700" fill="#7f1d1d">Full nH + snubbers · a40_24v</text>
+      <rect x="270" y="90" width="420" height="16" fill="#78350f"/>
+      <text x="697" y="102" font-size="9" font-family="Consolas, monospace" font-weight="700" fill="#78350f">84.0 s</text>
+
+      <line x1="16" y1="117" x2="904" y2="117" stroke="#cfcac0" stroke-width="0.9" stroke-dasharray="3,2"/>
+
+      <text x="260" y="138" text-anchor="end" font-size="9" font-weight="700" fill="#14532d">Macro tier (5 ns) · short_24v</text>
+      <rect x="270" y="126" width="95.5" height="16" fill="#14532d"/>
+      <text x="373" y="138" font-size="9" font-family="Consolas, monospace" font-weight="700" fill="#14532d">19.1 s  (5.6× faster, PASS)</text>
+
+      <text x="260" y="162" text-anchor="end" font-size="9" font-weight="700" fill="#14532d">Macro tier (5 ns) · b80_24v</text>
+      <rect x="270" y="150" width="88.8" height="16" fill="#1e3a5f"/>
+      <text x="366" y="162" font-size="9" font-family="Consolas, monospace" font-weight="700" fill="#1e3a5f">17.8 s  (5.4× faster, PASS)</text>
+
+      <text x="260" y="186" text-anchor="end" font-size="9" font-weight="700" fill="#14532d">Macro tier (5 ns) · a40_24v</text>
+      <rect x="270" y="174" width="65.6" height="16" fill="#1e3a5f"/>
+      <text x="343" y="186" font-size="9" font-family="Consolas, monospace" font-weight="700" fill="#1e3a5f">13.1 s  (6.4× faster, PASS)</text>
+
+      <text x="260" y="210" text-anchor="end" font-size="9" fill="#111827">MCU 12b/11b (5 ns) · short_24v</text>
+      <rect x="270" y="198" width="92.8" height="16" fill="#334155"/>
+      <text x="370" y="210" font-size="9" font-family="Consolas, monospace" fill="#111827">18.6 s  (5.8× faster, PASS)</text>
+
+      <text x="260" y="234" text-anchor="end" font-size="9" fill="#111827">Physical semi (3 ms) · short_30v</text>
+      <rect x="270" y="222" width="18.2" height="16" fill="#78350f"/>
+      <text x="295" y="234" font-size="9" font-family="Consolas, monospace" fill="#78350f">3.6 s RR / 6.2 s Sch. (PASS)</text>
+
+      <rect x="612" y="128" width="286" height="106" fill="#f3f1ec" stroke="#334155" stroke-width="0.9"/>
+      <text x="624" y="146" font-size="9" font-weight="700" letter-spacing="0.6" fill="#111827">REFERENCE BENCHMARKS</text>
+      <text x="624" y="164" font-size="8.4" fill="#111827">• Bare 8-part buck (0.56 s): <tspan font-family="Consolas, monospace" font-weight="700">2.75 s</tspan></text>
+      <text x="624" y="180" font-size="8.4" fill="#111827">• C99 firmware block cost: <tspan font-family="Consolas, monospace" font-weight="700">~2.3%</tspan></text>
+      <text x="624" y="196" font-size="8.4" fill="#111827">• Host C-SIL (incl. 60 s off): <tspan font-family="Consolas, monospace" font-weight="700">&lt;0.2 s</tspan></text>
+      <text x="624" y="212" font-size="8.4" fill="#111827">• 12-corner matrix (18/24/30 V): <tspan font-family="Consolas, monospace" font-weight="700">150.7 s sum</tspan></text>
+      <text x="624" y="226" font-size="8" fill="#4b5563">  (~55 s wall with 3 parallel workers)</text>
+    </svg>
+    <figcaption><b>Figure 4.</b> Measured SIMBA runtimes across modeling tiers: full nanosecond parasitics vs. clean lossy macro control tier vs. 3 ms physical semiconductor stress. Scale: 5 px = 1 s.</figcaption>
+  </figure>
+
+  <table class="data compact">
+    <caption>Full 18 / 24 / 30 V corner verification (<code>final_validation</code>, 12/12 PASS, <code>real_macro</code>, float C-SIL, &plusmn;5% / &plusmn;1.5 A settling)</caption>
+    <colgroup>
+      <col style="width:13%">
+      <col style="width:6.5%">
+      <col style="width:7.5%">
+      <col style="width:9%">
+      <col style="width:9%">
+      <col style="width:9%">
+      <col style="width:9%">
+      <col style="width:8.5%">
+      <col style="width:9.5%">
+      <col style="width:19%">
+    </colgroup>
+    <thead>
+      <tr><th>Scenario</th><th class="r">V_in<br>(V)</th><th class="r">Time<br>(s)</th><th class="r">i_L max<br>(A)</th><th class="r">P1 mean<br>(A)</th><th class="r">P2 mean<br>(A)</th><th class="r">P3 mean<br>(A)</th><th class="r">P3 min<br>(A)</th><th class="r">P3 settle<br>(ms)</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="k"><code>normal_18v</code></td><td class="r">18</td><td class="r">1.48</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td><span class="tag t-pass">PASS</span> V_out 17.89 V</td></tr>
+      <tr><td class="k"><code>a40_18v</code></td><td class="r">18</td><td class="r">10.57</td><td class="r">39.64</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td class="r">29.51</td><td class="r">21.31</td><td class="r">2.30</td><td><span class="tag t-pass">PASS</span></td></tr>
+      <tr><td class="k"><code>b80_18v</code></td><td class="r">18</td><td class="r">14.89</td><td class="r">81.48</td><td class="r">&mdash;</td><td class="r">58.24</td><td class="r">30.00</td><td class="r">21.08</td><td class="r">4.30</td><td><span class="tag t-pass">PASS</span></td></tr>
+      <tr><td class="k"><code>short_18v</code></td><td class="r">18</td><td class="r">19.60</td><td class="r">145.00</td><td class="r">120.00</td><td class="r">59.99</td><td class="r">30.00</td><td class="r">17.78</td><td class="r">0.35</td><td><span class="tag t-pass">PASS</span></td></tr>
+      <tr><td class="k"><code>normal_24v</code></td><td class="r">24</td><td class="r">0.52</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td><span class="tag t-pass">PASS</span> V_out 23.85 V</td></tr>
+      <tr><td class="k"><code>a40_24v</code></td><td class="r">24</td><td class="r">13.11</td><td class="r">52.85</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td class="r">30.00</td><td class="r">23.64</td><td class="r">5.45</td><td><span class="tag t-pass">PASS</span></td></tr>
+      <tr><td class="k"><code>b80_24v</code></td><td class="r">24</td><td class="r">17.75</td><td class="r">108.64</td><td class="r">&mdash;</td><td class="r">59.97</td><td class="r">30.00</td><td class="r">18.56</td><td class="r">4.25</td><td><span class="tag t-pass">PASS</span></td></tr>
+      <tr><td class="k"><code>short_24v</code></td><td class="r">24</td><td class="r">19.10</td><td class="r">144.99</td><td class="r">120.00</td><td class="r">59.99</td><td class="r">30.00</td><td class="r">19.26</td><td class="r">0.35</td><td><span class="tag t-pass">PASS</span></td></tr>
+      <tr><td class="k"><code>normal_30v</code></td><td class="r">30</td><td class="r">0.44</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td><span class="tag t-pass">PASS</span> V_out 29.82 V</td></tr>
+      <tr><td class="k"><code>a40_30v</code></td><td class="r">30</td><td class="r">17.41</td><td class="r">66.07</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td class="r">30.00</td><td class="r">20.44</td><td class="r">6.20</td><td><span class="tag t-pass">PASS</span></td></tr>
+      <tr><td class="k"><code>b80_30v</code></td><td class="r">30</td><td class="r">17.65</td><td class="r">135.80</td><td class="r">&mdash;</td><td class="r">59.95</td><td class="r">30.00</td><td class="r">19.07</td><td class="r">4.20</td><td><span class="tag t-pass">PASS</span></td></tr>
+      <tr><td class="k"><code>short_30v</code></td><td class="r">30</td><td class="r">18.18</td><td class="r">144.99</td><td class="r">120.00</td><td class="r">59.99</td><td class="r">30.00</td><td class="r">19.31</td><td class="r">0.35</td><td><span class="tag t-pass">PASS</span></td></tr>
+    </tbody>
+  </table>
+
+  <table class="data">
+    <caption>MCU-quantized verification (<code>sil_mcu_validation</code>, 4/4 PASS, 12-bit ADC / 11-bit PWM) and companion C-SIL suites (14/14 PASS)</caption>
+    <colgroup>
+      <col style="width:18%">
+      <col style="width:21%">
+      <col style="width:13%">
+      <col style="width:39%">
+      <col style="width:9%">
+    </colgroup>
+    <thead>
+      <tr><th>Suite</th><th>Scope</th><th class="r">Cases</th><th>Key verified readings</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="k"><code>sil_mcu_validation</code></td><td>24 V, 12-bit ADC / 11-bit PWM</td><td class="r">4 / 4</td><td><code>short_24v</code>: P1 120.01 A, P2 60.00 A, P3 30.00 A, p-p 0.39 A, settle 0.35 ms (18.56 s)</td><td><span class="tag t-pass">PASS</span></td></tr>
+      <tr><td class="k"><code>open_loop</code></td><td>Ideal analytical check</td><td class="r">3 / 3</td><td>D=1: 24.00 V / 20.34 A; D=0.5: 12.00 V / 12.60 A ripple (0.07&ndash;0.37 s each)</td><td><span class="tag t-pass">PASS</span></td></tr>
+      <tr><td class="k"><code>smoke</code></td><td>Closed-loop sanity</td><td class="r">2 / 2</td><td>Normal stays state 0; short regulates P1 120.09 A and enters state 2</td><td><span class="tag t-pass">PASS</span></td></tr>
+      <tr><td class="k"><code>classification</code></td><td>6 fault severities on <code>real_estimate</code></td><td class="r">6 / 6</td><td>40 A &rarr; Class 3; 80 A &rarr; Class 2; short / 130 A / 50 m&Omega; / 0-L short &rarr; Class 1 (i_L &le; 145.23 A)</td><td><span class="tag t-pass">PASS</span></td></tr>
+      <tr><td class="k"><code>recovery</code></td><td>Clear during limit, clear off, re-entry</td><td class="r">3 / 3</td><td>Wall-clock recovery, soft-start to normal, re-entry P1 = 5.05 ms (3.9&ndash;9.9 s)</td><td><span class="tag t-pass">PASS</span></td></tr>
+      <tr><td class="k"><code>verify-sil</code> + <code>check</code></td><td>Host C99 + 7 mechanical gates</td><td class="r">7 / 7 + 0 err</td><td>Includes full 60 s dwell (1.2 M ticks), GCC <code>-Wall -Wextra -Werror</code></td><td><span class="tag t-pass">PASS</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <div class="lbl">SIMBA engine note</div>
+    <div><p>Key solver trade-offs observed in SIMBA compared with SIMPLIS: (1) predictive PWM edge timing is tied to <code>TimeStep</code> (25 ns caused a quantization limit cycle at 3.7% duty; 250 ns gave a &minus;15% DC error even on a bare ideal buck); (2) no Periodic Operating Point (POP) jump-to-steady-state solver; (3) copying 1&ndash;3 million samples across Python.NET takes 3&ndash;15 s per run.</p></div>
+  </div>
+
+  <h2 class="page-break"><span class="sec">&sect;6</span>SIMBA vs. SIMPLIS, LTspice and Simulink</h2>
+  <p>No single tool does everything well. The table summarises where each one is strongest for our kind of work: AI-assisted design, testing real firmware, and checking switching details.</p>
+
+  <table class="data">
+    <thead>
+      <tr><th style="width:17%">Need</th><th style="width:23%">SIMBA</th><th style="width:20%">SIMPLIS</th><th style="width:20%">LTspice</th><th style="width:20%">MATLAB / Simulink</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="k">Working with Claude Code / AI agents</td><td><strong style="color:#14532d">Best.</strong> Python API, text JSON designs, headless CI, clean Git diffs.</td><td>Hard. GUI-first, proprietary scripting.</td><td>Fair. Text netlists work; convergence problems are common.</td><td>Heavy. Large binary/XML models, slow start, hard to diff.</td></tr>
+      <tr><td class="k">Running real C firmware (SIL)</td><td><strong style="color:#14532d">Strong.</strong> Native C99 block, about 2% slowdown.</td><td>Possible via DLL, more setup.</td><td>Not practical.</td><td><strong style="color:#14532d">Strong.</strong> S-Functions and code generation.</td></tr>
+      <tr><td class="k">Speed and loop (Bode) plots</td><td>Fast on clean models; AC sweep available; no POP steady-state jump.</td><td><strong style="color:#14532d">Best.</strong> POP plus switching Bode plot in seconds.</td><td>Slow past a few milliseconds.</td><td>Good with averaged models.</td></tr>
+      <tr><td class="k">Vendor MOSFET SPICE models</td><td><strong style="color:#7f1d1d">Weak on raw .SUBCKT.</strong> Infineon L0 rejected, L1 wrong R_DS(on), L3 diverges silently. Native <em>Datasheet</em> models work well (3.6&ndash;6.2 s).</td><td>SIMetrix runs SPICE; SIMPLIS uses PWL models.</td><td><strong style="color:#14532d">Best.</strong> Runs nearly all vendor models.</td><td>Not designed for it.</td></tr>
+      <tr><td class="k">Best role on the team</td><td>AI-built designs, firmware-in-the-loop, multi-corner regression, electro-thermal checks.</td><td>Loop design, phase margin, Monte Carlo.</td><td>Switching edges, gate ringing, vendor model checks.</td><td>System-level models and production code generation.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cols">
+    <div>
+      <h4>Recommended workflow with Claude Code</h4>
+      <ol>
+        <li><strong>Engineer writes the spec and the limits.</strong> All values, BOM constraints (package, cost, temperature) and pass/fail limits go in <code>spec.star</code> / <code>suites.star</code>. The AI may not change limits to make tests pass.</li>
+        <li><strong>Tier 1, logic (under 1 s).</strong> Fast C-SIL runs the real firmware against a simple plant: every timer, class and corner.</li>
+        <li><strong>Tier 2, control (tens of seconds).</strong> SIMBA <code>real_macro</code> model: all real losses, no nanosecond parasitics, full 0.56 s protection sequence at 18/24/30 V.</li>
+        <li><strong>Tier 3, stress (a few ms).</strong> SIMBA physical models and nH parasitics for switching spikes, recovery and saturation.</li>
+        <li><strong>Hand-off.</strong> Export <code>.jsimba</code> and SVG so colleagues can review in SIMBA Desktop.</li>
+      </ol>
+    </div>
+    <div>
+      <h4>Limits to manage</h4>
+      <ul>
+        <li><strong>Not a replacement on day one.</strong> Keep SIMPLIS for fast Bode plots and LTspice for vendor SPICE until SIMBA shows parity on a real project.</li>
+        <li><strong>AI needs guard-rails.</strong> Without fixed BOM rules and locked test limits, an AI agent can pick oversized parts (such as 400 A bolted diode modules) or relax acceptance tolerances.</li>
+        <li><strong>Generated schematics are messy.</strong> The Python API has no auto-layout; exported designs need tidying before a human review.</li>
+        <li><strong>Small step size for narrow pulses.</strong> At 3.7% duty (370 ns pulses), a 250 ns step gave a &minus;15% current error on a bare buck and a 25 ns step caused PWM-edge quantization ripple; 5 ns is needed for clean short-circuit regulation.</li>
+        <li><strong>Waveform export is slow.</strong> Copying 1&ndash;3 million points into NumPy takes 3&ndash;15 s per run.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="page-break"><span class="sec">&sect;7</span>Meeting playbook</h2>
+
+  <h3>7.1 One-minute summary for the colleague</h3>
+  <div class="note">
+    <div class="lbl">1-min summary</div>
+    <div><p>&ldquo;We evaluated SIMBA on our 24 V / 20 A three-step overcurrent buck with real C99 firmware. As a Python and Claude Code automation tool, SIMBA works very well: 30/30 control runs pass across 18&ndash;30 V and 12-bit/11-bit MCU quantization, and the C-code block adds only ~2% overhead. Speed depends on separating tiers&mdash;putting nanosecond PCB parasitics into half-second runs takes 84&ndash;107 s, whereas a clean lossy macro model runs the same 0.56 s sequence in 13&ndash;19 s, and SIMBA&rsquo;s native physical MOSFET, diode and saturable-inductor models run 3 ms fault stress in 3.6&ndash;6.2 s. Raw Infineon SPICE subcircuits did not work reliably in SIMBA, so SIMBA is best positioned alongside SIMPLIS and LTspice as our AI + Python + firmware verification layer rather than a day-one replacement.&rdquo;</p></div>
+  </div>
+
+  <h3>7.2 Talking points</h3>
+  <ol>
+    <li><strong>Position SIMBA as an addition, not a replacement.</strong> It is the AI + Python + firmware verification layer that removes manual schematic work and repetitive corner testing. SIMPLIS and LTspice keep their roles.</li>
+    <li><strong>Use the three speed tiers.</strong> Logic in under a second, control in tens of seconds, switching stress in a few milliseconds of simulated time. Never mix nanosecond parasitics into half-second runs.</li>
+    <li><strong>Engineers own the limits.</strong> BOM constraints (package, cost, thermal budget) and pass/fail limits should always be set and locked by engineers so AI agents optimize within real hardware boundaries.</li>
+    <li><strong>Propose a two-week pilot.</strong> One real converter, compared against SIMPLIS/LTspice on Bode accuracy, switching spikes and engineering hours saved.</li>
+    <li><strong>Check IT and licensing early.</strong> Floating seats, headless CI keys (<code>SIMBA_DEPLOYMENT_KEY</code>) and how non-Python colleagues review <code>.jsimba</code> files.</li>
+  </ol>
+
+  <h3>7.3 Questions for the SIMBA team</h3>
+  <ul class="checklist">
+    <li><div><strong>Narrow PWM pulses and step size.</strong> <span class="q">&ldquo;On a 100 kHz buck at 3.7% duty (370 ns pulses), raising the time step from 25 ns to 250 ns gave a &minus;15% current error even on a bare buck, and 25 ns still introduced PWM-edge quantization ripple compared with 5 ns. Why does event detection not place PWM edges exactly, independent of the step size?&rdquo;</span><span class="ans"></span></div></li>
+    <li><div><strong>Steady state and Bode plots.</strong> <span class="q">&ldquo;How fast and accurate is <code>ACSweepTestBenchJob</code> for gain and phase margin on a switching buck, compared with SIMPLIS POP + AC? Is a periodic-operating-point (jump to steady state) solver planned?&rdquo;</span><span class="ans"></span></div></li>
+    <li><div><strong>Vendor SPICE models (we tested Infineon OptiMOS 5).</strong> <span class="q">&ldquo;We ran Infineon&rsquo;s official <code>IPT015N10N5</code> L0, L1 and L3 subcircuits in <code>SPICE Netlist</code>: L0 was rejected for <code>VTO=0</code>, L1 gave 3.3 m&Omega; instead of 1.5 m&Omega;, and L3 blew up to 9.5&times;10<sup>14</sup> &deg;C while returning <code>status=OK</code>. Are behavioral vendor <code>.SUBCKT</code> models officially supported, or is <code>Detailed MOSFET (Datasheet)</code> the intended path?&rdquo;</span><span class="ans"></span></div></li>
+    <li><div><strong>Detailed MOSFET &amp; diode model quirks.</strong> <span class="q">&ldquo;<code>Detailed MOSFET (Datasheet)</code> locked into a 2-step cycle when <code>C_rss</code> was small (~100 pF) and silently broke when given a <code>C(V)</code> matrix string instead of a scalar; <code>Diode with Reverse Recovery</code>&rsquo;s built-in current scope always returned 0 A. Both reported <code>status=OK</code>. Are nonlinear <code>C(V_DS)</code> tables, built-in scopes and divergence warnings on the roadmap?&rdquo;</span><span class="ans"></span></div></li>
+    <li><div><strong>Faster result export to Python.</strong> <span class="q">&ldquo;Copying 1&ndash;3 million points with <code>np.asarray(signal.DataPoints)</code> takes 3&ndash;15 s through Python.NET. Can you offer a zero-copy NumPy export and time-windowed or decimated scopes?&rdquo;</span><span class="ans"></span></div></li>
+    <li><div><strong>Long idle periods.</strong> <span class="q">&ldquo;Our protection has a 60 s off-time; simulating it took 302 s with the switch off. Can the solver fast-forward through periods where nothing switches?&rdquo;</span><span class="ans"></span></div></li>
+    <li><div><strong>AI workflow and schematic layout.</strong> <span class="q">&ldquo;We design through Claude Code and Python, then review in SIMBA Desktop. Is a schematic auto-layout / routing API planned, or an official MCP / AI starter kit?&rdquo;</span><span class="ans"></span></div></li>
+    <li><div><strong>Licensing for parallel runs and CI.</strong> <span class="q">&ldquo;How do parallel seats, headless CI runners and offline licences work? Can engineers open, edit and export <code>.jsimba</code> files without using a solver seat?&rdquo;</span><span class="ans"></span></div></li>
+    <li><div><strong>Multi-file firmware and Simulink.</strong> <span class="q">&ldquo;How well does <code>C Code (External File)</code> handle a real multi-file MCU project, and how mature is FMU export for co-simulation with Simulink?&rdquo;</span><span class="ans"></span></div></li>
+  </ul>
+
+  <h3>7.4 Feedback to give the SIMBA team</h3>
+  <table class="data">
+    <thead><tr><th style="width:22%">Topic</th><th>Specific feedback</th></tr></thead>
+    <tbody>
+      <tr><td class="k">What already works well</td><td>The Python API, typed <code>.pyi</code> stubs, the JSON <code>.jsimba</code> format, SVG export and the native C99 <code>C Code</code> block (about 2% overhead) are well ahead of LTspice and SIMPLIS for AI-assisted work.</td></tr>
+      <tr><td class="k">Speed requests</td><td>(a) Zero-copy NumPy waveform export. (b) Exact PWM edge placement independent of the time step. (c) Fast-forward through idle periods such as a 60 s off-time.</td></tr>
+      <tr><td class="k">Python API rough edges</td><td><code>Circuit.AddDevice()</code> sometimes returns <code>None</code> offline; <code>setattr(dev, "Code", ...)</code> mangles quotes and newlines (only <code>.UserValue</code> works); <code>C Code</code> needs input/output counts set before its pins can be read; C-Code scopes return empty <code>TimePoints</code>; <code>ThermalData</code> deduplication drops thermal links across designs; <code>JsonProjectRepository</code> fails offline without a licence.</td></tr>
+      <tr><td class="k">Physical models</td><td>(a) Support nonlinear <code>C(V_DS)</code> tables on <code>Detailed MOSFET (Datasheet)</code> or reject matrix strings at validation instead of breaking silently. (b) Fix 2-step lockup at small <code>C_rss</code>. (c) Fix <code>Diode with Reverse Recovery</code> built-in current scope (always 0 A) and add built-in scopes to <code>Detailed MOSFET</code> / <code>Detailed Diode</code>. (d) Flag numerical divergence (e.g. 10<sup>14</sup> &deg;C) as an error, never <code>status=OK</code>. (e) Clarify in docs/UI that <code>Saturable Inductor</code> expects <em>apparent</em> inductance (integrated from vendor incremental L_diff(I)).</td></tr>
+      <tr><td class="k">Team adoption</td><td>A schematic auto-layout / auto-router in the Python API, so AI-generated designs are readable when colleagues open them in SIMBA Desktop.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.5 Notes and action items</h3>
+  <div class="notes"><span>Colleague feedback &middot; SIMBA answers &middot; pilot project &middot; owners and dates</span></div>
+
+  <div class="foot">
+    <span>SIMBA-EVAL-001</span>
+    <span>Benchmark: 24 V / 20 A 3-Phase Buck-OCP &middot; aesim.simba 2026.11.12</span>
+  </div>
+
+</div>
+</body>
+</html>
