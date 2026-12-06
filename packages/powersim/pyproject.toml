@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "powersim"
+version = "0.4.0"
+requires-python = ">=3.12"
+dependencies = [
+    "aesim.simba>=2026.11",
+    "pythonnet>=3.2",
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "psutil>=7.0",
+    "pydantic>=2.10",
+    "starlark-pyo3>=2026.1",
+    "pymupdf>=1.25",
+    "pdfplumber>=0.11",
+    "control>=0.10",
+    "sympy>=1.13",
+    "optuna>=4.0",
+    "matplotlib>=3.9",
+    "plotly>=5.24",
+    "jinja2>=3.1",
+    "kiutils>=1.4.8",
+    "fastmcp>=2.0",
+]
+
+[project.optional-dependencies]
+pdf-ai = ["docling>=2.0"]
+notebook = ["marimo>=0.10", "nbformat>=5.10"]
+kicad-ipc = ["kicad-python>=0.2"]
+
+[project.scripts]
+powersim = "powersim.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["powersim*"]

@@ -1,7 +1,0 @@
-aesim.simba==2026.11.12
-numpy==2.5.5
-psutil==7.2.2
-pydantic==2.14.4
-pythonnet==3.2.1
-scipy==1.18.1
-starlark-pyo3==2026.1.3

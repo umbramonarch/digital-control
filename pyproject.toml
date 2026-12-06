@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "digital-control"
+version = "0.4.0"
+requires-python = ">=3.12"
+dependencies = [
+    "powersim",
+]
+
+[tool.uv.workspace]
+members = ["packages/powersim"]
+
+[tool.uv.sources]
+powersim = { workspace = true }
+
+[tool.setuptools.packages.find]
+include = ["catalog*"]
