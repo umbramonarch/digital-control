@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from powersim.engine.runner import write_json
 from powersim.plugins.contracts import SilVerifierPlugin
 from powersim.plugins.registry import get_plugin
 from powersim.schema.models import ProjectBundle
@@ -13,6 +14,7 @@ def verify_sil_firmware(
     bundle: ProjectBundle,
     scratch_dir: Path,
     verifier_fn: SilVerifierPlugin | None = None,
+    artifact_root: Path | None = None,
 ) -> dict[str, Any]:
     resolved_verifier = verifier_fn
     if resolved_verifier is None:
@@ -35,4 +37,7 @@ def verify_sil_firmware(
             "checks": [],
         }
 
-    return resolved_verifier(bundle, Path(scratch_dir), compiler)
+    result = resolved_verifier(bundle, Path(scratch_dir), compiler)
+    if artifact_root is not None:
+        write_json(Path(artifact_root) / "reports" / bundle.name / "verify_sil.json", result)
+    return result

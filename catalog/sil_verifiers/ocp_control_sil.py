@@ -500,6 +500,51 @@ def _check_mcu_quantized_tier(lib: ctypes.CDLL, bundle: ProjectBundle) -> dict[s
     return check_result("mcu_quantized_tier", ok, f"states={sorted(seen_states)} samples={len(duties_limiting)}")
 
 
+def _check_float32_vs_float64_parity(lib: ctypes.CDLL, bundle: ProjectBundle) -> dict[str, Any]:
+    cfg = _build_config(bundle, quantize=True)
+    sess64 = _SilSession(lib, cfg)
+    sess32 = _SilSession(lib, cfg)
+    elec = bundle.spec.electrical
+    prot = bundle.spec.protection
+    nom_i = float(elec.nominal_output_current_a)
+    nom_vin = float(elec.nominal_input_voltage_v)
+    i_c1 = float(prot.classification_class_one_current_a) + float(10)
+    v_fault = float(prot.classification_voltage_floor_v) * 0.5
+    ts = 1.0 / float(elec.control_update_frequency_hz)
+    n_det = int(round(float(prot.detection_window_s) / ts))
+    n_p1 = int(round(float(prot.phase_one_duration_s) / ts))
+
+    max_duty_delta = 0.0
+    states64: list[int] = []
+    states32: list[int] = []
+    steps_seq: list[tuple[float, float, float]] = [(nom_i, nom_vin, nom_vin)] * 10 + [(i_c1, nom_vin, v_fault)] * (
+        n_det + n_p1 + 20
+    )
+    for i_val, vin_val, vout_val in steps_seq:
+        s64, _, d64, _, _, _ = sess64.step(i_val, vin_val, vout_val)
+        s32, _, d32, _, _, _ = sess32.step(
+            float(ctypes.c_float(i_val).value),
+            float(ctypes.c_float(vin_val).value),
+            float(ctypes.c_float(vout_val).value),
+        )
+        states64.append(s64)
+        states32.append(s32)
+        delta = abs(d64 - d32)
+        if delta > max_duty_delta:
+            max_duty_delta = delta
+
+    state_match = states64 == states32
+    max_tol = 1.0 / float(1000)
+    ok = state_match and max_duty_delta <= max_tol
+    return check_result(
+        "float32_vs_float64_parity",
+        ok,
+        f"state_match={state_match} max_duty_delta={max_duty_delta:.6f}",
+        state_match=state_match,
+        max_duty_delta=max_duty_delta,
+    )
+
+
 def verify_ocp_control_sil(
     bundle: ProjectBundle,
     scratch_dir: Path,
@@ -534,6 +579,7 @@ def verify_ocp_control_sil(
         _check_recovery_pending(lib, bundle),
         _check_latchoff_and_softstart(lib, bundle),
         _check_mcu_quantized_tier(lib, bundle),
+        _check_float32_vs_float64_parity(lib, bundle),
     ]
     all_passed = all(bool(item["ok"]) for item in checks)
     return {

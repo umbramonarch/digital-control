@@ -175,7 +175,7 @@ def _tokenize_sexp(text: str) -> list[str]:
     return tokens
 
 
-def _parse_sexp(text: str) -> Any:
+def parse_sexp(text: str) -> Any:
     tokens = _tokenize_sexp(text)
     stack: list[list[Any]] = [[]]
     for tok in tokens:
@@ -191,6 +191,10 @@ def _parse_sexp(text: str) -> Any:
         else:
             stack[-1].append(tok)
     return stack[0][0] if stack[0] else []
+
+
+def _parse_sexp(text: str) -> Any:
+    return parse_sexp(text)
 
 
 def _find_child(node: list[Any], tag: str) -> list[Any] | None:

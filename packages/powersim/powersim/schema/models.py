@@ -232,14 +232,25 @@ class ParameterSweepSpec(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     path: str
-    values: tuple[float, ...]
+    values: tuple[float, ...] = ()
+    low: float | None = None
+    high: float | None = None
+    log: bool = False
+    step: float | None = None
 
     @model_validator(mode="after")
     def _validate_sweep(self) -> ParameterSweepSpec:
         if not self.path.strip():
             raise ValueError("parameter path must be non-empty")
-        if not self.values:
-            raise ValueError("parameter values must not be empty")
+        has_values = len(self.values) > 0
+        has_bounds = self.low is not None and self.high is not None
+        if not has_values and not has_bounds:
+            raise ValueError("parameter must provide values or low/high bounds")
+        if has_bounds and self.low is not None and self.high is not None:
+            if self.low >= self.high:
+                raise ValueError("parameter low bound must be strictly less than high bound")
+            if self.log and self.low <= 0.0:
+                raise ValueError("log parameter low bound must be positive")
         return self
 
 
@@ -248,11 +259,16 @@ class OptimizationSpec(BaseModel):
 
     failed_cost: float
     parameters: tuple[ParameterSweepSpec, ...]
+    strategy: Literal["grid", "optuna"] = "grid"
+    n_trials: int | None = None
+    seed: int = 42
 
     @model_validator(mode="after")
     def _validate_opt(self) -> OptimizationSpec:
         if not self.parameters:
             raise ValueError("optimization parameters must not be empty")
+        if self.n_trials is not None and self.n_trials <= 0:
+            raise ValueError("optimization n_trials must be positive")
         return self
 
 
@@ -352,6 +368,7 @@ class ProjectSpec(BaseModel):
     component_profiles: dict[str, Any]
     bom_constraints: BomConstraintsSpec | None = None
     parameter_metadata: dict[str, Any] = Field(default_factory=dict)
+    analysis: dict[str, Any] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def _validate_project(self) -> ProjectSpec:

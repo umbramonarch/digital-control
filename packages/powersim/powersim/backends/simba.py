@@ -8,6 +8,7 @@ from typing import Any
 
 import numpy as np
 
+from powersim.analysis.control_math import bode_margins
 from powersim.ir.builder import CircuitBlueprint, DeviceSpec, NetSpec, ScopeSpec, SubsystemPinSpec, SubsystemSpec
 from powersim.schema.models import DeviceCatalogSpec
 
@@ -701,3 +702,132 @@ class SimbaBackend:
         index = self._save_waveforms(target, signals, artifact_max_points)
         _write_json_atomic(target / "signals_index.json", index)
         return {"execution": execution, "signals": signals}
+
+    def run_ac_sweep(
+        self,
+        blueprint: CircuitBlueprint,
+        perturbation_device: str,
+        output_device: str,
+        output_scope: str | None,
+        f_min_hz: float,
+        f_max_hz: float,
+        num_points: int,
+        mag_min: float,
+        mag_max: float,
+        sweep_type: str = "log",
+        artifact_dir: str | Path | None = None,
+        use_cache: bool = True,
+    ) -> dict[str, Any]:
+        import hashlib
+
+        ac_sig = json.dumps(
+            {
+                "bp": blueprint.blueprint_hash(),
+                "pert": perturbation_device,
+                "out": output_device,
+                "scope": output_scope,
+                "fmin": float(f_min_hz),
+                "fmax": float(f_max_hz),
+                "npts": int(num_points),
+                "mmin": float(mag_min),
+                "mmax": float(mag_max),
+                "stype": sweep_type,
+            },
+            sort_keys=True,
+        )
+        ac_hash = hashlib.sha256(ac_sig.encode("utf-8")).hexdigest()[:16]
+        cache_file = (self.cache_dir / f"ac_{ac_hash}.json") if self.cache_dir is not None else None
+
+        if use_cache and cache_file is not None and cache_file.is_file():
+            cached = json.loads(cache_file.read_text(encoding="utf-8"))
+            cached["cached"] = True
+            if artifact_dir is not None:
+                target = Path(artifact_dir)
+                target.mkdir(parents=True, exist_ok=True)
+                _write_json_atomic(target / "ac_sweep.json", cached)
+            return cached
+
+        simba = self.simba
+        design = self.build(blueprint)
+        if artifact_dir is not None:
+            target = Path(artifact_dir)
+            target.mkdir(parents=True, exist_ok=True)
+            self.export_svg(design, target / "ac_sweep_schematic.svg")
+
+        dev_by_name = {str(dev.GetName()): dev for dev in design.Circuit.Devices}
+        if perturbation_device not in dev_by_name:
+            raise KeyError("missing perturbation device in AC sweep design: " + perturbation_device)
+        if output_device not in dev_by_name:
+            raise KeyError("missing output device in AC sweep design: " + output_device)
+        source_dev = dev_by_name[perturbation_device]
+        out_dev = dev_by_name[output_device]
+
+        scopes = list(out_dev.Scopes)
+        if not scopes:
+            raise RuntimeError("output device has no scopes for AC sweep: " + output_device)
+        chosen_scope = scopes[0]
+        if output_scope is not None:
+            matched_scopes = [sc for sc in scopes if output_scope.lower() in str(sc.Name).lower()]
+            if matched_scopes:
+                chosen_scope = matched_scopes[0]
+        chosen_scope.Enabled = True
+
+        ac = simba.DesignExamples.GetACSweepTestBench(design, source_dev, out_dev, chosen_scope)
+        ac.Fmin = float(f_min_hz)
+        ac.Fmax = float(f_max_hz)
+        ac.NumberOfPoints = int(num_points)
+        ac.MagMin = float(mag_min)
+        ac.MagMax = float(mag_max)
+        ac.SweepType = (
+            simba.SweepType.LinearSweepType if sweep_type == "linear" else simba.SweepType.LogSweepType
+        )
+
+        started = time.perf_counter()
+        job = ac.NewJob()
+        status = job.Run()
+        elapsed = time.perf_counter() - started
+        status_str = str(status)
+        if status_str not in _PASS_STATUSES:
+            summary_txt = job.Summary() if callable(getattr(job, "Summary", None)) else str(getattr(job, "Summary", ""))
+            raise RuntimeError(f"SIMBA ACSweep failed with status={status_str}: {summary_txt}")
+
+        freqs = [float(x) for x in job.FrequencyPoints]
+        mag_db: list[float] | None = None
+        phase_deg: list[float] | None = None
+        for sig in job.Signals:
+            name = str(sig.Name)
+            pts = [float(v) for v in sig.DataPoints]
+            if "magnitude" in name.lower():
+                mag_db = pts
+            elif "angle" in name.lower() or "phase" in name.lower():
+                phase_deg = pts
+        if mag_db is None or phase_deg is None or not freqs:
+            raise RuntimeError("SIMBA ACSweep returned incomplete frequency response signals")
+
+        margins = bode_margins(freqs, mag_db, phase_deg)
+        payload: dict[str, Any] = {
+            "status": status_str,
+            "wall_time_s": elapsed,
+            "cached": False,
+            "ac_hash": ac_hash,
+            "frequencies_hz": freqs,
+            "magnitude_db": mag_db,
+            "phase_deg": phase_deg,
+            "margins": margins,
+            "scope_name": str(chosen_scope.Name),
+        }
+        if cache_file is not None:
+            _write_json_atomic(cache_file, payload)
+        if artifact_dir is not None:
+            target = Path(artifact_dir)
+            target.mkdir(parents=True, exist_ok=True)
+            _write_json_atomic(target / "ac_sweep.json", payload)
+            _write_npz_atomic(
+                target / "bode.npz",
+                {
+                    "frequencies_hz": np.asarray(freqs, dtype=float),
+                    "magnitude_db": np.asarray(mag_db, dtype=float),
+                    "phase_deg": np.asarray(phase_deg, dtype=float),
+                },
+            )
+        return payload

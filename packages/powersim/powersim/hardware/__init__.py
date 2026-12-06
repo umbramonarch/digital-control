@@ -15,6 +15,7 @@ from powersim.hardware.netlist import (
     lookup_comp,
     nearest_e96,
     parse_kicad_netlist,
+    parse_sexp,
     parse_si_value,
     rel_close,
     render_bom_locked_zen,
@@ -22,6 +23,17 @@ from powersim.hardware.netlist import (
     ten_pow,
 )
 from powersim.hardware.parity_runner import run_hardware_parity
+from powersim.hardware.toolchain import (
+    hw_build,
+    hw_drc,
+    hw_erc,
+    hw_export_fab,
+    hw_inspect_kicad,
+    hw_layout,
+    hw_status,
+    locate_kicad_cli,
+    locate_pcb_cli,
+)
 
 __all__ = [
     "E96_MANTISSAS",
@@ -35,9 +47,19 @@ __all__ = [
     "comp_pin_net",
     "diag",
     "format_si",
+    "hw_build",
+    "hw_drc",
+    "hw_erc",
+    "hw_export_fab",
+    "hw_inspect_kicad",
+    "hw_layout",
+    "hw_status",
+    "locate_kicad_cli",
+    "locate_pcb_cli",
     "lookup_comp",
     "nearest_e96",
     "parse_kicad_netlist",
+    "parse_sexp",
     "parse_si_value",
     "rel_close",
     "render_bom_locked_zen",

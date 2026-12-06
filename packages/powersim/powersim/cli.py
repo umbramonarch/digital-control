@@ -94,6 +94,9 @@ def _cmd_optimize(args: argparse.Namespace, repo_root: Path) -> int:
         args.suite,
         repo_root,
         use_cache=not args.no_cache,
+        strategy=args.strategy,
+        n_trials=args.trials,
+        seed=args.seed,
     )
     print(json.dumps(result, indent=2, default=str))
     return 0 if result.get("best") is not None and result.get("ok", True) else 1
@@ -229,6 +232,135 @@ def _cmd_datasheet(args: argparse.Namespace, repo_root: Path) -> int:
     return 2
 
 
+def _cmd_control(args: argparse.Namespace, repo_root: Path) -> int:
+    out_path = Path(args.out) if args.out else None
+    result = api.analyze_control(args.project, repo_root, out_path=out_path)
+    if args.json:
+        print(json.dumps(result, indent=2, default=str))
+    else:
+        status = "PASS" if result.get("ok") else "FAIL"
+        print(f"control ({result.get('project')}): {status}")
+        for case in result.get("cases", []):
+            m = case.get("margins", {})
+            print(
+                f"  [{('OK' if case.get('passed') else 'FAIL')}] {case.get('name')}: "
+                f"fc={m.get('crossover_hz')} Hz PM={m.get('phase_margin_deg')} deg "
+                f"GM={m.get('gain_margin_db')} dB Ms={m.get('sensitivity_peak_ms')}"
+            )
+        mb = result.get("middlebrook")
+        if mb:
+            print(f"  middlebrook margin={mb.get('min_margin_db'):.2f} dB @ {mb.get('worst_frequency_hz'):.1f} Hz passed={mb.get('passed')}")
+    return 0 if result.get("ok") else 1
+
+
+def _cmd_ac_sweep(args: argparse.Namespace, repo_root: Path) -> int:
+    out_path = Path(args.out) if args.out else None
+    result = api.run_ac_sweep(
+        args.project,
+        repo_root,
+        mode=args.mode,
+        use_cache=not args.no_cache,
+        out_path=out_path,
+    )
+    if args.json:
+        print(json.dumps(result, indent=2, default=str))
+    else:
+        status = "PASS" if result.get("ok") else "FAIL"
+        print(f"ac-sweep ({result.get('project')}, mode={result.get('mode')}): {status}")
+        simba_res = result.get("simba")
+        if simba_res:
+            m = simba_res.get("margins", {})
+            print(
+                f"  simba: pts={len(simba_res.get('frequencies_hz', []))} cached={simba_res.get('cached')} "
+                f"fc={m.get('crossover_hz')} Hz PM={m.get('phase_margin_deg')} deg"
+            )
+        comp = result.get("comparison")
+        if comp:
+            print(
+                f"  overlay: overlap={comp.get('overlap_points')} "
+                f"max_mag_delta={comp.get('max_mag_delta_db')} dB "
+                f"max_phase_delta={comp.get('max_phase_delta_deg')} deg "
+                f"within_tol={comp.get('within_tolerance')}"
+            )
+    return 0 if result.get("ok") else 1
+
+
+def _cmd_wca(args: argparse.Namespace, repo_root: Path) -> int:
+    out_path = Path(args.out) if args.out else None
+    result = api.run_wca(
+        args.project,
+        repo_root,
+        mode=args.mode,
+        n_trials=args.trials,
+        seed=args.seed,
+        use_cache=not args.no_cache,
+        out_path=out_path,
+    )
+    if args.json:
+        print(json.dumps(result, indent=2, default=str))
+    else:
+        s = result["summary"]
+        status = "PASS" if result.get("ok") else "FAIL"
+        print(
+            f"wca ({result.get('project')}): {status} eva_corners={s.get('eva_corner_count')} "
+            f"mc_trials={s.get('n_trials')} mc_yield={s.get('overall_mc_yield_pct'):.1f}%"
+        )
+        for mname, erow in s.get("eva", {}).items():
+            print(
+                f"  [{'OK' if erow.get('passed') else 'FAIL'}] {mname}: nom={erow.get('nominal'):.4g} "
+                f"[{erow.get('eva_min'):.4g}, {erow.get('eva_max'):.4g}]"
+            )
+    return 0 if result.get("ok") else 1
+
+
+def _cmd_thermal(args: argparse.Namespace, repo_root: Path) -> int:
+    out_path = Path(args.out) if args.out else None
+    result = api.analyze_thermal(args.project, repo_root, suite_id=args.suite, out_path=out_path)
+    if args.json:
+        print(json.dumps(result, indent=2, default=str))
+    else:
+        status = "PASS" if result.get("ok") else "FAIL"
+        print(f"thermal ({result.get('project')}): {status} cold_ripple={result.get('vout_ripple_cold_v'):.4f} V")
+        for item in result.get("derating_table", []):
+            print(
+                f"  [{'OK' if item.get('passed') else 'FAIL'}] {item.get('component')} / {item.get('parameter')}: "
+                f"{item.get('actual'):.3g} / {item.get('rated'):.3g} {item.get('unit')} (margin={item.get('margin_pct'):.1f}%)"
+            )
+        emi = result.get("emi_fft")
+        if emi and emi.get("available"):
+            print(f"  emi_fft: peak={emi.get('peak_level_dbua'):.2f} dBuA @ {emi.get('peak_freq_hz'):.1f} Hz margin={emi.get('worst_margin_db'):.2f} dB")
+    return 0 if result.get("ok") else 1
+
+
+def _cmd_report(args: argparse.Namespace, repo_root: Path) -> int:
+    out_dir = Path(args.out) if args.out else None
+    result = api.generate_report(args.project, repo_root, out_dir=out_dir, with_notebook=args.with_notebook)
+    if args.json:
+        print(json.dumps(result, indent=2, default=str))
+    else:
+        print(f"report ({result.get('project')}): html={result.get('html_path')}")
+        for gate in result.get("scorecard", []):
+            print(f"  [{gate.get('status')}] {gate.get('stage')} {gate.get('name')}: {gate.get('summary')}")
+    return 0 if result.get("ok") else 1
+
+
+def _cmd_hw(args: argparse.Namespace, repo_root: Path) -> int:
+    out_dir = Path(args.out) if args.out else None
+    result = api.run_hardware_command(
+        args.project,
+        args.hw_action,
+        repo_root,
+        out_dir=out_dir,
+        approve_stage9=args.approve_stage9,
+        approve_stage10=args.approve_stage10,
+    )
+    if args.json:
+        print(json.dumps(result, indent=2, default=str))
+    else:
+        print(json.dumps(result, indent=2, default=str))
+    return 0 if result.get("ok") else 1
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="powersim")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -261,6 +393,9 @@ def _build_parser() -> argparse.ArgumentParser:
     p_opt.add_argument("project")
     p_opt.add_argument("--suite", required=True)
     p_opt.add_argument("--no-cache", action="store_true")
+    p_opt.add_argument("--strategy", choices=["grid", "optuna"], default=None)
+    p_opt.add_argument("--trials", type=int, default=None)
+    p_opt.add_argument("--seed", type=int, default=None)
 
     p_exp = subparsers.add_parser("export")
     p_exp.add_argument("project")
@@ -317,6 +452,50 @@ def _build_parser() -> argparse.ArgumentParser:
     p_ds_search.add_argument("--limit", type=int, default=20)
     p_ds_search.add_argument("--json", action="store_true")
 
+    p_ctrl = subparsers.add_parser("control")
+    p_ctrl.add_argument("project")
+    p_ctrl.add_argument("--out", default=None)
+    p_ctrl.add_argument("--json", action="store_true")
+
+    p_ac = subparsers.add_parser("ac-sweep")
+    p_ac.add_argument("project")
+    p_ac.add_argument("--mode", choices=["analytical", "simba", "both"], default="both")
+    p_ac.add_argument("--no-cache", action="store_true")
+    p_ac.add_argument("--out", default=None)
+    p_ac.add_argument("--json", action="store_true")
+
+    p_wca = subparsers.add_parser("wca")
+    p_wca.add_argument("project")
+    p_wca.add_argument("--mode", choices=["analytical", "simba", "both"], default="analytical")
+    p_wca.add_argument("--trials", type=int, default=None)
+    p_wca.add_argument("--seed", type=int, default=None)
+    p_wca.add_argument("--no-cache", action="store_true")
+    p_wca.add_argument("--out", default=None)
+    p_wca.add_argument("--json", action="store_true")
+
+    p_therm = subparsers.add_parser("thermal")
+    p_therm.add_argument("project")
+    p_therm.add_argument("--suite", default=None)
+    p_therm.add_argument("--out", default=None)
+    p_therm.add_argument("--json", action="store_true")
+
+    p_rep = subparsers.add_parser("report")
+    p_rep.add_argument("project")
+    p_rep.add_argument("--out", default=None)
+    p_rep.add_argument("--with-notebook", action="store_true")
+    p_rep.add_argument("--json", action="store_true")
+
+    p_hw = subparsers.add_parser("hw")
+    p_hw.add_argument("project")
+    p_hw.add_argument(
+        "hw_action",
+        choices=["status", "inspect", "parity", "build", "erc", "drc", "layout", "export-fab"],
+    )
+    p_hw.add_argument("--approve-stage9", action="store_true")
+    p_hw.add_argument("--approve-stage10", action="store_true")
+    p_hw.add_argument("--out", default=None)
+    p_hw.add_argument("--json", action="store_true")
+
     return parser
 
 
@@ -342,5 +521,146 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_calculate(args, repo_root)
     if args.command == "datasheet":
         return _cmd_datasheet(args, repo_root)
+    if args.command == "control":
+        return _cmd_control(args, repo_root)
+    if args.command == "ac-sweep":
+        return _cmd_ac_sweep(args, repo_root)
+    if args.command == "wca":
+        return _cmd_wca(args, repo_root)
+    if args.command == "thermal":
+        return _cmd_thermal(args, repo_root)
+    if args.command == "report":
+        return _cmd_report(args, repo_root)
+    if args.command == "hw":
+        return _cmd_hw(args, repo_root)
     parser.error(f"Unsupported command: {args.command}")
     return 2
+
+
+def _cmd_control(args: argparse.Namespace, repo_root: Path) -> int:
+    out_path = Path(args.out) if args.out else None
+    result = api.analyze_control(args.project, repo_root, out_path=out_path)
+    if args.json:
+        print(json.dumps(result, indent=2, default=str))
+    else:
+        status = "PASS" if result.get("ok") else "FAIL"
+        print(f"control ({result.get('project')}): {status}")
+        for case in result.get("cases", []):
+            m = case.get("margins", {})
+            print(
+                f"  [{('OK' if case.get('passed') else 'FAIL')}] {case.get('name')}: "
+                f"fc={m.get('crossover_hz')} Hz PM={m.get('phase_margin_deg')} deg "
+                f"GM={m.get('gain_margin_db')} dB Ms={m.get('sensitivity_peak_ms')}"
+            )
+        mb = result.get("middlebrook")
+        if mb:
+            print(f"  middlebrook margin={mb.get('min_margin_db'):.2f} dB @ {mb.get('worst_frequency_hz'):.1f} Hz passed={mb.get('passed')}")
+    return 0 if result.get("ok") else 1
+
+
+def _cmd_ac_sweep(args: argparse.Namespace, repo_root: Path) -> int:
+    out_path = Path(args.out) if args.out else None
+    result = api.run_ac_sweep(
+        args.project,
+        repo_root,
+        mode=args.mode,
+        use_cache=not args.no_cache,
+        out_path=out_path,
+    )
+    if args.json:
+        print(json.dumps(result, indent=2, default=str))
+    else:
+        status = "PASS" if result.get("ok") else "FAIL"
+        print(f"ac-sweep ({result.get('project')}, mode={result.get('mode')}): {status}")
+        simba_res = result.get("simba")
+        if simba_res:
+            m = simba_res.get("margins", {})
+            print(
+                f"  simba: pts={len(simba_res.get('frequencies_hz', []))} cached={simba_res.get('cached')} "
+                f"fc={m.get('crossover_hz')} Hz PM={m.get('phase_margin_deg')} deg"
+            )
+        comp = result.get("comparison")
+        if comp:
+            print(
+                f"  overlay: overlap={comp.get('overlap_points')} "
+                f"max_mag_delta={comp.get('max_mag_delta_db')} dB "
+                f"max_phase_delta={comp.get('max_phase_delta_deg')} deg "
+                f"within_tol={comp.get('within_tolerance')}"
+            )
+    return 0 if result.get("ok") else 1
+
+
+def _cmd_wca(args: argparse.Namespace, repo_root: Path) -> int:
+    out_path = Path(args.out) if args.out else None
+    result = api.run_wca(
+        args.project,
+        repo_root,
+        mode=args.mode,
+        n_trials=args.trials,
+        seed=args.seed,
+        use_cache=not args.no_cache,
+        out_path=out_path,
+    )
+    if args.json:
+        print(json.dumps(result, indent=2, default=str))
+    else:
+        s = result["summary"]
+        status = "PASS" if result.get("ok") else "FAIL"
+        print(
+            f"wca ({result.get('project')}): {status} eva_corners={s.get('eva_corner_count')} "
+            f"mc_trials={s.get('n_trials')} mc_yield={s.get('overall_mc_yield_pct'):.1f}%"
+        )
+        for mname, erow in s.get("eva", {}).items():
+            print(
+                f"  [{'OK' if erow.get('passed') else 'FAIL'}] {mname}: nom={erow.get('nominal'):.4g} "
+                f"[{erow.get('eva_min'):.4g}, {erow.get('eva_max'):.4g}]"
+            )
+    return 0 if result.get("ok") else 1
+
+
+def _cmd_thermal(args: argparse.Namespace, repo_root: Path) -> int:
+    out_path = Path(args.out) if args.out else None
+    result = api.analyze_thermal(args.project, repo_root, suite_id=args.suite, out_path=out_path)
+    if args.json:
+        print(json.dumps(result, indent=2, default=str))
+    else:
+        status = "PASS" if result.get("ok") else "FAIL"
+        print(f"thermal ({result.get('project')}): {status} cold_ripple={result.get('vout_ripple_cold_v'):.4f} V")
+        for item in result.get("derating_table", []):
+            print(
+                f"  [{'OK' if item.get('passed') else 'FAIL'}] {item.get('component')} / {item.get('parameter')}: "
+                f"{item.get('actual'):.3g} / {item.get('rated'):.3g} {item.get('unit')} (margin={item.get('margin_pct'):.1f}%)"
+            )
+        emi = result.get("emi_fft")
+        if emi and emi.get("available"):
+            print(f"  emi_fft: peak={emi.get('peak_level_dbua'):.2f} dBuA @ {emi.get('peak_freq_hz'):.1f} Hz margin={emi.get('worst_margin_db'):.2f} dB")
+    return 0 if result.get("ok") else 1
+
+
+def _cmd_report(args: argparse.Namespace, repo_root: Path) -> int:
+    out_dir = Path(args.out) if args.out else None
+    result = api.generate_report(args.project, repo_root, out_dir=out_dir, with_notebook=args.with_notebook)
+    if args.json:
+        print(json.dumps(result, indent=2, default=str))
+    else:
+        print(f"report ({result.get('project')}): html={result.get('html_path')}")
+        for gate in result.get("scorecard", []):
+            print(f"  [{gate.get('status')}] {gate.get('stage')} {gate.get('name')}: {gate.get('summary')}")
+    return 0 if result.get("ok") else 1
+
+
+def _cmd_hw(args: argparse.Namespace, repo_root: Path) -> int:
+    out_dir = Path(args.out) if args.out else None
+    result = api.run_hardware_command(
+        args.project,
+        args.hw_action,
+        repo_root,
+        out_dir=out_dir,
+        approve_stage9=args.approve_stage9,
+        approve_stage10=args.approve_stage10,
+    )
+    if args.json:
+        print(json.dumps(result, indent=2, default=str))
+    else:
+        print(json.dumps(result, indent=2, default=str))
+    return 0 if result.get("ok") else 1

@@ -4,6 +4,9 @@
       "absolute_value": {
         "library": "Absolute Value"
       },
+      "ac_sweep_perturbation": {
+        "library": "AC Sweep Perturbation"
+      },
       "and_gate": {
         "library": "AND"
       },
@@ -200,6 +203,254 @@
   "project": "buck_ocp",
   "schema_version": 1,
   "spec": {
+    "analysis": {
+      "ac_sweep": {
+        "dc_duty": 0.65,
+        "end_time_s": 0.04,
+        "f_max_hz": 20000.0,
+        "f_min_hz": 200.0,
+        "input_voltage_v": 24.0,
+        "load_ohm": 1.18,
+        "mag_max": 0.015,
+        "mag_min": 0.005,
+        "max_mag_delta_db": 4.0,
+        "max_phase_delta_deg": 20.0,
+        "num_points": 12,
+        "output_device": "R_base",
+        "output_scope": "Voltage",
+        "perturbation_device": "AC_PERT",
+        "sweep_type": "log",
+        "time_step_s": 5e-08
+      },
+      "ac_sweep_builder_plugin": "buck_ac_sweep_builder",
+      "bench_checklist": [
+        "Confirm MCU ISR runs at 20 kHz synchronized to 100 kHz PWM midpoint and executes in single-precision float32.",
+        "Verify hardware 145 A / 135 A hysteresis comparator blanks gate drive within < 300 ns on bench pulse test.",
+        "Inject closed-loop Bode disturbance during Phase-1/2 current control at 24 V and compare against ~1.2 kHz crossover / >= 45 deg PM.",
+        "Verify pre-biased startup and brown-out dip down to 18 V without false trip.",
+        "Record S_MAIN and D_FREE thermocouple temperatures under Class-1/2/3 stepped fault sequence against Foster transient model."
+      ],
+      "control_analyzer_plugin": "buck_control_analyzer",
+      "control_targets": {
+        "delay_samples": 1.5,
+        "f_max_hz": 10000.0,
+        "f_min_hz": 10.0,
+        "fault_test_resistance_ohm": 0.05,
+        "max_sensitivity_ms": 2.5,
+        "min_gain_margin_db": 6.0,
+        "min_middlebrook_margin_db": 6.0,
+        "min_phase_margin_deg": 45.0,
+        "num_points": 200
+      },
+      "emi_filter": {
+        "c_damp_f": 0.00047,
+        "c_emi_f": 0.0001,
+        "esr_emi_ohm": 0.008,
+        "l_emi_h": 1.8e-06,
+        "r_damp_ohm": 0.12
+      },
+      "emi_mask": {
+        "points_hz_dbua": [
+          [
+            150000.0,
+            118.0
+          ],
+          [
+            530000.0,
+            106.0
+          ],
+          [
+            1800000.0,
+            96.0
+          ],
+          [
+            5900000.0,
+            92.0
+          ],
+          [
+            30000000.0,
+            92.0
+          ]
+        ],
+        "reference_impedance_ohm": 50.0,
+        "standard": "CISPR 25 Class 3 (Conducted Current Probe)"
+      },
+      "fmea": [
+        {
+          "component": "S_MAIN High-Side MOSFET",
+          "effect": "Saturation & SOA failure before ISR tick",
+          "failure_mode": "Dead-short peak overcurrent > 145 A",
+          "id": "FMEA-01",
+          "mitigation": "Hardware hysteresis comparator 145A/135A cycle-by-cycle blanking",
+          "verified_by": "psim run stress_detailed"
+        },
+        {
+          "component": "ocp_control.c ISR",
+          "effect": "Phase-transition jitter or trip drift",
+          "failure_mode": "Float32 rounding or ADC/PWM quantization limit cycle",
+          "id": "FMEA-02",
+          "mitigation": "Direct-SIL verify-sil float32 vs float64 + sil_mcu_validation",
+          "verified_by": "psim verify-sil + run smoke"
+        },
+        {
+          "component": "C_OUT Bank",
+          "effect": "Reduced phase margin & voltage dip",
+          "failure_mode": "Cold-temp (-40 C) ESR 4x rise",
+          "id": "FMEA-03",
+          "mitigation": "348 Hz PI zero placement + WCA cold-ESR corner audit",
+          "verified_by": "psim control + wca"
+        },
+        {
+          "component": "D_FREE Freewheeling Diode",
+          "effect": "Junction exceeds 175 C rating",
+          "failure_mode": "Thermal runaway during 120A/60A/30A stepped fault",
+          "id": "FMEA-04",
+          "mitigation": "3-phase step timers (15ms/30ms/500ms) + latchoff recovery dwell",
+          "verified_by": "psim thermal"
+        }
+      ],
+      "thermal": {
+        "ambient_corners_c": [
+          -40.0,
+          25.0,
+          65.0
+        ],
+        "components": [
+          {
+            "c_th": [
+              0.0005,
+              0.003,
+              0.015,
+              0.09,
+              0.8
+            ],
+            "i_rated_a": 240.0,
+            "id": "S_MAIN_MOSFET",
+            "p_rated_w": 120.0,
+            "part": "IPT015N10N5 (x2 parallel)",
+            "r_th": [
+              0.06,
+              0.12,
+              0.22,
+              0.65,
+              2.2
+            ],
+            "v_rated_v": 100.0
+          },
+          {
+            "c_th": [
+              0.001,
+              0.008,
+              0.05,
+              0.9
+            ],
+            "i_rated_a": 400.0,
+            "id": "D_FREE_SCHOTTKY",
+            "p_rated_w": 180.0,
+            "part": "VS-QA400FA10_TMBS",
+            "r_th": [
+              0.08,
+              0.18,
+              0.45,
+              1.8
+            ],
+            "v_rated_v": 100.0
+          },
+          {
+            "c_th": [
+              0.1,
+              0.8,
+              4.0
+            ],
+            "i_rated_a": 330.0,
+            "id": "L_OUT",
+            "p_rated_w": 25.0,
+            "part": "EK55246-4R5M-330AH",
+            "r_th": [
+              0.5,
+              2.0,
+              5.5
+            ],
+            "v_rated_v": 60.0
+          },
+          {
+            "c_th": [
+              0.02,
+              0.4
+            ],
+            "i_rated_a": 180.0,
+            "id": "R_SHUNT",
+            "p_rated_w": 10.0,
+            "part": "0.5mOhm_4Term_Pulse",
+            "r_th": [
+              1.5,
+              6.0
+            ],
+            "v_rated_v": 50.0
+          }
+        ],
+        "current_derating_max": 0.85,
+        "i_switch_peak_design_a": 148.0,
+        "power_derating_max": 0.75,
+        "pulse_duration_s": 0.56,
+        "t_j_derated_max_c": 140.0,
+        "t_j_max_rated_c": 175.0,
+        "v_switch_peak_design_v": 42.0,
+        "voltage_derating_max": 0.8
+      },
+      "thermal_analyzer_plugin": "buck_thermal_analyzer",
+      "wca": {
+        "cold_esr_multiplier": 4.0,
+        "cold_temp_c": -40.0,
+        "hot_temp_c": 65.0,
+        "limits": {
+          "gain_margin_db": {
+            "max": 60.0,
+            "min": 4.5
+          },
+          "p_shunt_p1_w": {
+            "max": 20.0,
+            "min": 0.0
+          },
+          "phase_margin_deg": {
+            "max": 120.0,
+            "min": 40.0
+          },
+          "ripple_il_a": {
+            "max": 22.0,
+            "min": 0.1
+          },
+          "t_j_diode_fault_c": {
+            "max": 145.0,
+            "min": -40.0
+          },
+          "t_j_mosfet_fault_c": {
+            "max": 145.0,
+            "min": -40.0
+          },
+          "vout_ripple_cold_v": {
+            "max": 1.2,
+            "min": 0.0
+          }
+        },
+        "mlcc_dc_bias_factor": 0.7,
+        "mlcc_temp_factor": 0.85,
+        "n_trials": 200,
+        "nom_temp_c": 25.0,
+        "seed": 42,
+        "tolerances": {
+          "c_in_f": 0.2,
+          "c_out_f": 0.2,
+          "esr_scale": 0.5,
+          "l_out_h": 0.15,
+          "r_dson_scale": 0.45,
+          "r_load_ohm": 0.05,
+          "r_shunt_ohm": 0.01,
+          "v_in_v": 0.05
+        }
+      },
+      "wca_analyzer_plugin": "buck_wca_analyzer"
+    },
     "bom_constraints": null,
     "calculator_plugin": null,
     "component_profiles": {
@@ -6544,9 +6795,14 @@
       "max_workers": 3,
       "optimization": {
         "failed_cost": 1000.0,
+        "n_trials": null,
         "parameters": [
           {
+            "high": null,
+            "log": false,
+            "low": null,
             "path": "control.tuning.proportional_gain",
+            "step": null,
             "values": [
               0.0012,
               0.0014,
@@ -6554,7 +6810,11 @@
             ]
           },
           {
+            "high": null,
+            "log": false,
+            "low": null,
             "path": "control.tuning.integral_gain",
+            "step": null,
             "values": [
               4.0,
               5.0,
@@ -6562,7 +6822,9 @@
               8.0
             ]
           }
-        ]
+        ],
+        "seed": 42,
+        "strategy": "grid"
       },
       "scenarios": [
         {
@@ -6992,9 +7254,14 @@
       "max_workers": 3,
       "optimization": {
         "failed_cost": 1000.0,
+        "n_trials": null,
         "parameters": [
           {
+            "high": null,
+            "log": false,
+            "low": null,
             "path": "control.tuning.proportional_gain",
+            "step": null,
             "values": [
               0.0012,
               0.0014,
@@ -7002,7 +7269,11 @@
             ]
           },
           {
+            "high": null,
+            "log": false,
+            "low": null,
             "path": "control.tuning.integral_gain",
+            "step": null,
             "values": [
               4.0,
               5.0,
@@ -7010,7 +7281,9 @@
               8.0
             ]
           }
-        ]
+        ],
+        "seed": 42,
+        "strategy": "grid"
       },
       "scenarios": [
         {

@@ -1076,6 +1076,57 @@ def _check_lm_drss_modulation_and_slope(
     return check_result("drss_modulation_and_slope", ok, detail)
 
 
+def _check_lm_float32_vs_float64_parity(lib: ctypes.CDLL, bundle: ProjectBundle, ds: Any) -> dict[str, Any]:
+    cfg = _build_lm51770_config(bundle, ds)
+    table = get_table(ds, "table_8_1")
+    r_cfg_no_drss = float(table.rows[4]["R(CFG)_EC_TYP_kOhm"]) * 1000 if table is not None else 0.0
+    s64 = _LmSession(lib, cfg)
+    s32 = _LmSession(lib, cfg)
+    s64.inp = _default_lm_inputs(bundle, cfg, r_cfg_ohm=r_cfg_no_drss)
+    s32.inp = _default_lm_inputs(bundle, cfg, r_cfg_ohm=r_cfg_no_drss)
+
+    v_nom = float(bundle.spec.electrical.dc_bus.nominal_voltage_v)
+    v_min = float(bundle.spec.electrical.battery.min_voltage_v)
+    v_max = float(bundle.spec.electrical.battery.max_voltage_v)
+    dt = 1.0 / float(10000000)
+
+    regimes64: list[int] = []
+    regimes32: list[int] = []
+    max_comp_delta = 0.0
+    t = 0.0
+    for step_idx in range(30):
+        vin = v_min if step_idx < 10 else (v_nom if step_idx < 20 else v_max)
+        vcomp = float(cfg.v_comp_cl0_v) + float(1) / float(10)
+        vcs = float(cfg.v_cs_lim_v) * 0.5
+        s64.inp.v_vin = vin
+        s64.inp.v_vout = v_nom
+        s64.inp.v_comp = vcomp
+        s64.inp.v_cs_diff = vcs
+        s32.inp.v_vin = float(ctypes.c_float(vin).value)
+        s32.inp.v_vout = float(ctypes.c_float(v_nom).value)
+        s32.inp.v_comp = float(ctypes.c_float(vcomp).value)
+        s32.inp.v_cs_diff = float(ctypes.c_float(vcs).value)
+        s64.step(t)
+        s32.step(float(ctypes.c_float(t).value))
+        regimes64.append(int(round(s64.out.regime_id)))
+        regimes32.append(int(round(s32.out.regime_id)))
+        delta = abs(float(s64.out.v_comp_eff) - float(s32.out.v_comp_eff))
+        if delta > max_comp_delta:
+            max_comp_delta = delta
+        t += dt
+
+    regime_match = regimes64 == regimes32
+    max_tol = 1.0 / float(10000)
+    ok = regime_match and max_comp_delta <= max_tol
+    return check_result(
+        "float32_vs_float64_parity",
+        ok,
+        f"regime_match={regime_match},max_comp_delta={max_comp_delta:.6f}",
+        regime_match=regime_match,
+        max_comp_delta=max_comp_delta,
+    )
+
+
 def verify_lm51770_core_sil(
     bundle: ProjectBundle,
     scratch_dir: Path,
@@ -1141,6 +1192,7 @@ def verify_lm51770_core_sil(
         _check_lm_dtrk_ss_tracking(lib, bundle, ds),
         _check_lm_ovp1_ovp2_nflt(lib, bundle, ds),
         _check_lm_drss_modulation_and_slope(lib, bundle, ds),
+        _check_lm_float32_vs_float64_parity(lib, bundle, ds),
     ]
     all_passed = all(bool(item["ok"]) for item in checks)
     return {

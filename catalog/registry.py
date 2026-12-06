@@ -33,6 +33,16 @@ def register_builtin_plugins() -> None:
     from catalog.afe.buck_afe import build_buck_afe
     from catalog.afe.lm51770_board_afe import build_lm51770_board_afe
     from catalog.afe.sbb_ideal_afe import build_sbb_ideal_afe
+    from catalog.analyzers import (
+        analyze_buck_control,
+        analyze_buck_thermal,
+        analyze_buck_wca,
+        analyze_lm51770_thermal,
+        analyze_lm51770_wca,
+        analyze_sbb_control,
+        build_buck_ac_sweep_blueprint,
+        build_sbb_ac_sweep_blueprint,
+    )
     from catalog.calculators.lm51770_ti import calculate_lm51770_ti
     from catalog.controllers.c_sil_buck_ocp import build_c_sil_buck_ocp
     from catalog.controllers.c_sil_sbb import build_c_sil
@@ -86,6 +96,15 @@ def register_builtin_plugins() -> None:
     register_sil_verifier("ocp_control_sil", verify_ocp_control_sil)
 
     register_parity("lm51770_4sbb_parity", audit_lm51770_4sbb_parity)
+
+    register_analyzer("sbb_control_analyzer", analyze_sbb_control)
+    register_analyzer("sbb_ac_sweep_builder", build_sbb_ac_sweep_blueprint)
+    register_analyzer("buck_control_analyzer", analyze_buck_control)
+    register_analyzer("buck_ac_sweep_builder", build_buck_ac_sweep_blueprint)
+    register_analyzer("lm51770_thermal_analyzer", analyze_lm51770_thermal)
+    register_analyzer("lm51770_wca_analyzer", analyze_lm51770_wca)
+    register_analyzer("buck_thermal_analyzer", analyze_buck_thermal)
+    register_analyzer("buck_wca_analyzer", analyze_buck_wca)
 
     _BUILTINS_LOADED = True
 

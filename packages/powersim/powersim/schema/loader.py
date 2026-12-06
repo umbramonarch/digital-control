@@ -211,7 +211,8 @@ def load_project(project: str | Path, repo_root: Path | None = None) -> ProjectB
         if suite.optimization is not None:
             opt_patch: dict[str, Any] = {}
             for param in suite.optimization.parameters:
-                opt_patch = deep_merge(opt_patch, _nested_patch(param.path, param.values[0]))
+                sample_val = param.values[0] if param.values else float(param.low)
+                opt_patch = deep_merge(opt_patch, _nested_patch(param.path, sample_val))
             apply_overrides(spec, suite.system_overrides, opt_patch)
         suites[suite_key] = suite
 

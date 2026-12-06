@@ -70,5 +70,6 @@ CATALOG = {
         "sawtooth_wave": {"library": "Sawtooth Wave"},
         "square_wave": {"library": "Square Wave"},
         "ideal_mosfet_with_diode": {"library": "Ideal MOSFET with Diode"},
+        "ac_sweep_perturbation": {"library": "AC Sweep Perturbation"},
     },
 }

@@ -14,11 +14,16 @@ Tooling: **`uv` only, never `pip`**. Run via `.\psim <cmd>` (`uv run powersim <c
 - `.\psim inspect <project> [--suite smoke] [--scenario <id>] [--json]` — compile scenario and print IR netlist/ERC summary.
 - `.\psim verify-sil <project> [--json]` — compile project C99 firmware with `-Wall -Wextra -Werror` and run host C-SIL verification.
 - `.\psim run <project> --suite <suite> [--scenario <id>] [--no-cache] [--export-jsimba]` — run SIMBA simulation suite.
-- `.\psim optimize <project> --suite <suite> [--no-cache]` — run parametric optimization sweep.
+- `.\psim optimize <project> --suite <suite> [--strategy grid|optuna] [--trials N] [--no-cache]` — parametric grid or Optuna TPE sweep.
 - `.\psim export <project> --suite <suite> [--scenario <id>] [--out <dir>]` — export `design.jsimba`, `.jsimbalib`, and `schematic.svg`.
 - `.\psim calculate <project> [--plugin <name>] [--out <path>] [--json]` — run datasheet-backed sizing calculator.
+- `.\psim control <project> [--json]` — small-signal `python-control` Bode margins + Middlebrook input-filter criterion.
+- `.\psim ac-sweep <project> [--mode analytical|simba|both] [--no-cache] [--json]` — SIMBA switching `ACSweep` vs analytical Bode overlay.
+- `.\psim wca <project> [--mode analytical|simba|both] [--trials N] [--json]` — EVA corners, Latin-Hypercube Monte Carlo, Tornado sensitivity.
+- `.\psim thermal <project> [--suite <id>] [--json]` — Foster RC transient $T_j(t)$, derating, cold-ESR ripple, conducted-EMI FFT.
+- `.\psim report <project> [--with-notebook] [--json]` — self-contained offline Stages 0–7 HTML dossier (+ Markdown + optional `.ipynb`).
 - `.\psim datasheet {list|info|validate|pins|specs|equations|search} ...` — inspect and query `datasheets/<part>/`.
-- Hardware (Zener + `pcb` CLI, headless): `pcb build <board.zen>`, `pcb layout --no-open <board.zen>`, plus `kicad-cli` headless DRC/ERC/exports.
+- `.\psim hw <project> {status|inspect|parity|build|erc|drc|layout|export-fab}` — headless `pcb`/`kicad-cli` toolchain (Steps 9–10 gated on explicit `--approve-stage9`/`--approve-stage10`).
 
 ## 3. Environment & SIMBA Gotchas
 - **Python & `uv`**: Always use `uv` (`pyproject.toml` + `uv.lock` + `.python-version`), never `pip`. Never commit `.env` or license keys.

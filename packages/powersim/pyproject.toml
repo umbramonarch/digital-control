@@ -36,3 +36,6 @@ powersim = "powersim.__main__:main"
 
 [tool.setuptools.packages.find]
 include = ["powersim*"]
+
+[tool.setuptools.package-data]
+powersim = ["templates/*.j2"]

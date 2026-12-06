@@ -70,4 +70,8 @@ class ParityPlugin(Protocol):
     ) -> dict[str, Any]: ...
 
 
+class AnalyzerPlugin(Protocol):
+    def __call__(self, bundle: Any, repo_root: Path, options: dict[str, Any]) -> dict[str, Any]: ...
+
+
 CompileFn = Callable[[Any, Any, Any, Path, Any], Any]

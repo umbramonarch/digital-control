@@ -84,8 +84,9 @@ def verify_sil(project: str, repo_root: Path) -> dict[str, Any]:
     from powersim.schema.loader import load_project
 
     _bootstrap_catalog()
-    bundle = load_project(project, repo_root=repo_root)
-    return verify_sil_firmware(bundle, Path(repo_root).resolve() / "scratch")
+    root = Path(repo_root).resolve()
+    bundle = load_project(project, repo_root=root)
+    return verify_sil_firmware(bundle, root / "scratch", artifact_root=root / "artifacts")
 
 
 def run_project_suite(
@@ -118,6 +119,9 @@ def optimize_project_suite(
     suite_id: str,
     repo_root: Path,
     use_cache: bool = True,
+    strategy: str | None = None,
+    n_trials: int | None = None,
+    seed: int | None = None,
 ) -> dict[str, Any]:
     from powersim.engine.optimizer import run_optimization_suite
     from powersim.schema.loader import load_project
@@ -130,6 +134,9 @@ def optimize_project_suite(
         compile_fn=composer.compile_scenario,
         use_cache=use_cache,
         artifact_root=Path(repo_root).resolve() / "artifacts",
+        strategy_override=strategy,
+        n_trials_override=n_trials,
+        seed_override=seed,
     )
 
 
@@ -187,3 +194,163 @@ def calculate_project(
         plugin_name=plugin_name,
         out_path=resolved_out,
     )
+
+
+def analyze_control(
+    project: str,
+    repo_root: Path,
+    out_path: Path | None = None,
+) -> dict[str, Any]:
+    from powersim.engine.analysis_runner import run_control_analysis
+    from powersim.schema.loader import load_project
+
+    _bootstrap_catalog()
+    root = Path(repo_root).resolve()
+    bundle = load_project(project, repo_root=root)
+    resolved_out = Path(out_path).resolve() if out_path else None
+    return run_control_analysis(bundle, root, out_path=resolved_out, artifact_root=root / "artifacts")
+
+
+def run_ac_sweep(
+    project: str,
+    repo_root: Path,
+    mode: str = "both",
+    use_cache: bool = True,
+    out_path: Path | None = None,
+) -> dict[str, Any]:
+    from powersim.engine.analysis_runner import run_ac_sweep_analysis
+    from powersim.schema.loader import load_project
+
+    _bootstrap_catalog()
+    root = Path(repo_root).resolve()
+    bundle = load_project(project, repo_root=root)
+    resolved_out = Path(out_path).resolve() if out_path else None
+    return run_ac_sweep_analysis(
+        bundle,
+        root,
+        mode=mode,
+        use_cache=use_cache,
+        out_path=resolved_out,
+        artifact_root=root / "artifacts",
+    )
+
+
+def run_wca(
+    project: str,
+    repo_root: Path,
+    mode: str = "analytical",
+    n_trials: int | None = None,
+    seed: int | None = None,
+    use_cache: bool = True,
+    out_path: Path | None = None,
+) -> dict[str, Any]:
+    from powersim.engine.analysis_runner import run_wca_analysis
+    from powersim.schema.loader import load_project
+
+    composer = _bootstrap_catalog()
+    root = Path(repo_root).resolve()
+    bundle = load_project(project, repo_root=root)
+    resolved_out = Path(out_path).resolve() if out_path else None
+    return run_wca_analysis(
+        bundle,
+        root,
+        mode=mode,
+        n_trials=n_trials,
+        seed=seed,
+        compile_fn=composer.compile_scenario,
+        use_cache=use_cache,
+        out_path=resolved_out,
+        artifact_root=root / "artifacts",
+    )
+
+
+def analyze_thermal(
+    project: str,
+    repo_root: Path,
+    suite_id: str | None = None,
+    out_path: Path | None = None,
+) -> dict[str, Any]:
+    from powersim.engine.analysis_runner import run_thermal_analysis
+    from powersim.schema.loader import load_project
+
+    _bootstrap_catalog()
+    root = Path(repo_root).resolve()
+    bundle = load_project(project, repo_root=root)
+    resolved_out = Path(out_path).resolve() if out_path else None
+    return run_thermal_analysis(
+        bundle,
+        root,
+        suite_id=suite_id,
+        out_path=resolved_out,
+        artifact_root=root / "artifacts",
+    )
+
+
+def generate_report(
+    project: str,
+    repo_root: Path,
+    out_dir: Path | None = None,
+    with_notebook: bool = False,
+) -> dict[str, Any]:
+    from powersim.engine.report import generate_design_dossier
+    from powersim.schema.loader import load_project
+
+    composer = _bootstrap_catalog()
+    root = Path(repo_root).resolve()
+    bundle = load_project(project, repo_root=root)
+    resolved_dir = Path(out_dir).resolve() if out_dir else None
+    return generate_design_dossier(
+        bundle,
+        root,
+        calculate_fn=composer.calculate_design,
+        out_dir=resolved_dir,
+        with_notebook=with_notebook,
+        artifact_root=root / "artifacts",
+    )
+
+
+def run_hardware_command(
+    project: str,
+    action: str,
+    repo_root: Path,
+    out_dir: Path | None = None,
+    approve_stage9: bool = False,
+    approve_stage10: bool = False,
+) -> dict[str, Any]:
+    from powersim.hardware import (
+        hw_build,
+        hw_drc,
+        hw_erc,
+        hw_export_fab,
+        hw_inspect_kicad,
+        hw_layout,
+        hw_status,
+        run_hardware_parity,
+    )
+    from powersim.schema.loader import apply_overrides, load_project, lockfile_payload
+
+    composer = _bootstrap_catalog()
+    root = Path(repo_root).resolve()
+    bundle = load_project(project, repo_root=root)
+    if action == "status":
+        return hw_status(bundle)
+    if action == "inspect":
+        return hw_inspect_kicad(bundle)
+    if action == "parity":
+        suite_id = bundle.spec.parity_suite or next(iter(bundle.suites.keys()))
+        suite = bundle.suites[suite_id]
+        scenario = suite.scenarios[0]
+        eff_spec = apply_overrides(bundle.spec, suite.system_overrides, scenario.system_overrides)
+        blueprint = composer.compile_scenario(eff_spec, suite.stage, scenario, bundle.root, bundle.catalog.layout)
+        return run_hardware_parity(bundle, lockfile_payload(bundle), blueprint, fix_lock=False)
+    if action == "build":
+        return hw_build(bundle)
+    if action == "erc":
+        return hw_erc(bundle, out_dir=out_dir)
+    if action == "drc":
+        return hw_drc(bundle, out_dir=out_dir)
+    if action == "layout":
+        return hw_layout(bundle, approve_stage9=approve_stage9)
+    if action == "export-fab":
+        return hw_export_fab(bundle, out_dir=out_dir, approve_stage10=approve_stage10)
+    raise ValueError("unknown hardware action: " + action)
