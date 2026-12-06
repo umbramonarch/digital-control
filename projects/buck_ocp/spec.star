@@ -239,6 +239,21 @@ SPEC = {
         "end_time_s": 0.005,
         "extra": {},
     },
+    "bom_constraints": {
+        "package_limits": {
+            "mosfet": "HSOF-8_TOLL",
+            "diode": "SOT-227",
+            "shunt": "4Term_HighPulse",
+        },
+        "max_height_mm": 35.0,
+        "max_unit_cost_usd": 85.0,
+        "require_in_stock": True,
+        "extra": {
+            "min_temp_c": -40.0,
+            "max_temp_c": 85.0,
+            "rohs": True,
+        },
+    },
     "component_profiles": {
         "ideal_numeric": {
             "cable_resistance_ohm": 0.000001,

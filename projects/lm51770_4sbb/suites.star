@@ -373,17 +373,83 @@ _S12B = _uvlo_hysteresis("S12b_uvlo_hysteresis")
 _S12C = _peak_ocp("S12c_peak_ocp_50a")
 
 
-def _suite(sid, workers, scenarios):
+_STAGE_OPEN_LOOP = {
+    "id": "ol_ideal_stage",
+    "plant_plugin": "sbb_4switch_ideal",
+    "afe_plugin": "sbb_ideal_afe",
+    "controller_plugin": "open_loop_sbb",
+    "stimulus_plugin": "ups_bidirectional",
+    "component_profile": "ideal_numeric",
+    "solver": {"fixed_time_step": False, "time_step_s": 0.00000005},
+}
+
+_STAGE_NONIDEAL = {
+    "id": "lm51770_board_nonideal",
+    "plant_plugin": "sbb_4switch_lm51770",
+    "afe_plugin": "lm51770_board_afe",
+    "ic_plugin": "lm51770",
+    "controller_plugin": "lm51770_supervisor",
+    "stimulus_plugin": "ups_lm51770_stimulus",
+    "component_profile": "real_estimate",
+}
+
+_OL01 = {
+    "id": "OL01_buck_discharge_30v_to_24v",
+    "mode": "discharge",
+    "battery_voltage_v": 30.0,
+    "bus_voltage_v": 24.0,
+    "bus_load_ohm": _R_BUS_NOM,
+    "initial_duty_buck": 0.8,
+    "initial_duty_boost": 0.0,
+    "initialize_from_operating_point": True,
+    "end_time_s": 0.0015,
+    "metrics": [
+        _metric("vbus_mean", "mean", "bus_voltage", 0.001, 0.0015),
+        _metric("vbus_ripple", "peak_to_peak", "bus_voltage", 0.001, 0.0015),
+    ],
+    "checks": [
+        _abs("OL01_vbus", "vbus_mean", 24.0, 0.6),
+        _lt("OL01_vbus_ripple", "vbus_ripple", 0.5),
+    ],
+}
+
+_OL02 = {
+    "id": "OL02_boost_discharge_18v_to_24v",
+    "mode": "discharge",
+    "battery_voltage_v": 18.0,
+    "bus_voltage_v": 24.0,
+    "bus_load_ohm": _R_BUS_NOM,
+    "initial_duty_buck": 1.0,
+    "initial_duty_boost": 0.25,
+    "initialize_from_operating_point": True,
+    "end_time_s": 0.0015,
+    "metrics": [
+        _metric("vbus_mean", "mean", "bus_voltage", 0.001, 0.0015),
+        _metric("vbus_ripple", "peak_to_peak", "bus_voltage", 0.001, 0.0015),
+    ],
+    "checks": [
+        _abs("OL02_vbus", "vbus_mean", 24.0, 0.8),
+        _lt("OL02_vbus_ripple", "vbus_ripple", 0.8),
+    ],
+}
+
+_NI01 = _discharge_corner("NI01_nonideal_bb_24v", _V_BAT_NOM, 1.06, 2.0, None, None, False)
+_NI02 = _discharge_corner("NI02_nonideal_buck_30v", _V_BAT_MAX, 0.95, 1.0, None, None, False)
+
+
+def _suite(sid, workers, scenarios, stage = None):
     return {
         "id": sid,
         "max_workers": workers,
-        "stage": _STAGE,
+        "stage": _STAGE if stage == None else stage,
         "scenarios": scenarios,
     }
 
 
 SUITES = {
+    "open_loop": _suite("open_loop", 2, [_OL01, _OL02], _STAGE_OPEN_LOOP),
     "smoke": _suite("smoke", 1, [_S01]),
+    "nonideal_smoke": _suite("nonideal_smoke", 2, [_NI01, _NI02], _STAGE_NONIDEAL),
     "lm51770_core": _suite("lm51770_core", 2, [_S01, _S02, _S07, _S10]),
     "lm51770_full": _suite(
         "lm51770_full",

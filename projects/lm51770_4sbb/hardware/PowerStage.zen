@@ -69,7 +69,7 @@ Component(
     name="Q1_HO1",
     symbol=Symbol(library="components/PowerStage/NMOS_DFN5x6.kicad_sym", name="NMOS_DFN5x6"),
     footprint=File("components/PowerStage/TDSON-8_DFN5x6_PowerPAK_SO8.kicad_mod"),
-    part=Part(mpn="NMOS-60V-DFN5X6-PLACEHOLDER", manufacturer="TBD-Tier1"),
+    part=Part(mpn="BSC040N08NS5", manufacturer="Infineon Technologies"),
     pins={"D": VIN, "S": SW1, "G": HO1},
 )
 
@@ -77,7 +77,7 @@ Component(
     name="Q2_LO1",
     symbol=Symbol(library="components/PowerStage/NMOS_DFN5x6.kicad_sym", name="NMOS_DFN5x6"),
     footprint=File("components/PowerStage/TDSON-8_DFN5x6_PowerPAK_SO8.kicad_mod"),
-    part=Part(mpn="NMOS-60V-DFN5X6-PLACEHOLDER", manufacturer="TBD-Tier1"),
+    part=Part(mpn="BSC040N08NS5", manufacturer="Infineon Technologies"),
     pins={"D": SW1, "S": PGND, "G": LO1},
 )
 
@@ -94,7 +94,7 @@ Component(
     name="L1",
     symbol=Symbol(library="components/PowerStage/IND_13x13.kicad_sym", name="IND_13x13"),
     footprint=File("components/PowerStage/Inductor_SMD_13x13mm_HighCurrent.kicad_mod"),
-    part=Part(mpn="XAL1510-472ME-PLACEHOLDER", manufacturer="TBD-Tier1"),
+    part=Part(mpn="XAL1510-472MEB", manufacturer="Coilcraft"),
     properties={"inductance": BOM["L1"], "value": BOM["L1"]},
     pins={"P1": CS_L, "P2": SW2},
 )
@@ -103,7 +103,7 @@ Component(
     name="Q3_HO2",
     symbol=Symbol(library="components/PowerStage/NMOS_DFN5x6.kicad_sym", name="NMOS_DFN5x6"),
     footprint=File("components/PowerStage/TDSON-8_DFN5x6_PowerPAK_SO8.kicad_mod"),
-    part=Part(mpn="NMOS-60V-DFN5X6-PLACEHOLDER", manufacturer="TBD-Tier1"),
+    part=Part(mpn="BSC040N08NS5", manufacturer="Infineon Technologies"),
     pins={"D": VBUS, "S": SW2, "G": HO2},
 )
 
@@ -111,7 +111,7 @@ Component(
     name="Q4_LO2",
     symbol=Symbol(library="components/PowerStage/NMOS_DFN5x6.kicad_sym", name="NMOS_DFN5x6"),
     footprint=File("components/PowerStage/TDSON-8_DFN5x6_PowerPAK_SO8.kicad_mod"),
-    part=Part(mpn="NMOS-60V-DFN5X6-PLACEHOLDER", manufacturer="TBD-Tier1"),
+    part=Part(mpn="BSC040N08NS5", manufacturer="Infineon Technologies"),
     pins={"D": SW2, "S": PGND, "G": LO2},
 )
 

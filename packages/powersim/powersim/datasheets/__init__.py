@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from powersim.datasheets.ingest import ingest_datasheet_pdf
 from powersim.datasheets.loader import (
     DatasheetManifest,
     DatasheetPackage,
@@ -41,6 +42,7 @@ __all__ = [
     "get_pin",
     "get_section_text",
     "get_table",
+    "ingest_datasheet_pdf",
     "load_datasheet",
     "search_datasheet",
     "validate_datasheet_dir",

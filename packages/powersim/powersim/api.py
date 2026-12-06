@@ -354,3 +354,83 @@ def run_hardware_command(
     if action == "export-fab":
         return hw_export_fab(bundle, out_dir=out_dir, approve_stage10=approve_stage10)
     raise ValueError("unknown hardware action: " + action)
+
+
+def list_datasheets(repo_root: Path) -> list[str]:
+    from powersim.datasheets.loader import discover_datasheets
+
+    return discover_datasheets(Path(repo_root).resolve())
+
+
+def query_datasheet(
+    part: str,
+    action: str,
+    repo_root: Path,
+    query: str | None = None,
+    category: str | None = None,
+    symbol: str | None = None,
+    domain: str | None = None,
+    io_type: str | None = None,
+    section: str | None = None,
+    equation_id: str | None = None,
+    limit: int = 20,
+    skip_sha256: bool = False,
+) -> dict[str, Any]:
+    from powersim.datasheets.loader import load_datasheet, validate_datasheet_dir
+    from powersim.datasheets.query import (
+        datasheet_summary,
+        find_equations,
+        find_pins,
+        find_specs,
+        get_equation,
+        search_datasheet,
+    )
+
+    root = Path(repo_root).resolve()
+    if action == "validate":
+        issues = validate_datasheet_dir(root / "datasheets" / part, verify_sha256=not skip_sha256)
+        return {"part": part, "ok": len(issues) == 0, "issue_count": len(issues), "issues": issues}
+    ds = load_datasheet(part, repo_root=root)
+    if action == "info":
+        return datasheet_summary(ds)
+    if action == "pins":
+        pins = find_pins(ds, query=query, domain=domain, io_type=io_type)
+        return {"part": part, "pins": [p.model_dump(mode="json") for p in pins]}
+    if action == "specs":
+        return {"part": part, "specs": find_specs(ds, query=query, category=category, symbol=symbol)}
+    if action == "equations":
+        if equation_id is not None:
+            eq = get_equation(ds, equation_id)
+            matched = [eq] if eq is not None else []
+        else:
+            matched = find_equations(ds, query=query, section=section)
+        return {"part": part, "equations": [e.model_dump(mode="json") for e in matched]}
+    if action == "search":
+        if not query:
+            raise ValueError("search action requires non-empty query")
+        return {"part": part, **search_datasheet(ds, query, limit=limit)}
+    raise ValueError("unknown datasheet action: " + action)
+
+
+def ingest_datasheet(
+    pdf_path: Path,
+    part_id: str,
+    repo_root: Path,
+    manufacturer: str = "Unknown",
+    revision: str = "A",
+    part_number: str | None = None,
+    out_root: Path | None = None,
+    prefer_pcb_scan: bool = True,
+) -> dict[str, Any]:
+    from powersim.datasheets.ingest import ingest_datasheet_pdf
+
+    return ingest_datasheet_pdf(
+        pdf_path=pdf_path,
+        part_id=part_id,
+        repo_root=Path(repo_root).resolve(),
+        manufacturer=manufacturer,
+        revision=revision,
+        part_number=part_number,
+        out_root=out_root,
+        prefer_pcb_scan=prefer_pcb_scan,
+    )

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "part_number": "EK55246-4R5M-330AH",
+  "manufacturer": "Coil Winding Specialist",
+  "category": "high_current_power_inductor",
+  "package": "Through-Hole High-Current",
+  "simba_builtin_model": "Saturable Inductor",
+  "used_in_projects": ["buck_ocp"],
+  "ratings": {
+    "inductance_h": 0.0000045,
+    "dcr_max_ohm": 0.0003,
+    "i_rated_a": 330.0,
+    "l_inc_at_300a_h": 0.00000242
+  },
+  "simba_datasheet_params": {
+    "inductor_apparent_inductance_matrix": "[50 4.47u; 100 4.41u; 150 4.30u; 200 4.15u; 250 3.96u; 300 3.75u; 350 3.53u; 400 3.32u]"
+  },
+  "foster_thermal_network": {
+    "r_th_k_per_w": [0.5, 2.0, 5.5],
+    "c_th_j_per_k": [0.1, 0.8, 4.0]
+  }
+}

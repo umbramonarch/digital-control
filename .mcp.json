@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "powersim": {
+      "command": "uv",
+      "args": ["run", "powersim-mcp"]
+    }
+  }
+}

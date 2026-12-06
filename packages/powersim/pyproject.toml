@@ -33,6 +33,7 @@ kicad-ipc = ["kicad-python>=0.2"]
 
 [project.scripts]
 powersim = "powersim.__main__:main"
+powersim-mcp = "powersim.mcp_server:main"
 
 [tool.setuptools.packages.find]
 include = ["powersim*"]

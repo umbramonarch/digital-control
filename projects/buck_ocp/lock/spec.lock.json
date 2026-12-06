@@ -451,7 +451,21 @@
       },
       "wca_analyzer_plugin": "buck_wca_analyzer"
     },
-    "bom_constraints": null,
+    "bom_constraints": {
+      "extra": {
+        "max_temp_c": 85.0,
+        "min_temp_c": -40.0,
+        "rohs": true
+      },
+      "max_height_mm": 35.0,
+      "max_unit_cost_usd": 85.0,
+      "package_limits": {
+        "diode": "SOT-227",
+        "mosfet": "HSOF-8_TOLL",
+        "shunt": "4Term_HighPulse"
+      },
+      "require_in_stock": true
+    },
     "calculator_plugin": null,
     "component_profiles": {
       "ideal_numeric": {

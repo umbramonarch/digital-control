@@ -22,8 +22,9 @@ Tooling: **`uv` only, never `pip`**. Run via `.\psim <cmd>` (`uv run powersim <c
 - `.\psim wca <project> [--mode analytical|simba|both] [--trials N] [--json]` — EVA corners, Latin-Hypercube Monte Carlo, Tornado sensitivity.
 - `.\psim thermal <project> [--suite <id>] [--json]` — Foster RC transient $T_j(t)$, derating, cold-ESR ripple, conducted-EMI FFT.
 - `.\psim report <project> [--with-notebook] [--json]` — self-contained offline Stages 0–7 HTML dossier (+ Markdown + optional `.ipynb`).
-- `.\psim datasheet {list|info|validate|pins|specs|equations|search} ...` — inspect and query `datasheets/<part>/`.
+- `.\psim datasheet {list|info|validate|pins|specs|equations|search|ingest} ...` — inspect, query, and ingest PDFs under `datasheets/<part>/`.
 - `.\psim hw <project> {status|inspect|parity|build|erc|drc|layout|export-fab}` — headless `pcb`/`kicad-cli` toolchain (Steps 9–10 gated on explicit `--approve-stage9`/`--approve-stage10`).
+- `uv run powersim-mcp` — local MCP server exposing `powersim.api` tools + SEP-2640 skills from `.agents/skills/`.
 
 ## 3. Environment & SIMBA Gotchas
 - **Python & `uv`**: Always use `uv` (`pyproject.toml` + `uv.lock` + `.python-version`), never `pip`. Never commit `.env` or license keys.
