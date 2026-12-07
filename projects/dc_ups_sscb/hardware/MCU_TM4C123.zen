@@ -1,0 +1,184 @@
+"""TI TM4C123GH6PM MCU (80 MHz Cortex-M4F), TPS3823-33 hardware WDT, 16 MHz crystal, VDDA ferrite filter, BAT54S ADC clamps, dual NTC sensors, and 2x5 SWD/control header."""
+
+load("bom_locked.zen", "BOM")
+
+Resistor = Module("@stdlib/generics/Resistor.zen")
+Capacitor = Module("@stdlib/generics/Capacitor.zen")
+
+McuSym = Symbol(library="./components/AuxMCU/TM4C123GH6PM.kicad_sym", name="TM4C123GH6PM")
+WdtSym = Symbol(library="./components/AuxMCU/TPS3823.kicad_sym", name="TPS3823")
+HdrSym = Symbol(library="./components/AuxMCU/Header_2x05_CTRL.kicad_sym", name="Header_2x05_CTRL")
+Bat54sSym = Symbol(library="./components/Protection/BAT54S.kicad_sym", name="BAT54S")
+XtalSym = Symbol(library="./components/AuxMCU/Crystal_16MHz.kicad_sym", name="Crystal_16MHz")
+FbSym = Symbol(library="./components/AuxMCU/FerriteBead_0603.kicad_sym", name="FerriteBead_0603")
+
+v_3v3 = io("VDD_3V3", Power)
+v_bus = io("VBUS", Power)
+v_bat = io("VBAT_4SBB", Power)
+agnd = io("AGND", Ground)
+
+buck_pwm = io("BUCK_PWM", Net)
+buck_en = io("BUCK_EN", Net)
+dtrk = io("DTRK", Net)
+sync = io("SYNC", Net)
+cv_sel = io("CV_SEL", Net)
+
+adc_il = io("ADC_IL_OCP", Net)
+adc_vout = io("ADC_VOUT", Net)
+mains_sns = io("MAINS_SENSE", Net)
+imonout = io("IMONOUT", Net)
+hw_flt_in = io("HW_FLT_IN", Net)
+
+vddc_net = Net("MCU_VDDC")
+mcu_vdda = Power("MCU_VDDA")
+nrst_net = Net("MCU_NRST")
+wdt_rst_out = Net("MCU_WDT_RST_OUT")
+ext_rst_net = Net("MCU_EXT_RESET")
+swdio_net = Net("MCU_SWDIO")
+swclk_net = Net("MCU_SWCLK")
+uart_rx = Net("MCU_UART_RX")
+uart_tx = Net("MCU_UART_TX")
+wdi_net = Net("MCU_WDI")
+osc0_net = Net("MCU_OSC0")
+osc1_net = Net("MCU_OSC1")
+adc_vbus = Net("ADC_VBUS")
+adc_vbat = Net("ADC_VBAT")
+adc_ntc_4sbb = Net("ADC_NTC_4SBB")
+adc_ntc_ocp = Net("ADC_NTC_OCP")
+fault_out = Net("STAT_FAULT_OUT")
+mains_ok = Net("STAT_MAINS_OK")
+bat_low = Net("STAT_BAT_LOW")
+led_ok = Net("LED_OK_DRV")
+led_flt = Net("LED_FLT_DRV")
+
+Resistor(name="R_VBUS_TOP", value="100kOhm", package="0603", P1=v_bus, P2=adc_vbus)
+Resistor(name="R_VBUS_BOT", value="10kOhm", package="0603", P1=adc_vbus, P2=agnd)
+Resistor(name="R_VBAT_TOP", value="100kOhm", package="0603", P1=v_bat, P2=adc_vbat)
+Resistor(name="R_VBAT_BOT", value="10kOhm", package="0603", P1=adc_vbat, P2=agnd)
+
+Resistor(name="R_NTC_PU_4SBB", value="10kOhm", package="0603", P1=v_3v3, P2=adc_ntc_4sbb)
+Resistor(name="RT_NTC_4SBB", value="10kOhm", package="0603", P1=adc_ntc_4sbb, P2=agnd)
+Resistor(name="R_NTC_PU_OCP", value="10kOhm", package="0603", P1=v_3v3, P2=adc_ntc_ocp)
+Resistor(name="RT_NTC_OCP", value="10kOhm", package="0603", P1=adc_ntc_ocp, P2=agnd)
+
+for cname, sig in (("ADC_IL", adc_il), ("ADC_VOUT", adc_vout), ("ADC_VBUS", adc_vbus), ("ADC_VBAT", adc_vbat), ("ADC_MAINS", mains_sns)):
+    Component(
+        name="D_CLAMP_{}".format(cname),
+        symbol=Bat54sSym,
+        footprint=File("./components/Protection/SOT-23-3.kicad_mod"),
+        pins={"A1": agnd, "K2": v_3v3, "MID": sig},
+        part=Part(mpn="BAT54S", manufacturer="Nexperia"),
+    )
+
+Component(
+    name="FB_VDDA",
+    symbol=FbSym,
+    footprint=File("./components/AuxMCU/Ferrite_0603.kicad_mod"),
+    pins={"P1": v_3v3, "P2": mcu_vdda},
+    part=Part(mpn="BLM18PG601SN1D", manufacturer="Murata"),
+)
+Capacitor(name="C_VDDA_1", value="1uF", package="0603", P1=mcu_vdda, P2=agnd)
+Capacitor(name="C_VDDA_2", value="10nF", package="0603", P1=mcu_vdda, P2=agnd)
+
+Capacitor(name="C_VDDC_1", value="2.2uF", package="0603", P1=vddc_net, P2=agnd)
+Capacitor(name="C_VDDC_2", value="100nF", package="0603", P1=vddc_net, P2=agnd)
+Capacitor(name="C_VDDC_3", value="1uF", package="0603", P1=vddc_net, P2=agnd)
+for idx in range(1, 5):
+    Capacitor(name="C_MCU_VDD_{}".format(idx), value=BOM["C_BYPASS_IC"], package="0603", P1=v_3v3, P2=agnd)
+
+Component(
+    name="Y_MCU",
+    symbol=XtalSym,
+    footprint=File("./components/AuxMCU/Crystal_SMD_3225-4Pin.kicad_mod"),
+    pins={"X1": osc0_net, "X2": osc1_net, "GND1": agnd, "GND2": agnd},
+    part=Part(mpn="ABM8-16.000MHZ-B2-T", manufacturer="Abracon"),
+)
+Capacitor(name="C_OSC_1", value="18pF", package="0603", P1=osc0_net, P2=agnd)
+Capacitor(name="C_OSC_2", value="18pF", package="0603", P1=osc1_net, P2=agnd)
+
+Resistor(name="R_SWD_PU", value="10kOhm", package="0603", P1=v_3v3, P2=swdio_net)
+Resistor(name="R_UART_PU", value="10kOhm", package="0603", P1=v_3v3, P2=uart_rx)
+Resistor(name="R_EXT_RST_PU", value="10kOhm", package="0603", P1=v_3v3, P2=ext_rst_net)
+Resistor(name="R_WDT_RST", value="1kOhm", package="0603", P1=wdt_rst_out, P2=nrst_net)
+Resistor(name="R_LED_OK", value="1kOhm", package="0603", P1=led_ok, P2=agnd)
+Resistor(name="R_LED_FLT", value="1kOhm", package="0603", P1=led_flt, P2=agnd)
+
+Capacitor(name="C_WDT_BYP", value=BOM["C_BYPASS_IC"], package="0603", P1=v_3v3, P2=agnd)
+Component(
+    name="U_WDT",
+    symbol=WdtSym,
+    footprint=File("./components/AuxMCU/SOT-23-5.kicad_mod"),
+    pins={"VDD": v_3v3, "GND": agnd, "MR_N": v_3v3, "WDI": wdi_net, "RESET_N": wdt_rst_out},
+    part=Part(mpn="TPS3823-33DBVR", manufacturer="Texas Instruments"),
+)
+
+Component(
+    name="J_CTRL",
+    symbol=HdrSym,
+    footprint=File("./components/AuxMCU/PinHeader_2x05_P2.54mm_Vertical.kicad_mod"),
+    pins={
+        "VDD_3V3": v_3v3,
+        "AGND": agnd,
+        "SWDIO": swdio_net,
+        "SWCLK": swclk_net,
+        "NRST": nrst_net,
+        "EXT_RESET": ext_rst_net,
+        "FAULT_OUT": fault_out,
+        "MAINS_OK": mains_ok,
+        "BAT_LOW": bat_low,
+        "UART_TX": uart_tx,
+    },
+    part=Part(mpn="61201021621", manufacturer="Wurth Elektronik"),
+)
+
+Component(
+    name="U_MCU",
+    symbol=McuSym,
+    footprint=File("./components/AuxMCU/LQFP-64_10x10mm_P0.5mm.kicad_mod"),
+    pins={
+        "VDD_1": v_3v3,
+        "VDD_2": v_3v3,
+        "VDD_3": v_3v3,
+        "VDD_4": v_3v3,
+        "VDDA": mcu_vdda,
+        "VDDC_1": vddc_net,
+        "VDDC_2": vddc_net,
+        "VBAT": v_3v3,
+        "GND_1": agnd,
+        "GND_2": agnd,
+        "GND_3": agnd,
+        "GND_4": agnd,
+        "GNDA": agnd,
+        "GNDX": agnd,
+        "RST_N": nrst_net,
+        "WAKE": v_3v3,
+        "OSC0": osc0_net,
+        "OSC1": osc1_net,
+        "PC0_SWCLK": swclk_net,
+        "PC1_SWDIO": swdio_net,
+        "PA0_UART_RX": uart_rx,
+        "PA1_UART_TX": uart_tx,
+        "PA2_MAINS_OK": mains_ok,
+        "PA3_BAT_LOW": bat_low,
+        "PA4_FAULT_OUT": fault_out,
+        "PA5_EXT_RST": ext_rst_net,
+        "PB6_M0PWM0_BUCK": buck_pwm,
+        "PB7_BUCK_EN": buck_en,
+        "PB4_M0PWM2_DTRK": dtrk,
+        "PB5_M0PWM3_SYNC": sync,
+        "PB0_WDI_OUT": wdi_net,
+        "PE3_AIN0_IL_OCP": adc_il,
+        "PE2_AIN1_VBUS": adc_vbus,
+        "PE1_AIN2_VOUT": adc_vout,
+        "PE0_AIN3_VBAT": adc_vbat,
+        "PE4_AIN9_MAINS": mains_sns,
+        "PE5_AIN8_IMON": imonout,
+        "PD0_AIN7_NTC_4SBB": adc_ntc_4sbb,
+        "PD1_AIN6_NTC_OCP": adc_ntc_ocp,
+        "PD2_M0FAULT0": hw_flt_in,
+        "PF1_CV_SEL": cv_sel,
+        "PF2_LED_OK": led_ok,
+        "PF3_LED_FLT": led_flt,
+    },
+    part=Part(mpn="TM4C123GH6PMI7R", manufacturer="Texas Instruments"),
+)

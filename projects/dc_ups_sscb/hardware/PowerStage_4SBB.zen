@@ -1,0 +1,125 @@
+"""4-Switch Buck-Boost power stage: 4x NTMFS5C604NL, XAL1510-472MEB, Kelvin shunts R_CS/R_ISNS, C_IN, C_BUS (1740 uF), and RC damper (660 uF / 0.08 Ohm)."""
+
+load("bom_locked.zen", "BOM")
+
+Resistor = Module("@stdlib/generics/Resistor.zen")
+Capacitor = Module("@stdlib/generics/Capacitor.zen")
+
+NmosDfn = Symbol(library="./components/PowerStage/NMOS_DFN5x6.kicad_sym", name="NMOS_DFN5x6")
+Ind13 = Symbol(library="./components/PowerStage/IND_13x13.kicad_sym", name="IND_13x13")
+Shunt2512 = Symbol(library="./components/PowerStage/Shunt_4Term_2512.kicad_sym", name="Shunt_4Term_2512")
+CapElec = Symbol(library="./components/PowerStage/Cap_Elec_10mm.kicad_sym", name="Cap_Elec_10mm")
+
+v_bat_4sbb = io("VBAT_4SBB", Power)
+vin = io("VIN", Power)
+v_bus = io("VBUS", Power)
+sw1 = io("SW1", Power)
+sw2 = io("SW2", Power)
+pgnd = io("PGND_4SBB", Ground)
+
+ho1 = io("HO1", Net)
+lo1 = io("LO1", Net)
+ho2 = io("HO2", Net)
+lo2 = io("LO2", Net)
+
+cs_s1 = io("CS_S1", Net)
+cs_s2 = io("CS_S2", Net)
+isns_p = io("ISNS_P_KELVIN", Net)
+isns_n = io("ISNS_N_KELVIN", Net)
+
+cs_l = Net("CS_L")
+
+Component(
+    name="R_ISNS",
+    symbol=Shunt2512,
+    footprint=File("./components/PowerStage/Resistor_SMD_2512_4Term_Kelvin.kicad_mod"),
+    pins={"P1": v_bat_4sbb, "P2": vin, "S1": isns_p, "S2": isns_n},
+    part=Part(mpn="WSK2512L1500FEA", manufacturer="Vishay Dale"),
+    properties={"resistance": BOM["R_ISNS"], "value": BOM["R_ISNS"]},
+)
+
+Component(
+    name="C_IN_BULK_1",
+    symbol=CapElec,
+    footprint=File("./components/PowerStage/CP_Elec_10x10.5mm.kicad_mod"),
+    pins={"P": vin, "N": pgnd},
+    part=Part(mpn="EEH-ZC1H151P", manufacturer="Panasonic"),
+    properties={"capacitance": BOM["C_IN_BULK"], "value": BOM["C_IN_BULK"]},
+)
+for idx in range(1, 4):
+    Capacitor(name="C_IN_MLCC_{}".format(idx), value=BOM["C_IN_MLCC"], package="1210", P1=vin, P2=pgnd)
+for idx in range(1, 5):
+    Capacitor(name="C_IN_HF_{}".format(idx), value=BOM["C_IN_HF"], package="0603", P1=vin, P2=pgnd)
+
+Component(
+    name="Q1_HO1",
+    symbol=NmosDfn,
+    footprint=File("./components/PowerStage/TDSON-8_DFN5x6_PowerPAK_SO8.kicad_mod"),
+    pins={"D": vin, "G": ho1, "S": sw1},
+    part=Part(mpn="NTMFS5C604NL", manufacturer="onsemi"),
+)
+Component(
+    name="Q2_LO1",
+    symbol=NmosDfn,
+    footprint=File("./components/PowerStage/TDSON-8_DFN5x6_PowerPAK_SO8.kicad_mod"),
+    pins={"D": sw1, "G": lo1, "S": pgnd},
+    part=Part(mpn="NTMFS5C604NL", manufacturer="onsemi"),
+)
+
+Component(
+    name="R_CS",
+    symbol=Shunt2512,
+    footprint=File("./components/PowerStage/Resistor_SMD_2512_4Term_Kelvin.kicad_mod"),
+    pins={"P1": sw1, "P2": cs_l, "S1": cs_s1, "S2": cs_s2},
+    part=Part(mpn="WSK2512L1000FEA", manufacturer="Vishay Dale"),
+    properties={"resistance": BOM["R_CS"], "value": BOM["R_CS"]},
+)
+Component(
+    name="L1",
+    symbol=Ind13,
+    footprint=File("./components/PowerStage/Inductor_SMD_13x13mm_HighCurrent.kicad_mod"),
+    pins={"P1": cs_l, "P2": sw2},
+    part=Part(mpn="XAL1510-472MEB", manufacturer="Coilcraft"),
+    properties={"inductance": BOM["L1"], "value": BOM["L1"]},
+)
+
+Component(
+    name="Q4_LO2",
+    symbol=NmosDfn,
+    footprint=File("./components/PowerStage/TDSON-8_DFN5x6_PowerPAK_SO8.kicad_mod"),
+    pins={"D": sw2, "G": lo2, "S": pgnd},
+    part=Part(mpn="NTMFS5C604NL", manufacturer="onsemi"),
+)
+Component(
+    name="Q3_HO2",
+    symbol=NmosDfn,
+    footprint=File("./components/PowerStage/TDSON-8_DFN5x6_PowerPAK_SO8.kicad_mod"),
+    pins={"D": v_bus, "G": ho2, "S": sw2},
+    part=Part(mpn="NTMFS5C604NL", manufacturer="onsemi"),
+)
+
+for idx in range(1, 5):
+    Component(
+        name="C_BUS_BULK_{}".format(idx),
+        symbol=CapElec,
+        footprint=File("./components/PowerStage/CP_Elec_10x10.5mm.kicad_mod"),
+        pins={"P": v_bus, "N": pgnd},
+        part=Part(mpn="EEH-ZC1H331P", manufacturer="Panasonic"),
+        properties={"capacitance": BOM["C_BUS_BULK"], "value": BOM["C_BUS_BULK"]},
+    )
+for idx in range(1, 20):
+    Capacitor(name="C_BUS_MLCC_{}".format(idx), value=BOM["C_BUS_MLCC"], package="1210", P1=v_bus, P2=pgnd)
+for idx in range(1, 3):
+    Capacitor(name="C_BUS_HF_{}".format(idx), value=BOM["C_BUS_HF"], package="0603", P1=v_bus, P2=pgnd)
+
+for idx in range(1, 3):
+    damp_mid = Net("BUS_DAMP_MID_{}".format(idx))
+    Resistor(name="R_DAMP_{}".format(idx), value=BOM["R_BUS_DAMP_EACH"], package="1206", P1=v_bus, P2=damp_mid)
+    Component(
+        name="C_DAMP_{}".format(idx),
+        symbol=CapElec,
+        footprint=File("./components/PowerStage/CP_Elec_10x10.5mm.kicad_mod"),
+        pins={"P": damp_mid, "N": pgnd},
+        part=Part(mpn="EEH-ZC1H331P", manufacturer="Panasonic"),
+        properties={"capacitance": BOM["C_BUS_DAMP"], "value": BOM["C_BUS_DAMP"]},
+    )

@@ -1,0 +1,91 @@
+(footprint "NetTie-2_SMD_Pad2.0mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Single-point AGND to PGND Star Net-Tie SMD Bridge (KiCad net_tie_pad_groups)")
+	(tags "NetTie AGND PGND Star")
+	(property "Reference" "REF**"
+		(at 0 -2 0)
+		(layer "F.SilkS")
+		(uuid "108abeeb-cae8-4f6e-9a3e-99765dafa76c")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "NetTie_StarGnd"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(uuid "6374f8e8-1008-4e3c-9f21-6e1a8edf0a88")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "90c2cefa-277f-4ad9-a5e6-ceca47dbd5b3")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "acf607a0-8d67-459b-a20d-042001fd7642")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd exclude_from_pos_files exclude_from_bom)
+	(net_tie_pad_groups "1,2")
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(xy -0.4 -0.5) (xy 0.4 -0.5) (xy 0.4 0.5) (xy -0.4 0.5)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Cu")
+		(uuid "750384a0-9e22-4731-9be4-dd1c9a9caf2e")
+	)
+	(fp_rect
+		(start -1.75 -1.1)
+		(end 1.75 1.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "5d521690-31fd-426d-b350-9115787c08e4")
+	)
+	(pad "1" smd rect
+		(at -0.9 0)
+		(size 1.2 1.4)
+		(layers "F.Cu")
+		(uuid "74a2ac34-dc33-46db-a4c2-c4eeef92076f")
+	)
+	(pad "2" smd rect
+		(at 0.9 0)
+		(size 1.2 1.4)
+		(layers "F.Cu")
+		(uuid "e9b6617b-4d7b-4162-a04d-b999adb304d8")
+	)
+	(embedded_fonts no)
+)

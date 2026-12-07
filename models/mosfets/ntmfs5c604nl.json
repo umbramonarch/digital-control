@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "part_number": "NTMFS5C604NL",
+  "manufacturer": "onsemi",
+  "category": "power_mosfet_n_channel_logic_level",
+  "package": "DFN5 (SO-8FL 5x6)",
+  "simba_builtin_model": "Detailed MOSFET (Datasheet)",
+  "used_in_projects": ["dc_ups_sscb"],
+  "ratings": {
+    "vds_max_v": 60.0,
+    "id_cont_tc25_a": 287.0,
+    "rds_on_4v5_typ_ohm": 0.0013,
+    "rds_on_4v5_max_ohm": 0.0017,
+    "rds_on_10v_typ_ohm": 0.00095,
+    "rds_on_10v_max_ohm": 0.0012,
+    "vgs_th_typ_v": 1.6,
+    "qg_4v5_typ_nc": 41.0,
+    "qg_10v_typ_nc": 120.0,
+    "qgd_typ_nc": 12.7,
+    "ciss_pf": 6800.0,
+    "coss_pf": 3750.0,
+    "crss_pf": 150.0,
+    "rg_int_ohm": 1.0,
+    "rth_jc_k_per_w": 0.75,
+    "tj_max_c": 175.0
+  },
+  "foster_thermal_network": {
+    "r_th_k_per_w": [0.35, 0.85, 3.8, 15.0],
+    "c_th_j_per_k": [0.0008, 0.008, 0.15, 2.5]
+  }
+}

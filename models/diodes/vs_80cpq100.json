@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "part_number": "VS-80CPQ100PBF",
+  "manufacturer": "Vishay Semiconductors",
+  "category": "schottky_rectifier_dual_common_cathode",
+  "package": "TO-247AC (bent flat 5.5 mm)",
+  "simba_builtin_model": "Detailed Diode",
+  "used_in_projects": ["dc_ups_sscb"],
+  "ratings": {
+    "vrrm_v": 100.0,
+    "if_av_total_a": 80.0,
+    "if_av_per_leg_a": 40.0,
+    "ifsm_a": 1900.0,
+    "vf_40a_125c_v": 0.65,
+    "vf_80a_125c_v": 0.77,
+    "rd_combined_ohm": 0.0020,
+    "rth_jc_pkg_k_per_w": 0.45,
+    "tj_max_c": 175.0
+  },
+  "simba_datasheet_params": {
+    "diode_model_type": "detailed_diode",
+    "diode_vf_if_matrix": "[-1.0 -0.00001; 0.0 0.0; 0.35 0.1; 0.50 10.0; 0.62 40.0; 0.72 80.0; 0.84 140.0; 0.96 200.0]",
+    "diode_c_vr_matrix": "[0.0 3.2n; 10.0 2.0n; 30.0 1.3n; 100.0 0.8n]",
+    "diode_rr_trr_s": 0.000000045,
+    "diode_rr_irrm_a": 4.0,
+    "diode_rr_di_dt_a_per_s": 500000000.0
+  },
+  "foster_thermal_network": {
+    "r_th_k_per_w": [0.12, 0.33, 1.8, 12.75],
+    "c_th_j_per_k": [0.002, 0.02, 0.25, 4.2]
+  }
+}

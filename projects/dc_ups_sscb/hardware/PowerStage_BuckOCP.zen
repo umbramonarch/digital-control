@@ -1,0 +1,202 @@
+"""Single-FET / Single-Diode / Single-Inductor / Single-Shunt Buck OCP stage with LTC7001, VS-80CPQ100PBF, V60DM100H, 145A TLV3501 blanking, and NT_GND_BUCK."""
+
+load("bom_locked.zen", "BOM")
+
+Resistor = Module("@stdlib/generics/Resistor.zen")
+Capacitor = Module("@stdlib/generics/Capacitor.zen")
+
+MosToll = Symbol(library="./components/PowerStage/NMOS_TOLL.kicad_sym", name="NMOS_TOLL")
+SchottkyTo247 = Symbol(library="./components/PowerStage/Schottky_TO247.kicad_sym", name="Schottky_TO247")
+SchottkyD2 = Symbol(library="./components/PowerStage/Schottky_D2PAK.kicad_sym", name="Schottky_D2PAK")
+Locp4u7 = Symbol(library="./components/PowerStage/L_OCP_4u7.kicad_sym", name="L_OCP_4u7")
+Shunt2512 = Symbol(library="./components/PowerStage/Shunt_4Term_2512.kicad_sym", name="Shunt_4Term_2512")
+ConnPower = Symbol(library="./components/PowerStage/Conn_Power_M4.kicad_sym", name="Conn_Power_M4")
+TvsSmc = Symbol(library="./components/PowerStage/TVS_5SMDJ.kicad_sym", name="TVS_5SMDJ")
+CapElec = Symbol(library="./components/PowerStage/Cap_Elec_10mm.kicad_sym", name="Cap_Elec_10mm")
+NetTieSym = Symbol(library="./components/PowerStage/NetTie_StarGnd.kicad_sym", name="NetTie_StarGnd")
+Ltc7001Sym = Symbol(library="./components/Protection/LTC7001.kicad_sym", name="LTC7001")
+Bat54aSym = Symbol(library="./components/Protection/BAT54A.kicad_sym", name="BAT54A")
+Ina240Sym = Symbol(library="./components/AnalogLoops/INA240A1.kicad_sym", name="INA240A1")
+Tlv3501Sym = Symbol(library="./components/Protection/TLV3501.kicad_sym", name="TLV3501")
+
+v_bus = io("VBUS", Power)
+v_12v = io("VDD_12V", Power)
+v_3v3 = io("VDD_3V3", Power)
+vref_2v5 = io("VREF_2V5", Power)
+pgnd = io("PGND_BUCK", Ground)
+agnd = io("AGND", Ground)
+
+pwm_in = io("BUCK_PWM", Net)
+en_in = io("BUCK_EN", Net)
+il_adc = io("ADC_IL_OCP", Net)
+vout_adc = io("ADC_VOUT", Net)
+hw_flt_in = io("HW_FLT_IN", Net)
+
+sw_ocp = Power("SW_OCP")
+ind_out = Power("BUCK_IND_OUT")
+j_out_p = Power("J_OUT_POS")
+
+ocp_s1 = Net("OCP_S1_KELVIN")
+ocp_s2 = Net("OCP_S2_KELVIN")
+ocp_inp = Net("OCP_INA_INP")
+ocp_inn = Net("OCP_INA_INN")
+
+gate_drv_raw = Net("OCP_GATE_RAW")
+gate_ocp = Net("OCP_GATE")
+bst_ocp = Net("OCP_BST")
+snub_mid = Net("OCP_SNUB_MID")
+cmp_ref = Net("CMP_REF_145A")
+cmp_out = Net("CMP_BLANK_OUT")
+drv_inp = Net("DRV_INP_GATED")
+
+Component(
+    name="NT_GND_BUCK",
+    symbol=NetTieSym,
+    footprint=File("./components/PowerStage/NetTie-2_SMD_Pad2.0mm.kicad_mod"),
+    pins={"AGND": agnd, "PGND": pgnd},
+    part=Part(mpn="NETTIE-2MM", manufacturer="Generic"),
+)
+
+Component(
+    name="S_MAIN",
+    symbol=MosToll,
+    footprint=File("./components/PowerStage/HSOF-8_TOLL.kicad_mod"),
+    pins={"D": v_bus, "S": sw_ocp, "G": gate_ocp},
+    part=Part(mpn="IPT015N10N5", manufacturer="Infineon"),
+)
+
+Resistor(name="R_GATE_OCP", value=BOM["R_GATE_OCP"], package="0805", P1=gate_drv_raw, P2=gate_ocp)
+Capacitor(name="C_BOOT_OCP", value=BOM["C_BOOT_LTC"], package="0805", P1=bst_ocp, P2=sw_ocp)
+Capacitor(name="C_DRV_BYP", value=BOM["C_BYPASS_IC"], package="0603", P1=v_12v, P2=agnd)
+Resistor(name="R_DRV_INP_SER", value="1kOhm", package="0603", P1=pwm_in, P2=drv_inp)
+Resistor(name="R_BUCK_EN_PD", value=BOM["R_PULLUP_LOGIC"], package="0603", P1=en_in, P2=agnd)
+
+Component(
+    name="D_BLANK",
+    symbol=Bat54aSym,
+    footprint=File("./components/Protection/SOT-23-3.kicad_mod"),
+    pins={"A": drv_inp, "K1": cmp_out, "K2": en_in},
+    part=Part(mpn="BAT54A", manufacturer="Nexperia"),
+)
+
+Component(
+    name="U_GATE_DRV",
+    symbol=Ltc7001Sym,
+    footprint=File("./components/Protection/MSOP-10_3x3mm_P0.5mm.kicad_mod"),
+    pins={
+        "VCC": v_12v,
+        "VCCUV": NotConnected(),
+        "GND": agnd,
+        "INP": drv_inp,
+        "OVLO": agnd,
+        "TGDN": gate_drv_raw,
+        "TGUP": gate_drv_raw,
+        "TS": sw_ocp,
+        "BST": bst_ocp,
+        "EP": agnd,
+    },
+    part=Part(mpn="LTC7001EMSE", manufacturer="Analog Devices"),
+)
+
+Component(
+    name="D_FREE",
+    symbol=SchottkyTo247,
+    footprint=File("./components/PowerStage/TO-247AC_BentFlat.kicad_mod"),
+    pins={"A1": pgnd, "A2": pgnd, "K": sw_ocp},
+    part=Part(mpn="VS-80CPQ100PBF", manufacturer="Vishay"),
+)
+
+Resistor(name="R_SNUB", value=BOM["R_SNUB_OCP"], package="1206", P1=sw_ocp, P2=snub_mid)
+Capacitor(name="C_SNUB", value=BOM["C_SNUB_OCP"], package="1206", P1=snub_mid, P2=pgnd)
+
+Component(
+    name="L_OCP",
+    symbol=Locp4u7,
+    footprint=File("./components/PowerStage/Inductor_THT_FlatWire_32x28mm.kicad_mod"),
+    pins={"P1": sw_ocp, "P2": ind_out},
+    part=Part(mpn="OCP-4U7-160A-FLAT", manufacturer="Custom-Sendust"),
+    properties={"inductance": BOM["L_OCP"], "value": BOM["L_OCP"]},
+)
+
+Component(
+    name="R_SHUNT_OCP",
+    symbol=Shunt2512,
+    footprint=File("./components/PowerStage/Resistor_SMD_2512_4Term_Kelvin.kicad_mod"),
+    pins={"P1": ind_out, "P2": j_out_p, "S1": ocp_s1, "S2": ocp_s2},
+    part=Part(mpn="WSK2512L5000FEA", manufacturer="Vishay Dale"),
+    properties={"resistance": BOM["R_SHUNT_OCP"], "value": BOM["R_SHUNT_OCP"]},
+)
+Resistor(name="R_OCP_DIFF1", value="10Ohm", package="0603", P1=ocp_s1, P2=ocp_inp)
+Resistor(name="R_OCP_DIFF2", value="10Ohm", package="0603", P1=ocp_s2, P2=ocp_inn)
+
+Capacitor(name="C_INA_OCP_BYP", value=BOM["C_BYPASS_IC"], package="0603", P1=v_3v3, P2=agnd)
+Component(
+    name="U_INA_OCP",
+    symbol=Ina240Sym,
+    footprint=File("./components/AnalogLoops/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod"),
+    pins={
+        "INP": ocp_inp,
+        "INN": ocp_inn,
+        "VS": v_3v3,
+        "GND": agnd,
+        "REF1": agnd,
+        "REF2": agnd,
+        "OUT": il_adc,
+    },
+    part=Part(mpn="INA240A1DR", manufacturer="Texas Instruments"),
+)
+
+Resistor(name="R_CMP_TOP", value="10kOhm", package="0603", P1=vref_2v5, P2=cmp_ref)
+Resistor(name="R_CMP_BOT", value="12.7kOhm", package="0603", P1=cmp_ref, P2=agnd)
+Resistor(name="R_CMP_HYST", value="180kOhm", package="0603", P1=cmp_ref, P2=cmp_out)
+Capacitor(name="C_CMP_BYP", value=BOM["C_BYPASS_IC"], package="0603", P1=v_3v3, P2=agnd)
+
+Component(
+    name="U_HW_CMP",
+    symbol=Tlv3501Sym,
+    footprint=File("./components/Protection/SOT-23-6.kicad_mod"),
+    pins={"INP": cmp_ref, "INN": il_adc, "SHDN": agnd, "VCC": v_3v3, "VEE": agnd, "OUT": cmp_out},
+    part=Part(mpn="TLV3501AIDBVR", manufacturer="Texas Instruments"),
+)
+Resistor(name="R_CMP_TO_DRV", value="1kOhm", package="0603", P1=cmp_out, P2=hw_flt_in)
+
+Component(
+    name="D_CLAMP",
+    symbol=SchottkyD2,
+    footprint=File("./components/PowerStage/TO-263-3_D2PAK.kicad_mod"),
+    pins={"A1": pgnd, "A2": pgnd, "K": j_out_p},
+    part=Part(mpn="V60DM100H", manufacturer="Vishay"),
+)
+
+Component(
+    name="D_TVS_OUT",
+    symbol=TvsSmc,
+    footprint=File("./components/PowerStage/DO-214AB_SMC.kicad_mod"),
+    pins={"K": j_out_p, "A": pgnd},
+    part=Part(mpn="5.0SMDJ30A", manufacturer="Littelfuse"),
+)
+
+for idx in range(1, 3):
+    Component(
+        name="C_OUT_BULK_{}".format(idx),
+        symbol=CapElec,
+        footprint=File("./components/PowerStage/CP_Elec_10x10.5mm.kicad_mod"),
+        pins={"P": j_out_p, "N": pgnd},
+        part=Part(mpn="EEH-ZC1H221P", manufacturer="Panasonic"),
+        properties={"capacitance": BOM["C_OUT_OCP_BULK"], "value": BOM["C_OUT_OCP_BULK"]},
+    )
+for idx in range(1, 5):
+    Capacitor(name="C_OUT_MLCC_{}".format(idx), value=BOM["C_OUT_OCP_MLCC"], package="1210", P1=j_out_p, P2=pgnd)
+for idx in range(1, 13):
+    Capacitor(name="C_OUT_HF_{}".format(idx), value=BOM["C_OUT_OCP_HF"], package="0603", P1=j_out_p, P2=pgnd)
+
+Resistor(name="R_VOUT_SNS_TOP", value="100kOhm", package="0603", P1=j_out_p, P2=vout_adc)
+Resistor(name="R_VOUT_SNS_BOT", value="10kOhm", package="0603", P1=vout_adc, P2=agnd)
+
+Component(
+    name="J_OUT",
+    symbol=ConnPower,
+    footprint=File("./components/PowerStage/TerminalBlock_HighCurrent_2Pin_P10mm.kicad_mod"),
+    pins={"POS": j_out_p, "NEG": pgnd},
+    part=Part(mpn="7461090", manufacturer="Wurth Elektronik"),
+)
