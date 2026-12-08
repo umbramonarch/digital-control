@@ -1,7 +1,7 @@
 {
   "project": "buck_ocp",
-  "generated_at": "2026-12-06 10:29:20 UTC",
-  "git_commit": "e88c895",
+  "generated_at": "2026-12-08 18:12:19 UTC",
+  "git_commit": "68ab290",
   "spec_sha256": "539f2b27ad504e5ec0a15c0c4d1785dd4d9c65d8f60ffeca6603ea709fe1a947",
   "scorecard": [
     {
@@ -3492,14 +3492,14 @@
       "overall": "pass",
       "passed_count": 3,
       "total_count": 3,
-      "wall_time_s": 0.5565429999842308
+      "wall_time_s": 0.0
     },
     {
       "suite": "smoke",
       "overall": "pass",
       "passed_count": 2,
       "total_count": 2,
-      "wall_time_s": 8.177660599991214
+      "wall_time_s": 0.0
     }
   ],
   "ac_sweep": {
@@ -6861,7 +6861,7 @@
     "project": "buck_ocp",
     "simba": {
       "ac_hash": "398b66ad96f5742c",
-      "cached": false,
+      "cached": true,
       "frequencies_hz": [
         200.00000000000003,
         303.9822165905867,

@@ -1,7 +1,7 @@
 # buck_ocp Design Review Dossier (Stages 0-7)
 
-- Generated: 2026-12-06 10:29:20 UTC
-- Git Commit: e88c895
+- Generated: 2026-12-08 18:12:19 UTC
+- Git Commit: 68ab290
 - Spec Lock SHA-256: 539f2b27ad504e5ec0a15c0c4d1785dd4d9c65d8f60ffeca6603ea709fe1a947
 
 ## Gate Scorecard

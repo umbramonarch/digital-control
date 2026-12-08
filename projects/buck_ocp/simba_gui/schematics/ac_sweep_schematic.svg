@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<svg version="1.1" viewBox="-0.3 10.5 125.6 91.6" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+  <line x1="1" y1="32" x2="1" y2="33" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="0.2" y1="33" x2="1.8" y2="33" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="0.5" y1="33.32" x2="1.5" y2="33.32" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="0.8" y1="33.68" x2="1.2" y2="33.68" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="2" y1="12" x2="2" y2="14.4" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="2" y1="17.6" x2="2" y2="20" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <ellipse cx="2" cy="16" rx="1.6" ry="1.6" fill="#F8F8FF" stroke="#0081BC" stroke-width="0.12" />
+  <text x="2" y="15.31" font-family="Arial" font-size="1" text-anchor="middle" dominant-baseline="alphabetic" fill="#0081BC">+</text>
+  <text x="2" y="17.390001" font-family="Arial" font-size="1" text-anchor="middle" dominant-baseline="alphabetic" fill="#0081BC">-</text>
+  <text x="5" y="16.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#0081BC">V_in</text>
+  <rect x="13.5" y="12.2" width="3" height="1.6000004" fill="#F8F8FF" stroke="#0081BC" stroke-width="0.12" />
+  <line x1="12" y1="13" x2="13.5" y2="13" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="16.5" y1="13" x2="18" y2="13" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <ellipse cx="12.3" cy="12.5" rx="0.075" ry="0.075" fill="#0081BC" stroke="#0081BC" stroke-width="0.12" />
+  <text x="15" y="11.7275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#0081BC">R_cable</text>
+  <line x1="24" y1="14" x2="25.2" y2="14" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="25.2" y1="13" x2="28.2" y2="14" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="28.2" y1="14" x2="30" y2="14" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <text x="28.8" y="13.675" font-family="Arial" font-size="0.5" text-anchor="middle" dominant-baseline="alphabetic" fill="#0081BC">T</text>
+  <ellipse cx="24.3" cy="13.5" rx="0.075" ry="0.075" fill="#0081BC" stroke="#0081BC" stroke-width="0.12" />
+  <text x="27" y="15.7275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#0081BC">S_main</text>
+  <polygon points="27,12.2 26.717157,11.717157 27.282843,11.717157" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <line x1="24" y1="33" x2="26.1" y2="33" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="26.1" y1="33.8" x2="26.1" y2="32.2" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="26.1" y1="32.2" x2="27.9" y2="33" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="26.1" y1="33.8" x2="27.9" y2="33" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="27.9" y1="32.2" x2="27.9" y2="33.8" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="27.9" y1="33" x2="30" y2="33" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <text x="27" y="34.7275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#0081BC">D_free</text>
+  <line x1="48" y1="13" x2="49.2" y2="13" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="52.8" y1="13" x2="54" y2="13" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <path d="M 49.2 13 A 0.45000002 0.45 0 1 1 50.1 13" fill="none" stroke="#0081BC" stroke-width="0.12" />
+  <path d="M 50.1 13 A 0.45000002 0.45 0 1 1 51 13" fill="none" stroke="#0081BC" stroke-width="0.12" />
+  <path d="M 51 13 A 0.45000002 0.45 0 1 1 51.9 13" fill="none" stroke="#0081BC" stroke-width="0.12" />
+  <path d="M 51.9 13 A 0.45000002 0.45 0 1 1 52.8 13" fill="none" stroke="#0081BC" stroke-width="0.12" />
+  <ellipse cx="48.3" cy="12.5" rx="0.075" ry="0.075" fill="#0081BC" stroke="#0081BC" stroke-width="0.12" />
+  <text x="51" y="11.7275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#0081BC">L_out</text>
+  <rect x="69.5" y="12.2" width="3" height="1.6000004" fill="#F8F8FF" stroke="#0081BC" stroke-width="0.12" />
+  <line x1="68" y1="13" x2="69.5" y2="13" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="72.5" y1="13" x2="74" y2="13" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <ellipse cx="68.3" cy="12.5" rx="0.075" ry="0.075" fill="#0081BC" stroke="#0081BC" stroke-width="0.12" />
+  <text x="71" y="11.7275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#0081BC">R_dcr</text>
+  <rect x="91.5" y="22.2" width="3" height="1.5999985" fill="#F8F8FF" stroke="#0081BC" stroke-width="0.12" />
+  <line x1="90" y1="23" x2="91.5" y2="23" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="94.5" y1="23" x2="96" y2="23" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <ellipse cx="90.3" cy="22.5" rx="0.075" ry="0.075" fill="#0081BC" stroke="#0081BC" stroke-width="0.12" />
+  <text x="93" y="21.7275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#0081BC">R_cout_esr</text>
+  <line x1="90" y1="37" x2="92.4" y2="37" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="93.6" y1="37" x2="96" y2="37" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="92.4" y1="36" x2="92.4" y2="38" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="93.6" y1="36" x2="93.6" y2="38" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <ellipse cx="90.3" cy="36.5" rx="0.075" ry="0.075" fill="#0081BC" stroke="#0081BC" stroke-width="0.12" />
+  <text x="93" y="35.7275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#0081BC">C_out</text>
+  <rect x="116.5" y="24.2" width="3" height="1.5999985" fill="#F8F8FF" stroke="#0081BC" stroke-width="0.12" />
+  <line x1="115" y1="25" x2="116.5" y2="25" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="119.5" y1="25" x2="121" y2="25" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <ellipse cx="115.3" cy="24.5" rx="0.075" ry="0.075" fill="#0081BC" stroke="#0081BC" stroke-width="0.12" />
+  <text x="118" y="23.7275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#0081BC">R_base</text>
+  <line x1="3.6" y1="64" x2="4" y2="64" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="0.4" y="62.4" width="3.1999998" height="3.199997" fill="#F8F8FF" stroke="#04B404" stroke-width="0.12" />
+  <text x="2" y="61.7275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">K_DUTY</text>
+  <polygon points="4.2,64 3.7171574,63.717155 3.7171574,64.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <line x1="3.6" y1="76" x2="4" y2="76" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="0.4" y="74.4" width="3.1999998" height="3.199997" fill="#F8F8FF" stroke="#04B404" stroke-width="0.12" />
+  <path d="M 1.28 76 A 0.36 0.36 0 1 1 2 76" fill="none" stroke="#04B404" stroke-width="0.12" />
+  <path d="M 2 76 A 0.36 0.36 0 1 0 2.72 76" fill="none" stroke="#04B404" stroke-width="0.12" />
+  <text x="2" y="77.255005" font-family="Arial" font-size="0.5" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">AC SWEEP</text>
+  <text x="2" y="73.7275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">AC_PERT</text>
+  <polygon points="4.2,76 3.7171574,75.717155 3.7171574,76.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <rect x="24.4" y="68.16" width="3.2000008" height="3.6799927" fill="#F8F8FF" stroke="#04B404" stroke-width="0.12" />
+  <text x="26" y="70.7" font-family="Arial" font-size="2" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">Σ</text>
+  <line x1="24" y1="69" x2="24.4" y2="69" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="24" y1="69" x2="24.4" y2="69" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <text x="24.8" y="69.1575" font-family="Arial" font-size="0.45" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">+1</text>
+  <line x1="24" y1="71" x2="24.4" y2="71" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="24" y1="71" x2="24.4" y2="71" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <text x="24.8" y="71.1575" font-family="Arial" font-size="0.45" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">+1</text>
+  <line x1="27.6" y1="70" x2="28" y2="70" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <text x="26" y="67.7275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">SUM1</text>
+  <polygon points="24.2,69 23.717157,68.717155 23.717157,69.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <polygon points="24.2,71 23.717157,70.717155 23.717157,71.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <polygon points="28.2,70 27.717157,69.717155 27.717157,70.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <line x1="27.6" y1="88" x2="28" y2="88" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="24.4" y="86.4" width="3.2000008" height="3.199997" fill="#F8F8FF" stroke="#04B404" stroke-width="0.12" />
+  <text x="26" y="85.7275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">K_PWM_FREQ</text>
+  <polygon points="28.2,88 27.717157,87.717155 27.717157,88.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <line x1="27.6" y1="100" x2="28" y2="100" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="24.4" y="98.4" width="3.2000008" height="3.199997" fill="#F8F8FF" stroke="#04B404" stroke-width="0.12" />
+  <text x="26" y="97.7275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">K_PWM_PH</text>
+  <polygon points="28.2,100 27.717157,99.717155 27.717157,100.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <line x1="59.6" y1="71" x2="60" y2="71" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="52.4" y="68.3" width="7.199997" height="5.399994" fill="#F8F8FF" stroke="#04B404" stroke-width="0.12" />
+  <line x1="52" y1="69" x2="52.4" y2="69" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="52" y1="71" x2="52.4" y2="71" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="52" y1="73" x2="52.4" y2="73" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <text x="54.4" y="69.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">Frequency</text>
+  <text x="54.4" y="71.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">Duty Cycle</text>
+  <text x="54.4" y="73.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">Phase Shift</text>
+  <line x1="55.6" y1="71.6" x2="56.4" y2="71.6" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="56.4" y1="71.6" x2="56.4" y2="70.4" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="56.4" y1="70.4" x2="57.2" y2="70.4" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="57.2" y1="70.4" x2="57.2" y2="71.6" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="57.2" y1="71.6" x2="58" y2="71.6" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="58" y1="71.6" x2="58" y2="70.4" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="58" y1="70.4" x2="58.8" y2="70.4" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <text x="56" y="67.7275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">PWM_gen</text>
+  <polygon points="52.2,69 51.717155,68.717155 51.717155,69.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <polygon points="52.2,71 51.717155,70.717155 51.717155,71.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <polygon points="52.2,73 51.717155,72.717155 51.717155,73.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <polygon points="60.2,71 59.717155,70.717155 59.717155,71.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <line x1="1" y1="32" x2="1.4" y2="32" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="1.4" y="31.2" width="3.1999998" height="1.5999985" fill="#F8F8FF" stroke="#0081BC" stroke-width="0.05" />
+  <text x="3" y="32.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#0081BC">gnd</text>
+  <line x1="2" y1="20" x2="2.4" y2="20" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="2.4" y="19.2" width="3.1999998" height="1.5999985" fill="#F8F8FF" stroke="#0081BC" stroke-width="0.05" />
+  <text x="4" y="20.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#0081BC">gnd</text>
+  <line x1="24" y1="33" x2="24.4" y2="33" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="24.4" y="32.2" width="3.2000008" height="1.5999985" fill="#F8F8FF" stroke="#0081BC" stroke-width="0.05" />
+  <text x="26" y="33.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#0081BC">gnd</text>
+  <line x1="96" y1="37" x2="96.4" y2="37" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="96.4" y="36.2" width="3.199997" height="1.5999985" fill="#F8F8FF" stroke="#0081BC" stroke-width="0.05" />
+  <text x="98" y="37.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#0081BC">gnd</text>
+  <line x1="121" y1="25" x2="121.4" y2="25" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="121.4" y="24.2" width="3.199997" height="1.5999985" fill="#F8F8FF" stroke="#0081BC" stroke-width="0.05" />
+  <text x="123" y="25.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#0081BC">gnd</text>
+  <line x1="4" y1="64" x2="4.4" y2="64" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="4.4" y="63.2" width="3.1999998" height="1.6000023" fill="#F8F8FF" stroke="#04B404" stroke-width="0.05" />
+  <text x="6" y="64.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">dc_duty</text>
+  <polygon points="4.2,64 3.7171574,63.717155 3.7171574,64.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <line x1="23.6" y1="69" x2="24" y2="69" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="20.4" y="68.2" width="3.2000008" height="1.6000061" fill="#F8F8FF" stroke="#04B404" stroke-width="0.05" />
+  <text x="22" y="69.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">dc_duty</text>
+  <polygon points="24.2,69 23.717157,68.717155 23.717157,69.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <line x1="4" y1="76" x2="4.4" y2="76" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="4.4" y="75.2" width="3.1999998" height="1.6000061" fill="#F8F8FF" stroke="#04B404" stroke-width="0.05" />
+  <text x="6" y="76.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">ac_pert</text>
+  <polygon points="4.2,76 3.7171574,75.717155 3.7171574,76.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <line x1="23.6" y1="71" x2="24" y2="71" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="20.4" y="70.2" width="3.2000008" height="1.6000061" fill="#F8F8FF" stroke="#04B404" stroke-width="0.05" />
+  <text x="22" y="71.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">ac_pert</text>
+  <polygon points="24.2,71 23.717157,70.717155 23.717157,71.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <line x1="28" y1="70" x2="28.4" y2="70" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="28.4" y="69.2" width="3.2000008" height="1.6000061" fill="#F8F8FF" stroke="#04B404" stroke-width="0.05" />
+  <text x="30" y="70.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">duty_sum</text>
+  <polygon points="28.2,70 27.717157,69.717155 27.717157,70.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <line x1="51.6" y1="71" x2="52" y2="71" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="48.4" y="70.2" width="3.199997" height="1.6000061" fill="#F8F8FF" stroke="#04B404" stroke-width="0.05" />
+  <text x="50" y="71.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">duty_sum</text>
+  <polygon points="52.2,71 51.717155,70.717155 51.717155,71.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <line x1="28" y1="88" x2="28.4" y2="88" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="28.4" y="87.2" width="3.2000008" height="1.6000061" fill="#F8F8FF" stroke="#04B404" stroke-width="0.05" />
+  <text x="30" y="88.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">fsw_net</text>
+  <polygon points="28.2,88 27.717157,87.717155 27.717157,88.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <line x1="51.6" y1="69" x2="52" y2="69" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="48.4" y="68.2" width="3.199997" height="1.6000061" fill="#F8F8FF" stroke="#04B404" stroke-width="0.05" />
+  <text x="50" y="69.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">fsw_net</text>
+  <polygon points="52.2,69 51.717155,68.717155 51.717155,69.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <line x1="28" y1="100" x2="28.4" y2="100" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="28.4" y="99.2" width="3.2000008" height="1.6000061" fill="#F8F8FF" stroke="#04B404" stroke-width="0.05" />
+  <text x="30" y="100.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">ph_net</text>
+  <polygon points="28.2,100 27.717157,99.717155 27.717157,100.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <line x1="51.6" y1="73" x2="52" y2="73" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="48.4" y="72.2" width="3.199997" height="1.6000061" fill="#F8F8FF" stroke="#04B404" stroke-width="0.05" />
+  <text x="50" y="73.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">ph_net</text>
+  <polygon points="52.2,73 51.717155,72.717155 51.717155,73.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <line x1="60" y1="71" x2="60.4" y2="71" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="60.4" y="70.2" width="3.199997" height="1.6000061" fill="#F8F8FF" stroke="#04B404" stroke-width="0.05" />
+  <text x="62" y="71.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">gate_net</text>
+  <polygon points="60.2,71 59.717155,70.717155 59.717155,71.282845" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <line x1="26.6" y1="12" x2="27" y2="12" fill="none" stroke="#04B404" stroke-width="0.12" stroke-linecap="round" />
+  <rect x="23.4" y="11.2" width="3.2000008" height="1.6000004" fill="#F8F8FF" stroke="#04B404" stroke-width="0.05" />
+  <text x="25" y="12.2275" font-family="Arial" font-size="0.65" text-anchor="middle" dominant-baseline="alphabetic" fill="#04B404">gate_net</text>
+  <polygon points="27.2,12 26.717157,11.717157 26.717157,12.282843" fill="#04B404" stroke="#04B404" stroke-width="0.1" />
+  <line x1="2" y1="12" x2="12" y2="12" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="12" y1="12" x2="12" y2="13" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="18" y1="13" x2="24" y2="13" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="24" y1="13" x2="24" y2="14" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="30" y1="14" x2="30" y2="33" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="30" y1="14" x2="48" y2="14" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="48" y1="14" x2="48" y2="13" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <ellipse cx="30" cy="14" rx="0.2" ry="0.2" fill="#0081BC" />
+  <line x1="54" y1="13" x2="68" y2="13" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="90" y1="13" x2="90" y2="23" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="115" y1="13" x2="115" y2="25" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="74" y1="13" x2="90" y2="13" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="90" y1="13" x2="115" y2="13" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <ellipse cx="90" cy="13" rx="0.2" ry="0.2" fill="#0081BC" />
+  <line x1="96" y1="23" x2="96" y2="36" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="96" y1="36" x2="90" y2="36" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+  <line x1="90" y1="36" x2="90" y2="37" fill="none" stroke="#0081BC" stroke-width="0.12" stroke-linecap="round" />
+</svg>

@@ -1,7 +1,7 @@
 {
   "project": "dc_ups_sscb",
-  "generated_at": "2026-12-07 17:31:47 UTC",
-  "git_commit": "c553414",
+  "generated_at": "2026-12-08 18:13:47 UTC",
+  "git_commit": "68ab290",
   "spec_sha256": "2ae7316f943994b8d27efb9063acedc7545f074329ce636859fe4dc077f15bdd",
   "scorecard": [
     {
@@ -9,7 +9,7 @@
       "name": "Spec & Lockfile Schema",
       "status": "PASS",
       "badge": "pass",
-      "summary": "topology=ups_4sbb_buck_ocp, suites=4"
+      "summary": "topology=ups_4sbb_buck_ocp, suites=5"
     },
     {
       "stage": "Stages 1-2",
@@ -7352,14 +7352,14 @@
       "overall": "pass",
       "passed_count": 3,
       "total_count": 3,
-      "wall_time_s": 32.15613640000811
+      "wall_time_s": 0.0
     },
     {
       "suite": "open_loop",
       "overall": "pass",
       "passed_count": 2,
       "total_count": 2,
-      "wall_time_s": 0.4312340000178665
+      "wall_time_s": 0.0
     },
     {
       "suite": "smoke",
@@ -7373,7 +7373,7 @@
       "overall": "pass",
       "passed_count": 2,
       "total_count": 2,
-      "wall_time_s": 81.41404760000296
+      "wall_time_s": 0.0
     }
   ],
   "ac_sweep": {
@@ -14631,7 +14631,7 @@
     "project": "dc_ups_sscb",
     "simba": {
       "ac_hash": "c5492bfc982c984d",
-      "cached": false,
+      "cached": true,
       "frequencies_hz": [
         200.00000000000003,
         303.9822165905867,

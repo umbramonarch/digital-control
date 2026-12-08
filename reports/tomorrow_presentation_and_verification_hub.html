@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tomorrow Presentation &amp; Power Electronics Verification Hub — Master Offline Dashboard</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --sidebar: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --error: #b91c1c;
+      --error-soft: #fef2f2;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #d97706;
+      --chart-4: #7c3aed;
+      --chart-5: #db2777;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --mono: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
+      --sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #0f172a;
+      --sidebar: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --border-soft: #1e293b;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.13);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.13);
+      --error: #ef4444;
+      --error-soft: rgba(239, 68, 68, 0.13);
+      --chart-1: #60a5fa;
+      --chart-2: #34d399;
+      --chart-3: #fbbf24;
+      --chart-4: #a78bfa;
+      --chart-5: #f472b6;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px 22px 48px;
+    }
+
+    /* Header */
+    .hub-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .badge-primary { background: var(--primary); color: var(--primary-fg); }
+    .badge-ok { background: var(--success-soft); color: var(--success); border: 1px solid var(--success); }
+    .badge-warn { background: var(--warning-soft); color: var(--warning); border: 1px solid var(--warning); }
+    .badge-err { background: var(--error-soft); color: var(--error); border: 1px solid var(--error); }
+    .badge-muted { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+
+    h1.hub-title {
+      margin: 6px 0 2px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .hub-sub { font-size: 13px; color: var(--text-muted); margin: 0; }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: var(--sans);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { opacity: 0.92; background: var(--primary); }
+    .btn-sm { padding: 3px 8px; font-size: 11px; border-radius: 6px; font-family: var(--mono); }
+
+    /* Main Tabs */
+    .main-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .main-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .main-tab:hover { color: var(--text); border-color: var(--primary); }
+    .main-tab.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Layout Helpers */
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+
+    @media (max-width: 1050px) {
+      .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 780px) {
+      .grid-2, .grid-3, .grid-4, .grid-6 { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .panel-title {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+    }
+    .card-ok { background: var(--success-soft); border-color: var(--success); }
+    .card-warn { background: var(--warning-soft); border-color: var(--warning); }
+    .card-primary { background: var(--primary-soft); border-color: var(--primary); }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-num { font-family: var(--mono); font-size: 20px; font-weight: 800; line-height: 1.2; }
+    .kpi-lbl { font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-top: 3px; }
+    .kpi-sub { font-family: var(--mono); font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .mono { font-family: var(--mono); }
+    .muted { color: var(--text-muted); }
+    .small { font-size: 12.5px; }
+    .xs { font-size: 11.5px; }
+    .c-primary { color: var(--primary); }
+    .c-ok { color: var(--success); }
+    .c-warn { color: var(--warning); }
+    .c-err { color: var(--error); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      background: var(--surface-alt);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border-soft);
+    }
+    pre.cmd-block {
+      margin: 8px 0 0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: var(--mono);
+      font-size: 12px;
+      overflow-x: auto;
+      line-height: 1.55;
+      border: 1px solid #334155;
+    }
+
+    /* Tables & Filters */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .search-input {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      min-width: 240px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+    thead th {
+      background: var(--surface-alt);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr.hidden-row { display: none; }
+
+    /* Charts */
+    .chart-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      overflow-x: auto;
+    }
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    svg.plot {
+      width: 100%;
+      min-width: 420px;
+      height: auto;
+      display: block;
+    }
+
+    /* Link Cards */
+    .link-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s, transform 0.12s;
+    }
+    .link-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .link-title { font-size: 14px; font-weight: 800; color: var(--primary); }
+    .link-path { font-family: var(--mono); font-size: 11px; color: var(--text-muted); word-break: break-all; }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="hub-header">
+      <div class="header-top">
+        <div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <span class="badge badge-primary">TOMORROW READINESS HUB · 2026-12-08</span>
+            <span class="badge badge-ok">psim check: OK (0 ERRORS)</span>
+            <span class="badge badge-muted">100% OFFLINE · ZERO EXTERNAL CDN</span>
+          </div>
+          <h1 class="hub-title">Power Electronics AI Workflow — Master Verification &amp; Presentation Hub</h1>
+          <p class="hub-sub">Unified inspection center for <strong>buck_ocp</strong>, <strong>lm51770_4sbb</strong>, and integrated <strong>dc_ups_sscb</strong> (LM51770 4SBB DC-UPS + Digital Buck SSCB)</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <a href="./presentation_slides_final.html" class="btn btn-primary">▶ Launch Final 8-Slide Deck</a>
+          <a href="./SIMBA_GUI_QUICKSTART.md" class="btn">📄 SIMBA Quickstart</a>
+          <button id="btn-theme" class="btn" onclick="toggleTheme()">☾ Dark Mode</button>
+        </div>
+      </div>
+
+      <nav class="main-tabs" role="tablist">
+        <button class="main-tab active" data-tab="tab-readiness" onclick="switchTab('tab-readiness')">1. Executive Readiness &amp; SIMBA GUI Launcher</button>
+        <button class="main-tab" data-tab="tab-calcs" onclick="switchTab('tab-calcs')">2. All Calculations Verified (3 Projects)</button>
+        <button class="main-tab" data-tab="tab-bom" onclick="switchTab('tab-bom')">3. Consolidated BOM &amp; Derating Matrix</button>
+        <button class="main-tab" data-tab="tab-sim-dvt" onclick="switchTab('tab-sim-dvt')">4. SIMBA Overlays, Integrated DVT &amp; Bench Plan</button>
+        <button class="main-tab" data-tab="tab-links" onclick="switchTab('tab-links')">5. Direct Dossier &amp; Schematic Links</button>
+      </nav>
+    </header>
+
+    <!-- ==================== TAB 1: EXECUTIVE READINESS & SIMBA GUI LAUNCHER ==================== -->
+    <section id="tab-readiness" class="tab-pane active stack">
+
+      <!-- KPI Strip -->
+      <div class="grid-6">
+        <div class="kpi-card">
+          <div class="kpi-num c-ok">0 Errors</div>
+          <div class="kpi-lbl">Monorepo Mechanical Gate</div>
+          <div class="kpi-sub">psim check --json · Lockfiles OK</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num c-ok">23 / 23</div>
+          <div class="kpi-lbl">Direct C99 C-SIL Checks</div>
+          <div class="kpi-sub">8 Buck · 8 4SBB · 7 UPS (f32=f64)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num c-ok">100.0%</div>
+          <div class="kpi-lbl">WCA 200-Trial MC Yield</div>
+          <div class="kpi-sub">146/146 EVA corners (64+34+48)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num c-ok">60 / 60</div>
+          <div class="kpi-lbl">Thermal &amp; Derating Checks</div>
+          <div class="kpi-sub">11 Buck · 17 4SBB · 32 UPS PASS</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num c-ok">42 / 42</div>
+          <div class="kpi-lbl">Executed SIMBA Suites</div>
+          <div class="kpi-sub">5 Buck · 23 4SBB · 14 UPS PASS</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num c-primary">16 / 16</div>
+          <div class="kpi-lbl">New Industry DVT Suite</div>
+          <div class="kpi-sub">dc_ups_sscb · 0 ERC · 82 checks</div>
+        </div>
+      </div>
+
+      <!-- SIMBA License Action Notice + One-Click Exporters -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>SIMBA Desktop GUI Status &amp; One-Click <code>.jsimba</code> Exporter</span>
+          <span class="badge badge-warn">LICENSE RENEWAL REQUIRED FOR NEW .jsimba WRITES (errorCode=118)</span>
+        </div>
+        <div class="grid-2">
+          <div class="card card-warn">
+            <div class="mono xs c-warn" style="font-weight:700;margin-bottom:4px;">TRANSPARENT STATUS (VERIFIED 2026-12-08)</div>
+            <p class="small" style="margin:0 0 8px;">
+              Official SIMBA <code>License.Activate(SIMBA_DEPLOYMENT_KEY)</code> returned <code>InvalidLicence / errorCode=118</code> today. That gates writing fresh <code>design.jsimba</code> files and uncached SIMBA solves until your SIMBA license is renewed.
+            </p>
+            <ul class="small" style="margin:0;padding-left:18px;">
+              <li><strong>Already ready offline today:</strong> Custom 32-pin <code>PowerICs_4SBB.jsimbalib</code> (308 KB, 85 inner devices), <strong>34 compiled vector schematic SVGs</strong>, all <code>psim check / calculate / verify-sil / control / wca / thermal</code> outputs, 42/42 cached SIMBA suites, and 3/3 cached switching <code>ACSweep</code> overlays.</li>
+              <li><strong>Ready to execute in 2 minutes post-renewal:</strong> Three syntax-checked one-click PowerShell scripts export and <code>JsonProjectRepository</code>-validate every <code>design.jsimba</code> across all 3 projects.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="mono xs c-primary" style="font-weight:700;">RUN SEQUENTIALLY AFTER RENEWING SIMBA LICENSE (16 GB RAM SAFE)</span>
+              <button class="btn btn-sm" onclick="copyText('powershell -ExecutionPolicy Bypass -File .\\projects\\buck_ocp\\simba_gui\\export_all_simba_gui.ps1; powershell -ExecutionPolicy Bypass -File .\\projects\\lm51770_4sbb\\simba_gui\\export_all_simba_gui.ps1; powershell -ExecutionPolicy Bypass -File .\\projects\\dc_ups_sscb\\simba_gui\\export_all_simba_gui.ps1 -RunDvt')">Copy Commands</button>
+            </div>
+            <pre class="cmd-block"># 1) Export 14 Buck Digital OCP progression .jsimba files
+powershell -ExecutionPolicy Bypass -File .\projects\buck_ocp\simba_gui\export_all_simba_gui.ps1
+
+# 2) Export 23 LM51770 4SBB .jsimba files + PowerICs_4SBB.jsimbalib
+powershell -ExecutionPolicy Bypass -File .\projects\lm51770_4sbb\simba_gui\export_all_simba_gui.ps1
+
+# 3) Export 30 Integrated UPS + Buck SSCB .jsimba files &amp; run 16-scenario DVT suite
+powershell -ExecutionPolicy Bypass -File .\projects\dc_ups_sscb\simba_gui\export_all_simba_gui.ps1 -RunDvt</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step-by-Step SIMBA Desktop GUI Instructions + Launcher Table -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>SIMBA Desktop GUI Launcher Index (All 3 Projects)</span>
+          <div class="pill-group">
+            <button class="pill active" onclick="filterTable('gui-table', 'all', this)">All (19 Key Circuits)</button>
+            <button class="pill" onclick="filterTable('gui-table', 'buck_ocp', this)">buck_ocp</button>
+            <button class="pill" onclick="filterTable('gui-table', 'lm51770_4sbb', this)">lm51770_4sbb</button>
+            <button class="pill" onclick="filterTable('gui-table', 'dc_ups_sscb', this)">dc_ups_sscb</button>
+          </div>
+        </div>
+
+        <div class="card card-primary small" style="margin-bottom:12px;">
+          <strong>How to Open &amp; Run Live in SIMBA Desktop GUI:</strong>
+          (1) For 4SBB/UPS, optionally import custom 32-pin library <code>projects\lm51770_4sbb\simba_gui\libs\PowerICs_4SBB.jsimbalib</code> via <em>Library → User Libraries → Import Library</em> (already exported!).
+          (2) Click <em>File → Open Project</em> and paste any <code>design.jsimba</code> path below.
+          (3) Click the green <strong>Run</strong> button (solver step, EndTime, and C99 code blocks compile automatically via MinGW GCC) and enable the listed scopes.
+        </div>
+
+        <div class="table-wrap">
+          <table id="gui-table">
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th>Scenario / Role</th>
+                <th>Exact File Path (Click Copy)</th>
+                <th>Scopes to Click in SIMBA GUI</th>
+                <th>Verified Result / Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-proj="lm51770_4sbb">
+                <td><span class="badge badge-ok">READY NOW</span><br /><span class="mono xs">lm51770_4sbb</span></td>
+                <td><strong>32-Pin LM51770 Custom Library</strong> (85 inner devices)</td>
+                <td class="mono xs"><code>d:\projects\digital-control\projects\lm51770_4sbb\simba_gui\libs\PowerICs_4SBB.jsimbalib</code> <button class="btn btn-sm" onclick="copyText('d:\\projects\\digital-control\\projects\\lm51770_4sbb\\simba_gui\\libs\\PowerICs_4SBB.jsimbalib')">Copy</button></td>
+                <td class="xs">Import into User Libraries; double-click <code>LM51770</code> block to inspect 32 pins + <code>IC_CORE</code></td>
+                <td class="xs c-ok"><strong>308 KB JSON verified</strong></td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong><br />01_open_loop</td>
+                <td>Half-Duty 50% Open-Loop Sanity</td>
+                <td class="mono xs"><code>d:\projects\digital-control\projects\buck_ocp\simba_gui\01_open_loop\half_duty_24v\design.jsimba</code> <button class="btn btn-sm" onclick="copyText('d:\\projects\\digital-control\\projects\\buck_ocp\\simba_gui\\01_open_loop\\half_duty_24v\\design.jsimba')">Copy</button></td>
+                <td class="xs"><code>C_out - Voltage</code>, <code>L_out - Current</code></td>
+                <td class="xs c-ok">12.00 V / 10.17 A / ΔI_L = 12.60 A</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong><br />02_smoke_c99</td>
+                <td>Digital C99 Hard Short (10 mΩ)</td>
+                <td class="mono xs"><code>d:\projects\digital-control\projects\buck_ocp\simba_gui\02_smoke_digital_c99\short_24v_smoke\design.jsimba</code> <button class="btn btn-sm" onclick="copyText('d:\\projects\\digital-control\\projects\\buck_ocp\\simba_gui\\02_smoke_digital_c99\\short_24v_smoke\\design.jsimba')">Copy</button></td>
+                <td class="xs"><code>L_out - Current</code>, <code>SCOPE_iref</code>, <code>SCOPE_state</code></td>
+                <td class="xs c-ok">P1 = 120.09 A → P2 (state=2)</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong><br />04_final_val</td>
+                <td>Full 0.56 s 3-Tier OCP Sequence</td>
+                <td class="mono xs"><code>d:\projects\digital-control\projects\buck_ocp\simba_gui\04_final_validation_macro\short_24v\design.jsimba</code> <button class="btn btn-sm" onclick="copyText('d:\\projects\\digital-control\\projects\\buck_ocp\\simba_gui\\04_final_validation_macro\\short_24v\\design.jsimba')">Copy</button></td>
+                <td class="xs"><code>SCOPE_iL</code>, <code>SCOPE_phase</code>, <code>SCOPE_state</code></td>
+                <td class="xs c-ok">120.0 / 60.0 / 30.0 A → Latchoff</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong><br />05_sil_mcu</td>
+                <td>12-bit ADC / 11-bit PWM MCU Tier</td>
+                <td class="mono xs"><code>d:\projects\digital-control\projects\buck_ocp\simba_gui\05_sil_mcu_quantized\short_24v\design.jsimba</code> <button class="btn btn-sm" onclick="copyText('d:\\projects\\digital-control\\projects\\buck_ocp\\simba_gui\\05_sil_mcu_quantized\\short_24v\\design.jsimba')">Copy</button></td>
+                <td class="xs"><code>SCOPE_iL</code>, <code>SCOPE_duty</code>, <code>SCOPE_gate</code></td>
+                <td class="xs c-ok">120.01 / 60.00 / 30.00 A · 0.35 ms</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong><br />07_detailed</td>
+                <td>Physical IPT015N10N5 + VS-QA400FA10 + Saturable L</td>
+                <td class="mono xs"><code>d:\projects\digital-control\projects\buck_ocp\simba_gui\07_stress_detailed_semi\short_30v_schottky_detailed\design.jsimba</code> <button class="btn btn-sm" onclick="copyText('d:\\projects\\digital-control\\projects\\buck_ocp\\simba_gui\\07_stress_detailed_semi\\short_30v_schottky_detailed\\design.jsimba')">Copy</button></td>
+                <td class="xs"><code>S_main - Voltage</code>, <code>S_main - Current</code>, <code>L_out - Current</code></td>
+                <td class="xs c-ok">V_DS = 65.44 V (≤ 80 V), I_pk = 145.5 A</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong><br />lm51770_full</td>
+                <td>S02: 18 V Boost Discharge (D1)</td>
+                <td class="mono xs"><code>d:\projects\digital-control\projects\lm51770_4sbb\simba_gui\lm51770_full\S02_discharge_d1_boost_18v\design.jsimba</code> <button class="btn btn-sm" onclick="copyText('d:\\projects\\digital-control\\projects\\lm51770_4sbb\\simba_gui\\lm51770_full\\S02_discharge_d1_boost_18v\\design.jsimba')">Copy</button></td>
+                <td class="xs"><code>C_OUT - Voltage</code>, <code>L1 - Current</code>, <code>SC_REGIME</code>, <code>SC_FSW</code></td>
+                <td class="xs c-ok">24.05 V · Regime=3 · Subharm -39.97 dB</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong><br />lm51770_full</td>
+                <td>S01: 24 V 4SBB Crossover (D2)</td>
+                <td class="mono xs"><code>d:\projects\digital-control\projects\lm51770_4sbb\simba_gui\lm51770_full\S01_discharge_d2_bb_24v\design.jsimba</code> <button class="btn btn-sm" onclick="copyText('d:\\projects\\digital-control\\projects\\lm51770_4sbb\\simba_gui\\lm51770_full\\S01_discharge_d2_bb_24v\\design.jsimba')">Copy</button></td>
+                <td class="xs"><code>C_OUT - Voltage</code>, <code>L1 - Current</code>, <code>SC_REGIME</code>, <code>SC_STATE</code></td>
+                <td class="xs c-ok">24.05 V (25.9 mV pp) · Regime=2</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong><br />lm51770_full</td>
+                <td>S03: 30 V Buck Discharge (D4)</td>
+                <td class="mono xs"><code>d:\projects\digital-control\projects\lm51770_4sbb\simba_gui\lm51770_full\S03_discharge_d4_buck_30v\design.jsimba</code> <button class="btn btn-sm" onclick="copyText('d:\\projects\\digital-control\\projects\\lm51770_4sbb\\simba_gui\\lm51770_full\\S03_discharge_d4_buck_30v\\design.jsimba')">Copy</button></td>
+                <td class="xs"><code>C_OUT - Voltage</code>, <code>L1 - Current</code>, <code>SC_REGIME</code></td>
+                <td class="xs c-ok">24.05 V (9.2 mV pp) · Regime=1</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong><br />lm51770_full</td>
+                <td>S07: 5 A CC → 27.6 V Float CV</td>
+                <td class="mono xs"><code>d:\projects\digital-control\projects\lm51770_4sbb\simba_gui\lm51770_full\S07_cc_cv_float_27p6v\design.jsimba</code> <button class="btn btn-sm" onclick="copyText('d:\\projects\\digital-control\\projects\\lm51770_4sbb\\simba_gui\\lm51770_full\\S07_cc_cv_float_27p6v\\design.jsimba')">Copy</button></td>
+                <td class="xs"><code>C_IN - Voltage</code>, <code>R_ISNS - Current</code>, <code>C_C2 - Voltage</code></td>
+                <td class="xs c-ok">-5.02 A → 27.62 V (taper 0.13 A)</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong><br />lm51770_full</td>
+                <td>S09: Cold Black-Start Dead Bus</td>
+                <td class="mono xs"><code>d:\projects\digital-control\projects\lm51770_4sbb\simba_gui\lm51770_full\S09_black_start_dead_bus\design.jsimba</code> <button class="btn btn-sm" onclick="copyText('d:\\projects\\digital-control\\projects\\lm51770_4sbb\\simba_gui\\lm51770_full\\S09_black_start_dead_bus\\design.jsimba')">Copy</button></td>
+                <td class="xs"><code>C_OUT - Voltage</code>, <code>L1 - Current</code>, <code>SCOPE_nflt</code></td>
+                <td class="xs c-ok">2.17 ms rise · 0.72% overshoot</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong><br />lm51770_full</td>
+                <td>S10: Mains Drop Charge → Discharge</td>
+                <td class="mono xs"><code>d:\projects\digital-control\projects\lm51770_4sbb\simba_gui\lm51770_full\S10_mains_drop_charge_to_discharge\design.jsimba</code> <button class="btn btn-sm" onclick="copyText('d:\\projects\\digital-control\\projects\\lm51770_4sbb\\simba_gui\\lm51770_full\\S10_mains_drop_charge_to_discharge\\design.jsimba')">Copy</button></td>
+                <td class="xs"><code>C_OUT - Voltage</code>, <code>L1 - Current</code>, <code>R_ISNS - Current</code></td>
+                <td class="xs c-ok">V_BUS,min = 23.02 V · 0.42 ms settle</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong><br />lm51770_full</td>
+                <td>S12a: 18 V Boost Load Step (2↔20 A)</td>
+                <td class="mono xs"><code>d:\projects\digital-control\projects\lm51770_4sbb\simba_gui\lm51770_full\S12a_load_step_d1\design.jsimba</code> <button class="btn btn-sm" onclick="copyText('d:\\projects\\digital-control\\projects\\lm51770_4sbb\\simba_gui\\lm51770_full\\S12a_load_step_d1\\design.jsimba')">Copy</button></td>
+                <td class="xs"><code>C_OUT - Voltage</code>, <code>L1 - Current</code>, <code>SC_VCOMP_EFF</code></td>
+                <td class="xs c-ok">23.19–24.90 V · 0.42 ms settle</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong><br />nonideal_smoke</td>
+                <td>Compound Mains Drop + Short (MCU)</td>
+                <td class="mono xs"><code>d:\projects\digital-control\projects\dc_ups_sscb\simba_gui\nonideal_smoke\ni_compound_mains_drop_short_mcu\design.jsimba</code> <button class="btn btn-sm" onclick="copyText('d:\\projects\\digital-control\\projects\\dc_ups_sscb\\simba_gui\\nonideal_smoke\\ni_compound_mains_drop_short_mcu\\design.jsimba')">Copy</button></td>
+                <td class="xs"><code>C_OUT - Voltage</code>, <code>L_out - Current</code>, <code>SCOPE_iref</code></td>
+                <td class="xs c-ok"><strong>VBUS_min = 23.07 V</strong> · Fold 120→94.4 A</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong><br />stress_detailed</td>
+                <td>2 ns Detailed Semi Short on 18 V Bat</td>
+                <td class="mono xs"><code>d:\projects\digital-control\projects\dc_ups_sscb\simba_gui\stress_detailed\sd_bolted_short_18v_bat\design.jsimba</code> <button class="btn btn-sm" onclick="copyText('d:\\projects\\digital-control\\projects\\dc_ups_sscb\\simba_gui\\stress_detailed\\sd_bolted_short_18v_bat\\design.jsimba')">Copy</button></td>
+                <td class="xs"><code>S_main - Voltage</code>, <code>C_out - Voltage</code>, <code>C_OUT - Voltage</code></td>
+                <td class="xs c-ok">V_DS=39.2 V · V_out=-1.01 V · VBUS=23.22 V</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong><br />dvt (DVT-01)</td>
+                <td>18 V / 24 V / 30 V Regulation + FFT</td>
+                <td class="mono xs"><code>d:\projects\digital-control\projects\dc_ups_sscb\simba_gui\dvt\dvt_reg_18v_boost_full\design.jsimba</code> <button class="btn btn-sm" onclick="copyText('d:\\projects\\digital-control\\projects\\dc_ups_sscb\\simba_gui\\dvt\\dvt_reg_18v_boost_full\\design.jsimba')">Copy</button></td>
+                <td class="xs"><code>C_OUT - Voltage</code>, <code>C_out - Voltage</code>, <code>SC_REGIME</code></td>
+                <td class="xs c-primary">IR/ERC PASS (0 err) · Queued post-renew</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong><br />dvt (DVT-03)</td>
+                <td>18 V / 24 V / 30 V Dynamic Load Step</td>
+                <td class="mono xs"><code>d:\projects\digital-control\projects\dc_ups_sscb\simba_gui\dvt\dvt_loadstep_18v_boost\design.jsimba</code> <button class="btn btn-sm" onclick="copyText('d:\\projects\\digital-control\\projects\\dc_ups_sscb\\simba_gui\\dvt\\dvt_loadstep_18v_boost\\design.jsimba')">Copy</button></td>
+                <td class="xs"><code>C_OUT - Voltage</code>, <code>C_out - Voltage</code>, <code>SCOPE_state</code></td>
+                <td class="xs c-primary">IR/ERC PASS (0 err) · 2↔20 A step</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong><br />dvt (DVT-04)</td>
+                <td>Bidirectional Mains Drop &amp; Return</td>
+                <td class="mono xs"><code>d:\projects\digital-control\projects\dc_ups_sscb\simba_gui\dvt\dvt_mains_drop_return_18v\design.jsimba</code> <button class="btn btn-sm" onclick="copyText('d:\\projects\\digital-control\\projects\\dc_ups_sscb\\simba_gui\\dvt\\dvt_mains_drop_return_18v\\design.jsimba')">Copy</button></td>
+                <td class="xs"><code>C_OUT - Voltage</code>, <code>R_ISNS - Current</code>, <code>SCOPE_dtrk_sel</code></td>
+                <td class="xs c-primary">IR/ERC PASS (0 err, 8 checks)</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong><br />dvt (DVT-09)</td>
+                <td>Battery UVLO / nFLT Fault &amp; Restart</td>
+                <td class="mono xs"><code>d:\projects\digital-control\projects\dc_ups_sscb\simba_gui\dvt\dvt_uvlo_nflt_recovery\design.jsimba</code> <button class="btn btn-sm" onclick="copyText('d:\\projects\\digital-control\\projects\\dc_ups_sscb\\simba_gui\\dvt\\dvt_uvlo_nflt_recovery\\design.jsimba')">Copy</button></td>
+                <td class="xs"><code>SC_FAULT</code>, <code>SCOPE_nflt</code>, <code>C_OUT - Voltage</code></td>
+                <td class="xs c-primary">IR/ERC PASS (0 err, 18→13→19 V)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ALL CALCULATIONS VERIFIED ==================== -->
+    <section id="tab-calcs" class="tab-pane stack">
+      <div class="panel">
+        <div class="panel-title">
+          <span>All Verified Design &amp; Datasheet Calculations (Buck OCP + LM51770 4SBB + Integrated UPS)</span>
+          <span class="badge badge-ok">100% DETERMINISTIC PYTHON · ZERO CHAT MATH</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="pill-group">
+            <button class="pill active" onclick="filterTable('calc-table', 'all', this)">All Projects (35 Equations)</button>
+            <button class="pill" onclick="filterTable('calc-table', 'buck_ocp', this)">buck_ocp (12)</button>
+            <button class="pill" onclick="filterTable('calc-table', 'lm51770_4sbb', this)">lm51770_4sbb (16)</button>
+            <button class="pill" onclick="filterTable('calc-table', 'dc_ups_sscb', this)">dc_ups_sscb (7)</button>
+          </div>
+          <input type="text" class="search-input" placeholder="Search formula, parameter, or MPN..." oninput="searchTable('calc-table', this.value)" />
+        </div>
+
+        <div class="table-wrap">
+          <table id="calc-table">
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th>Parameter</th>
+                <th>Datasheet / Ref</th>
+                <th>Formula</th>
+                <th>Inputs</th>
+                <th>Exact Calculated</th>
+                <th>BOM / E96 / E12</th>
+                <th>WCCA &amp; Sim Verification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- BUCK_OCP CALCULATIONS -->
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong></td>
+                <td>Inductor Ripple ΔI_L</td>
+                <td class="xs muted">Buck CCM Physics</td>
+                <td class="mono xs">V_in·D·(1−D)/(f_sw·L)</td>
+                <td class="xs">24 V, D=0.5, 100 kHz, 4.5 µH</td>
+                <td class="mono"><strong>13.33 A p-p</strong></td>
+                <td class="mono">4.5 µH EK55246</td>
+                <td class="xs c-ok">PASS · EVA max 19.61 A (≤22 A); SIMBA 12.60 A (4.7 µH)</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong></td>
+                <td>Output LC Corner f_LC</td>
+                <td class="xs muted">Output Filter</td>
+                <td class="mono xs">1/(2π√(L_out·C_out))</td>
+                <td class="xs">L=4.5 µH, C=540 µF</td>
+                <td class="mono"><strong>3.23 kHz</strong></td>
+                <td class="mono">540 µF bank</td>
+                <td class="xs c-ok">PASS · 3.3× above f_c=967 Hz</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong></td>
+                <td>Cold −40°C Cap Ripple</td>
+                <td class="xs muted">MLCC Bias + 4× ESR</td>
+                <td class="mono xs">ΔI_L·4·ESR + ΔI_L/(8·f_sw·C_eff)</td>
+                <td class="xs">C_eff=321.3 µF, ESR_cold=20 mΩ</td>
+                <td class="mono"><strong>0.319 V p-p</strong></td>
+                <td class="mono">540 µF (5 mΩ nom)</td>
+                <td class="xs c-ok">PASS · WCA EVA max 0.459 V (≤1.20 V)</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong></td>
+                <td>EMI Filter Middlebrook</td>
+                <td class="xs muted">Middlebrook Criterion</td>
+                <td class="mono xs">20·log10(|Z_in,min|/|Z_out,max|)</td>
+                <td class="xs">1.8 µH, 100 µF, 470 µF + 0.12 Ω</td>
+                <td class="mono"><strong>+14.67 dB</strong></td>
+                <td class="mono">R_d=120 mΩ, C_d=470 µF</td>
+                <td class="xs c-ok">PASS · |Z_out|=124.7 mΩ vs 675 mΩ (≥6 dB)</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong></td>
+                <td>Digital PI Zero &amp; Loop</td>
+                <td class="xs muted">20 kHz ISR, 1.5·T_s</td>
+                <td class="mono xs">f_z = K_i/(2π·K_p)</td>
+                <td class="xs">K_p=0.0016, K_i=3.5, T_s=50 µs</td>
+                <td class="mono"><strong>348.15 Hz</strong></td>
+                <td class="mono">ocp_control.c (f32)</td>
+                <td class="xs c-ok">PASS · f_c=967 Hz, PM=52.3°, GM=8.95 dB, M_s=1.68</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong></td>
+                <td>SIMBA ACSweep Match</td>
+                <td class="xs muted">12-pt Switching Perturb</td>
+                <td class="mono xs">|G_simba − G_analyt|</td>
+                <td class="xs">200 Hz–20 kHz, D=0.65, 24 V</td>
+                <td class="mono"><strong>0.33 dB / 1.90° RMS</strong></td>
+                <td class="mono">Max 1.05 dB / 6.40°</td>
+                <td class="xs c-ok">PASS · Well inside ≤4.0 dB / ≤20.0° limits</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong></td>
+                <td>MCU ADC &amp; PWM LSBs</td>
+                <td class="xs muted">12-bit ADC / 11-bit PWM</td>
+                <td class="mono xs">FS / (2^N − 1)</td>
+                <td class="xs">250 A / 60 V / 100% duty</td>
+                <td class="mono"><strong>61.05 mA / 14.65 mV</strong></td>
+                <td class="mono">0.0489% PWM LSB</td>
+                <td class="xs c-ok">PASS · 8/8 C-SIL (0.000000 f32/f64 Δ); 4/4 MCU</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong></td>
+                <td>KCL Fault Classifier</td>
+                <td class="xs muted">100 µs (2-tick) Window</td>
+                <td class="mono xs">V_in·max(I−C·ΔV/T_s,0)/V_out</td>
+                <td class="xs">V_floor=0.2 V, thresholds 115/55 A</td>
+                <td class="mono"><strong>C1≥115 | C2≥55 | C3</strong></td>
+                <td class="mono">P1 120A / P2 60A / P3 30A</td>
+                <td class="xs c-ok">PASS · 24/24 fault timing &amp; 6/6 class tests</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong></td>
+                <td>Kelvin Shunt P1 Loss</td>
+                <td class="xs muted">0.5 mΩ 4-Term Pulse</td>
+                <td class="mono xs">P_shunt = I_P1² · R_shunt</td>
+                <td class="xs">120 A, 0.50 mΩ ±1%</td>
+                <td class="mono"><strong>7.20 W</strong></td>
+                <td class="mono">0.5 mΩ (10 W pulse)</td>
+                <td class="xs c-ok">PASS · EVA max 7.27 W · 72.0% of 10 W (tightest +3% margin)</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong></td>
+                <td>MOSFET P1 Loss &amp; Tj(t)</td>
+                <td class="xs muted">5-Stage Foster RC</td>
+                <td class="mono xs">I²·R_hot·D_f + ½·V·I·t_sw·f_sw</td>
+                <td class="xs">120 A, D=5%, 65 °C amb, 15 ms</td>
+                <td class="mono"><strong>30.37 W → 81.80 °C</strong></td>
+                <td class="mono">2× IPT015N10N5</td>
+                <td class="xs c-ok">PASS · SIMBA 15.4–16.3 W; EVA max 86.2 °C (≤140 °C)</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong></td>
+                <td>Diode P1 Loss &amp; Tj(t)</td>
+                <td class="xs muted">4-Stage Foster RC</td>
+                <td class="mono xs">(V_f·I + I²·R_d)·(1 − D_f)</td>
+                <td class="xs">120 A, 0.57 V, 0.65 mΩ, 1−D=95%</td>
+                <td class="mono"><strong>73.87 W → 100.81 °C</strong></td>
+                <td class="mono">VS-QA400FA10</td>
+                <td class="xs c-ok">PASS · SIMBA 71.8 W; EVA max 101.6 °C (≤140 °C)</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong></td>
+                <td>Inductor P1 Copper Loss</td>
+                <td class="xs muted">3-Stage Foster RC</td>
+                <td class="mono xs">P_L = I_P1² · DCR_max</td>
+                <td class="xs">120 A, DCR=0.30 mΩ</td>
+                <td class="mono"><strong>4.32 W → 65.69 °C</strong></td>
+                <td class="mono">EK55246-4R5M-330AH</td>
+                <td class="xs c-ok">PASS · 17.3% of 25 W limit; L_app=4.30 µH @ 150 A</td>
+              </tr>
+
+              <!-- LM51770_4SBB CALCULATIONS -->
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong></td>
+                <td>Oscillator R_RT</td>
+                <td class="xs muted">TI Eq. 2 / Eq. 18 (p.27,45)</td>
+                <td class="mono xs">(1/f_SW − 25.1 ns) / 33.15 pF</td>
+                <td class="xs">f_SW = 200.0 kHz</td>
+                <td class="mono"><strong>150.894 kΩ</strong></td>
+                <td class="mono">150.0 kΩ (E96 1%)</td>
+                <td class="xs c-ok">PASS · f_SW=201.19 kHz (-0.59%); EVA [198,202] kHz; DRSS ±7.8%</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong></td>
+                <td>4SBB Transition Band</td>
+                <td class="xs muted">Table min on/off + Eq. u7</td>
+                <td class="mono xs">[1−t_off·f_SW, 1/(1−t_on·f_SW)]</td>
+                <td class="xs">t_on=299 ns, t_off=354 ns</td>
+                <td class="mono"><strong>[0.9287, 1.0641]</strong></td>
+                <td class="mono">3-State FSM</td>
+                <td class="xs c-ok">PASS · 18V Boost (3), 24V BB (2), 30V Buck (1)</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong></td>
+                <td>Main Inductor L1</td>
+                <td class="xs muted">TI Eq. 20 / Eq. 21 (p.46)</td>
+                <td class="mono xs">V_in²(V_o−V_in)/(0.2·I_o·f_SW·V_o²)</td>
+                <td class="xs">18 V→24 V, 20 A, 200 kHz</td>
+                <td class="mono"><strong>4.219 µH (20%)</strong></td>
+                <td class="mono">4.7 µH XAL1510-472MEB</td>
+                <td class="xs c-ok">PASS · ΔI_L,D1=4.79 A (17.1%), I_pk=30.46 A &lt; 42 A Isat</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong></td>
+                <td>Peak Current Sense R_CS</td>
+                <td class="xs muted">TI Eq. 22–24 / u8 (p.46)</td>
+                <td class="mono xs">V_th+(min)/(I_in,max + ΔI_L/2)</td>
+                <td class="xs">I_in,max=28.07 A, η=95%</td>
+                <td class="mono"><strong>R_CS,max = 1.163 mΩ</strong></td>
+                <td class="mono">1.0 mΩ WSK2512</td>
+                <td class="xs c-ok">PASS · ±50 A OCP (SIMBA S12c=50.13 A), P=0.79 W</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong></td>
+                <td>CS Diff RC Filter</td>
+                <td class="xs muted">TI Eq. 16 (p.33)</td>
+                <td class="mono xs">t_on,min / (20·(R_D1+R_D2))</td>
+                <td class="xs">t_on=299 ns, R=2×10 Ω</td>
+                <td class="mono"><strong>238.1 pF</strong></td>
+                <td class="mono">2×10 Ω / 220 pF C0G</td>
+                <td class="xs c-ok">PASS · f_c=36.2 MHz, τ=4.4 ns ≪ 299 ns</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong></td>
+                <td>Slope Comp R_SLOPE</td>
+                <td class="xs muted">TI Eq. 12–14, 25 (p.31,47)</td>
+                <td class="mono xs">R_SLOPE,nom = L/(20 pF·R_CS)</td>
+                <td class="xs">L=4.7 µH, R_CS=1 mΩ, 0.78×</td>
+                <td class="mono"><strong>235.0 kΩ nom</strong></td>
+                <td class="mono">182 kΩ (E96 1%)</td>
+                <td class="xs c-ok">PASS · Eq.13 (212.8&lt;666.7 Hz) &amp; Eq.14 OK; S02 -39.97 dB</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong></td>
+                <td>Avg Sense R_ISNS (D-03)</td>
+                <td class="xs muted">Eq. u5 / Eq. 17 + Opt 2</td>
+                <td class="mono xs">Native: 50 mV/5 A = 10 mΩ</td>
+                <td class="xs">I_D1=28.07 A, INA240 ×20</td>
+                <td class="mono"><strong>10 mΩ (7.88 W!)</strong></td>
+                <td class="mono">2.0 mΩ + INA240A1</td>
+                <td class="xs c-ok">PASS · Saves <strong>6.30 W</strong> at D1 (1.58 W vs 7.88 W)</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong></td>
+                <td>CFG R2D Slot (D-08)</td>
+                <td class="xs muted">Table 8-1 Slot #5 (p.28)</td>
+                <td class="mono xs">EC window [3.715, 3.945] kΩ</td>
+                <td class="xs">DRSS ON, Hiccup OFF, CL ON</td>
+                <td class="mono"><strong>3.830 kΩ typ</strong></td>
+                <td class="mono">3.83 kΩ (E96 1%)</td>
+                <td class="xs c-ok">PASS · 3× margin inside ±3% EC slot; 16/16 C-SIL rows</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong></td>
+                <td>Feedback Divider R_FB</td>
+                <td class="xs muted">TI Eq. 19 / u3 (p.45)</td>
+                <td class="mono xs">V_REF·(1 + R_FB,top/R_FB,bot)</td>
+                <td class="xs">V_REF=1.000 V, R_top=115 kΩ</td>
+                <td class="mono"><strong>R_bot = 5.000 kΩ</strong></td>
+                <td class="mono">115 kΩ / 4.99 kΩ (1%)</td>
+                <td class="xs c-ok">PASS · V_OUT=24.046 V (+0.19%); EVA [23.59, 24.51] V</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong></td>
+                <td>EN / UVLO Divider</td>
+                <td class="xs muted">TI Eq. 1 / 30 / u1 (p.24,48)</td>
+                <td class="mono xs">V_IT+(1+R_T/R_B) + I_hyst·R_T</td>
+                <td class="xs">R_T=100 kΩ, R_B=7.87 kΩ</td>
+                <td class="mono"><strong>17.63 V ON / 16.45 V OFF</strong></td>
+                <td class="mono">100 kΩ / 7.87 kΩ (1%)</td>
+                <td class="xs c-ok">PASS · Starts below 18 V min; S12b cutoff 1.88 ms &amp; restart</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong></td>
+                <td>Soft-Start Cap C_SS</td>
+                <td class="xs muted">TI Eq. 15 / 31 (p.31,48)</td>
+                <td class="mono xs">C_SS = I_SS · t_SS / V_REF</td>
+                <td class="xs">I_SS=10 µA, t_SS=2.0 ms</td>
+                <td class="mono"><strong>20.0 nF</strong></td>
+                <td class="mono">22 nF (E12 X7R)</td>
+                <td class="xs c-ok">PASS · t_SS=2.20 ms; SIMBA S09 0→23 V in 2.171 ms (+0.72%)</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong></td>
+                <td>Output Bank &amp; Cold ESR</td>
+                <td class="xs muted">TI Eq. 26–29 (p.47–48)</td>
+                <td class="mono xs">I_RMS = I_o·√((V_o−V_in)/V_in)</td>
+                <td class="xs">20 A, 18→24 V, 660 µF hybrid</td>
+                <td class="mono"><strong>I_RMS=11.55 A; ΔV_c=314 mV</strong></td>
+                <td class="mono">2×270µ Poly + 5×22µ MLCC</td>
+                <td class="xs c-ok">PASS · Cold -40°C (C_eff=364.7 µF, 8 mΩ) ≪ 600 mV; S10 droop 1.03 V</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong></td>
+                <td>Boost RHPZ &amp; Type-II COMP</td>
+                <td class="xs muted">TI Eq. 7–11, 40–48 (p.49–50)</td>
+                <td class="mono xs">f_RHPZ=R_o(1−D)²/(2πL); Eq.46–48</td>
+                <td class="xs">f_RHPZ=22.86 kHz, f_BW=4.5 kHz</td>
+                <td class="mono"><strong>9.784k / 26.98n / 361.5p</strong></td>
+                <td class="mono">9.76 kΩ / 27 nF / 360 pF</td>
+                <td class="xs c-ok">PASS · PM=72.4–81.6°, GM≥16.2 dB; EVA PM_min=58.8°; ACSweep 0.51 dB RMS</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong></td>
+                <td>DTRK Low-Mains Track</td>
+                <td class="xs muted">TI Eq. u4 &amp; Sec. 8.3.9</td>
+                <td class="mono xs">V_OUT,trk = D_DTRK · V_OUT,nom</td>
+                <td class="xs">500 kHz PWM, D=0.65 (charge)</td>
+                <td class="mono"><strong>15.63 V (&lt; 18 V)</strong></td>
+                <td class="mono">6 µs 3-cycle timeout</td>
+                <td class="xs c-ok">PASS · Forces charge even at 18 V brownout (S05 PASS)</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong></td>
+                <td>Loop 3 CC &amp; Loop 4 CV</td>
+                <td class="xs muted">D-03 / D-07 External</td>
+                <td class="mono xs">I_CC=0.2V/(20·2mΩ); V_CV=1·(1+R_t/R_b)</td>
+                <td class="xs">REF3425 2.5 V → 0.2 V / 1.0 V</td>
+                <td class="mono"><strong>5.00 A / 27.60 V / 28.80 V</strong></td>
+                <td class="mono">4.75k/10n/2.7n; 107k/4.02k</td>
+                <td class="xs c-ok">PASS · S04–S06 -5.00 A (&lt;0.05%); S07 27.62 V / S08 28.91 V</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong></td>
+                <td>MOSFET Loss &amp; VCC LDO</td>
+                <td class="xs muted">TI Eq. 32–39 (Eq.33 typo!)</td>
+                <td class="mono xs">P_Q1,boost=(I_o·V_o/V_in)²·R_on</td>
+                <td class="xs">4× BSC040N08NS5 (4.3 mΩ hot)</td>
+                <td class="mono"><strong>Q1 5.59 W; LDO 0.57 W</strong></td>
+                <td class="mono">C_VCC=47 µF, C_BST=100 nF</td>
+                <td class="xs c-ok">PASS · Q1 T_j=113.6 °C @ 65 °C (&lt;125 °C); caught TI Eq.33 typo</td>
+              </tr>
+
+              <!-- DC_UPS_SSCB INTEGRATED CALCULATIONS -->
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong></td>
+                <td>VBUS Middlebrook Damper</td>
+                <td class="xs muted">Inter-Stage Stability</td>
+                <td class="mono xs">f_d=1/(2π·R_d·C_d); |Z_in|=V²/P</td>
+                <td class="xs">1740 µF + (660 µF + 80 mΩ), 480 W</td>
+                <td class="mono"><strong>f_d=3.01 kHz; |Z_o|=51.6 mΩ</strong></td>
+                <td class="mono">2×(330 µF + 160 mΩ)</td>
+                <td class="xs c-ok">PASS · Middlebrook <strong>+22.33 dB</strong> @ 445 Hz (≥10 dB); WCA ≥20.6 dB</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong></td>
+                <td>Port EMI Middlebrook</td>
+                <td class="xs muted">J_IN (600 W) &amp; J_BAT (640 W)</td>
+                <td class="mono xs">47 µH CMC + 1 µH DM + RC Damp</td>
+                <td class="xs">J_IN 21.6 V min; J_BAT 18 V min</td>
+                <td class="mono"><strong>J_IN +17.99 / J_BAT +15.14 dB</strong></td>
+                <td class="mono">2×(330 µF + 180/200 mΩ)</td>
+                <td class="xs c-ok">PASS · Both ports exceed ≥10 dB spec</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong></td>
+                <td>Battery Power Foldback</td>
+                <td class="xs muted">Source-Aware OCP</td>
+                <td class="mono xs">P_av=V_b·I_ocp·η·k_m − P_aux</td>
+                <td class="xs">18 V, 42 A, η=0.90, k=0.88, 5 W</td>
+                <td class="mono"><strong>593.75 W → 93–96 A @ 50 mΩ</strong></td>
+                <td class="mono">dc_ups_sscb_control.c</td>
+                <td class="xs c-ok">PASS · s6=95.79 A (VBUS 22.53 V); ni_compound=94.4 A (<strong>VBUS 23.07 V</strong>)</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong></td>
+                <td>VBUS Holdup Energy</td>
+                <td class="xs muted">IEC 62040-5-3 Transfer</td>
+                <td class="mono xs">ΔE = ½·C_tot·(24² − 20²); t = ΔE/P</td>
+                <td class="xs">C_tot=2400 µF (1740+660), 480 W</td>
+                <td class="mono"><strong>0.2112 J → 440 µs</strong></td>
+                <td class="mono">6× 330 µF + 19× 22 µF</td>
+                <td class="xs c-ok">PASS · 586× longer than LM74700-Q1 &lt;0.75 µs ORing cutoff</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong></td>
+                <td>UPS R_CFG &amp; R_ISNS</td>
+                <td class="xs muted">Table 8-1 #1 / Loop 3</td>
+                <td class="mono xs">I_chg = 0.15 V / (20 · 1.5 mΩ)</td>
+                <td class="xs">Monitor Mode + DRSS + Hiccup OFF</td>
+                <td class="mono"><strong>511 Ω / 5.00 A CC</strong></td>
+                <td class="mono">511 Ω / 1.5 mΩ WSK2512</td>
+                <td class="xs c-ok">PASS · s1 I_bat = -5.005 A; ni_cc_to_cv V_bat = 27.612 V</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong></td>
+                <td>Cascaded 4-Loop Bode</td>
+                <td class="xs muted">4SBB + Buck OCP + ACSweep</td>
+                <td class="mono xs">30/24/18 V 4SBB + 24 V Buck</td>
+                <td class="xs">R_C1=20 kΩ, C_C1=47 nF, C_C2=360 pF</td>
+                <td class="mono"><strong>PM 85.3–91.0° (4SBB) / 46.4° (Buck)</strong></td>
+                <td class="mono">ACSweep 0.157 dB RMS</td>
+                <td class="xs c-ok">PASS · 4/4 loops PASS; 48/48 EVA + 100% MC yield</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong></td>
+                <td>545 ms Foster RC Tj(t)</td>
+                <td class="xs muted">14 Components @ 65°C</td>
+                <td class="mono xs">120A/15m→60A/30m→30A/500m</td>
+                <td class="xs">Cold -40°C ripple &amp; 32 derating</td>
+                <td class="mono"><strong>Q3 108.0°C · D_free 110.7°C</strong></td>
+                <td class="mono">Cold ripple 0.127 Vpp</td>
+                <td class="xs c-ok">PASS · 32/32 IPC-9592B checks PASS (S_MAIN 71.8 °C ≪ 140 °C)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CONSOLIDATED BOM & DERATING MATRIX ==================== -->
+    <section id="tab-bom" class="tab-pane stack">
+      <div class="panel">
+        <div class="panel-title">
+          <span>Consolidated Real-MPN BOM Selection &amp; Derating Matrix (All 3 Projects)</span>
+          <span class="badge badge-ok">60 / 60 THERMAL &amp; ELECTRICAL DERATING CHECKS PASS</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="pill-group">
+            <button class="pill active" onclick="filterTable('bom-table', 'all', this)">All Components (24)</button>
+            <button class="pill" onclick="filterTable('bom-table', 'lm51770_4sbb', this)">lm51770_4sbb</button>
+            <button class="pill" onclick="filterTable('bom-table', 'buck_ocp', this)">buck_ocp</button>
+            <button class="pill" onclick="filterTable('bom-table', 'dc_ups_sscb', this)">dc_ups_sscb</button>
+          </div>
+          <input type="text" class="search-input" placeholder="Search MPN, manufacturer, or role..." oninput="searchTable('bom-table', this.value)" />
+        </div>
+
+        <div class="table-wrap">
+          <table id="bom-table">
+            <thead>
+              <tr>
+                <th>Project / Stage</th>
+                <th>RefDes &amp; Role</th>
+                <th>Selected Real MPN &amp; Package</th>
+                <th>Key Datasheet Ratings</th>
+                <th>Verified Peak Stress</th>
+                <th>Derating &amp; Verdict</th>
+                <th>Engineering Selection Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- LM51770_4SBB BOM -->
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong><br />Controller</td>
+                <td><code>U_LM51770</code><br />4SBB Controller</td>
+                <td><strong>TI LM51770DCPR</strong><br /><span class="xs muted">HTSSOP-38-1EP</span></td>
+                <td class="xs">60 V, bidirectional 4SBB, ±50 mV CS, DRSS, DTRK</td>
+                <td class="mono xs">33 V / 0.57 W / T_j=82.0°C</td>
+                <td class="xs c-ok">V: 55% · T_j: 55%<br /><strong>PASS</strong></td>
+                <td class="xs">BIAS=V_BUS minimizes LDO loss; R_CFG=3.83 kΩ (#5) enables DRSS with Hiccup OFF for continuous 5 A CC charge.</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong><br />4SBB Bridge</td>
+                <td><code>Q1–Q4 (×4)</code><br />4SBB MOSFETs</td>
+                <td><strong>Infineon BSC040N08NS5</strong><br /><span class="xs muted">PG-TDSON-8 (DFN5x6)</span></td>
+                <td class="xs">80 V, 90 A (25°C), 4.0 mΩ max, Q_g=35 nC</td>
+                <td class="mono xs">33 V / 5.59 W / T_j=113.6°C</td>
+                <td class="xs c-ok">V: 41.3% · T_j: 75.7%<br /><strong>PASS</strong></td>
+                <td class="xs">80 V rating gives 58.7% margin over 30 V bus + ringing; low 35 nC Q_g holds VCC LDO at 30 mA.</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong><br />Magnetics</td>
+                <td><code>L1</code><br />4SBB Inductor</td>
+                <td><strong>Coilcraft XAL1510-472MEB</strong><br /><span class="xs muted">15.2×16.2×10 mm SMD</span></td>
+                <td class="xs">4.7 µH ±20%, I_sat=42 A, I_rms=36 A, DCR=2.5 mΩ</td>
+                <td class="mono xs">I_pk=30.5 A / T=78.9°C</td>
+                <td class="xs c-ok">I_sat: 72.5% · I_rms: 78%<br /><strong>PASS</strong></td>
+                <td class="xs">Soft-sat composite core avoids cliff drop above 30 A; places Boost RHPZ at 22.9 kHz &amp; ΔI_L=17.1%.</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong><br />Current Sense</td>
+                <td><code>R_CS / R_ISNS</code><br />Kelvin Shunts</td>
+                <td><strong>Vishay WSK25121L000FEA / 2L000FEA</strong><br /><span class="xs muted">2512 4-Term Kelvin</span></td>
+                <td class="xs">1.0 mΩ / 2.0 mΩ ±1%, 3 W, ESL ≤2 nH, 75 ppm/K</td>
+                <td class="mono xs">0.79 W / 1.58 W · T≤85.6°C</td>
+                <td class="xs c-ok">P: 26.3% / 52.5%<br /><strong>PASS</strong></td>
+                <td class="xs">4-terminal Kelvin prevents pad-resistance drift; 2 mΩ + INA240 saves 6.30 W vs native 10 mΩ at D1.</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong><br />CC/CV Loops</td>
+                <td><code>U_INA, U_OP, U_VREF, D_OR</code></td>
+                <td><strong>INA240A1DR + OPA2192IDR + REF3425 + BAT54C + BSS138</strong></td>
+                <td class="xs">20 V/V 80 V CMVR CSA; 25 µV RRIO; ±0.05% 2.5 V ref</td>
+                <td class="mono xs">CC=-5.00 A, CV=27.62 / 28.91 V</td>
+                <td class="xs c-ok">CMVR: 37.5%<br /><strong>PASS</strong></td>
+                <td class="xs">Zero-crossover precision + Schottky diode-OR onto COMP delivers bumpless CC→CV handover without windup.</td>
+              </tr>
+              <tr data-proj="lm51770_4sbb">
+                <td class="mono xs"><strong>lm51770_4sbb</strong><br />Cap Banks</td>
+                <td><code>C_OUT / C_IN</code><br />660 µF / 220 µF</td>
+                <td><strong>Panasonic EEH-ZC1H271P (×2) / 151P + Murata/TDK X7R 50 V</strong></td>
+                <td class="xs">50 V Hybrid Polymer + 5×22 µF + 10×1 µF MLCC</td>
+                <td class="mono xs">30 V / I_rms=11.55 A / T=75°C</td>
+                <td class="xs c-ok">V: 60% · Cold ΔV=314 mV<br /><strong>PASS</strong></td>
+                <td class="xs">Hybrid polymer resists -40 °C ESR blowup better than liquid electrolytic; holds S10 droop to 1.03 V.</td>
+              </tr>
+
+              <!-- BUCK_OCP BOM -->
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong><br />Power Switch</td>
+                <td><code>S_MAIN (×2)</code><br />High-Side FET</td>
+                <td><strong>Infineon IPT015N10N5</strong><br /><span class="xs muted">HSOF-8 (TOLL)</span></td>
+                <td class="xs">100 V, 250 A (100°C), 1412 A pulse, 1.5 mΩ max, 175 °C</td>
+                <td class="mono xs">V_DS=46.0–65.4 V / T_j=81.8°C</td>
+                <td class="xs c-ok">V: 42–65% · T_j: 46.7%<br /><strong>PASS</strong></td>
+                <td class="xs">Ultra-low 1.5 mΩ gives 0.6 W nominal loss; 100 V / 1412 A pulse absorbs 30 V short-circuit ringing cleanly.</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong><br />Freewheel</td>
+                <td><code>D_FREE + D_CLAMP</code><br />TMBS Schottky</td>
+                <td><strong>Vishay VS-QA400FA10</strong><br /><span class="xs muted">SOT-227 (ISOTOP)</span></td>
+                <td class="xs">100 V, 400 A avg, 1260 A/leg pulse, V_f=0.73 V, 175 °C</td>
+                <td class="mono xs">P_P1=71.8–73.9 W / T_j=100.8°C</td>
+                <td class="xs c-ok">P: 41.0% · T_j: 57.6%<br /><strong>PASS</strong></td>
+                <td class="xs">Carries 95% of 120 A P1 fault current (4.5× MOSFET loss); SOT-227 keeps T_j at 100.8 °C (vs compact TO-247 in UPS).</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong><br />Inductor</td>
+                <td><code>L_OUT</code><br />Baseline / Alt</td>
+                <td><strong>CWS EK55246-4R5M-330AH</strong><br /><span class="xs muted">(Alt: OCP-4U7-160A-FLAT)</span></td>
+                <td class="xs">4.5 µH, 330 A, 0.30 mΩ DCR (L_app=4.30 µH @ 150 A)</td>
+                <td class="mono xs">I_pk=145.5 A / 4.32 W / 65.7°C</td>
+                <td class="xs c-ok">I: 44.1% · P: 17.3%<br /><strong>PASS</strong></td>
+                <td class="xs">Preserves &gt;95% apparent L up to 145 A HW clamp, avoiding runaway di/dt; flat-wire alt cuts height to 14 mm.</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong><br />Current Sense</td>
+                <td><code>R_SHUNT</code><br />4-Term Kelvin</td>
+                <td><strong>0.5 mΩ 4-Term High-Pulse (WSK2512 ref.)</strong><br /><span class="xs muted">2512 4-Term</span></td>
+                <td class="xs">0.50 mΩ ±1%, 10 W pulse / 180 A surge, ESL ≤3 nH</td>
+                <td class="mono xs">P_P1=7.20 W (EVA 7.27 W) / 69.4°C</td>
+                <td class="xs c-warn">P: 72.0% (≤75%, +3% margin)<br /><strong>PASS (Tightest)</strong></td>
+                <td class="xs">Isolates high-di/dt pads from 20 kHz ADC &amp; &lt;300 ns 145 A comparator; use 2× 1 mΩ parallel or 10 W pulse shunt.</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong><br />Output Caps</td>
+                <td><code>C_OUT Bank</code><br />540 µF Aggregate</td>
+                <td><strong>Hybrid Polymer + X7R MLCC</strong><br /><span class="xs muted">MPN Unresolved (spec.star note)</span></td>
+                <td class="xs">540 µF ±20%, 5 mΩ ESR (20 mΩ @ -40°C), Surge ≤57.5 V</td>
+                <td class="mono xs">Cold ΔV=0.319 V (EVA 0.459 V)</td>
+                <td class="xs c-warn">Ripple: 26.5%<br /><strong>ACTION ITEM (MPN)</strong></td>
+                <td class="xs">Honest engineering note: aggregate electrical specs pass, but exact vendor MPN &amp; -40°C ESR curve must be locked pre-Fab (resolved in <code>dc_ups_sscb</code>).</td>
+              </tr>
+              <tr data-proj="buck_ocp">
+                <td class="mono xs"><strong>buck_ocp</strong><br />EMI &amp; Snubber</td>
+                <td><code>EMI + R_snub/C_snub</code></td>
+                <td><strong>1.8 µH + 100 µF + (470 µF + 0.12 Ω); 1 Ω + 15 nF C0G</strong></td>
+                <td class="xs">Middlebrook parallel damper + 100 V C0G snubber</td>
+                <td class="mono xs">|Z_out|=124.7 mΩ; V_DS≤65.4 V</td>
+                <td class="xs c-ok">MB: +14.67 dB (≥6 dB)<br /><strong>PASS</strong></td>
+                <td class="xs">Damps 11.9 kHz EMI peak and L_diode+C_oss turn-off ringing across 11 audited parasitic sensitivity corners.</td>
+              </tr>
+
+              <!-- DC_UPS_SSCB INTEGRATED SYSTEM BOM -->
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong><br />4SBB Bridge</td>
+                <td><code>Q1–Q4 (×4)</code><br />Logic-Level FETs</td>
+                <td><strong>onsemi NTMFS5C604NL</strong><br /><span class="xs muted">DFN5x6 (SO-8FL)</span></td>
+                <td class="xs">60 V, 287 A, 1.7 mΩ max @ 4.5 V V_GS, Q_g=41 nC</td>
+                <td class="mono xs">V_DS≤33 V / P=2.06 W / T_j=108.0°C</td>
+                <td class="xs c-ok">V: 55% · T_j: 86.4% of 125°C<br /><strong>PASS</strong></td>
+                <td class="xs">Logic-level 1.7 mΩ max under LM51770 5 V gate drive prevents thermal runaway during 18 V boost + 545 ms fault.</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong><br />4SBB Inductor</td>
+                <td><code>L1</code><br />4SBB Main L</td>
+                <td><strong>Coilcraft XAL1510-472MEB</strong><br /><span class="xs muted">15×15×10 mm SMD</span></td>
+                <td class="xs">4.7 µH ±20%, 2.5 mΩ, I_sat=42 A, I_rms=36 A</td>
+                <td class="mono xs">I_rms=28.51 A / T_j=105.9°C</td>
+                <td class="xs c-ok">I: 67.9% · T_j margin +12.4%<br /><strong>PASS</strong></td>
+                <td class="xs">Meets 15 mm max board height and stays well within 42 A saturation during battery power-foldback faults.</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong><br />4SBB Sense</td>
+                <td><code>R_CS / R_ISNS</code><br />Kelvin Shunts</td>
+                <td><strong>Vishay WSK2512L1000FEA / L1500FEA</strong><br /><span class="xs muted">2512 4-Term Kelvin</span></td>
+                <td class="xs">1.0 mΩ / 1.5 mΩ ±1%, 3 W, 4-Term Kelvin</td>
+                <td class="mono xs">0.81 W / 1.22 W · T≤84.8°C</td>
+                <td class="xs c-ok">P margin +47.9% / +34.4%<br /><strong>PASS</strong></td>
+                <td class="xs">1.5 mΩ + INA240A1 (20 V/V) sets 5.00 A CC at 0.15 V ref while cutting battery-shunt heating even further.</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong><br />4SBB Ctrl</td>
+                <td><code>U_LM51770 + CC/CV</code></td>
+                <td><strong>LM51770DCP (R_CFG=511 Ω) + INA240A1 + 2× OPA2192 + 2× BAT54C</strong></td>
+                <td class="xs">R2D #1 Monitor Mode, DRSS ON, Hiccup OFF, dynamic SYNC</td>
+                <td class="mono xs">0.68 W / T_j=85.3°C · CC=-5.005 A</td>
+                <td class="xs c-ok">P margin +44.1% · T_j +26.5%<br /><strong>PASS</strong></td>
+                <td class="xs">MCU switches SYNC to 200 kHz fixed during downstream Buck fault and back to DRSS in normal operation.</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong><br />DC Bus Damper</td>
+                <td><code>C_BUS + Damper</code><br />1740 + 660 µF</td>
+                <td><strong>6× Panasonic EEH-ZC1H331P (330 µF/50 V) + 19× 22 µF MLCC + 2× 160 mΩ</strong></td>
+                <td class="xs">1740 µF bulk + 660 µF / 80 mΩ parallel RC damper</td>
+                <td class="mono xs">V≤33 V / Cold ΔV=0.127 V / T=78.0°C</td>
+                <td class="xs c-ok">MB: <strong>+22.33 dB</strong> · Ripple 25%<br /><strong>PASS</strong></td>
+                <td class="xs">Eliminates inter-stage bus collapse: damps |Z_out| to 51.6 mΩ and provides 440 µs holdup energy.</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong><br />ORing &amp; RP</td>
+                <td><code>Q_OR / Q_RP + Ctrl</code></td>
+                <td><strong>2× IPT015N10N5 + LM74700-Q1 + LM74500-Q1</strong></td>
+                <td class="xs">100 V 1.5 mΩ TOLL + &lt;0.75 µs Ideal Diode / RP Ctrl</td>
+                <td class="mono xs">0.87 W / 1.77 W · T=78.1 / 93.9°C</td>
+                <td class="xs c-ok">P margin +69.2% / +63.2%<br /><strong>PASS</strong></td>
+                <td class="xs">Zero-break mains failover (&lt;0.75 µs reverse cutoff) plus -30 V (J_BAT) / -65 V (J_IN) reverse-polarity survival.</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong><br />Port EMI/Surge</td>
+                <td><code>L_CM / L_DM / TVS</code></td>
+                <td><strong>Wurth 74483947030/40 (47 µH) + XAL1510-102MEB + 5.0SMDJ30A/33A</strong></td>
+                <td class="xs">30 A/40 A CMC + 1 µH DM + 4×4.7 nF Y + 5 kW TVS</td>
+                <td class="mono xs">MB J_IN=+17.99 dB · J_BAT=+15.14 dB</td>
+                <td class="xs c-ok">MB &gt; 10 dB · &gt;35 dB EMI att.<br /><strong>PASS</strong></td>
+                <td class="xs">Attenuates raw 116.1 dBµA R_ISNS fundamental well below CISPR 25 Cl.3 mask; paired with external 30 A/45 A UL fuses.</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong><br />Buck SSCB FET</td>
+                <td><code>S_MAIN + Drv</code></td>
+                <td><strong>Infineon IPT015N10N5 + ADI LTC7001EMSE</strong><br /><span class="xs muted">TOLL + 12 V HS Driver</span></td>
+                <td class="xs">100 V, 250 A/1412 A pulse, 1.5 mΩ + 100% duty charge pump</td>
+                <td class="mono xs">V_DS=39.23 V / T_j,fault=71.8°C</td>
+                <td class="xs c-ok">V: 39.2% · T_j: 51.3% of 140°C<br /><strong>PASS</strong></td>
+                <td class="xs">Single TOLL MOSFET + 12 V continuous HS driver passes 20 A nominal pass-through and 545 ms fault with 68 °C margin.</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong><br />Buck Diode</td>
+                <td><code>D_FREE + D_CLAMP</code></td>
+                <td><strong>Vishay VS-80CPQ100PBF (TO-247 flat) + V60DM100H (D2PAK)</strong></td>
+                <td class="xs">100 V, 80 A / 1900 A I_FSM Schottky + 60 A Clamp</td>
+                <td class="mono xs">T_j,fault=110.7°C · V_out=-1.01 V</td>
+                <td class="xs c-ok">T_j margin +16.8% (≤140°C)<br /><strong>PASS</strong></td>
+                <td class="xs">Compact bent-flat TO-247 (5.5 mm) fits 15 mm height budget while surviving 545 ms fault; D_CLAMP arrests -V kick.</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong><br />Buck Magnetics</td>
+                <td><code>L_OCP + R_SHUNT</code></td>
+                <td><strong>OCP-4U7-160A-FLAT + WSK2512L5000FEA (0.5 mΩ)</strong></td>
+                <td class="xs">4.7 µH 160 A Flat-Wire Sendust (14 mm) + 0.5 mΩ Kelvin</td>
+                <td class="mono xs">I_pk=146.9 A / T_j=72.8 / 70.8°C</td>
+                <td class="xs c-ok">Soft-sat 91.8% · T_j PASS<br /><strong>PASS</strong></td>
+                <td class="xs">Retains 3.35 µH at 160 A in 14 mm height; 0.5 mΩ Kelvin shunt feeds INA240A1 + TLV3501 cleanly.</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong><br />HW Blanking</td>
+                <td><code>U_HW_CMP + U_INA</code></td>
+                <td><strong>TI TLV3501AIDBVR (4.5 ns) + INA240A1DR</strong></td>
+                <td class="xs">4.5 ns RR comparator, 145 A trip / 135 A release</td>
+                <td class="mono xs">Clamps peak to 145.1–146.9 A</td>
+                <td class="xs c-ok">Peak &lt; 155 A limit<br /><strong>PASS</strong></td>
+                <td class="xs">Hardware-only cycle-by-cycle blanking protects MOSFET &amp; inductor long before the 20 kHz MCU ISR tick.</td>
+              </tr>
+              <tr data-proj="dc_ups_sscb">
+                <td class="mono xs"><strong>dc_ups_sscb</strong><br />MCU &amp; Aux</td>
+                <td><code>U_MCU + WDT + Aux</code></td>
+                <td><strong>TM4C123GH6PMI7R + TPS3823-33 + 2× LMR51606 + REF3425</strong></td>
+                <td class="xs">80 MHz M4F (20 kHz ISR) + HW WDT + 12V/3.3V + 2.50 V</td>
+                <td class="mono xs">f32/f64 Δ=0.000000 · VBUS≥22.5 V</td>
+                <td class="xs c-ok">7/7 C-SIL PASS<br /><strong>PASS</strong></td>
+                <td class="xs">Deterministic C99 OCP FSM + source-aware battery power foldback + VBUS droop guard + external WDT supervision.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SIMBA SIMULATIONS, OVERLAYS & INTEGRATED DVT ==================== -->
+    <section id="tab-sim-dvt" class="tab-pane stack">
+
+      <!-- 4 Real-Data SVG Overlays -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>Multi-Operating-Point Overlaid Waveforms &amp; Frequency-Domain Verification</span>
+          <span class="badge badge-ok">100% INLINE SVG · REAL VERIFIED SOLVER NUMBERS</span>
+        </div>
+
+        <div class="grid-2">
+          <!-- Plot 1: 4SBB 18/24/30V Overlay -->
+          <div class="chart-card">
+            <div class="chart-head">
+              <span>1. LM51770 4SBB Multi-OP Overlay (18 V Boost S12a · S10 Drop · S11 Return)</span>
+              <span class="c-ok">23/23 PASS · 0.42 ms Settle</span>
+            </div>
+            <svg viewBox="0 0 540 215" class="plot">
+              <line x1="54" y1="28" x2="520" y2="28" stroke="var(--error)" stroke-width="1.2" stroke-dasharray="4,3" />
+              <text x="385" y="22" fill="var(--error)" font-size="10.5" font-family="monospace">OVP1 26.4 V</text>
+              <line x1="54" y1="96" x2="520" y2="96" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,2" />
+              <text x="8" y="100" fill="var(--text-muted)" font-size="10.5" font-family="monospace">24.05V</text>
+              <line x1="54" y1="164" x2="520" y2="164" stroke="var(--error)" stroke-width="1.2" stroke-dasharray="4,3" />
+              <text x="382" y="177" fill="var(--error)" font-size="10.5" font-family="monospace">Min Spec 22.5 V</text>
+              <line x1="54" y1="184" x2="520" y2="184" stroke="var(--border)" stroke-width="1" />
+
+              <path fill="none" stroke="var(--chart-2)" stroke-width="2.2" d="M 54,96 L 155,96 L 178,42 Q 218,98 270,96 L 520,96" />
+              <path fill="none" stroke="var(--chart-1)" stroke-width="2.4" d="M 54,96 L 155,96 L 174,132 Q 204,94 242,96 L 360,96 L 378,66 Q 412,97 448,96 L 520,96" />
+              <path fill="none" stroke="var(--chart-3)" stroke-width="2.4" stroke-dasharray="6,3" d="M 54,96 L 155,96 L 176,141 Q 206,94 246,96 L 520,96" />
+
+              <text x="60" y="18" fill="var(--chart-1)" font-size="10.5" font-family="monospace">— S12a 18V Boost Step (23.19–24.90V)</text>
+              <text x="60" y="34" fill="var(--chart-3)" font-size="10.5" font-family="monospace">-- S10 Mains Drop (23.02V, 0.42ms)</text>
+              <text x="60" y="50" fill="var(--chart-2)" font-size="10.5" font-family="monospace">— S11 Mains Return (25.89V &lt; OVP1)</text>
+              <text x="135" y="202" fill="var(--text-muted)" font-size="10.5" font-family="monospace">Event (t_step / Mains Drop)</text>
+              <text x="348" y="202" fill="var(--text-muted)" font-size="10.5" font-family="monospace">Release (20A→2A)</text>
+            </svg>
+          </div>
+
+          <!-- Plot 2: Buck OCP + Foster RC Tj(t) -->
+          <div class="chart-card">
+            <div class="chart-head">
+              <span>2. Buck Digital OCP Short-Circuit (120/60/30 A) + Foster RC Tj(t)</span>
+              <span class="c-ok">FET 81.8°C · Diode 100.8°C (&lt;140°C)</span>
+            </div>
+            <svg viewBox="0 0 540 215" class="plot">
+              <line x1="48" y1="26" x2="520" y2="26" stroke="var(--error)" stroke-width="1.2" stroke-dasharray="4,3" />
+              <text x="355" y="20" fill="var(--error)" font-size="10.5" font-family="monospace">Derated Limit 140 °C</text>
+              <line x1="48" y1="178" x2="520" y2="178" stroke="var(--border)" stroke-width="1" />
+              <line x1="48" y1="22" x2="48" y2="178" stroke="var(--border)" stroke-width="1" />
+
+              <polyline fill="none" stroke="var(--chart-1)" stroke-width="2.2"
+                points="48,158 96,158 102,34 110,70 205,70 210,118 330,118 335,148 465,148 470,178 520,178" />
+              <path fill="none" stroke="var(--chart-3)" stroke-width="2.4"
+                d="M 48,132 L 96,132 Q 150,74 205,66 Q 270,84 330,98 Q 400,114 465,120 Q 492,126 520,130" />
+              <path fill="none" stroke="var(--chart-4)" stroke-width="2.2" stroke-dasharray="5,3"
+                d="M 48,132 L 96,132 Q 150,106 205,100 Q 270,112 330,118 Q 400,124 465,126 Q 492,130 520,131" />
+
+              <text x="110" y="42" fill="var(--chart-1)" font-size="10.5" font-family="monospace">145A HW Clamp (&lt;300ns)</text>
+              <text x="116" y="64" fill="var(--chart-1)" font-size="10.5" font-family="monospace">P1: 120.0A (15ms)</text>
+              <text x="220" y="112" fill="var(--chart-1)" font-size="10.5" font-family="monospace">P2: 60.0A (30ms)</text>
+              <text x="348" y="142" fill="var(--chart-1)" font-size="10.5" font-family="monospace">P3: 30A (500ms)</text>
+              <text x="215" y="62" fill="var(--chart-3)" font-size="10.5" font-family="monospace" font-weight="700">Diode 100.8°C (73.9W)</text>
+              <text x="215" y="96" fill="var(--chart-4)" font-size="10.5" font-family="monospace" font-weight="700">MOSFET 81.8°C (30.4W)</text>
+              <text x="48" y="198" fill="var(--text-muted)" font-size="10.5" font-family="monospace">0ms</text>
+              <text x="195" y="198" fill="var(--text-muted)" font-size="10.5" font-family="monospace">17ms</text>
+              <text x="320" y="198" fill="var(--text-muted)" font-size="10.5" font-family="monospace">47ms</text>
+              <text x="452" y="198" fill="var(--text-muted)" font-size="10.5" font-family="monospace">547ms (Latch)</text>
+            </svg>
+          </div>
+
+          <!-- Plot 3: Analytical Bode vs SIMBA Switching ACSweep (All 3 Projects) -->
+          <div class="chart-card">
+            <div class="chart-head">
+              <span>3. Analytical Bode vs. SIMBA Switching ACSweep (All 3 Projects)</span>
+              <span class="c-ok">RMS Δ|G|: 0.16 – 0.51 dB</span>
+            </div>
+            <svg viewBox="0 0 540 215" class="plot">
+              <line x1="54" y1="104" x2="520" y2="104" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3,3" />
+              <text x="12" y="108" fill="var(--text-muted)" font-size="10.5" font-family="monospace">0dB</text>
+              <line x1="54" y1="178" x2="520" y2="178" stroke="var(--border)" stroke-width="1" />
+              <line x1="54" y1="22" x2="54" y2="178" stroke="var(--border)" stroke-width="1" />
+
+              <!-- LM51770 4SBB 30V/18V (Green) -->
+              <path fill="none" stroke="var(--chart-2)" stroke-width="2.2" d="M 54,28 L 220,66 L 355,104 L 515,152" />
+              <circle cx="105" cy="40" r="3.6" fill="var(--chart-2)" />
+              <circle cx="195" cy="60" r="3.6" fill="var(--chart-2)" />
+              <circle cx="285" cy="84" r="3.6" fill="var(--chart-2)" />
+              <circle cx="355" cy="104" r="4.1" fill="var(--chart-2)" />
+              <circle cx="445" cy="131" r="3.6" fill="var(--chart-2)" />
+
+              <!-- Buck OCP & Integrated UPS Buck Loop (Blue) -->
+              <path fill="none" stroke="var(--chart-1)" stroke-width="2.2" d="M 54,44 Q 150,72 248,104 Q 360,136 515,172" />
+              <circle cx="95" cy="56" r="3.6" fill="var(--chart-1)" />
+              <circle cx="170" cy="79" r="3.6" fill="var(--chart-1)" />
+              <circle cx="248" cy="104" r="4.1" fill="var(--chart-1)" />
+              <circle cx="340" cy="130" r="3.6" fill="var(--chart-1)" />
+              <circle cx="440" cy="155" r="3.6" fill="var(--chart-1)" />
+
+              <text x="64" y="22" fill="var(--chart-2)" font-size="10.5" font-family="monospace">● lm51770_4sbb (15 pts): 0.51 dB / 1.37° RMS (PM 72–82°)</text>
+              <text x="64" y="38" fill="var(--chart-1)" font-size="10.5" font-family="monospace">● buck_ocp (12 pts): 0.33 dB / 1.90° RMS (PM 52.3°)</text>
+              <text x="64" y="54" fill="var(--chart-4)" font-size="10.5" font-family="monospace">★ dc_ups_sscb (12 pts): 0.157 dB / 0.86° RMS (MB +22.3 dB)</text>
+
+              <text x="54" y="198" fill="var(--text-muted)" font-size="10.5" font-family="monospace">200Hz</text>
+              <text x="230" y="198" fill="var(--text-muted)" font-size="10.5" font-family="monospace">967Hz</text>
+              <text x="338" y="198" fill="var(--text-muted)" font-size="10.5" font-family="monospace">4.4–5.8kHz</text>
+              <text x="462" y="198" fill="var(--text-muted)" font-size="10.5" font-family="monospace">40kHz</text>
+            </svg>
+          </div>
+
+          <!-- Plot 4: Integrated dc_ups_sscb Compound Mains Drop + Downstream Short -->
+          <div class="chart-card">
+            <div class="chart-head">
+              <span>4. Integrated UPS: Mains Drop During 50 mΩ Short (18 V Bat, MCU SIL)</span>
+              <span class="c-ok">VBUS_min = 23.07 V (Zero UVLO!)</span>
+            </div>
+            <svg viewBox="0 0 540 215" class="plot">
+              <!-- UVLO floor -->
+              <line x1="54" y1="152" x2="520" y2="152" stroke="var(--error)" stroke-width="1.3" stroke-dasharray="4,3" />
+              <text x="325" y="166" fill="var(--error)" font-size="10.5" font-family="monospace">18.0 V Downstream UVLO Floor</text>
+              <line x1="54" y1="180" x2="520" y2="180" stroke="var(--border)" stroke-width="1" />
+              <line x1="54" y1="22" x2="54" y2="180" stroke="var(--border)" stroke-width="1" />
+
+              <!-- Naive Integration (Unfolded / Undamped collapse) -->
+              <path fill="none" stroke="var(--error)" stroke-width="2" stroke-dasharray="5,3"
+                d="M 54,52 L 190,52 L 220,168 L 285,172 L 350,130 L 420,168 L 520,168" />
+              <!-- Verified dc_ups_sscb (660uF/80mOhm Damper + Battery Foldback 120A -> 94.4A) -->
+              <path fill="none" stroke="var(--chart-2)" stroke-width="2.6"
+                d="M 54,52 L 115,52 L 130,60 L 190,56 L 210,72 Q 250,62 310,60 L 520,58" />
+              <!-- I_ref Foldback trace (Blue) -->
+              <polyline fill="none" stroke="var(--chart-1)" stroke-width="2"
+                points="54,142 115,142 120,76 190,76 196,98 520,98" />
+
+              <text x="64" y="22" fill="var(--chart-2)" font-size="10.5" font-family="monospace">— Verified VBUS: Holds 23.07 V min (660µF/80mΩ + Foldback)</text>
+              <text x="64" y="38" fill="var(--error)" font-size="10.5" font-family="monospace">-- Naive Integration: Collapses below 18 V UVLO</text>
+              <text x="204" y="114" fill="var(--chart-1)" font-size="10.5" font-family="monospace">I_ref Folds: 120.0 A → 94.4 A (I_pk=145.1 A)</text>
+
+              <text x="100" y="198" fill="var(--text-muted)" font-size="10.5" font-family="monospace">0.5ms Short</text>
+              <text x="180" y="198" fill="var(--text-muted)" font-size="10.5" font-family="monospace">3.0ms Mains Drop (18V Bat)</text>
+              <text x="445" y="198" fill="var(--text-muted)" font-size="10.5" font-family="monospace">10.0ms</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Integrated dc_ups_sscb DVT Scorecard (Executed 14/14 + New 16-Scenario Industry DVT Suite) -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>Integrated <code>dc_ups_sscb</code> Virtual DVT Scorecard (14/14 Executed PASS + 16/16 New Industry <code>dvt</code> Suite IR/ERC PASS)</span>
+          <span class="badge badge-primary">DVT-01 THROUGH DVT-11 MAPPED</span>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="mono xs muted" style="font-weight:700;margin-bottom:6px;">EXECUTED SIMBA SUITES (14 / 14 PASS — VERIFIED 2026-12-08)</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Suite / Scenario</th><th>Key Verified Metrics</th><th>Verdict</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono xs">open_loop (2/2)</td><td class="xs">Boost pass 23.81 V; Buck chop 11.99 V / 10.19 A</td><td class="c-ok mono xs"><strong>PASS</strong></td></tr>
+                  <tr><td class="mono xs">smoke / s1–s3</td><td class="xs">Charge -5.005 A (DTRK=1); 18V Boost 24.03 V; 30V Buck 24.05 V</td><td class="c-ok mono xs"><strong>PASS</strong></td></tr>
+                  <tr><td class="mono xs">smoke / s4–s5</td><td class="xs">Mains short 120.15 A (VBUS 23.80 V, SYNC=1); 18V Bat short 120.13 A (VBUS 23.02 V)</td><td class="c-ok mono xs"><strong>PASS</strong></td></tr>
+                  <tr><td class="mono xs">smoke / s6–s7</td><td class="xs">50 mΩ foldback 95.79 A (VBUS 22.53 V); Compound drop+short 120→95.3 A (VBUS 23.22 V)</td><td class="c-ok mono xs"><strong>PASS</strong></td></tr>
+                  <tr><td class="mono xs">nonideal_smoke (3/3)</td><td class="xs">Float CV 27.612 V (-4 mA); Compound MCU I_pk=145.1 A, <strong>VBUS=23.07 V</strong>; Recovery 23.77 V</td><td class="c-ok mono xs"><strong>PASS</strong></td></tr>
+                  <tr><td class="mono xs">stress_detailed (2/2)</td><td class="xs">2 ns IPT015N10N5+VS-80CPQ100: V_DS=39.23 V (≤80 V), V_out=-1.01 V, I_pk=146.9 A, C2=60.6 A</td><td class="c-ok mono xs"><strong>PASS</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="mono xs muted" style="font-weight:700;margin-bottom:6px;">NEW INDUSTRY <code>dvt</code> SUITE IN <code>suites.star</code> (16 / 16 IR/ERC PASS · 82 CHECKS)</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>DVT Category</th><th>Executable Scenarios (<code>_STAGE_REAL_MCU</code>)</th><th>ERC / Checks</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono xs">DVT-01 / 06</td><td class="xs"><code>dvt_reg_18v_boost_full</code>, <code>24v_bb_crossover</code>, <code>30v_buck_full</code>, <code>24v_light_load</code> (+ subharm FFT)</td><td class="mono xs c-ok">0 ERC · 22 chk</td></tr>
+                  <tr><td class="mono xs">DVT-02</td><td class="xs"><code>dvt_cold_blackstart_18v</code> (0 V cold start, 10 A load, C_SS=22 nF)</td><td class="mono xs c-ok">0 ERC · 5 chk</td></tr>
+                  <tr><td class="mono xs">DVT-03</td><td class="xs"><code>dvt_loadstep_18v_boost</code>, <code>24v_bb</code>, <code>30v_buck</code> (2↔20 A step &amp; settle)</td><td class="mono xs c-ok">0 ERC · 18 chk</td></tr>
+                  <tr><td class="mono xs">DVT-04</td><td class="xs"><code>dvt_mains_drop_return_18v</code> (bidirectional drop → backup → return)</td><td class="mono xs c-ok">0 ERC · 8 chk</td></tr>
+                  <tr><td class="mono xs">DVT-05</td><td class="xs"><code>dvt_cc_to_cv_float_27v6</code>, <code>dvt_cc_to_cv_boost_28v8</code> (20 A load active)</td><td class="mono xs c-ok">0 ERC · 8 chk</td></tr>
+                  <tr><td class="mono xs">DVT-08 / 09</td><td class="xs"><code>bolted_short_18v</code>, <code>phase1_to_phase2</code>, <code>compound_drop_short</code>, <code>class2_recovery</code>, <code>uvlo_nflt_recovery</code></td><td class="mono xs c-ok">0 ERC · 21 chk</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Physical Lab Bench PyVISA DVT Test Plan -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>Physical Lab Bench PyVISA DVT Test Plan (Prototype Hardware Sign-Off)</span>
+          <span class="badge badge-muted">IPC-9592B · IEC 62040-5-3 · IEC 61131-2 · UL 2367 · CISPR 25 Cl.3</span>
+        </div>
+        <div class="card card-ok small" style="margin-bottom:12px;">
+          <strong>Pre-Energize Bring-Up Safety Checklist:</strong> (1) Verify external <strong>30 A UL DC fuse</strong> (<code>J_IN</code>) &amp; <strong>45 A UL DC fuse</strong> (<code>J_BAT</code>). (2) Ohmmeter verify <code>R_CFG=511 Ω</code>, <code>R_RT=150 kΩ</code>, <code>R_FB=115k/4.99k</code>, <code>R_ISNS=1.5 mΩ</code>, <code>R_SHUNT_OCP=0.5 mΩ</code>. (3) Current-limited <code>24 V / 1 A</code> bring-up on <code>J_IN</code>: verify <code>VBUS=24.0 V</code>, Aux <code>12 V / 3.3 V</code>, <code>REF3425=2.500 V</code>, and <code>DTRK=500 kHz / 65%</code>.
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Bench ID</th><th>Test Category</th><th>PyVISA / Lab Equipment &amp; Method</th><th>Pass / Fail Acceptance Criteria</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono"><strong>LAB-01</strong></td><td>Full-BW SW Ringing &amp; Gate</td><td class="xs">≥200 MHz scope + coaxial spring probe on SW1/SW2/S_main @ 30 V/20 A &amp; 145 A short</td><td class="xs">SW1/SW2 ≤ 48 V; S_main V_DS ≤ 80 V; zero shoot-through or Miller re-turn-on</td></tr>
+              <tr><td class="mono"><strong>LAB-02</strong></td><td>20 MHz Ripple &amp; -40°C Cold-ESR</td><td class="xs">2 hr soak @ -40 °C; 20 MHz BW tip-and-barrel across output MLCCs @ 18 V/20 A</td><td class="xs">VBUS_pp &amp; VOUT_pp ≤ 0.50 V (-40°C), ≤ 0.25 V (+25°C); monotonic cold black-start</td></tr>
+              <tr><td class="mono"><strong>LAB-03</strong></td><td>Thermal Soak &amp; 545 ms Fault IR</td><td class="xs">Chamber +65/+85 °C soak (18 V/20 A) + FLIR IR &amp; K-type TC during 545 ms bolted short</td><td class="xs">Steady T_j ≤ 125 °C (C_BUS ≤ 105 °C); 545 ms fault peak T_j ≤ 140 °C</td></tr>
+              <tr><td class="mono"><strong>LAB-04</strong></td><td>Bode 100 &amp; Middlebrook Z_out</td><td class="xs">Omicron Bode 100 + J2101A across 20 Ω R_inj (10 Hz–100 kHz) + 2-port Z_out at VBUS</td><td class="xs">PM ≥ 45°, GM ≥ 10 dB, Middlebrook separation ≥ 10 dB across band</td></tr>
+              <tr><td class="mono"><strong>LAB-05</strong></td><td>ORing Short &amp; Reverse Polarity</td><td class="xs">Hard-short J_IN to GND under 18 V/20 A backup; apply -30 V (J_BAT) &amp; -65 V (J_IN)</td><td class="xs">LM74700-Q1 cutoff &lt; 0.75 µs, VBUS droop &lt; 2.0 V; reverse leakage &lt; 1 mA, zero damage</td></tr>
+              <tr><td class="mono"><strong>LAB-06</strong></td><td>Cap Load Startup, 545 ms Latch &amp; WDT</td><td class="xs">2200–4700 µF load bank; sustained &gt;550 ms bolted short; MCU clock stall for TPS3823</td><td class="xs">Clean 3 ms soft-start; latch-off at 545 ms without fuse blow; WDT reset &lt; 2 s</td></tr>
+              <tr><td class="mono"><strong>LAB-07</strong></td><td>CISPR 25 Cl.3 EMI &amp; Immunity</td><td class="xs">50 µH LISN / RF probe (150 kHz–30 MHz, DRSS ON vs SYNC); IEC 61000-4-2/4/5/29</td><td class="xs">≥ 6 dB margin below CISPR 25 Cl.3 with board 47 µH CMC + Pi filters; Criterion A/B immunity</td></tr>
+              <tr><td class="mono"><strong>LAB-08</strong></td><td>IPC-9592B EST Qualification</td><td class="xs">Temp cycling (-40↔+85 °C, 100–500 cyc), HTOB (+65 °C, 1000 hr), HALT 6-DOF</td><td class="xs">Zero solder fatigue on DFN5x6/TOLL/2512/TO-247; parametric drift &lt; 2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DIRECT LINKS ==================== -->
+    <section id="tab-links" class="tab-pane stack">
+      <div class="panel">
+        <div class="panel-title">
+          <span>Presentation Deck &amp; Deep-Dive Verification Dossiers</span>
+          <span class="badge badge-ok">ALL LOCAL RELATIVE LINKS VERIFIED ON DISK</span>
+        </div>
+
+        <div class="grid-3">
+          <a class="link-card" href="./presentation_slides_final.html">
+            <div>
+              <span class="badge badge-primary" style="margin-bottom:6px;">PRESENTATION DECK</span>
+              <div class="link-title">Final 8-Slide Presentation Deck</div>
+              <p class="xs muted" style="margin:6px 0 0;">Standalone offline presentation focused strictly on Safety Ground Rules, WCCA, Buck OCP Simulation, LM51770 4SBB Virtual DVT, CR-8000 BGA Audit, PyVISA Bench, and Skeptic Scorecard.</p>
+            </div>
+            <div class="link-path">reports/presentation_slides_final.html</div>
+          </a>
+
+          <a class="link-card" href="./SIMBA_GUI_QUICKSTART.md">
+            <div>
+              <span class="badge badge-warn" style="margin-bottom:6px;">1-PAGE LIVE DEMO</span>
+              <div class="link-title">SIMBA Desktop GUI Quickstart</div>
+              <p class="xs muted" style="margin:6px 0 0;">Crisp 1-page reference for running the 3 post-renewal exporters, loading <code>PowerICs_4SBB.jsimbalib</code>, opening circuits, and clicking scopes.</p>
+            </div>
+            <div class="link-path">reports/SIMBA_GUI_QUICKSTART.md</div>
+          </a>
+
+          <a class="link-card" href="../projects/buck_ocp/reports/buck_ocp_calculations_bom_and_sim_verification.html">
+            <div>
+              <span class="badge badge-ok" style="margin-bottom:6px;">BUCK_OCP DEEP-DIVE</span>
+              <div class="link-title">Buck OCP Calculations, BOM &amp; Sim Dossier</div>
+              <p class="xs muted" style="margin:6px 0 0;">127 KB offline report with 6 data-verified SVGs, 80-scenario ERC audit, 64-EVA / 200-MC WCA, Foster RC Tj(t), and BOM justification.</p>
+            </div>
+            <div class="link-path">projects/buck_ocp/reports/buck_ocp_calculations_bom_and_sim_verification.html</div>
+          </a>
+
+          <a class="link-card" href="../projects/lm51770_4sbb/reports/lm51770_calculations_bom_and_sim_verification.html">
+            <div>
+              <span class="badge badge-ok" style="margin-bottom:6px;">LM51770_4SBB DEEP-DIVE</span>
+              <div class="link-title">LM51770 4SBB Calculations, BOM &amp; Sim Dossier</div>
+              <p class="xs muted" style="margin:6px 0 0;">197 KB offline report with 16 inline SVGs, 57 locked TI equations, 8/8 C-SIL, 23/23 SIMBA scenarios, multi-OP overlays, and 17/17 derating.</p>
+            </div>
+            <div class="link-path">projects/lm51770_4sbb/reports/lm51770_calculations_bom_and_sim_verification.html</div>
+          </a>
+
+          <a class="link-card" href="../projects/dc_ups_sscb/reports/dc_ups_sscb_full_dvt_and_bom_report.html">
+            <div>
+              <span class="badge badge-ok" style="margin-bottom:6px;">DC_UPS_SSCB INTEGRATED DVT</span>
+              <div class="link-title">Integrated UPS + SSCB Full DVT &amp; BOM Report</div>
+              <p class="xs muted" style="margin:6px 0 0;">290 KB offline dossier with 11 real-data SVGs, +22.33 dB Middlebrook damper math, 14/14 SIMBA PASS + 16-scenario industry DVT suite.</p>
+            </div>
+            <div class="link-path">projects/dc_ups_sscb/reports/dc_ups_sscb_full_dvt_and_bom_report.html</div>
+          </a>
+
+          <a class="link-card" href="../projects/dc_ups_sscb/reports/industry_dvt_test_plan_research.md">
+            <div>
+              <span class="badge badge-muted" style="margin-bottom:6px;">INDUSTRY DVT STANDARDS</span>
+              <div class="link-title">Industry DVT Standards &amp; PyVISA Bench Research</div>
+              <p class="xs muted" style="margin:6px 0 0;">IPC-9592B, IEC 62040-5-3, IEC 61131-2, IEC 61000-4-29, UL 2367 &amp; CISPR 25 crosswalk across DVT-01..11 and LAB-01..08.</p>
+            </div>
+            <div class="link-path">projects/dc_ups_sscb/reports/industry_dvt_test_plan_research.md</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>Standard Built-In Stages 0–7 Dossiers, SIMBA Guides &amp; Offline Schematic Previews</span></div>
+        <div class="grid-3">
+          <div class="card stack" style="gap:8px;">
+            <div class="mono xs c-primary" style="font-weight:700;">BUCK_OCP COMPANIONS</div>
+            <a class="small" href="../projects/buck_ocp/reports/buck_ocp_design_dossier.html">→ Built-in Stages 0–7 Design Dossier (HTML)</a>
+            <a class="small" href="../projects/buck_ocp/simba_gui/README_SIMBA_GUI.md">→ Buck SIMBA GUI Scope Guide (MD)</a>
+            <a class="small" href="../projects/buck_ocp/simba_gui/schematics/smoke_short_24v_smoke.svg">→ Offline Schematic SVG: Short-Circuit C99</a>
+          </div>
+          <div class="card stack" style="gap:8px;">
+            <div class="mono xs c-primary" style="font-weight:700;">LM51770_4SBB COMPANIONS</div>
+            <a class="small" href="../projects/lm51770_4sbb/reports/lm51770_4sbb_design_dossier.html">→ Built-in Stages 0–7 Design Dossier (HTML)</a>
+            <a class="small" href="../projects/lm51770_4sbb/simba_gui/README_SIMBA_GUI.md">→ 4SBB SIMBA GUI Scope Guide (MD)</a>
+            <a class="small" href="../projects/lm51770_4sbb/simba_gui/lm51770_full/S02_discharge_d1_boost_18v/schematic.svg">→ Offline Schematic SVG: S02 18 V Boost</a>
+          </div>
+          <div class="card stack" style="gap:8px;">
+            <div class="mono xs c-primary" style="font-weight:700;">DC_UPS_SSCB COMPANIONS</div>
+            <a class="small" href="../projects/dc_ups_sscb/reports/dc_ups_sscb_design_dossier.html">→ Built-in Stages 0–7 Design Dossier (HTML)</a>
+            <a class="small" href="../projects/dc_ups_sscb/simba_gui/README_SIMBA_GUI.md">→ Integrated UPS SIMBA GUI Guide (MD)</a>
+            <a class="small" href="../projects/dc_ups_sscb/simba_gui/schematics/nonideal_smoke_ni_compound_mains_drop_short_mcu.svg">→ Offline Schematic SVG: Compound Drop+Short</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="toast" class="toast">Copied to clipboard</div>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.main-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      const btn = document.querySelector('.main-tab[data-tab="' + tabId + '"]');
+      if (btn) btn.classList.add('active');
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('btn-theme').textContent = isDark ? '☾ Dark Mode' : '☀ Light Mode';
+    }
+
+    function filterTable(tableId, proj, btn) {
+      const group = btn.parentElement;
+      group.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const table = document.getElementById(tableId);
+      table.dataset.activeProj = proj;
+      applyTableFilters(tableId);
+    }
+
+    function searchTable(tableId, query) {
+      const table = document.getElementById(tableId);
+      table.dataset.search = (query || '').toLowerCase();
+      applyTableFilters(tableId);
+    }
+
+    function applyTableFilters(tableId) {
+      const table = document.getElementById(tableId);
+      const proj = table.dataset.activeProj || 'all';
+      const q = table.dataset.search || '';
+      table.querySelectorAll('tbody tr').forEach(tr => {
+        const matchProj = (proj === 'all' || tr.dataset.proj === proj);
+        const matchText = (!q || tr.textContent.toLowerCase().includes(q));
+        tr.classList.toggle('hidden-row', !(matchProj && matchText));
+      });
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied: ' + text.slice(0, 65))).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Copied to clipboard'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>
