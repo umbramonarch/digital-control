@@ -437,6 +437,121 @@ _NI01 = _discharge_corner("NI01_nonideal_bb_24v", _V_BAT_NOM, 1.06, 2.0, None, N
 _NI02 = _discharge_corner("NI02_nonideal_buck_30v", _V_BAT_MAX, 0.95, 1.0, None, None, False)
 
 
+def _cd_discharge(sid, vbat, vcomp, regime, il_lo, il_hi, ripple_max, with_subharmonic):
+    metrics = [
+        _metric("vbus_mean", "mean", "bus_voltage", _SS0, _T_SS_END),
+        _metric("vbus_ripple", "peak_to_peak", "bus_voltage", _SS0, _T_SS_END),
+        _metric("vbat_mean", "mean", "battery_voltage", _SS0, _T_SS_END),
+        _metric("ibat_mean", "mean", "battery_current", _SS0, _T_SS_END),
+        _metric("il_mean", "mean", "inductor_current", _SS0, _T_SS_END),
+        _metric("il_ripple", "peak_to_peak", "inductor_current", _SS0, _T_SS_END),
+        _metric("regime", "final", "ic_regime", _SS0, _T_SS_END),
+        _metric("nflt_min", "min", "v_nflt", _SS0, _T_SS_END),
+    ]
+    checks = [
+        _abs(sid + "_vbus", "vbus_mean", _V_BUS_REG, _BUS_TOL),
+        _lt(sid + "_vbus_ripple", "vbus_ripple", ripple_max),
+        _between(sid + "_il_mean", "il_mean", il_lo, il_hi),
+        _eq(sid + "_regime", "regime", regime),
+        _gt(sid + "_nflt_high", "nflt_min", _NFLT_HIGH),
+    ]
+    if with_subharmonic:
+        metrics.append(_metric("subharmonic_db", "subharmonic_ratio_db", "inductor_current", _SS0, _T_SS_END, value = _F_SW))
+        checks.append(_lt(sid + "_no_subharmonic", "subharmonic_db", -30.0))
+    return {
+        "id": sid,
+        "mode": "discharge",
+        "battery_voltage_v": vbat,
+        "bus_voltage_v": _V_BUS_NOM,
+        "initial_bus_voltage_v": _V_BUS_REG,
+        "bus_load_ohm": _R_BUS_NOM,
+        "end_time_s": _T_SS_END,
+        "params": {"init_vcomp_v": vcomp},
+        "metrics": metrics,
+        "checks": checks,
+    }
+
+
+def _cd_charge(sid, vbus, vbat, vcomp, regime, il_lo, il_hi, nflt_low):
+    metrics = [
+        _metric("vbus_mean", "mean", "bus_voltage", _SS0, _T_SS_END),
+        _metric("vbat_mean", "mean", "battery_voltage", _SS0, _T_SS_END),
+        _metric("ibat_mean", "mean", "battery_current", _SS0, _T_SS_END),
+        _metric("il_mean", "mean", "inductor_current", _SS0, _T_SS_END),
+        _metric("il_ripple", "peak_to_peak", "inductor_current", _SS0, _T_SS_END),
+        _metric("regime", "final", "ic_regime", _SS0, _T_SS_END),
+        _metric("nflt_max", "max", "v_nflt", _SS0, _T_SS_END),
+    ]
+    checks = [
+        _abs(sid + "_ibat_cc", "ibat_mean", -_I_CHG, _CC_TOL),
+        _between(sid + "_il_mean", "il_mean", il_lo, il_hi),
+        _eq(sid + "_regime", "regime", regime),
+    ]
+    if nflt_low:
+        checks.append(_lt(sid + "_ovp1_nflt_low", "nflt_max", _NFLT_LOW))
+    return {
+        "id": sid,
+        "mode": "charge",
+        "bus_voltage_v": vbus,
+        "battery_voltage_v": vbat,
+        "charge_voltage_target_v": _V_BAT_FLOAT,
+        "charge_current_limit_a": _I_CHG,
+        "end_time_s": _T_SS_END,
+        "params": {"init_vcomp_v": vcomp},
+        "metrics": metrics,
+        "checks": checks,
+    }
+
+
+_CD01 = _cd_discharge("CD01_discharge_boost_18v", _V_BAT_MIN, 1.12, 3.0, 26.0, 30.0, 0.25, True)
+_CD02 = _cd_discharge("CD02_discharge_bb_24v", _V_BAT_NOM, 1.06, 2.0, 20.0, 24.0, _OVERSHOOT_MAX, False)
+_CD03 = _cd_discharge("CD03_discharge_buck_30v", _V_BAT_MAX, 0.95, 1.0, 19.0, 21.5, _OVERSHOOT_MAX, False)
+_CD04 = _cd_charge("CD04_charge_cc_nom_24v", _V_BUS_NOM, _V_BAT_NOM, 0.72, 2.0, -6.5, -4.5, False)
+_CD05 = _cd_charge("CD05_charge_cc_low_mains_18v", _V_BUS_MIN, _V_BAT_FLOAT, 0.64, 1.0, -9.0, -6.8, False)
+_CD06 = _cd_charge("CD06_charge_cc_high_mains_30v", _V_BUS_MAX, _V_BAT_MIN, 0.7, 3.0, -6.0, -4.5, True)
+_CD07 = _cc_cv_handover("CD07_charge_cc_cv_float_27p6v", 27.15, _V_BAT_FLOAT, _V_FLOAT_REG, 0.69, 0.1)
+_CD08 = _mains_drop("CD08_bidir_mains_drop_chg_to_dis")
+_CD09 = _mains_return("CD09_bidir_mains_return_dis_to_chg")
+_CD10 = {
+    "id": "CD10_bidir_full_chg_dis_chg_cycle",
+    "mode": "bidirectional",
+    "bus_voltage_v": _V_BUS_NOM,
+    "battery_voltage_v": _V_BAT_NOM,
+    "bus_load_ohm": _R_BUS_NOM,
+    "charge_voltage_target_v": _V_BAT_FLOAT,
+    "charge_current_limit_a": _I_CHG,
+    "initial_inductor_current_a": -5.15,
+    "mode_events": [
+        {"time_s": 0.002, "value": 2.0},
+        {"time_s": 0.005, "value": 1.0},
+    ],
+    "end_time_s": 0.008,
+    "params": {"initial_mode_code": 1.0, "init_vcomp_v": 0.72},
+    "metrics": [
+        _metric("chg1_ibat", "mean", "battery_current", 0.0012, 0.0019),
+        _metric("dis_vbus_min", "min", "bus_voltage", 0.002, 0.005),
+        _metric("dis_vbus_settle", "settling_time_s", "bus_voltage", 0.002, 0.005, target = _V_BUS_REG, tolerance = _BUS_TOL),
+        _metric("dis_vbus_mean", "mean", "bus_voltage", 0.0042, 0.0049),
+        _metric("dis_il_mean", "mean", "inductor_current", 0.0042, 0.0049),
+        _metric("chg2_ibat", "mean", "battery_current", 0.0072, 0.008),
+        _metric("vbus_max", "max", "bus_voltage", 0.0, 0.008),
+        _metric("il_max", "max", "inductor_current", 0.0, 0.008),
+        _metric("il_min", "min", "inductor_current", 0.0, 0.008),
+    ],
+    "checks": [
+        _abs("CD10_chg1_cc", "chg1_ibat", -_I_CHG, _CC_TOL),
+        _gt("CD10_dis_droop", "dis_vbus_min", _V_BUS_REG - _DROOP_MAX),
+        _lt("CD10_dis_recovery", "dis_vbus_settle", 0.002),
+        _abs("CD10_dis_vbus", "dis_vbus_mean", _V_BUS_REG, _BUS_TOL),
+        _gt("CD10_dis_il", "dis_il_mean", _I_DIS),
+        _abs("CD10_chg2_cc", "chg2_ibat", -_I_CHG, 0.3),
+        _lt("CD10_vbus_surge", "vbus_max", _V_BUS_MAX),
+        _lt("CD10_il_peak", "il_max", 50.0),
+        _gt("CD10_il_neg_ocp", "il_min", -55.0),
+    ],
+}
+
+
 def _suite(sid, workers, scenarios, stage = None):
     return {
         "id": sid,
@@ -450,6 +565,12 @@ SUITES = {
     "open_loop": _suite("open_loop", 2, [_OL01, _OL02], _STAGE_OPEN_LOOP),
     "smoke": _suite("smoke", 1, [_S01]),
     "nonideal_smoke": _suite("nonideal_smoke", 2, [_NI01, _NI02], _STAGE_NONIDEAL),
+    "charge_discharge_nonideal": _suite(
+        "charge_discharge_nonideal",
+        1,
+        [_CD01, _CD02, _CD03, _CD04, _CD05, _CD06, _CD07, _CD08, _CD09, _CD10],
+        _STAGE_NONIDEAL,
+    ),
     "lm51770_core": _suite("lm51770_core", 2, [_S01, _S02, _S07, _S10]),
     "lm51770_full": _suite(
         "lm51770_full",

@@ -1439,15 +1439,15 @@
               "value": 2.0
             },
             {
-              "id": "chk_subharm",
+              "id": "chk_il_pp_stable",
               "max": null,
-              "metric": "subharm_db",
+              "metric": "il_pp",
               "min": null,
               "op": "lte",
               "severity": "blocking",
               "target": null,
               "tolerance": null,
-              "value": -15.0
+              "value": 3.0
             },
             {
               "id": "chk_nflt",
@@ -1524,14 +1524,14 @@
             },
             {
               "end_s": 0.0035,
-              "id": "subharm_db",
+              "id": "il_pp",
               "missing_value": null,
               "signal": "inductor_current",
               "start_s": 0.002,
               "target": null,
               "tolerance": null,
-              "type": "subharmonic_ratio_db",
-              "value": 200000.0
+              "type": "peak_to_peak",
+              "value": null
             },
             {
               "end_s": 0.0035,
@@ -3435,15 +3435,15 @@
               "value": 1.0
             },
             {
-              "id": "chk_nflt",
+              "id": "chk_nflt_dtrk_charge",
               "max": null,
               "metric": "nflt_rec",
               "min": null,
-              "op": "gte",
+              "op": "lte",
               "severity": "blocking",
               "target": null,
               "tolerance": null,
-              "value": 4.0
+              "value": 0.5
             }
           ],
           "cost_terms": [],

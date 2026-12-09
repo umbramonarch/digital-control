@@ -946,7 +946,7 @@ int lm51770_step(const Lm51770Config* cfg, Lm51770State* st, const Lm51770Inputs
     out_vals->i_ss = i_ss;
     out_vals->i_uvlo_hyst = (st->en_on && !st->uvlo_ok) ? cfg->i_uvlo_hyst_a : 0.0;
     out_vals->v_vcc_cmd = (supply > LM_VCC_SUPPLY_MIN_V && st->en_on) ? lm_min(cfg->v_vcc_nom_v, supply) : 0.0;
-    out_vals->nflt_pull_low = (st->ovp1 || st->ovp2 || (st->active && !st->pg_ok)) ? 1.0 : 0.0;
+    out_vals->nflt_pull_low = (st->ovp1 || st->ovp2 || (st->en_on && (!st->active || !st->pg_ok))) ? 1.0 : 0.0;
     out_vals->regime_id = st->active ? (double)st->regime : 0.0;
     out_vals->state_id = switching ? (double)st->state : 0.0;
     out_vals->f_sw_hz = st->active ? (1.0 / st->t_sw_cur) : lm_fsw_nom_hz(cfg, in_vals->i_rt);

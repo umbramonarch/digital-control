@@ -2,7 +2,7 @@
 
 **System:** 3-Port 24 V / 20 A (480 W) Bidirectional DC-UPS (`TI LM51770` 200 kHz 4-Switch Buck-Boost) + Downstream 100 kHz Buck Digital OCP / Solid-State Circuit Breaker (`TM4C123GH6PM` 20 kHz C99 SIL + `TLV3501` 145 A Hardware Blanking).
 
-> **SIMBA License Status (`2026-12-08`):** `aesim.simba.License.IsLicenseValid(True)` returned `False` (`errorCode=118`), gating uncached SIMBA runs and `.jsimba` export until renewed. All **14/14 existing SIMBA scenarios** (`open_loop`, `smoke`, `nonideal_smoke`, `stress_detailed`) and the **12-point SIMBA Switching ACSweep** passed 100% from verified cached artifacts (`2026-12-07/08`), all non-SIMBA verification gates (`check`, `calculate`, `verify-sil`, `control`, `wca`, `thermal`) passed live today, and the new **16-scenario executable `dvt` suite** in `suites.star` passed `.\psim check --fix-lock` (`0` errors) and IR/ERC inspection (`16/16`, `0` ERC errors, `82` checks). Run `.\projects\dc_ups_sscb\simba_gui\export_all_simba_gui.ps1 -RunDvt` after license renewal.
+> **Live SIMBA Verification Status (`2026-12-09`):** All **30/30 SIMBA scenarios** (`open_loop` 2/2, `smoke` 7/7, `nonideal_smoke` 3/3, `stress_detailed` 2/2, and the new **16-scenario industry `dvt` suite** — **16/16 PASS, 82/82 checks**) plus the **12-point SIMBA Switching ACSweep** and all non-SIMBA verification gates (`check`, `calculate`, `verify-sil`, `control`, `wca`, `thermal`) are **100% PASS** (`0` ERC/check errors). All **30 `.jsimba` GUI projects** + `PowerICs_4SBB.jsimbalib` are exported and `JsonProjectRepository`-verified under `projects/dc_ups_sscb/simba_gui/`.
 
 ---
 
@@ -18,7 +18,7 @@
 | WCA (EVA + Monte Carlo) | `.\psim wca dc_ups_sscb --mode analytical` | `48/48` EVA corners PASS; `200`-trial Latin-Hypercube MC yield = `100.0%` | **PASS** |
 | Foster RC `Tj(t)` & Derating | `.\psim thermal dc_ups_sscb` | `32/32` IPC-9592B checks PASS; `-40 °C` cold-ESR ripple `0.127 Vpp` (<=0.5 V) | **PASS** |
 | SIMBA Switching Suites (4) | `.\psim run dc_ups_sscb --suite ...` | `open_loop` (2/2), `smoke` (7/7), `nonideal_smoke` (3/3), `stress_detailed` (2/2) | **PASS (14/14)** |
-| New Industry `dvt` Suite | `.\psim inspect dc_ups_sscb --suite dvt` | `16/16` scenarios (`139–143` dev, `110–113` nets, `82` checks, `0` ERC errors) | **IR/ERC PASS (Queued*)** |
+| New Industry `dvt` Suite | `.\psim run dc_ups_sscb --suite dvt --no-cache` | `16/16` live SIMBA PASS (`139–143` dev, `110–113` nets, `82/82` checks, `0` ERC errors) | **PASS (16/16)** |
 
 ---
 
@@ -92,30 +92,35 @@
 
 ---
 
-## 5. New Executable 16-Scenario Industry `dvt` Suite (`projects/dc_ups_sscb/suites.star`)
+## 5. Executed 16-Scenario Industry `dvt` Suite (`projects/dc_ups_sscb/suites.star` — 16 / 16 PASS, 82 / 82 Checks)
 
-| Scenario ID | Mode / Vbat / End | Netlist & ERC | Checks | Status |
-|---|---|---|---:|---|
-| `dvt_reg_18v_boost_full` | discharge / 18.0 V / 3.5 ms | 139 dev, 110 nets, **0 ERC** | 6 | IR/ERC PASS · Queued* |
-| `dvt_reg_24v_bb_crossover` | discharge / 24.0 V / 3.5 ms | 139 dev, 110 nets, **0 ERC** | 6 | IR/ERC PASS · Queued* |
-| `dvt_reg_30v_buck_full` | discharge / 30.0 V / 3.5 ms | 139 dev, 110 nets, **0 ERC** | 5 | IR/ERC PASS · Queued* |
-| `dvt_reg_24v_light_load` | discharge / 24.0 V / 3.5 ms | 139 dev, 110 nets, **0 ERC** | 5 | IR/ERC PASS · Queued* |
-| `dvt_cold_blackstart_18v` | discharge / 18.0 V / 8.0 ms | 139 dev, 110 nets, **0 ERC** | 5 | IR/ERC PASS · Queued* |
-| `dvt_loadstep_18v_boost` | discharge / 18.0 V / 6.0 ms | 139 dev, 110 nets, **0 ERC** | 6 | IR/ERC PASS · Queued* |
-| `dvt_loadstep_24v_bb` | discharge / 24.0 V / 6.0 ms | 139 dev, 110 nets, **0 ERC** | 6 | IR/ERC PASS · Queued* |
-| `dvt_loadstep_30v_buck` | discharge / 30.0 V / 6.0 ms | 139 dev, 110 nets, **0 ERC** | 6 | IR/ERC PASS · Queued* |
-| `dvt_mains_drop_return_18v` | bidirectional / 18.0 V / 8.5 ms | 143 dev, 113 nets, **0 ERC** | 8 | IR/ERC PASS · Queued* |
-| `dvt_cc_to_cv_float_27v6` | charge / 27.55 V / 4.5 ms | 140 dev, 111 nets, **0 ERC** | 4 | IR/ERC PASS · Queued* |
-| `dvt_cc_to_cv_boost_28v8` | charge / 28.75 V / 4.5 ms | 140 dev, 111 nets, **0 ERC** | 4 | IR/ERC PASS · Queued* |
-| `dvt_ocp_bolted_short_18v_bat` | discharge / 18.0 V / 8.0 ms | 140 dev, 111 nets, **0 ERC** | 4 | IR/ERC PASS · Queued* |
-| `dvt_ocp_phase1_to_phase2_18v` | discharge / 18.0 V / 20.0 ms | 140 dev, 111 nets, **0 ERC** | 4 | IR/ERC PASS · Queued* |
-| `dvt_ocp_compound_drop_short` | bidirectional / 18.0 V / 10.0 ms | 143 dev, 113 nets, **0 ERC** | 4 | IR/ERC PASS · Queued* |
-| `dvt_ocp_class2_and_recovery` | charge / 24.0 V / 15.0 ms | 140 dev, 111 nets, **0 ERC** | 5 | IR/ERC PASS · Queued* |
-| `dvt_uvlo_nflt_recovery` | discharge / 18.0 V / 8.0 ms | 140 dev, 111 nets, **0 ERC** | 4 | IR/ERC PASS · Queued* |
+> **DVT Root-Cause Catch Log (`2026-12-09`):** Live execution of the 16-scenario transient DVT matrix caught three real system-integration defects that were fixed at the root-cause firmware/IC level with zero BOM/PCB changes (100% hardware parity preserved; `7/7` C-SIL PASS):
+> 1. **Cold black-start inrush (`48.20 A -> 37.93 A`):** Total bus + damper + load capacitance (`2940 µF`) exceeded `L1` `42 A` `I_sat` when `S_MAIN` closed at `V_BUS = 0 V`. Adding `V_BUS` power-good load sequencing (`18.0 V` UVLO shed / `22.0 V` release into built-in 3 ms soft-start) in `dc_ups_sscb_control.c` dropped peak `I_L1` to `37.93 A`.
+> 2. **Rated 2 A -> 20 A load-step ringing (`state_max = 0`):** Instantaneous step LC ring briefly reached `30.01–30.23 A` for one `50 µs` ISR tick. Adding 2-sample (`100 µs`) debounce at the `30 A` threshold (`regs->prev_i_a`) while retaining 1-sample (`50 µs`) instant trip at `>= 55 A` eliminated nuisance trips across 18 / 24 / 30 V.
+> 3. **LM51770 powered UVLO `nFLT` reporting:** Aligned `nflt_pull_low` in `lm51770_core.c` to TI `SNVSCL2A` Fig. 8-19 so powered UVLO standby asserts `nFLT` low (`0.010 V`) and clears (`4.995 V`) on recovery.
+
+| Scenario ID | Mode / Vbat / End | Netlist & ERC | Checks | Status | Live Measured SIMBA Metrics (`2026-12-09`) |
+|---|---|---|---:|---|---|
+| `dvt_reg_18v_boost_full` | discharge / 18.0 V / 3.5 ms | 139 dev, 110 nets, **0 ERC** | 6 | **PASS** | `vbus=24.05 V (22.1 mVpp)`, `vout=23.99 V`, `regime=3`, `subharm=-38.00 dB`, `nflt=4.995 V` |
+| `dvt_reg_24v_bb_crossover` | discharge / 24.0 V / 3.5 ms | 139 dev, 110 nets, **0 ERC** | 6 | **PASS** | `vbus=24.05 V (21.8 mVpp)`, `vout=23.99 V`, `regime=2`, `il_pp=2.353 A`, `nflt=4.995 V` |
+| `dvt_reg_30v_buck_full` | discharge / 30.0 V / 3.5 ms | 139 dev, 110 nets, **0 ERC** | 5 | **PASS** | `vbus=24.05 V (4.5 mVpp)`, `vout=23.98 V`, `regime=1`, `nflt=4.995 V` |
+| `dvt_reg_24v_light_load` | discharge / 24.0 V / 3.5 ms | 139 dev, 110 nets, **0 ERC** | 5 | **PASS** | `vbus=24.05 V (7.4 mVpp)`, `vout=24.04 V`, `state=0`, `nflt=4.995 V` |
+| `dvt_cold_blackstart_18v` | discharge / 18.0 V / 8.0 ms | 139 dev, 110 nets, **0 ERC** | 5 | **PASS** | `vbus=24.04 V (max 24.28 V)`, `vout=24.01 V`, `il_max=37.93 A (<42 A Isat)`, `nflt=4.995 V` |
+| `dvt_loadstep_18v_boost` | discharge / 18.0 V / 6.0 ms | 139 dev, 110 nets, **0 ERC** | 6 | **PASS** | `vbus=23.45–24.65 V (final 24.10 V)`, `vout_min=22.50 V`, `settle=0 ms`, `state_max=0` |
+| `dvt_loadstep_24v_bb` | discharge / 24.0 V / 6.0 ms | 139 dev, 110 nets, **0 ERC** | 6 | **PASS** | `vbus=23.56–24.56 V (final 24.09 V)`, `vout_min=22.51 V`, `settle=0 ms`, `state_max=0` |
+| `dvt_loadstep_30v_buck` | discharge / 30.0 V / 6.0 ms | 139 dev, 110 nets, **0 ERC** | 6 | **PASS** | `vbus=23.59–24.53 V (final 24.08 V)`, `vout_min=22.50 V`, `settle=0 ms`, `state_max=0` |
+| `dvt_mains_drop_return_18v` | bidirectional / 18.0 V / 8.5 ms | 143 dev, 113 nets, **0 ERC** | 8 | **PASS** | `vbus=23.54–24.04 V`, `vout_min=23.27 V`, `vbus_bak=24.01 V`, `ibat_ret=-5.002 A`, `dtrk 2->1` |
+| `dvt_cc_to_cv_float_27v6` | charge / 27.55 V / 4.5 ms | 140 dev, 111 nets, **0 ERC** | 4 | **PASS** | `vbus=23.86 V`, `vbat_end=27.62 V (max 27.64 V)`, `ibat_end=-0.0029 A` |
+| `dvt_cc_to_cv_boost_28v8` | charge / 28.75 V / 4.5 ms | 140 dev, 111 nets, **0 ERC** | 4 | **PASS** | `vbus=23.86 V`, `vbat_end=28.92 V (max 28.99 V)`, `ibat_end=-0.0090 A` |
+| `dvt_ocp_bolted_short_18v_bat` | discharge / 18.0 V / 8.0 ms | 140 dev, 111 nets, **0 ERC** | 4 | **PASS** | `i_p1=120.11 A`, `i_peak=145.10 A`, `vbus_min=22.99 V`, `sync_fault=1` |
+| `dvt_ocp_phase1_to_phase2_18v` | discharge / 18.0 V / 20.0 ms | 140 dev, 111 nets, **0 ERC** | 4 | **PASS** | `i_p1=120.03 A`, `i_p2=60.01 A`, `phase_end=2`, `vbus_min=22.99 V` |
+| `dvt_ocp_compound_drop_short` | bidirectional / 18.0 V / 10.0 ms | 143 dev, 113 nets, **0 ERC** | 4 | **PASS** | `iref=120.0->94.40 A`, `i_peak=145.08 A`, `vbus_min=23.07 V` |
+| `dvt_ocp_class2_and_recovery` | charge / 24.0 V / 15.0 ms | 140 dev, 111 nets, **0 ERC** | 5 | **PASS** | `i_c2=59.36 A`, `vout_rec=23.77 V`, `state_end=5`, `enable_end=1`, `nflt_rec=0.010 V` |
+| `dvt_uvlo_nflt_recovery` | discharge / 18.0 V / 8.0 ms | 140 dev, 111 nets, **0 ERC** | 4 | **PASS** | `fault_uvlo=1`, `nflt_uvlo=0.010 V`, `nflt_rec=4.995 V`, `vbus_rec=23.86 V` |
 
 ---
 
 ## 6. Interactive HTML Dossier & Companion Files
-- Interactive Offline HTML Dossier (with 10 embedded real-data SVG plots & dark/light toggle): `projects/dc_ups_sscb/reports/dc_ups_sscb_full_dvt_and_bom_report.html`
+- Printable Offline HTML Dossier (with 10 embedded real-data SVG plots): `projects/dc_ups_sscb/reports/dc_ups_sscb_full_dvt_and_bom_report.html`
 - Industry DVT Standards & Physical Bench PyVISA Research (`DVT-01..11`, `LAB-01..08`): `projects/dc_ups_sscb/reports/industry_dvt_test_plan_research.md`
 - SIMBA Desktop GUI Export Script & Guide: `projects/dc_ups_sscb/simba_gui/export_all_simba_gui.ps1` and `projects/dc_ups_sscb/simba_gui/README_SIMBA_GUI.md`

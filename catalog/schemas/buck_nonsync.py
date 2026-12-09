@@ -185,6 +185,25 @@ class BuckComponentProfileSpec(BaseModel):
     inductor_apparent_inductance_matrix: str = ""
 
 
+class FaultBranchSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    id: str
+    resistance_ohm: float
+    inductance_h: float | None = None
+    events: tuple[TimedEventSpec, ...] = ()
+
+    @model_validator(mode="after")
+    def _validate_branch(self) -> FaultBranchSpec:
+        if not self.id.strip():
+            raise ValueError("fault branch id must be non-empty")
+        if self.resistance_ohm <= 0.0:
+            raise ValueError("fault branch resistance_ohm must be positive")
+        if self.inductance_h is not None and self.inductance_h < 0.0:
+            raise ValueError("fault branch inductance_h must be non-negative")
+        return self
+
+
 class BuckScenarioSpec(BaseScenarioSpec):
     input_voltage_v: float | None = None
     base_load_ohm: float | None = None
@@ -195,6 +214,7 @@ class BuckScenarioSpec(BaseScenarioSpec):
     fault_resistance_ohm: float | None = None
     fault_inductance_h: float | None = None
     fault_events: tuple[TimedEventSpec, ...] = ()
+    fault_branches: tuple[FaultBranchSpec, ...] = ()
     duty_events: tuple[TimedEventSpec, ...] = ()
 
 

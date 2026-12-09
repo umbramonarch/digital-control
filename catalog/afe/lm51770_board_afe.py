@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from catalog.common import fmt_c_double, piecewise_points
+from catalog.common import ORIENT_DOWN, ORIENT_HORIZ, ORIENT_LEFT, fmt_c_double, piecewise_points
 from powersim.ir import CircuitBuilder, GateBus, Net, PowerBus, SenseBus
 from powersim.schema import ProjectSpec, ScenarioSpec, StageSpec
 
@@ -155,12 +155,16 @@ def _probe(
     out: Net,
     gain: float,
     sampling_zero: float,
+    position: tuple[int, int],
 ) -> None:
     builder.add_device(
         key,
         "differential_voltage_probe",
         {"Gain": gain, "SamplingTime": sampling_zero},
         pins={"P": positive, "N": negative, "Out": out},
+        position=position,
+        rotation=ORIENT_HORIZ,
+        anchor_pin="P",
         section="afe",
     )
 
@@ -180,14 +184,19 @@ def _build_override_chain(
     diode_vf_v: float,
     diode_rd_ohm: float,
     init_v: float,
+    base_x: int,
+    base_y: int,
 ) -> None:
-    mid = builder.power(prefix.lower() + "_mid")
-    buf = builder.power(prefix.lower() + "_buf")
-    anode = builder.power(prefix.lower() + "_ano")
+    mid = builder.power(prefix.lower() + "_mid", style="wire")
+    buf = builder.power(prefix.lower() + "_buf", style="rail", rail_y=base_y)
+    anode = builder.power(prefix.lower() + "_ano", style="rail", rail_y=base_y)
     builder.add_device(
         "CCS_" + prefix,
         "controlled_current_source",
         pins={"P": internal, "N": gnd, "In": current_cmd},
+        position=(base_x, base_y),
+        rotation=ORIENT_HORIZ,
+        anchor_pin="P",
         section="afe",
     )
     builder.add_device(
@@ -195,6 +204,9 @@ def _build_override_chain(
         "resistor",
         {"Value": r_loop_ohm},
         pins={"P": internal, "N": mid},
+        position=(base_x + 8, base_y + 4),
+        rotation=ORIENT_DOWN,
+        anchor_pin="P",
         section="afe",
     )
     builder.add_device(
@@ -202,6 +214,9 @@ def _build_override_chain(
         "capacitor",
         {"Value": c1_f, "Vinit": init_v},
         pins={"P": mid, "N": gnd},
+        position=(base_x + 8, base_y + 12),
+        rotation=ORIENT_DOWN,
+        anchor_pin="P",
         section="afe",
     )
     builder.add_device(
@@ -209,12 +224,18 @@ def _build_override_chain(
         "capacitor",
         {"Value": c2_f, "Vinit": init_v},
         pins={"P": internal, "N": gnd},
+        position=(base_x + 16, base_y + 4),
+        rotation=ORIENT_DOWN,
+        anchor_pin="P",
         section="afe",
     )
     builder.add_device(
         "BUF_" + prefix,
         "controlled_voltage_source",
         pins={"P": buf, "N": gnd, "In": internal_meas},
+        position=(base_x + 42, base_y),
+        rotation=ORIENT_HORIZ,
+        anchor_pin="P",
         section="afe",
     )
     builder.add_device(
@@ -222,6 +243,9 @@ def _build_override_chain(
         "resistor",
         {"Value": r_iso_ohm},
         pins={"P": buf, "N": anode},
+        position=(base_x + 48, base_y),
+        rotation=ORIENT_HORIZ,
+        anchor_pin="P",
         section="afe",
     )
     builder.add_device(
@@ -229,6 +253,9 @@ def _build_override_chain(
         "ideal_diode",
         {"Vf": diode_vf_v, "Rd": diode_rd_ohm},
         pins={"Anode": anode, "Cathode": comp},
+        position=(base_x + 58, base_y),
+        rotation=ORIENT_HORIZ,
+        anchor_pin="Anode",
         section="afe",
     )
 
@@ -256,6 +283,10 @@ def build_lm51770_board_afe(
     clamp_r = float(x["ota_clamp_r_ohm"])
     cc_mode = str(scenario.params.get("cc_mode", x["cc_architecture"]))
 
+    layout = power_bus.metadata.get("layout", {})
+    ic_x = int(layout.get("ic_x", 80))
+    ic_y = int(layout.get("ic_y", 56))
+
     gnd = power_bus.gnd
     vbat = power_bus.port("vbat")
     vout = power_bus.port("vbus")
@@ -265,88 +296,91 @@ def build_lm51770_board_afe(
     sw2 = power_bus.node("sw2")
 
     bias_ok = str(elec.extra.get("bias_connection", "vout_bus")) == "vout_bus"
-    en_uvlo = builder.power("en_uvlo")
-    ss_atrk = builder.power("ss_atrk")
-    dtrk = builder.power("dtrk")
-    fb = builder.power("fb")
-    comp = builder.power("comp")
-    comp_mid = builder.power("comp_mid")
-    imonout = builder.power("imonout")
-    rt = builder.power("rt")
-    slope = builder.power("slope")
-    cfg = builder.power("cfg")
-    mode = builder.power("mode")
-    sync = builder.power("sync")
-    nflt = builder.power("nflt")
-    vcc = builder.power("vcc")
-    csa = builder.power("csa")
-    csb = builder.power("csb")
-    hb1 = builder.power("hb1")
-    hb2 = builder.power("hb2")
-    ho1_ll = builder.power("ho1_ll")
-    ho2_ll = builder.power("ho2_ll")
+    en_uvlo = builder.power("en_uvlo", style="auto")
+    ss_atrk = builder.power("ss_atrk", style="label")
+    dtrk = builder.power("dtrk", style="label")
+    fb = builder.power("fb", style="auto")
+    comp = builder.power("comp", style="auto")
+    comp_mid = builder.power("comp_mid", style="wire")
+    imonout = builder.power("imonout", style="label")
+    rt = builder.power("rt", style="label")
+    slope = builder.power("slope", style="label")
+    cfg = builder.power("cfg", style="label")
+    mode = builder.power("mode", style="label")
+    sync = builder.power("sync", style="label")
+    nflt = builder.power("nflt", style="auto")
+    vcc = builder.power("vcc", style="label")
+    csa = builder.power("csa", style="auto")
+    csb = builder.power("csb", style="auto")
+    hb1 = builder.power("hb1", style="label")
+    hb2 = builder.power("hb2", style="label")
+    ho1_ll = builder.power("ho1_ll", style="label")
+    ho2_ll = builder.power("ho2_ll", style="label")
     bias = vout if bias_ok else vin
 
-    builder.add_device("R_FB_TOP", "resistor", {"Value": x["r_fb_top_ohm"]}, pins={"P": vout, "N": fb}, section="afe")
-    builder.add_device("R_FB_BOT", "resistor", {"Value": x["r_fb_bot_ohm"]}, pins={"P": fb, "N": gnd}, section="afe")
+    builder.add_device("R_UVLO_TOP", "resistor", {"Value": x["r_uvlo_top_ohm"]}, pins={"P": vin, "N": en_uvlo}, position=(10, 54), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+    builder.add_device("R_UVLO_BOT", "resistor", {"Value": x["r_uvlo_bot_ohm"]}, pins={"P": en_uvlo, "N": gnd}, position=(10, 68), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
 
-    builder.add_device("R_C1", "resistor", {"Value": x["r_c1_ohm"]}, pins={"P": comp, "N": comp_mid}, section="afe")
-    builder.add_device("C_C1", "capacitor", {"Value": x["c_c1_f"], "Vinit": init_vcomp}, pins={"P": comp_mid, "N": gnd}, section="afe")
-    builder.add_device("C_C2", "capacitor", {"Value": x["c_c2_f"], "Vinit": init_vcomp}, pins={"P": comp, "N": gnd}, section="afe")
-
-    builder.add_device("R_RT", "resistor", {"Value": x["r_rt_ohm"]}, pins={"P": rt, "N": gnd}, section="afe")
-    builder.add_device("R_SLOPE", "resistor", {"Value": x["r_slope_ohm"]}, pins={"P": slope, "N": gnd}, section="afe")
-    r_cfg = float(scenario.params.get("r_cfg_ohm", x["r_cfg_ohm"]))
-    builder.add_device("R_CFG", "resistor", {"Value": r_cfg}, pins={"P": cfg, "N": gnd}, section="afe")
-
-    builder.add_device("R_UVLO_TOP", "resistor", {"Value": x["r_uvlo_top_ohm"]}, pins={"P": vin, "N": en_uvlo}, section="afe")
-    builder.add_device("R_UVLO_BOT", "resistor", {"Value": x["r_uvlo_bot_ohm"]}, pins={"P": en_uvlo, "N": gnd}, section="afe")
+    builder.add_device("R_FB_TOP", "resistor", {"Value": x["r_fb_top_ohm"]}, pins={"P": vout, "N": fb}, position=(24, 54), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+    builder.add_device("R_FB_BOT", "resistor", {"Value": x["r_fb_bot_ohm"]}, pins={"P": fb, "N": gnd}, position=(24, 68), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
 
     rail_init = 0.0 if cold_start else vcc_supply
-    builder.add_device("C_SS", "capacitor", {"Value": x["c_ss_f"], "Vinit": rail_init}, pins={"P": ss_atrk, "N": gnd}, section="afe")
-    builder.add_device("C_VCC", "capacitor", {"Value": plant_extra["c_vcc_f"], "Vinit": rail_init}, pins={"P": vcc, "N": gnd}, section="afe")
+    builder.add_device("C_SS", "capacitor", {"Value": x["c_ss_f"], "Vinit": rail_init}, pins={"P": ss_atrk, "N": gnd}, position=(42, 54), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+    builder.add_device("C_VCC", "capacitor", {"Value": plant_extra["c_vcc_f"], "Vinit": rail_init}, pins={"P": vcc, "N": gnd}, position=(56, 54), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+
+    builder.add_device("R_C1", "resistor", {"Value": x["r_c1_ohm"]}, pins={"P": comp, "N": comp_mid}, position=(42, 74), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+    builder.add_device("C_C1", "capacitor", {"Value": x["c_c1_f"], "Vinit": init_vcomp}, pins={"P": comp_mid, "N": gnd}, position=(42, 84), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+    builder.add_device("C_C2", "capacitor", {"Value": x["c_c2_f"], "Vinit": init_vcomp}, pins={"P": comp, "N": gnd}, position=(56, 74), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+
+    builder.add_device("R_RT", "resistor", {"Value": x["r_rt_ohm"]}, pins={"P": rt, "N": gnd}, position=(10, 94), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+    builder.add_device("R_SLOPE", "resistor", {"Value": x["r_slope_ohm"]}, pins={"P": slope, "N": gnd}, position=(20, 94), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+    r_cfg = float(scenario.params.get("r_cfg_ohm", x["r_cfg_ohm"]))
+    builder.add_device("R_CFG", "resistor", {"Value": r_cfg}, pins={"P": cfg, "N": gnd}, position=(30, 94), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+
     bst_init = 0.0 if cold_start else vcc_supply - float(x["ic_bst_diode_vf_v"])
-    builder.add_device("C_BST1", "capacitor", {"Value": plant_extra["c_bst_f"], "Vinit": bst_init}, pins={"P": hb1, "N": sw1}, section="afe")
-    builder.add_device("C_BST2", "capacitor", {"Value": plant_extra["c_bst_f"], "Vinit": bst_init}, pins={"P": hb2, "N": sw2}, section="afe")
+    builder.add_device("C_BST1", "capacitor", {"Value": plant_extra["c_bst_f"], "Vinit": bst_init}, pins={"P": hb1, "N": sw1}, position=(124, 66), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+    builder.add_device("C_BST2", "capacitor", {"Value": plant_extra["c_bst_f"], "Vinit": bst_init}, pins={"P": hb2, "N": sw2}, position=(136, 66), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+    builder.add_device("R_HO1_LL", "resistor", {"Value": elec.inactive_branch_resistance_ohm}, pins={"P": ho1_ll, "N": gnd}, position=(124, 92), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+    builder.add_device("R_HO2_LL", "resistor", {"Value": elec.inactive_branch_resistance_ohm}, pins={"P": ho2_ll, "N": gnd}, position=(136, 92), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
 
-    builder.add_device("R_DIFF1", "resistor", {"Value": x["r_diff1_ohm"]}, pins={"P": sw1, "N": csa}, section="afe")
-    builder.add_device("R_DIFF2", "resistor", {"Value": x["r_diff2_ohm"]}, pins={"P": cs_l, "N": csb}, section="afe")
-    builder.add_device("C_DIFF", "capacitor", {"Value": x["c_diff_f"], "Vinit": 0.0}, pins={"P": csa, "N": csb}, section="afe")
+    builder.add_device("R_DIFF1", "resistor", {"Value": x["r_diff1_ohm"]}, pins={"P": sw1, "N": csa}, position=(74, 26), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+    builder.add_device("R_DIFF2", "resistor", {"Value": x["r_diff2_ohm"]}, pins={"P": cs_l, "N": csb}, position=(80, 26), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+    builder.add_device("C_DIFF", "capacitor", {"Value": x["c_diff_f"], "Vinit": 0.0}, pins={"P": csa, "N": csb}, position=(74, 36), rotation=ORIENT_HORIZ, anchor_pin="P", section="afe")
 
-    builder.add_device("R_NFLT_PU", "resistor", {"Value": x["r_nflt_pullup_ohm"]}, pins={"P": vcc, "N": nflt}, section="afe")
-    nflt_meas = builder.net("nflt_meas")
-    builder.add_device("VP_NFLT", "voltage_probe", {"Gain": ctrl.voltage_probe_gain, "SamplingTime": sampling_zero}, pins={"P": nflt, "Out": nflt_meas}, section="afe")
-    builder.add_device("SCOPE_nflt", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": nflt_meas}, section="afe")
-
-    builder.add_device("R_HO1_LL", "resistor", {"Value": elec.inactive_branch_resistance_ohm}, pins={"P": ho1_ll, "N": gnd}, section="afe")
-    builder.add_device("R_HO2_LL", "resistor", {"Value": elec.inactive_branch_resistance_ohm}, pins={"P": ho2_ll, "N": gnd}, section="afe")
+    builder.add_device("R_NFLT_PU", "resistor", {"Value": x["r_nflt_pullup_ohm"]}, pins={"P": vcc, "N": nflt}, position=(154, 56), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+    nflt_meas = builder.net("nflt_meas", style="wire")
+    builder.add_device("VP_NFLT", "voltage_probe", {"Gain": ctrl.voltage_probe_gain, "SamplingTime": sampling_zero}, pins={"P": nflt, "Out": nflt_meas}, position=(160, 62), rotation=ORIENT_HORIZ, anchor_pin="P", section="afe")
+    builder.add_device("SCOPE_nflt", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": nflt_meas}, position=(170, 62), rotation=ORIENT_HORIZ, anchor_pin="In", section="afe")
 
     ina_gain = float(scenario.params.get("ina_gain_v_per_v", x["ina_gain_v_per_v"]))
-    ina_out = builder.net("ina_out")
-    _probe(builder, "INA_GAIN", vbat, vin, ina_out, ina_gain, sampling_zero)
+    ina_out = builder.net("ina_out", style="auto")
+    _probe(builder, "INA_GAIN", vbat, vin, ina_out, ina_gain, sampling_zero, (8, 134))
 
     if cc_mode == _NATIVE_MODE:
-        isnsp = builder.power("isnsp")
-        isnsn = builder.power("isnsn")
-        cm_level = builder.net("isns_cm_level")
+        isnsp = builder.power("isnsp", style="auto")
+        isnsn = builder.power("isnsn", style="auto")
+        cm_level = builder.net("isns_cm_level", style="wire")
         builder.add_device(
             "K_ISNS_CM",
             "constant",
             {"Value": float(scenario.params.get("isns_cm_v", vcc_supply * 0.5)), "SamplingTime": sampling_zero},
             pins={"Out": cm_level},
+            position=(22, 138),
+            rotation=ORIENT_HORIZ,
+            anchor_pin="Out",
             section="afe",
         )
-        builder.add_device("V_ISNSN_CM", "controlled_voltage_source", pins={"P": isnsn, "N": gnd, "In": cm_level}, section="afe")
-        builder.add_device("V_ISNSP_DIFF", "controlled_voltage_source", pins={"P": isnsp, "N": isnsn, "In": ina_out}, section="afe")
-        imon_mid = builder.power("imon_mid")
-        builder.add_device("R_IMON", "resistor", {"Value": x["r_imon_ohm"]}, pins={"P": imonout, "N": imon_mid}, section="afe")
-        builder.add_device("C_IMON1", "capacitor", {"Value": x["c_imon1_f"], "Vinit": init_vcomp}, pins={"P": imon_mid, "N": gnd}, section="afe")
-        builder.add_device("C_IMON2", "capacitor", {"Value": x["c_imon2_f"], "Vinit": init_vcomp}, pins={"P": imonout, "N": gnd}, section="afe")
+        builder.add_device("V_ISNSN_CM", "controlled_voltage_source", pins={"P": isnsn, "N": gnd, "In": cm_level}, position=(30, 134), rotation=ORIENT_HORIZ, anchor_pin="P", section="afe")
+        builder.add_device("V_ISNSP_DIFF", "controlled_voltage_source", pins={"P": isnsp, "N": isnsn, "In": ina_out}, position=(42, 134), rotation=ORIENT_HORIZ, anchor_pin="P", section="afe")
+        imon_mid = builder.power("imon_mid", style="wire")
+        builder.add_device("R_IMON", "resistor", {"Value": x["r_imon_ohm"]}, pins={"P": imonout, "N": imon_mid}, position=(56, 92), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+        builder.add_device("C_IMON1", "capacitor", {"Value": x["c_imon1_f"], "Vinit": init_vcomp}, pins={"P": imon_mid, "N": gnd}, position=(56, 102), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+        builder.add_device("C_IMON2", "capacitor", {"Value": x["c_imon2_f"], "Vinit": init_vcomp}, pins={"P": imonout, "N": gnd}, position=(66, 94), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
     else:
         isnsp = vbat
         isnsn = vin
-        builder.add_device("R_IMON", "resistor", {"Value": x["r_imon_mon_ohm"]}, pins={"P": imonout, "N": gnd}, section="afe")
-        builder.add_device("C_IMON2", "capacitor", {"Value": x["c_imon2_f"], "Vinit": 0.0}, pins={"P": imonout, "N": gnd}, section="afe")
+        builder.add_device("R_IMON", "resistor", {"Value": x["r_imon_mon_ohm"]}, pins={"P": imonout, "N": gnd}, position=(56, 94), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+        builder.add_device("C_IMON2", "capacitor", {"Value": x["c_imon2_f"], "Vinit": 0.0}, pins={"P": imonout, "N": gnd}, position=(66, 94), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
 
         charge_limit_a = (
             float(scenario.charge_current_limit_a)
@@ -354,11 +388,11 @@ def build_lm51770_board_afe(
             else float(battery.max_charge_current_a)
         )
         cc_threshold = float(x["cc_vref_v"]) * charge_limit_a / float(battery.max_charge_current_a)
-        cc_int = builder.power("cc_int")
-        cc_int_meas = builder.net("cc_int_meas")
-        cc_current = builder.net("cc_current")
+        cc_int = builder.power("cc_int", style="rail", rail_y=134)
+        cc_int_meas = builder.net("cc_int_meas", style="auto")
+        cc_current = builder.net("cc_current", style="auto")
         cc_init = (init_vcomp + diode_vf) if _start_in_charge(scenario) else float(x["cc_clamp_lo_v"])
-        _probe(builder, "VP_CCINT", cc_int, gnd, cc_int_meas, 1.0, sampling_zero)
+        _probe(builder, "VP_CCINT", cc_int, gnd, cc_int_meas, 1.0, sampling_zero, (74, 134))
         builder.add_device(
             "CC_OTA",
             "c_code",
@@ -377,6 +411,7 @@ def build_lm51770_board_afe(
                 ),
             },
             pins={"inputs[0]": ina_out, "inputs[1]": cc_int_meas, "outputs[0]": cc_current},
+            position=(26, 135),
             section="afe",
         )
         _build_override_chain(
@@ -394,6 +429,8 @@ def build_lm51770_board_afe(
             diode_vf,
             diode_rd,
             cc_init,
+            52,
+            134,
         )
 
     boost_select = scenario.charge_voltage_target_v is not None and float(scenario.charge_voltage_target_v) > (
@@ -401,15 +438,15 @@ def build_lm51770_board_afe(
     ) * 0.5
     cv_top = float(x["r_cv_top_boost_ohm"] if boost_select else x["r_cv_top_float_ohm"])
     cv_bot = float(x["r_cv_bot_boost_ohm"] if boost_select else x["r_cv_bot_float_ohm"])
-    vbat_div = builder.power("vbat_div")
-    cv_int = builder.power("cv_int")
-    cv_fb_meas = builder.net("cv_fb_meas")
-    cv_int_meas = builder.net("cv_int_meas")
-    cv_comp_meas = builder.net("cv_comp_meas")
-    cv_enable = builder.net("cv_enable")
-    cv_current = builder.net("cv_current")
-    builder.add_device("R_CV_TOP", "resistor", {"Value": cv_top}, pins={"P": vbat, "N": vbat_div}, section="afe")
-    builder.add_device("R_CV_BOT", "resistor", {"Value": cv_bot}, pins={"P": vbat_div, "N": gnd}, section="afe")
+    vbat_div = builder.power("vbat_div", style="auto")
+    cv_int = builder.power("cv_int", style="rail", rail_y=134)
+    cv_fb_meas = builder.net("cv_fb_meas", style="auto")
+    cv_int_meas = builder.net("cv_int_meas", style="auto")
+    cv_comp_meas = builder.net("cv_comp_meas", style="auto")
+    cv_enable = builder.net("cv_enable", style="auto")
+    cv_current = builder.net("cv_current", style="auto")
+    builder.add_device("R_CV_TOP", "resistor", {"Value": cv_top}, pins={"P": vbat, "N": vbat_div}, position=(128, 128), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
+    builder.add_device("R_CV_BOT", "resistor", {"Value": cv_bot}, pins={"P": vbat_div, "N": gnd}, position=(128, 140), rotation=ORIENT_DOWN, anchor_pin="P", section="afe")
     cv_vref = float(x["cv_vref_v"])
     cv_gate = float(x["cv_aw_gate_frac"]) * cv_vref
     fb_start = init_vbat * cv_bot / (cv_top + cv_bot)
@@ -425,11 +462,14 @@ def build_lm51770_board_afe(
         "piecewise_linear",
         {"TimeValueMatrix": _cv_enable_matrix(spec, scenario), "SamplingTime": sampling_zero},
         pins={"Out": cv_enable},
+        position=(142, 148),
+        rotation=ORIENT_HORIZ,
+        anchor_pin="Out",
         section="afe",
     )
-    _probe(builder, "VP_CVFB", vbat_div, gnd, cv_fb_meas, 1.0, sampling_zero)
-    _probe(builder, "VP_CVINT", cv_int, gnd, cv_int_meas, 1.0, sampling_zero)
-    _probe(builder, "VP_COMP_TRK", comp, gnd, cv_comp_meas, 1.0, sampling_zero)
+    _probe(builder, "VP_CVFB", vbat_div, gnd, cv_fb_meas, 1.0, sampling_zero, (136, 136))
+    _probe(builder, "VP_CVINT", cv_int, gnd, cv_int_meas, 1.0, sampling_zero, (210, 134))
+    _probe(builder, "VP_COMP_TRK", comp, gnd, cv_comp_meas, 1.0, sampling_zero, (138, 158))
     builder.add_device(
         "CV_OTA",
         "c_code",
@@ -458,6 +498,7 @@ def build_lm51770_board_afe(
             "inputs[3]": cv_enable,
             "outputs[0]": cv_current,
         },
+        position=(160, 135),
         section="afe",
     )
     _build_override_chain(
@@ -475,6 +516,8 @@ def build_lm51770_board_afe(
         diode_vf,
         diode_rd,
         cv_init,
+        188,
+        134,
     )
 
     builder.add_scope("C_C2", ("Voltage",))
@@ -524,6 +567,6 @@ def build_lm51770_board_afe(
         "pgnd": gnd,
     }
     return (
-        SenseBus(nets=pin_nets),
+        SenseBus(nets=pin_nets, metadata={"ic_position": (ic_x, ic_y)}),
         GateBus(channels={"dtrk": dtrk, "mode": mode, "sync": sync}),
     )

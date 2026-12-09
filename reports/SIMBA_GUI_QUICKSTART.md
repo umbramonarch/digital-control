@@ -4,11 +4,11 @@
 
 ---
 
-## 1. Pre-Demo License Check & One-Click `.jsimba` Export (2 Minutes)
+## 1. Export & Verification Status (`2026-12-09`)
 
-> **Status on 2026-12-08:** All 3 projects compile with **`0` ERC errors** (`psim check` = `ok: true`), **23/23 C-SIL checks PASS**, **42/42 cached SIMBA suites PASS**, and the custom 32-pin **`PowerICs_4SBB.jsimbalib`** (308 KB) + **34 vector schematic `.svg` previews** are already exported offline. However, SIMBA's license check returned `Invalid License (errorCode=118 / LicenseExpired)` on `2026-12-08`, gating new `.jsimba` writes until the license is refreshed.
+> **Status on 2026-12-09 (LIVE & READY):** SIMBA Desktop license is **active** (`valid=True`, `Trial Period`, expires `2026-12-18`). All 3 projects pass **`.\psim check --json`** (`0` ERC/check errors), **23/23 C-SIL checks PASS**, **58/58 SIMBA scenarios PASS** (including **16/16 live `dc_ups_sscb` `dvt`**, `82/82` checks), and **all 67 `.jsimba` GUI project files** (`14` `buck_ocp` + `23` `lm51770_4sbb` + `30` `dc_ups_sscb`) plus the custom 32-pin **`PowerICs_4SBB.jsimbalib`** are exported on disk and verified via `aesim.simba.JsonProjectRepository`.
 
-**Immediately after renewing/activating your SIMBA Desktop license**, run these 3 scripts sequentially from `d:\projects\digital-control` (keep sequential for 16 GB RAM):
+To re-export after any future firmware or circuit edit, run these 3 scripts sequentially from `d:\projects\digital-control` (keep sequential for 16 GB RAM):
 
 ```powershell
 # 1) Export 14 Buck Digital OCP progression circuits (.jsimba) + validate via JsonProjectRepository
@@ -17,11 +17,9 @@ powershell -ExecutionPolicy Bypass -File .\projects\buck_ocp\simba_gui\export_al
 # 2) Export all 23 LM51770 4-Switch Buck-Boost scenarios (.jsimba + PowerICs_4SBB.jsimbalib)
 powershell -ExecutionPolicy Bypass -File .\projects\lm51770_4sbb\simba_gui\export_all_simba_gui.ps1
 
-# 3) Export all 30 Integrated UPS + Buck SSCB scenarios (add -RunDvt to also solve the 16-scenario industry DVT suite live)
+# 3) Export all 30 Integrated UPS + Buck SSCB scenarios (add -RunDvt to re-run the 16-scenario industry DVT suite live)
 powershell -ExecutionPolicy Bypass -File .\projects\dc_ups_sscb\simba_gui\export_all_simba_gui.ps1
 ```
-
-*(If running completely offline without renewing the license first, open any of the **34 pre-exported vector schematics** under `projects/*/simba_gui/` and inspect the interactive SVG waveforms in [`tomorrow_presentation_and_verification_hub.html`](./tomorrow_presentation_and_verification_hub.html).)*
 
 ---
 
@@ -47,7 +45,7 @@ powershell -ExecutionPolicy Bypass -File .\projects\dc_ups_sscb\simba_gui\export
 | **Demo 6** | `lm51770_4sbb` — 5 A CC → 27.6 V Float CV Handover | `projects\lm51770_4sbb\simba_gui\lm51770_full\S07_cc_cv_float_27p6v\design.jsimba` | `C_IN - Voltage`, `R_ISNS - Current`, `C_C2 - Voltage` | `-5.02 A` CC tapers to `< 0.13 A` at `27.62 V` (zero COMP chatter) |
 | **Demo 7** | `lm51770_4sbb` — Mains Drop Seamless Failover | `projects\lm51770_4sbb\simba_gui\lm51770_full\S10_mains_drop_charge_to_discharge\design.jsimba` | `C_OUT - Voltage`, `L1 - Current`, `R_ISNS - Current` | `-5 A` charge → `+21.8 A` discharge, `V_BUS,min = 23.02 V`, `0.42 ms` settle |
 | **Demo 8** | `dc_ups_sscb` — Compound Mains Drop + Short (MCU) | `projects\dc_ups_sscb\simba_gui\nonideal_smoke\ni_compound_mains_drop_short_mcu\design.jsimba` | `C_OUT - Voltage`, `L_out - Current`, `SCOPE_iref`, `SCOPE_sync_act` | `120 A → 94.4 A` foldback, **`V_BUS,min = 23.07 V` (no UVLO collapse!)** |
-| **Demo 9** | `dc_ups_sscb` — Industry `dvt` Suite (16 Scenarios) | `projects\dc_ups_sscb\simba_gui\dvt\dvt_mains_drop_return_18v\design.jsimba` (plus 15 more) | `C_OUT - Voltage`, `C_out - Voltage`, `R_ISNS - Current`, `SCOPE_dtrk_sel` | Full DVT-01..DVT-09 coverage (`16/16` IR/ERC PASS, `82` checks) |
+| **Demo 9** | `dc_ups_sscb` — Industry `dvt` Suite (16 Scenarios) | `projects\dc_ups_sscb\simba_gui\dvt\dvt_mains_drop_return_18v\design.jsimba` (plus 15 more) | `C_OUT - Voltage`, `C_out - Voltage`, `R_ISNS - Current`, `SCOPE_dtrk_sel` | Full DVT-01..DVT-09 coverage (**`16/16` live PASS**, `82/82` checks, `V_BUS 23.54–24.04 V`, `-5.00 A` return) |
 
 ---
 

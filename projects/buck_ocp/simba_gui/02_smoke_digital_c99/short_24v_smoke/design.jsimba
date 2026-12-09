@@ -1,0 +1,4507 @@
+{
+  "Designs": [
+    {
+      "Id": "790f3856-6514-4007-a572-87ab84403ae5",
+      "Name": "short_24v_smoke_c_sil_smoke",
+      "Circuit": {
+        "Id": "a93ede29-59ef-4327-ac74-e751f52ffb4a",
+        "Devices": [
+          {
+            "LibraryName": "DC Voltage Source",
+            "Top": 30,
+            "Left": 6,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "V_in",
+            "ID": "b90ef117-ba71-471b-aa6b-1dc97b0cdbe4",
+            "Parameters": {
+              "Name": "V_in",
+              "Voltage": "24.0"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "4 3",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 2,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "Voltage": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Ground",
+            "Top": 40,
+            "Left": 7,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "GND_in",
+            "ID": "9d60f975-0640-4692-a477-d97cefbcba31",
+            "Parameters": {
+              "Name": "GND_in"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "4 3",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 2,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              }
+            }
+          },
+          {
+            "LibraryName": "Resistor",
+            "Top": 23,
+            "Left": 16,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "R_cable",
+            "ID": "02a8524d-f2da-496a-9d42-aa77d1e6b96e",
+            "Parameters": {
+              "Name": "R_cable",
+              "Value": "1e-06"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "2 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "Value": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Inductor",
+            "Top": 23,
+            "Left": 26,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "L_cable",
+            "ID": "dcdf3654-0ef6-41ea-8497-b00b9ac68d46",
+            "Parameters": {
+              "Iinit": "20.33898305084746",
+              "Name": "L_cable",
+              "Value": "1e-09"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Iinit": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "2 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "Value": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Resistor",
+            "Top": 32,
+            "Left": 35,
+            "Angle": 90,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "R_cin_esr",
+            "ID": "7f37e639-353f-438e-bf5e-a7cfec61ca3c",
+            "Parameters": {
+              "Name": "R_cin_esr",
+              "Value": "0.001"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "2 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "Value": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Inductor",
+            "Top": 40,
+            "Left": 35,
+            "Angle": 90,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "L_cin_esl",
+            "ID": "564f999a-888d-48a7-ac29-98f8affc2f96",
+            "Parameters": {
+              "Iinit": "0.0",
+              "Name": "L_cin_esl",
+              "Value": "1e-09"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Iinit": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "2 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "Value": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Capacitor",
+            "Top": 48,
+            "Left": 35,
+            "Angle": 90,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "C_in",
+            "ID": "538d60e8-6409-473f-8baa-927801fd06b2",
+            "Parameters": {
+              "Name": "C_in",
+              "Value": "0.00094",
+              "Vinit": "24.0"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "2 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "Value": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Vinit": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Ground",
+            "Top": 54,
+            "Left": 37,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "GND_cin",
+            "ID": "7ac837d4-bb51-4b69-a495-66538baec3b6",
+            "Parameters": {
+              "Name": "GND_cin"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "4 3",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 2,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              }
+            }
+          },
+          {
+            "LibraryName": "Controlled Switch with Threshold",
+            "Top": 22,
+            "Left": 52,
+            "Angle": 0,
+            "HF": false,
+            "VF": true,
+            "Disabled": false,
+            "Name": "S_main",
+            "ID": "415d3e0c-059e-4ada-9ed8-d6377f6b5520",
+            "Parameters": {
+              "Name": "S_main",
+              "OffValue": "0.4",
+              "OnValue": "0.6",
+              "Ron": "1e-06"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "2 3",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "OffValue": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "OnValue": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Ron": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Inductor",
+            "Top": 32,
+            "Left": 63,
+            "Angle": 90,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "L_diode",
+            "ID": "60b15ac1-9d48-4869-9ac4-1045b0e848de",
+            "Parameters": {
+              "Iinit": "0.0",
+              "Name": "L_diode",
+              "Value": "1e-09"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Iinit": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "2 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "Value": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Ideal Diode",
+            "Top": 40,
+            "Left": 63,
+            "Angle": 270,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "D_free",
+            "ID": "4e2f48b8-b2d3-4208-8576-36244b2fbe0a",
+            "Parameters": {
+              "Name": "D_free",
+              "Rd": "1e-06",
+              "Vf": "0.0"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "2 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "Rd": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Vf": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Inductor",
+            "Top": 23,
+            "Left": 76,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "L_out",
+            "ID": "63df0a8b-a297-43a5-b4f1-ea20655cb91f",
+            "Parameters": {
+              "Iinit": "20.33898305084746",
+              "Name": "L_out",
+              "Value": "4.7e-06"
+            },
+            "EnabledScopes": [
+              "Current"
+            ],
+            "ParametersDisplayAttributes": {
+              "Iinit": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "2 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "Value": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Resistor",
+            "Top": 23,
+            "Left": 86,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "R_dcr",
+            "ID": "02e18eec-19be-47e3-852f-050d81284980",
+            "Parameters": {
+              "Name": "R_dcr",
+              "Value": "0.0001"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "2 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "Value": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Resistor",
+            "Top": 32,
+            "Left": 127,
+            "Angle": 90,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "R_cout_esr",
+            "ID": "e6f024c8-6767-469c-82b8-5e4486e340c0",
+            "Parameters": {
+              "Name": "R_cout_esr",
+              "Value": "0.0001"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "2 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "Value": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Inductor",
+            "Top": 40,
+            "Left": 127,
+            "Angle": 90,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "L_cout_esl",
+            "ID": "a1b15d35-8fd7-4ce0-bd20-3c5b0655f5ca",
+            "Parameters": {
+              "Iinit": "0.0",
+              "Name": "L_cout_esl",
+              "Value": "1e-09"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Iinit": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "2 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "Value": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Capacitor",
+            "Top": 48,
+            "Left": 127,
+            "Angle": 90,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "C_out",
+            "ID": "51b06128-7178-4216-b0fc-12344a0030eb",
+            "Parameters": {
+              "Name": "C_out",
+              "Value": "0.00044",
+              "Vinit": "24.0"
+            },
+            "EnabledScopes": [
+              "Voltage"
+            ],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "2 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "Value": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Vinit": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Ground",
+            "Top": 54,
+            "Left": 129,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "GND_cout",
+            "ID": "db228ff3-f77b-4b6f-9840-b7c41114b83f",
+            "Parameters": {
+              "Name": "GND_cout"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "4 3",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 2,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              }
+            }
+          },
+          {
+            "LibraryName": "Resistor",
+            "Top": 32,
+            "Left": 137,
+            "Angle": 90,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "R_base",
+            "ID": "cac78651-e091-4ae1-ac75-a0dd94854059",
+            "Parameters": {
+              "Name": "R_base",
+              "Value": "1.18"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "2 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "Value": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Ground",
+            "Top": 38,
+            "Left": 139,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "GND_base",
+            "ID": "122947b1-4be7-4c2e-9689-7dbe95efb763",
+            "Parameters": {
+              "Name": "GND_base"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "4 3",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 2,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              }
+            }
+          },
+          {
+            "LibraryName": "Resistor",
+            "Top": 23,
+            "Left": 96,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "R_shunt",
+            "ID": "2d465ab9-d9fd-4d1d-b6dc-97c8a3993318",
+            "Parameters": {
+              "Name": "R_shunt",
+              "Value": "0.0001"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "2 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "Value": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Inductor",
+            "Top": 23,
+            "Left": 106,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "L_shunt",
+            "ID": "1ede3e6e-a189-498a-aa0c-99d3b80a98de",
+            "Parameters": {
+              "Iinit": "20.33898305084746",
+              "Name": "L_shunt",
+              "Value": "1e-09"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Iinit": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "2 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "Value": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Current Probe",
+            "Top": 23,
+            "Left": 116,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "I_probe",
+            "ID": "fe62c6a5-c7bc-48d7-a494-00166e097ad7",
+            "Parameters": {
+              "Gain": "1.0",
+              "Name": "I_probe",
+              "SamplingTime": "0.0"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Gain": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Voltage Probe",
+            "Top": 13,
+            "Left": 40,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "VP_in",
+            "ID": "9da646f4-68af-45fd-aefb-5f58d864a828",
+            "Parameters": {
+              "Gain": "1.0",
+              "Name": "VP_in",
+              "SamplingTime": "0.0"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Gain": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Voltage Probe",
+            "Top": 13,
+            "Left": 132,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "VP_out",
+            "ID": "8ffb723c-4215-4bba-a61d-709aaa259b34",
+            "Parameters": {
+              "Gain": "1.0",
+              "Name": "VP_out",
+              "SamplingTime": "0.0"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Gain": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Average",
+            "Top": 78,
+            "Left": 16,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "AVG_iL",
+            "ID": "b49dd422-0d10-4cd2-9771-c691f46b7e01",
+            "Parameters": {
+              "Frequency": "100000.0",
+              "Initial": "20.33898305084746",
+              "Name": "AVG_iL",
+              "SamplingTime": "0.0"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Frequency": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Initial": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Average",
+            "Top": 90,
+            "Left": 16,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "AVG_vin",
+            "ID": "69b3291b-1efe-400d-b37e-75f79e319578",
+            "Parameters": {
+              "Frequency": "100000.0",
+              "Initial": "24.0",
+              "Name": "AVG_vin",
+              "SamplingTime": "0.0"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Frequency": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Initial": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Average",
+            "Top": 102,
+            "Left": 16,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "AVG_vout",
+            "ID": "16e3e4ae-335c-4229-8ef3-74f86ecc2d78",
+            "Parameters": {
+              "Frequency": "100000.0",
+              "Initial": "24.0",
+              "Name": "AVG_vout",
+              "SamplingTime": "0.0"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Frequency": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Initial": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Constant",
+            "Top": 74,
+            "Left": 156,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "K_PWM_FREQ",
+            "ID": "8db84231-28db-4dd1-b605-fd46c8f4d4b6",
+            "Parameters": {
+              "Name": "K_PWM_FREQ",
+              "SamplingTime": "0.0",
+              "Value": "100000.0"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Value": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Constant",
+            "Top": 82,
+            "Left": 156,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "K_PWM_PHASE",
+            "ID": "b6eae852-7cc7-46a9-bc5d-ebc942d0bc29",
+            "Parameters": {
+              "Name": "K_PWM_PHASE",
+              "SamplingTime": "0.0",
+              "Value": "0.0"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Value": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Controlled PWM Generator",
+            "Top": 75,
+            "Left": 174,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "PWM_gen",
+            "ID": "52b9268e-d210-44e4-9a9a-e0e4d7dd91bb",
+            "Parameters": {
+              "FallTime": "0",
+              "MinimalFrequency": "1",
+              "Name": "PWM_gen",
+              "RiseTime": "0",
+              "SamplingTime": "0.0"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "FallTime": {
+                "IsVisible": false,
+                "Suffix": "s",
+                "RelativeLocation": "3 7",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "MinimalFrequency": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "3 8",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "3 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "RiseTime": {
+                "IsVisible": false,
+                "Suffix": "s",
+                "RelativeLocation": "3 6",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "AND",
+            "Top": 79,
+            "Left": 196,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "AND_pwm_enable",
+            "ID": "3c8958db-480b-437b-b082-88f35d8769bd",
+            "Parameters": {
+              "Name": "AND_pwm_enable",
+              "SamplingTime": "0.0"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Constant",
+            "Top": 106,
+            "Left": 156,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "K_OC",
+            "ID": "795f8006-fbb6-4b34-b880-414cad092cfc",
+            "Parameters": {
+              "Name": "K_OC",
+              "SamplingTime": "0.0",
+              "Value": "140.0"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Value": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Comparator (Hysteresis)",
+            "Top": 103,
+            "Left": 174,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "CMP_oc",
+            "ID": "03924917-096a-485f-84ea-d8db684b51f1",
+            "Parameters": {
+              "Hysteresis": "10.0",
+              "Name": "CMP_oc",
+              "SamplingTime": "0.0"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Hysteresis": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Not",
+            "Top": 102,
+            "Left": 196,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "NOT_oc",
+            "ID": "82455326-8b2c-4ec0-b1a5-b2147f9c4569",
+            "Parameters": {
+              "Name": "NOT_oc",
+              "SamplingTime": "0.0"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "AND",
+            "Top": 89,
+            "Left": 216,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "AND_gate_oc",
+            "ID": "854c6d38-2d57-4bfc-a7db-cd0443cc0843",
+            "Parameters": {
+              "Name": "AND_gate_oc",
+              "SamplingTime": "0.0"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Scope",
+            "Top": 91,
+            "Left": 240,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "SCOPE_gate",
+            "ID": "6dab7935-b800-4a1a-8949-cb20a2b49a34",
+            "Parameters": {
+              "Name": "SCOPE_gate",
+              "SamplingTime": "0.0"
+            },
+            "EnabledScopes": [
+              "Value"
+            ],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "0 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Controlled Switch with Threshold",
+            "Top": 31,
+            "Left": 149,
+            "Angle": 90,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "S_fault",
+            "ID": "1eb68ad8-8e2b-4a12-af11-9f81ad399a59",
+            "Parameters": {
+              "Name": "S_fault",
+              "OffValue": "0.4",
+              "OnValue": "0.6",
+              "Ron": "1e-06"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "2 3",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "OffValue": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "OnValue": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Ron": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Resistor",
+            "Top": 40,
+            "Left": 149,
+            "Angle": 90,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "R_fault",
+            "ID": "90392dd1-9efd-4515-acc3-7b9e455ce4e5",
+            "Parameters": {
+              "Name": "R_fault",
+              "Value": "0.01"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "2 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "Value": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Inductor",
+            "Top": 48,
+            "Left": 149,
+            "Angle": 90,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "L_fault",
+            "ID": "d000a1fc-b5d6-4fb2-8883-ea8cf37934c5",
+            "Parameters": {
+              "Iinit": "0.0",
+              "Name": "L_fault",
+              "Value": "1e-06"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Iinit": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "2 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              },
+              "Value": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Ground",
+            "Top": 54,
+            "Left": 151,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "GND_fault",
+            "ID": "326c6210-6830-4185-8a52-d964fc267320",
+            "Parameters": {
+              "Name": "GND_fault"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "4 3",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 2,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              }
+            }
+          },
+          {
+            "LibraryName": "Piecewise Linear",
+            "Top": 126,
+            "Left": 148,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "PWL_fault",
+            "ID": "bef3cf58-3bf5-4c2a-a6db-e0da545a50ed",
+            "Parameters": {
+              "Name": "PWL_fault",
+              "SamplingTime": "0.0",
+              "TimeValueMatrix": "[0.0 0.0; 0.002 0.0; 0.002000001 1.0; 0.021 1.0]"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              },
+              "TimeValueMatrix": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Zero Order Hold",
+            "Top": 78,
+            "Left": 40,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "ZOH_iL",
+            "ID": "3b990737-207f-437b-bdc9-fe128d40337a",
+            "Parameters": {
+              "Name": "ZOH_iL",
+              "SamplingTime": "5e-05"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Zero Order Hold",
+            "Top": 90,
+            "Left": 40,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "ZOH_vin",
+            "ID": "31f63df4-6e2a-48d2-b1dd-b594383f7c50",
+            "Parameters": {
+              "Name": "ZOH_vin",
+              "SamplingTime": "5e-05"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Zero Order Hold",
+            "Top": 102,
+            "Left": 40,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "ZOH_vout",
+            "ID": "0076d010-250c-4ea6-b284-be7e928e4d3d",
+            "Parameters": {
+              "Name": "ZOH_vout",
+              "SamplingTime": "5e-05"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Scope",
+            "Top": 79,
+            "Left": 54,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "SCOPE_iL",
+            "ID": "810acbf2-67d0-42be-8c78-05d88cef0f35",
+            "Parameters": {
+              "Name": "SCOPE_iL",
+              "SamplingTime": "5e-05"
+            },
+            "EnabledScopes": [
+              "Value"
+            ],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "0 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Scope",
+            "Top": 91,
+            "Left": 54,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "SCOPE_vin",
+            "ID": "84179397-868a-4f74-9e7e-7ea2667b4fbc",
+            "Parameters": {
+              "Name": "SCOPE_vin",
+              "SamplingTime": "5e-05"
+            },
+            "EnabledScopes": [
+              "Value"
+            ],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "0 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Scope",
+            "Top": 103,
+            "Left": 54,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "SCOPE_vout",
+            "ID": "64ab156a-d041-47f6-809b-d671379ae97d",
+            "Parameters": {
+              "Name": "SCOPE_vout",
+              "SamplingTime": "5e-05"
+            },
+            "EnabledScopes": [
+              "Value"
+            ],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "0 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "C Code",
+            "Top": 88,
+            "Left": 88,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "CTRL_C",
+            "ID": "6fb6f5db-6b08-447a-a9ec-a60c5bb38938",
+            "Parameters": {
+              "Code": "#include \u0022simba_library.h\u0022\n#include \u003Cstdlib.h\u003E\n#include \u003Cmath.h\u003E\n#ifndef OCP_CONTROL_H\n#define OCP_CONTROL_H\n\ntypedef enum {\n    OCP_STATE_NORMAL = 0,\n    OCP_STATE_CLASSIFY = 1,\n    OCP_STATE_CLASS_TWO = 2,\n    OCP_STATE_CLASS_THREE = 3,\n    OCP_STATE_LATCHOFF = 4,\n    OCP_STATE_RECOVERY_PENDING = 5,\n    OCP_STATE_SOFT_START = 6\n} OcpState;\n\ntypedef enum {\n    OCP_PHASE_INACTIVE = 0,\n    OCP_PHASE_ONE = 1,\n    OCP_PHASE_TWO = 2,\n    OCP_PHASE_THREE = 3,\n    OCP_PHASE_COMPLETE = 4\n} OcpPhase;\n\ntypedef struct {\n    double trip_current_a;\n    double release_current_a;\n    double detection_window_s;\n    double classification_class_one_current_a;\n    double classification_class_two_current_a;\n    double classification_voltage_floor_v;\n    double phase_one_current_a;\n    double phase_one_duration_s;\n    double phase_two_current_a;\n    double phase_two_duration_s;\n    double phase_three_current_a;\n    double phase_three_duration_s;\n    double recovery_release_time_s;\n    double recovery_off_duration_s;\n    double soft_start_duration_s;\n    double maximum_duty;\n    double sample_period_s;\n    double output_capacitance_f;\n    double proportional_gain;\n    double integral_gain;\n    double nominal_input_voltage_v;\n    double minimum_input_voltage_v;\n    double duty_saturation_tolerance;\n    int mcu_quantize_enabled;\n    int adc_bits;\n    double adc_current_full_scale_a;\n    double adc_voltage_full_scale_v;\n    int pwm_bits;\n} OcpConfig;\n\ntypedef struct {\n    int primed;\n    int state;\n    int phase;\n    int fault_class;\n    double trip_timer_s;\n    double state_timer_s;\n    double recovery_timer_s;\n    double integrator;\n    double duty;\n    double prev_i_a;\n    double prev_vin_v;\n    double prev_vout_v;\n} OcpRegisters;\n\ntypedef struct {\n    double i_meas_a;\n    double vin_meas_v;\n    double vout_meas_v;\n} OcpInputs;\n\ntypedef struct {\n    double duty;\n    double enable;\n    double state;\n    double phase;\n    double iref_a;\n    double i_att_a;\n} OcpOutputs;\n\nvoid ocp_init(OcpRegisters* regs);\nOcpOutputs ocp_step(const OcpConfig* cfg, OcpRegisters* regs, OcpInputs raw_in);\n\n#endif\n\n\nstatic double ocp_quantize(double value, double min_val, double max_val, int bits) {\n    double clamped = fmin(fmax(value, min_val), max_val);\n    double span = max_val - min_val;\n    int safe_bits;\n    double steps;\n    double normalized;\n    if (span \u003C= 0.0 || bits \u003C= 0) {\n        return clamped;\n    }\n    safe_bits = bits \u003E 30 ? 30 : bits;\n    steps = ldexp(1.0, safe_bits) - 1.0;\n    normalized = (clamped - min_val) / span;\n    return min_val \u002B (floor(normalized * steps \u002B 0.5) / steps) * span;\n}\n\nvoid ocp_init(OcpRegisters* regs) {\n    regs-\u003Eprimed = 0;\n    regs-\u003Estate = OCP_STATE_NORMAL;\n    regs-\u003Ephase = OCP_PHASE_INACTIVE;\n    regs-\u003Efault_class = 0;\n    regs-\u003Etrip_timer_s = 0.0;\n    regs-\u003Estate_timer_s = 0.0;\n    regs-\u003Erecovery_timer_s = 0.0;\n    regs-\u003Eintegrator = 0.0;\n    regs-\u003Eduty = 1.0;\n    regs-\u003Eprev_i_a = 0.0;\n    regs-\u003Eprev_vin_v = 0.0;\n    regs-\u003Eprev_vout_v = 0.0;\n}\n\nOcpOutputs ocp_step(const OcpConfig* cfg, OcpRegisters* regs, OcpInputs raw_in) {\n    OcpInputs in = raw_in;\n    OcpOutputs out;\n    double vin_avg;\n    double i_avg;\n    double dvout;\n    double icap;\n    double vout_avg;\n    double i_att_a;\n    int cur_state;\n    int cur_phase;\n    int cur_class;\n    double cur_trip_t;\n    double cur_state_t;\n    double cur_rec_t;\n    double cur_integ;\n    double cur_duty;\n    int class_meas;\n    int trip;\n    int fresh;\n    int active;\n    int limiting;\n    double tdet_eval;\n    int classify_now;\n    int class_next;\n    int class_eff;\n    double total1;\n    double total2;\n    double total3;\n    int phase_next;\n    int state_next;\n    double trip_t_next;\n    double state_t_next;\n    double rec_t_next;\n    double iref_a;\n    double enable;\n    double err;\n    double vin_safe;\n    double ff;\n    double unsat;\n    int freeze;\n    double integ_next;\n    double pi_clamped;\n    double softduty;\n    double duty_next;\n    double out_duty;\n\n    if (cfg-\u003Emcu_quantize_enabled) {\n        in.i_meas_a = ocp_quantize(raw_in.i_meas_a, 0.0, cfg-\u003Eadc_current_full_scale_a, cfg-\u003Eadc_bits);\n        in.vin_meas_v = ocp_quantize(raw_in.vin_meas_v, 0.0, cfg-\u003Eadc_voltage_full_scale_v, cfg-\u003Eadc_bits);\n        in.vout_meas_v = ocp_quantize(raw_in.vout_meas_v, 0.0, cfg-\u003Eadc_voltage_full_scale_v, cfg-\u003Eadc_bits);\n    }\n\n    if (!regs-\u003Eprimed) {\n        regs-\u003Eprev_i_a = in.i_meas_a;\n        regs-\u003Eprev_vin_v = in.vin_meas_v;\n        regs-\u003Eprev_vout_v = in.vout_meas_v;\n        regs-\u003Eprimed = 1;\n    }\n\n    vin_avg = 0.5 * (in.vin_meas_v \u002B regs-\u003Eprev_vin_v);\n    i_avg = 0.5 * (in.i_meas_a \u002B regs-\u003Eprev_i_a);\n    dvout = in.vout_meas_v - regs-\u003Eprev_vout_v;\n    icap = (cfg-\u003Eoutput_capacitance_f / cfg-\u003Esample_period_s) * dvout;\n    vout_avg = fmax(0.5 * (in.vout_meas_v \u002B regs-\u003Eprev_vout_v), cfg-\u003Eclassification_voltage_floor_v);\n    i_att_a = vin_avg * fmax(i_avg - icap, 0.0) / vout_avg;\n\n    cur_state = regs-\u003Estate;\n    cur_phase = regs-\u003Ephase;\n    cur_class = regs-\u003Efault_class;\n    cur_trip_t = regs-\u003Etrip_timer_s;\n    cur_state_t = regs-\u003Estate_timer_s;\n    cur_rec_t = regs-\u003Erecovery_timer_s;\n    cur_integ = regs-\u003Eintegrator;\n    cur_duty = regs-\u003Eduty;\n\n    class_meas = (i_att_a \u003E= cfg-\u003Eclassification_class_one_current_a)\n        ? 1\n        : ((i_att_a \u003E= cfg-\u003Eclassification_class_two_current_a) ? 2 : 3);\n    trip = (in.i_meas_a \u003E= cfg-\u003Etrip_current_a) ? 1 : 0;\n    fresh = ((cur_state == OCP_STATE_NORMAL || cur_state == OCP_STATE_SOFT_START) \u0026\u0026 trip) ? 1 : 0;\n    active = (cur_state == OCP_STATE_CLASSIFY || cur_state == OCP_STATE_CLASS_TWO || cur_state == OCP_STATE_CLASS_THREE || cur_state == OCP_STATE_RECOVERY_PENDING) ? 1 : 0;\n    limiting = (cur_state == OCP_STATE_CLASSIFY || cur_state == OCP_STATE_CLASS_TWO || cur_state == OCP_STATE_CLASS_THREE) ? 1 : 0;\n\n    tdet_eval = fmax(cfg-\u003Edetection_window_s - cfg-\u003Esample_period_s, 0.0);\n    classify_now = (cur_state == OCP_STATE_CLASSIFY \u0026\u0026 cur_class == 0 \u0026\u0026 cur_state_t \u003E= tdet_eval) ? 1 : 0;\n    class_next = fresh ? 0 : (classify_now ? class_meas : cur_class);\n    class_eff = classify_now ? class_meas : cur_class;\n\n    total1 = cfg-\u003Ephase_one_duration_s \u002B cfg-\u003Ephase_two_duration_s \u002B cfg-\u003Ephase_three_duration_s;\n    total2 = cfg-\u003Edetection_window_s \u002B cfg-\u003Ephase_two_duration_s \u002B cfg-\u003Ephase_three_duration_s;\n    total3 = cfg-\u003Edetection_window_s \u002B cfg-\u003Ephase_three_duration_s;\n\n    if (active) {\n        if (class_eff == 1) {\n            if (cur_trip_t \u003E= total1) {\n                phase_next = OCP_PHASE_COMPLETE;\n            } else if (cur_trip_t \u003C cfg-\u003Ephase_one_duration_s) {\n                phase_next = OCP_PHASE_ONE;\n            } else if (cur_trip_t \u003C cfg-\u003Ephase_one_duration_s \u002B cfg-\u003Ephase_two_duration_s) {\n                phase_next = OCP_PHASE_TWO;\n            } else {\n                phase_next = OCP_PHASE_THREE;\n            }\n        } else if (class_eff == 2) {\n            if (cur_trip_t \u003E= total2) {\n                phase_next = OCP_PHASE_COMPLETE;\n            } else if (cur_trip_t \u003C cfg-\u003Edetection_window_s) {\n                phase_next = OCP_PHASE_ONE;\n            } else if (cur_trip_t \u003C cfg-\u003Edetection_window_s \u002B cfg-\u003Ephase_two_duration_s) {\n                phase_next = OCP_PHASE_TWO;\n            } else {\n                phase_next = OCP_PHASE_THREE;\n            }\n        } else if (class_eff == 3) {\n            if (cur_trip_t \u003E= total3) {\n                phase_next = OCP_PHASE_COMPLETE;\n            } else if (cur_trip_t \u003C cfg-\u003Edetection_window_s) {\n                phase_next = OCP_PHASE_ONE;\n            } else {\n                phase_next = OCP_PHASE_THREE;\n            }\n        } else {\n            phase_next = OCP_PHASE_ONE;\n        }\n    } else if (cur_state == OCP_STATE_LATCHOFF) {\n        phase_next = OCP_PHASE_COMPLETE;\n    } else {\n        phase_next = OCP_PHASE_INACTIVE;\n    }\n\n    if (fresh) {\n        state_next = OCP_STATE_CLASSIFY;\n    } else if (cur_state == OCP_STATE_LATCHOFF) {\n        state_next = (cur_state_t \u003E= cfg-\u003Erecovery_off_duration_s) ? OCP_STATE_SOFT_START : OCP_STATE_LATCHOFF;\n    } else if (cur_state == OCP_STATE_SOFT_START) {\n        if (trip) {\n            state_next = OCP_STATE_CLASSIFY;\n        } else if (cur_state_t \u003E= cfg-\u003Esoft_start_duration_s) {\n            state_next = OCP_STATE_NORMAL;\n        } else {\n            state_next = OCP_STATE_SOFT_START;\n        }\n    } else if (active) {\n        if (phase_next == OCP_PHASE_COMPLETE) {\n            state_next = OCP_STATE_LATCHOFF;\n        } else if (cur_state == OCP_STATE_RECOVERY_PENDING) {\n            state_next = trip ? phase_next : OCP_STATE_RECOVERY_PENDING;\n        } else if (limiting \u0026\u0026 cur_rec_t \u003E= cfg-\u003Erecovery_release_time_s) {\n            state_next = OCP_STATE_RECOVERY_PENDING;\n        } else if (classify_now) {\n            if (class_eff == 1) {\n                state_next = OCP_STATE_CLASSIFY;\n            } else if (class_eff == 2) {\n                state_next = OCP_STATE_CLASS_TWO;\n            } else {\n                state_next = OCP_STATE_CLASS_THREE;\n            }\n        } else {\n            state_next = phase_next;\n        }\n    } else {\n        state_next = cur_state;\n    }\n\n    trip_t_next = fresh ? 0.0 : (active ? (cur_trip_t \u002B cfg-\u003Esample_period_s) : cur_trip_t);\n    state_t_next = (cur_state == state_next) ? (cur_state_t \u002B cfg-\u003Esample_period_s) : 0.0;\n    rec_t_next = (limiting \u0026\u0026 (cur_duty \u003E= cfg-\u003Emaximum_duty - cfg-\u003Eduty_saturation_tolerance) \u0026\u0026 (in.i_meas_a \u003C cfg-\u003Erelease_current_a))\n        ? (cur_rec_t \u002B cfg-\u003Esample_period_s)\n        : 0.0;\n\n    iref_a = cfg-\u003Ephase_three_current_a;\n    if (active) {\n        if (cur_phase == OCP_PHASE_ONE) {\n            iref_a = cfg-\u003Ephase_one_current_a;\n        } else if (cur_phase == OCP_PHASE_TWO) {\n            iref_a = cfg-\u003Ephase_two_current_a;\n        }\n    }\n\n    enable = (cur_state == OCP_STATE_LATCHOFF) ? 0.0 : 1.0;\n\n    err = iref_a - in.i_meas_a;\n    vin_safe = fmax(in.vin_meas_v, cfg-\u003Eminimum_input_voltage_v);\n    ff = in.vout_meas_v / vin_safe;\n    unsat = ff \u002B (cfg-\u003Eproportional_gain * err \u002B cfg-\u003Eintegral_gain * cur_integ) * cfg-\u003Enominal_input_voltage_v / vin_safe;\n    freeze = ((unsat \u003E cfg-\u003Emaximum_duty \u0026\u0026 err \u003E 0.0) || (unsat \u003C 0.0 \u0026\u0026 err \u003C 0.0)) ? 1 : 0;\n    integ_next = limiting ? (freeze ? cur_integ : (cur_integ \u002B err * cfg-\u003Esample_period_s)) : 0.0;\n    pi_clamped = fmin(fmax(unsat, 0.0), cfg-\u003Emaximum_duty);\n    softduty = fmin(cfg-\u003Emaximum_duty, cfg-\u003Emaximum_duty * cur_state_t / cfg-\u003Esoft_start_duration_s);\n\n    if (cur_state == OCP_STATE_LATCHOFF) {\n        duty_next = 0.0;\n    } else if (cur_state == OCP_STATE_SOFT_START) {\n        duty_next = softduty;\n    } else if (limiting) {\n        duty_next = pi_clamped;\n    } else {\n        duty_next = 1.0;\n    }\n\n    if (cfg-\u003Emcu_quantize_enabled) {\n        duty_next = ocp_quantize(duty_next, 0.0, 1.0, cfg-\u003Epwm_bits);\n    }\n\n    out_duty = cur_duty;\n    if (cfg-\u003Emcu_quantize_enabled) {\n        out_duty = ocp_quantize(out_duty, 0.0, 1.0, cfg-\u003Epwm_bits);\n    }\n\n    out.duty = out_duty;\n    out.enable = enable;\n    out.state = (double)cur_state;\n    out.phase = (double)cur_phase;\n    out.iref_a = iref_a;\n    out.i_att_a = i_att_a;\n\n    regs-\u003Estate = state_next;\n    regs-\u003Ephase = phase_next;\n    regs-\u003Efault_class = class_next;\n    regs-\u003Etrip_timer_s = trip_t_next;\n    regs-\u003Estate_timer_s = state_t_next;\n    regs-\u003Erecovery_timer_s = rec_t_next;\n    regs-\u003Eintegrator = integ_next;\n    regs-\u003Eduty = duty_next;\n    regs-\u003Eprev_i_a = in.i_meas_a;\n    regs-\u003Eprev_vin_v = in.vin_meas_v;\n    regs-\u003Eprev_vout_v = in.vout_meas_v;\n\n    return out;\n}\nstatic const OcpConfig CFG = {\n    30,\n    27,\n    0.0001,\n    115,\n    55,\n    0.20000000000000001,\n    120,\n    0.014999999999999999,\n    60,\n    0.029999999999999999,\n    30,\n    0.5,\n    0.001,\n    60,\n    0.0030000000000000001,\n    0.97999999999999998,\n    5.0000000000000002e-05,\n    0.00044000000000000002,\n    0.0016000000000000001,\n    3.5,\n    24,\n    18,\n    0.001,\n    0,\n    12,\n    250,\n    60,\n    11\n};\ntypedef struct {\n    OcpRegisters regs;\n} model_data;\nmodel_data data;\nvoid initialize() {\n    ocp_init(\u0026data.regs);\n}\nvoid calculate_outputs(double* outputs, double* inputs, double time, double time_step) {\n    OcpInputs in_vals;\n    OcpOutputs out_vals;\n    (void)time;\n    (void)time_step;\n    in_vals.i_meas_a = inputs[0];\n    in_vals.vin_meas_v = inputs[1];\n    in_vals.vout_meas_v = inputs[2];\n    out_vals = ocp_step(\u0026CFG, \u0026data.regs, in_vals);\n    outputs[0] = out_vals.duty;\n    outputs[1] = out_vals.enable;\n    outputs[2] = out_vals.state;\n    outputs[3] = out_vals.phase;\n    outputs[4] = out_vals.iref_a;\n    outputs[5] = out_vals.i_att_a;\n}\nvoid terminate() {\n}\ndouble next_discontinuity_event(double time, double time_step) {\n    (void)time;\n    (void)time_step;\n    return SIMBA_EVENT_TIME_UNDEFINED;\n}\nvoid* snapshot(snapshot_mode mode, void* snapshot_ptr) {\n    model_data* model_data_ptr;\n    switch (mode) {\n        case SNAPSHOT_CREATE:\n            model_data_ptr = (model_data*)malloc(sizeof(model_data));\n            if (model_data_ptr == 0) return 0;\n            *model_data_ptr = data;\n            return (void*)model_data_ptr;\n        case SNAPSHOT_UPDATE:\n            model_data_ptr = (model_data*)snapshot_ptr;\n            *model_data_ptr = data;\n            return snapshot_ptr;\n        case SNAPSHOT_LOAD:\n            model_data_ptr = (model_data*)snapshot_ptr;\n            data = *model_data_ptr;\n            return snapshot_ptr;\n        case SNAPSHOT_DELETE:\n            free(snapshot_ptr);\n            return 0;\n    }\n    return 0;\n}",
+              "Name": "CTRL_C",
+              "NumberOfInputs": "3",
+              "NumberOfOutputs": "6",
+              "OptionalAdditionalIncludeDirectory": "",
+              "SamplingTime": "5e-05"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Code": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "4 12",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#3C3C3C"
+              },
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "4 0",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#3C3C3C"
+              },
+              "NumberOfInputs": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#3C3C3C"
+              },
+              "NumberOfOutputs": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#3C3C3C"
+              },
+              "OptionalAdditionalIncludeDirectory": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "4 11",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#3C3C3C"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Scope",
+            "Top": 73,
+            "Left": 128,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "SCOPE_duty",
+            "ID": "68b5a64d-39d3-48d7-a397-3fce427c3001",
+            "Parameters": {
+              "Name": "SCOPE_duty",
+              "SamplingTime": "5e-05"
+            },
+            "EnabledScopes": [
+              "Value"
+            ],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "0 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Scope",
+            "Top": 81,
+            "Left": 128,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "SCOPE_enable",
+            "ID": "4c8e0776-9913-49a8-9b6a-4c8c84f7dc96",
+            "Parameters": {
+              "Name": "SCOPE_enable",
+              "SamplingTime": "5e-05"
+            },
+            "EnabledScopes": [
+              "Value"
+            ],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "0 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Scope",
+            "Top": 89,
+            "Left": 128,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "SCOPE_state",
+            "ID": "655610ce-a3c7-4e35-88df-20bae008cefa",
+            "Parameters": {
+              "Name": "SCOPE_state",
+              "SamplingTime": "5e-05"
+            },
+            "EnabledScopes": [
+              "Value"
+            ],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "0 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Scope",
+            "Top": 97,
+            "Left": 128,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "SCOPE_phase",
+            "ID": "86499134-3f1a-4fcd-b5ba-e671a7fde302",
+            "Parameters": {
+              "Name": "SCOPE_phase",
+              "SamplingTime": "5e-05"
+            },
+            "EnabledScopes": [
+              "Value"
+            ],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "0 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Scope",
+            "Top": 105,
+            "Left": 128,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "SCOPE_iref",
+            "ID": "9dc405a4-ce84-474f-a310-18db0f845d54",
+            "Parameters": {
+              "Name": "SCOPE_iref",
+              "SamplingTime": "5e-05"
+            },
+            "EnabledScopes": [
+              "Value"
+            ],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "0 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Scope",
+            "Top": 113,
+            "Left": 128,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "SCOPE_iatt",
+            "ID": "028301e5-c303-4f86-b5d4-98405d58ea89",
+            "Parameters": {
+              "Name": "SCOPE_iatt",
+              "SamplingTime": "5e-05"
+            },
+            "EnabledScopes": [
+              "Value"
+            ],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": true,
+                "Suffix": "",
+                "RelativeLocation": "0 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              },
+              "SamplingTime": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 2",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "Black"
+              }
+            }
+          },
+          {
+            "LibraryName": "Ground",
+            "Top": 46,
+            "Left": 65,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "GND_1",
+            "ID": "45c84071-6c81-4839-b231-13f4996dd93b",
+            "Parameters": {
+              "Name": "GND_1"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "4 3",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 2,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#0081BC"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Input Connector Label",
+            "Top": 28,
+            "Left": 116,
+            "Angle": 90,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "raw_current",
+            "ID": "14562e0a-d61f-4c26-8bfd-5094d9a46686",
+            "Parameters": {
+              "Name": "raw_current"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 79,
+            "Left": 10,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "raw_current",
+            "ID": "9eb48451-a5d0-4c62-9af3-484edda95bc6",
+            "Parameters": {
+              "Name": "raw_current"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 103,
+            "Left": 168,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "raw_current",
+            "ID": "b8c16c74-3e25-4c64-9f6f-10b6a9771ddc",
+            "Parameters": {
+              "Name": "raw_current"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Input Connector Label",
+            "Top": 13,
+            "Left": 46,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "raw_vin",
+            "ID": "b8894996-9e8c-4c1a-8275-944bee5072d1",
+            "Parameters": {
+              "Name": "raw_vin"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 91,
+            "Left": 10,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "raw_vin",
+            "ID": "d0ff4589-4523-4c69-999d-f9d7ae26ff23",
+            "Parameters": {
+              "Name": "raw_vin"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Input Connector Label",
+            "Top": 13,
+            "Left": 138,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "raw_vout",
+            "ID": "88e53aa1-8f41-4624-9cab-749296564031",
+            "Parameters": {
+              "Name": "raw_vout"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 103,
+            "Left": 10,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "raw_vout",
+            "ID": "37c239d3-a530-45a9-97ff-0f04cbd1a69b",
+            "Parameters": {
+              "Name": "raw_vout"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Input Connector Label",
+            "Top": 79,
+            "Left": 22,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "avg_current",
+            "ID": "e6a04969-b987-4a44-a02c-4b3926f3255e",
+            "Parameters": {
+              "Name": "avg_current"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 79,
+            "Left": 34,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "avg_current",
+            "ID": "e1a258f8-b54e-463b-8eb7-6222de067787",
+            "Parameters": {
+              "Name": "avg_current"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 91,
+            "Left": 82,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "avg_current",
+            "ID": "965fb629-4a00-4d5f-a8e6-cc30d298722e",
+            "Parameters": {
+              "Name": "avg_current"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Input Connector Label",
+            "Top": 91,
+            "Left": 22,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "avg_vin",
+            "ID": "48b48f6f-dc19-4f73-a7d0-cc866430ab91",
+            "Parameters": {
+              "Name": "avg_vin"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 91,
+            "Left": 34,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "avg_vin",
+            "ID": "fc49d2cb-250e-4f73-83c9-db37c81dcb31",
+            "Parameters": {
+              "Name": "avg_vin"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 94,
+            "Left": 82,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "avg_vin",
+            "ID": "bba8b5cd-2241-45b7-b035-a51a5d1d7573",
+            "Parameters": {
+              "Name": "avg_vin"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Input Connector Label",
+            "Top": 103,
+            "Left": 22,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "avg_vout",
+            "ID": "0c7c6bf6-e48b-4afa-8ea7-63711f0af4db",
+            "Parameters": {
+              "Name": "avg_vout"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 103,
+            "Left": 34,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "avg_vout",
+            "ID": "a5a425e4-ea37-46de-a930-490009cf64d2",
+            "Parameters": {
+              "Name": "avg_vout"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 97,
+            "Left": 82,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "avg_vout",
+            "ID": "b401b024-fe4c-41cd-809b-0f3f06f0f260",
+            "Parameters": {
+              "Name": "avg_vout"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 77,
+            "Left": 168,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "duty_command",
+            "ID": "3623fb26-d1e4-4f82-a8da-e74eddba7cce",
+            "Parameters": {
+              "Name": "duty_command"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Input Connector Label",
+            "Top": 89,
+            "Left": 109,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "duty_command",
+            "ID": "33eec89f-6c18-49b2-bd35-1952ff87c476",
+            "Parameters": {
+              "Name": "duty_command"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 73,
+            "Left": 122,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "duty_command",
+            "ID": "0abc5bf2-6698-428f-9810-1b1bf8e77d0f",
+            "Parameters": {
+              "Name": "duty_command"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 81,
+            "Left": 190,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "enable_command",
+            "ID": "481005a3-9507-4dc3-baf8-b1b30e7763e3",
+            "Parameters": {
+              "Name": "enable_command"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Input Connector Label",
+            "Top": 91,
+            "Left": 109,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "enable_command",
+            "ID": "88cbefcb-0e5e-43f8-94ec-46e257db8e4e",
+            "Parameters": {
+              "Name": "enable_command"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 81,
+            "Left": 122,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "enable_command",
+            "ID": "79a86ce4-0a4a-477c-9203-03b9ec123253",
+            "Parameters": {
+              "Name": "enable_command"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Input Connector Label",
+            "Top": 90,
+            "Left": 222,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "gate_command",
+            "ID": "91852c8c-c9bb-4e78-85a0-5c80b181604c",
+            "Parameters": {
+              "Name": "gate_command"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 29,
+            "Left": 53,
+            "Angle": 270,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "gate_command",
+            "ID": "38c51b23-0ffc-4f49-add3-e7c6804adc86",
+            "Parameters": {
+              "Name": "gate_command"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 91,
+            "Left": 234,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "gate_command",
+            "ID": "7a90071c-db71-4051-a9fd-08beb31415f6",
+            "Parameters": {
+              "Name": "gate_command"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 32,
+            "Left": 156,
+            "Angle": 0,
+            "HF": true,
+            "VF": false,
+            "Disabled": false,
+            "Name": "fault_command",
+            "ID": "9d865fe0-d84f-4881-84ae-b93e348a3a14",
+            "Parameters": {
+              "Name": "fault_command"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Input Connector Label",
+            "Top": 127,
+            "Left": 154,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "fault_command",
+            "ID": "360233db-1efc-48db-824a-f23141e0f9d9",
+            "Parameters": {
+              "Name": "fault_command"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Input Connector Label",
+            "Top": 93,
+            "Left": 109,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "state_out",
+            "ID": "467e5d4b-40b1-40af-9236-4e393567642b",
+            "Parameters": {
+              "Name": "state_out"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 89,
+            "Left": 122,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "state_out",
+            "ID": "a291aa84-2fcc-4820-b1eb-9ca45560cc1a",
+            "Parameters": {
+              "Name": "state_out"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Input Connector Label",
+            "Top": 95,
+            "Left": 109,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "phase_out",
+            "ID": "4a96745d-a61b-451d-b595-980f26c9413a",
+            "Parameters": {
+              "Name": "phase_out"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 97,
+            "Left": 122,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "phase_out",
+            "ID": "43c2c2d5-ac18-47d3-b207-8c270cf1c517",
+            "Parameters": {
+              "Name": "phase_out"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Input Connector Label",
+            "Top": 97,
+            "Left": 109,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "iref_out",
+            "ID": "2fa01aff-8fa0-4555-be3e-24bece038f8d",
+            "Parameters": {
+              "Name": "iref_out"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 105,
+            "Left": 122,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "iref_out",
+            "ID": "776d12d2-6c98-4be8-8763-098b254593ac",
+            "Parameters": {
+              "Name": "iref_out"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Input Connector Label",
+            "Top": 99,
+            "Left": 109,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "iatt_out",
+            "ID": "08bf5f20-6e36-4714-8173-9c378141feb0",
+            "Parameters": {
+              "Name": "iatt_out"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          },
+          {
+            "LibraryName": "Control Output Connector Label",
+            "Top": 113,
+            "Left": 122,
+            "Angle": 0,
+            "HF": false,
+            "VF": false,
+            "Disabled": false,
+            "Name": "iatt_out",
+            "ID": "72919656-5a76-4235-8e40-ff17f0bdbeb6",
+            "Parameters": {
+              "Name": "iatt_out"
+            },
+            "EnabledScopes": [],
+            "ParametersDisplayAttributes": {
+              "Name": {
+                "IsVisible": false,
+                "Suffix": "",
+                "RelativeLocation": "1 -1",
+                "UnrotatedWidth": 2,
+                "UnrotatedHeight": 1,
+                "FontSize": 12,
+                "HorizontalTextAlignment": 1,
+                "VerticalTextAlignment": 1,
+                "Color": "#04B404"
+              }
+            }
+          }
+        ],
+        "Connectors": [
+          {
+            "Segments": [
+              {
+                "StartX": 8,
+                "StartY": 30,
+                "EndX": 8,
+                "EndY": 24
+              },
+              {
+                "StartX": 16,
+                "StartY": 24,
+                "EndX": 8,
+                "EndY": 24
+              }
+            ],
+            "Name": "C2"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 22,
+                "StartY": 24,
+                "EndX": 26,
+                "EndY": 24
+              }
+            ],
+            "Name": "C1"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 40,
+                "StartY": 14,
+                "EndX": 38,
+                "EndY": 14
+              },
+              {
+                "StartX": 38,
+                "StartY": 14,
+                "EndX": 38,
+                "EndY": 24
+              },
+              {
+                "StartX": 38,
+                "StartY": 24,
+                "EndX": 38,
+                "EndY": 30
+              },
+              {
+                "StartX": 32,
+                "StartY": 24,
+                "EndX": 38,
+                "EndY": 24
+              },
+              {
+                "StartX": 38,
+                "StartY": 24,
+                "EndX": 52,
+                "EndY": 24
+              }
+            ],
+            "Name": "C4"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 38,
+                "StartY": 36,
+                "EndX": 38,
+                "EndY": 38
+              }
+            ],
+            "Name": "C3"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 38,
+                "StartY": 44,
+                "EndX": 38,
+                "EndY": 46
+              }
+            ],
+            "Name": "C5"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 66,
+                "StartY": 30,
+                "EndX": 66,
+                "EndY": 24
+              },
+              {
+                "StartX": 58,
+                "StartY": 24,
+                "EndX": 66,
+                "EndY": 24
+              },
+              {
+                "StartX": 66,
+                "StartY": 24,
+                "EndX": 76,
+                "EndY": 24
+              }
+            ],
+            "Name": "C6"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 66,
+                "StartY": 36,
+                "EndX": 66,
+                "EndY": 38
+              }
+            ],
+            "Name": "C7"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 82,
+                "StartY": 24,
+                "EndX": 86,
+                "EndY": 24
+              }
+            ],
+            "Name": "C8"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 92,
+                "StartY": 24,
+                "EndX": 96,
+                "EndY": 24
+              }
+            ],
+            "Name": "C9"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 152,
+                "StartY": 30,
+                "EndX": 152,
+                "EndY": 24
+              },
+              {
+                "StartX": 140,
+                "StartY": 30,
+                "EndX": 140,
+                "EndY": 24
+              },
+              {
+                "StartX": 132,
+                "StartY": 14,
+                "EndX": 130,
+                "EndY": 14
+              },
+              {
+                "StartX": 140,
+                "StartY": 24,
+                "EndX": 152,
+                "EndY": 24
+              },
+              {
+                "StartX": 120,
+                "StartY": 24,
+                "EndX": 130,
+                "EndY": 24
+              },
+              {
+                "StartX": 130,
+                "StartY": 24,
+                "EndX": 140,
+                "EndY": 24
+              },
+              {
+                "StartX": 130,
+                "StartY": 14,
+                "EndX": 130,
+                "EndY": 24
+              },
+              {
+                "StartX": 130,
+                "StartY": 24,
+                "EndX": 130,
+                "EndY": 30
+              }
+            ],
+            "Name": "C10"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 130,
+                "StartY": 36,
+                "EndX": 130,
+                "EndY": 38
+              }
+            ],
+            "Name": "C11"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 130,
+                "StartY": 44,
+                "EndX": 130,
+                "EndY": 46
+              }
+            ],
+            "Name": "C12"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 102,
+                "StartY": 24,
+                "EndX": 106,
+                "EndY": 24
+              }
+            ],
+            "Name": "C13"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 112,
+                "StartY": 24,
+                "EndX": 116,
+                "EndY": 24
+              }
+            ],
+            "Name": "C14"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 152,
+                "StartY": 36,
+                "EndX": 152,
+                "EndY": 38
+              }
+            ],
+            "Name": "C15"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 152,
+                "StartY": 44,
+                "EndX": 152,
+                "EndY": 46
+              }
+            ],
+            "Name": "C16"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 8,
+                "StartY": 38,
+                "EndX": 8,
+                "EndY": 40
+              }
+            ],
+            "Name": "C17"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 66,
+                "StartY": 44,
+                "EndX": 66,
+                "EndY": 46
+              }
+            ],
+            "Name": "C18"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 38,
+                "StartY": 52,
+                "EndX": 38,
+                "EndY": 54
+              }
+            ],
+            "Name": "C19"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 130,
+                "StartY": 52,
+                "EndX": 130,
+                "EndY": 54
+              }
+            ],
+            "Name": "C20"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 140,
+                "StartY": 36,
+                "EndX": 140,
+                "EndY": 38
+              }
+            ],
+            "Name": "C21"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 152,
+                "StartY": 52,
+                "EndX": 152,
+                "EndY": 54
+              }
+            ],
+            "Name": "C22"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 118,
+                "StartY": 25,
+                "EndX": 118,
+                "EndY": 27
+              }
+            ],
+            "Name": "C23"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 16,
+                "StartY": 80,
+                "EndX": 14,
+                "EndY": 80
+              }
+            ],
+            "Name": "C24"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 174,
+                "StartY": 104,
+                "EndX": 172,
+                "EndY": 104
+              }
+            ],
+            "Name": "C25"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 44,
+                "StartY": 14,
+                "EndX": 46,
+                "EndY": 14
+              }
+            ],
+            "Name": "C26"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 16,
+                "StartY": 92,
+                "EndX": 14,
+                "EndY": 92
+              }
+            ],
+            "Name": "C27"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 136,
+                "StartY": 14,
+                "EndX": 138,
+                "EndY": 14
+              }
+            ],
+            "Name": "C28"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 16,
+                "StartY": 104,
+                "EndX": 14,
+                "EndY": 104
+              }
+            ],
+            "Name": "C29"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 20,
+                "StartY": 80,
+                "EndX": 22,
+                "EndY": 80
+              }
+            ],
+            "Name": "C30"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 40,
+                "StartY": 80,
+                "EndX": 38,
+                "EndY": 80
+              }
+            ],
+            "Name": "C31"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 88,
+                "StartY": 92,
+                "EndX": 86,
+                "EndY": 92
+              }
+            ],
+            "Name": "C32"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 20,
+                "StartY": 92,
+                "EndX": 22,
+                "EndY": 92
+              }
+            ],
+            "Name": "C33"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 40,
+                "StartY": 92,
+                "EndX": 38,
+                "EndY": 92
+              }
+            ],
+            "Name": "C34"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 88,
+                "StartY": 95,
+                "EndX": 86,
+                "EndY": 95
+              }
+            ],
+            "Name": "C35"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 20,
+                "StartY": 104,
+                "EndX": 22,
+                "EndY": 104
+              }
+            ],
+            "Name": "C36"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 40,
+                "StartY": 104,
+                "EndX": 38,
+                "EndY": 104
+              }
+            ],
+            "Name": "C37"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 88,
+                "StartY": 98,
+                "EndX": 86,
+                "EndY": 98
+              }
+            ],
+            "Name": "C38"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 174,
+                "StartY": 78,
+                "EndX": 172,
+                "EndY": 78
+              }
+            ],
+            "Name": "C39"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 102,
+                "StartY": 92,
+                "EndX": 104,
+                "EndY": 92
+              },
+              {
+                "StartX": 104,
+                "StartY": 92,
+                "EndX": 104,
+                "EndY": 90
+              },
+              {
+                "StartX": 109,
+                "StartY": 90,
+                "EndX": 104,
+                "EndY": 90
+              }
+            ],
+            "Name": "C40"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 128,
+                "StartY": 74,
+                "EndX": 126,
+                "EndY": 74
+              }
+            ],
+            "Name": "C41"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 196,
+                "StartY": 82,
+                "EndX": 194,
+                "EndY": 82
+              }
+            ],
+            "Name": "C42"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 102,
+                "StartY": 93,
+                "EndX": 105,
+                "EndY": 93
+              },
+              {
+                "StartX": 105,
+                "StartY": 93,
+                "EndX": 105,
+                "EndY": 92
+              },
+              {
+                "StartX": 109,
+                "StartY": 92,
+                "EndX": 105,
+                "EndY": 92
+              }
+            ],
+            "Name": "C43"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 128,
+                "StartY": 82,
+                "EndX": 126,
+                "EndY": 82
+              }
+            ],
+            "Name": "C44"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 160,
+                "StartY": 76,
+                "EndX": 174,
+                "EndY": 76
+              }
+            ],
+            "Name": "C45"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 160,
+                "StartY": 84,
+                "EndX": 174,
+                "EndY": 84
+              },
+              {
+                "StartX": 174,
+                "StartY": 80,
+                "EndX": 174,
+                "EndY": 84
+              }
+            ],
+            "Name": "C47"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 182,
+                "StartY": 78,
+                "EndX": 196,
+                "EndY": 78
+              },
+              {
+                "StartX": 196,
+                "StartY": 80,
+                "EndX": 196,
+                "EndY": 78
+              }
+            ],
+            "Name": "C48"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 200,
+                "StartY": 81,
+                "EndX": 216,
+                "EndY": 81
+              },
+              {
+                "StartX": 216,
+                "StartY": 90,
+                "EndX": 216,
+                "EndY": 81
+              }
+            ],
+            "Name": "C49"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 160,
+                "StartY": 108,
+                "EndX": 174,
+                "EndY": 108
+              },
+              {
+                "StartX": 174,
+                "StartY": 106,
+                "EndX": 174,
+                "EndY": 108
+              }
+            ],
+            "Name": "C50"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 178,
+                "StartY": 105,
+                "EndX": 196,
+                "EndY": 105
+              },
+              {
+                "StartX": 196,
+                "StartY": 104,
+                "EndX": 196,
+                "EndY": 105
+              }
+            ],
+            "Name": "C51"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 200,
+                "StartY": 104,
+                "EndX": 216,
+                "EndY": 104
+              },
+              {
+                "StartX": 216,
+                "StartY": 92,
+                "EndX": 216,
+                "EndY": 104
+              }
+            ],
+            "Name": "C52"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 220,
+                "StartY": 91,
+                "EndX": 222,
+                "EndY": 91
+              }
+            ],
+            "Name": "C46"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 55,
+                "StartY": 26,
+                "EndX": 55,
+                "EndY": 28
+              }
+            ],
+            "Name": "C53"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 240,
+                "StartY": 92,
+                "EndX": 238,
+                "EndY": 92
+              }
+            ],
+            "Name": "C54"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 154,
+                "StartY": 33,
+                "EndX": 156,
+                "EndY": 33
+              }
+            ],
+            "Name": "C55"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 152,
+                "StartY": 128,
+                "EndX": 154,
+                "EndY": 128
+              }
+            ],
+            "Name": "C56"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 44,
+                "StartY": 80,
+                "EndX": 54,
+                "EndY": 80
+              }
+            ],
+            "Name": "C57"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 44,
+                "StartY": 92,
+                "EndX": 54,
+                "EndY": 92
+              }
+            ],
+            "Name": "C58"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 44,
+                "StartY": 104,
+                "EndX": 54,
+                "EndY": 104
+              }
+            ],
+            "Name": "C59"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 102,
+                "StartY": 94,
+                "EndX": 109,
+                "EndY": 94
+              }
+            ],
+            "Name": "C60"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 128,
+                "StartY": 90,
+                "EndX": 126,
+                "EndY": 90
+              }
+            ],
+            "Name": "C61"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 102,
+                "StartY": 95,
+                "EndX": 106,
+                "EndY": 95
+              },
+              {
+                "StartX": 106,
+                "StartY": 95,
+                "EndX": 106,
+                "EndY": 96
+              },
+              {
+                "StartX": 109,
+                "StartY": 96,
+                "EndX": 106,
+                "EndY": 96
+              }
+            ],
+            "Name": "C62"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 128,
+                "StartY": 98,
+                "EndX": 126,
+                "EndY": 98
+              }
+            ],
+            "Name": "C63"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 102,
+                "StartY": 96,
+                "EndX": 105,
+                "EndY": 96
+              },
+              {
+                "StartX": 105,
+                "StartY": 96,
+                "EndX": 105,
+                "EndY": 98
+              },
+              {
+                "StartX": 109,
+                "StartY": 98,
+                "EndX": 105,
+                "EndY": 98
+              }
+            ],
+            "Name": "C64"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 128,
+                "StartY": 106,
+                "EndX": 126,
+                "EndY": 106
+              }
+            ],
+            "Name": "C65"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 102,
+                "StartY": 97,
+                "EndX": 104,
+                "EndY": 97
+              },
+              {
+                "StartX": 104,
+                "StartY": 97,
+                "EndX": 104,
+                "EndY": 100
+              },
+              {
+                "StartX": 109,
+                "StartY": 100,
+                "EndX": 104,
+                "EndY": 100
+              }
+            ],
+            "Name": "C66"
+          },
+          {
+            "Segments": [
+              {
+                "StartX": 128,
+                "StartY": 114,
+                "EndX": 126,
+                "EndY": 114
+              }
+            ],
+            "Name": "C67"
+          }
+        ],
+        "Name": "Top Circuit",
+        "Variables": [],
+        "VariableFile": "",
+        "Symbol": null
+      },
+      "TransientAnalysis": {
+        "EndTime": "0.02",
+        "FixedTimeStep": false,
+        "SaveInitialPoint": true,
+        "CompressScopes": true,
+        "DualStageElectroThermalAnalysis": false,
+        "StopAtSteadyState": false,
+        "TimeStep": "2.5e-08",
+        "BaseFrequencyParameterEnabled": false,
+        "NumberOfBasePeriodsSavedParameterEnabled": false,
+        "BaseFrequency": "60",
+        "NumberOfBasePeriodsSaved": "1",
+        "DisplayName": "short_24v_smoke_c_sil_smoke - Transient"
+      }
+    }
+  ],
+  "Libraries": [],
+  "ProjectResults": [],
+  "TestBenches": [],
+  "ThermalData": [],
+  "PythonScripts": []
+}

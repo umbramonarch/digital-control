@@ -73,6 +73,7 @@ UpsOcpOutputs ups_ocp_step(const UpsOcpConfig* cfg, UpsOcpRegisters* regs, UpsOc
     double droop_scale;
     double vout_eff;
     double i_fold_cap;
+    int vbus_hold;
     double enable;
     double err;
     double vin_safe;
@@ -100,6 +101,11 @@ UpsOcpOutputs ups_ocp_step(const UpsOcpConfig* cfg, UpsOcpRegisters* regs, UpsOc
         regs->prev_vbus_v = in.vbus_meas_v;
         regs->prev_vout_v = in.vout_meas_v;
         regs->vout_filt_v = in.vout_meas_v;
+        if (in.vbus_meas_v < cfg->minimum_input_voltage_v) {
+            regs->state = OCP_STATE_SOFT_START;
+            regs->duty = 0.0;
+            regs->state_timer_s = 0.0;
+        }
         regs->primed = 1;
     } else {
         regs->vout_filt_v += cfg->vout_filter_alpha * (in.vout_meas_v - regs->vout_filt_v);
@@ -124,8 +130,12 @@ UpsOcpOutputs ups_ocp_step(const UpsOcpConfig* cfg, UpsOcpRegisters* regs, UpsOc
     class_meas = (i_att_a >= cfg->classification_class_one_current_a)
         ? 1
         : ((i_att_a >= cfg->classification_class_two_current_a) ? 2 : 3);
-    trip = (in.i_meas_a >= cfg->trip_current_a) ? 1 : 0;
-    fresh = ((cur_state == OCP_STATE_NORMAL || cur_state == OCP_STATE_SOFT_START) && trip) ? 1 : 0;
+    trip = ((in.i_meas_a >= cfg->trip_current_a && regs->prev_i_a >= cfg->trip_current_a)
+        || (in.i_meas_a >= cfg->classification_class_two_current_a)) ? 1 : 0;
+    vbus_hold = ((cur_state == OCP_STATE_SOFT_START)
+        && (in.vbus_meas_v < cfg->minimum_input_voltage_v
+            || (cur_state_t <= 0.0 && in.vbus_meas_v < cfg->vbus_droop_start_v))) ? 1 : 0;
+    fresh = ((cur_state == OCP_STATE_NORMAL || (cur_state == OCP_STATE_SOFT_START && !vbus_hold)) && trip) ? 1 : 0;
     active = (cur_state == OCP_STATE_CLASSIFY || cur_state == OCP_STATE_CLASS_TWO || cur_state == OCP_STATE_CLASS_THREE || cur_state == OCP_STATE_RECOVERY_PENDING) ? 1 : 0;
     limiting = (cur_state == OCP_STATE_CLASSIFY || cur_state == OCP_STATE_CLASS_TWO || cur_state == OCP_STATE_CLASS_THREE) ? 1 : 0;
 
@@ -178,10 +188,14 @@ UpsOcpOutputs ups_ocp_step(const UpsOcpConfig* cfg, UpsOcpRegisters* regs, UpsOc
 
     if (fresh) {
         state_next = OCP_STATE_CLASSIFY;
+    } else if (cur_state == OCP_STATE_NORMAL && in.vbus_meas_v < cfg->minimum_input_voltage_v) {
+        state_next = OCP_STATE_SOFT_START;
     } else if (cur_state == OCP_STATE_LATCHOFF) {
         state_next = (cur_state_t >= cfg->recovery_off_duration_s) ? OCP_STATE_SOFT_START : OCP_STATE_LATCHOFF;
     } else if (cur_state == OCP_STATE_SOFT_START) {
-        if (trip) {
+        if (vbus_hold) {
+            state_next = OCP_STATE_SOFT_START;
+        } else if (trip) {
             state_next = OCP_STATE_CLASSIFY;
         } else if (cur_state_t >= cfg->soft_start_duration_s) {
             state_next = OCP_STATE_NORMAL;
@@ -211,7 +225,7 @@ UpsOcpOutputs ups_ocp_step(const UpsOcpConfig* cfg, UpsOcpRegisters* regs, UpsOc
     }
 
     trip_t_next = fresh ? 0.0 : (active ? (cur_trip_t + cfg->sample_period_s) : cur_trip_t);
-    state_t_next = (cur_state == state_next) ? (cur_state_t + cfg->sample_period_s) : 0.0;
+    state_t_next = vbus_hold ? 0.0 : ((cur_state == state_next) ? (cur_state_t + cfg->sample_period_s) : 0.0);
     rec_t_next = (limiting && (cur_duty >= cfg->maximum_duty - cfg->duty_saturation_tolerance) && (in.i_meas_a < cfg->release_current_a))
         ? (cur_rec_t + cfg->sample_period_s)
         : 0.0;
@@ -250,7 +264,7 @@ UpsOcpOutputs ups_ocp_step(const UpsOcpConfig* cfg, UpsOcpRegisters* regs, UpsOc
     (void)in.v_imon_v;
     (void)in.v_nflt_v;
 
-    enable = (cur_state == OCP_STATE_LATCHOFF) ? 0.0 : 1.0;
+    enable = (cur_state == OCP_STATE_LATCHOFF || vbus_hold) ? 0.0 : 1.0;
 
     err = iref_a - in.i_meas_a;
     vin_safe = fmax(in.vbus_meas_v, cfg->minimum_input_voltage_v);
@@ -261,7 +275,7 @@ UpsOcpOutputs ups_ocp_step(const UpsOcpConfig* cfg, UpsOcpRegisters* regs, UpsOc
     pi_clamped = fmin(fmax(unsat, 0.0), cfg->maximum_duty);
     softduty = fmin(cfg->maximum_duty, cfg->maximum_duty * cur_state_t / cfg->soft_start_duration_s);
 
-    if (cur_state == OCP_STATE_LATCHOFF) {
+    if (cur_state == OCP_STATE_LATCHOFF || vbus_hold || (cur_state == OCP_STATE_NORMAL && state_next == OCP_STATE_SOFT_START)) {
         duty_next = 0.0;
     } else if (cur_state == OCP_STATE_SOFT_START) {
         duty_next = softduty;
@@ -275,13 +289,13 @@ UpsOcpOutputs ups_ocp_step(const UpsOcpConfig* cfg, UpsOcpRegisters* regs, UpsOc
         duty_next = ups_ocp_quantize(duty_next, 0.0, 1.0, cfg->pwm_bits);
     }
 
-    out_duty = cur_duty;
+    out_duty = vbus_hold ? 0.0 : cur_duty;
     if (cfg->mcu_quantize_enabled) {
         out_duty = ups_ocp_quantize(out_duty, 0.0, 1.0, cfg->pwm_bits);
     }
 
     dtrk_sel = mains_present ? 1.0 : 2.0;
-    sync_active = (cur_state == OCP_STATE_CLASSIFY || cur_state == OCP_STATE_CLASS_TWO || cur_state == OCP_STATE_CLASS_THREE || cur_state == OCP_STATE_SOFT_START) ? 1.0 : 0.0;
+    sync_active = (cur_state == OCP_STATE_CLASSIFY || cur_state == OCP_STATE_CLASS_TWO || cur_state == OCP_STATE_CLASS_THREE || (cur_state == OCP_STATE_SOFT_START && !vbus_hold)) ? 1.0 : 0.0;
 
     out.duty = out_duty;
     out.enable = enable;

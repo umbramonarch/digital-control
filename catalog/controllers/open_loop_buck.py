@@ -32,12 +32,15 @@ def build_open_loop_buck(
     avg_vin = sense_bus.net("avg_vin")
     avg_vout = sense_bus.net("avg_vout")
 
-    builder.add_device("PWL_duty", "piecewise_linear", {"TimeValueMatrix": duty_matrix, "SamplingTime": sampling_zero}, pins={"Out": duty_net}, position=(40, 118), section="control")
-    builder.add_device("K_ENABLE", "constant", {"Value": 1.0, "SamplingTime": sampling_zero}, pins={"Out": enable_net}, position=(40, 130), section="control")
-    builder.add_device("SCOPE_duty", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": duty_net}, position=(62, 108), section="control")
-    builder.add_device("SCOPE_iL", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": avg_il}, position=(124, 108), section="control")
-    builder.add_device("SCOPE_vin", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": avg_vin}, position=(124, 118), section="control")
-    builder.add_device("SCOPE_vout", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": avg_vout}, position=(124, 128), section="control")
+    ctrl_y = int(sense_bus.metadata.get("control_y", 80))
+
+    builder.add_device("SCOPE_iL", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": avg_il}, position=(34, ctrl_y), anchor_pin="In", section="control")
+    builder.add_device("SCOPE_vin", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": avg_vin}, position=(34, ctrl_y + 12), anchor_pin="In", section="control")
+    builder.add_device("SCOPE_vout", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": avg_vout}, position=(34, ctrl_y + 24), anchor_pin="In", section="control")
+
+    builder.add_device("PWL_duty", "piecewise_linear", {"TimeValueMatrix": duty_matrix, "SamplingTime": sampling_zero}, pins={"Out": duty_net}, position=(84, ctrl_y), anchor_pin="Out", section="control")
+    builder.add_device("SCOPE_duty", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": duty_net}, position=(108, ctrl_y), anchor_pin="In", section="control")
+    builder.add_device("K_ENABLE", "constant", {"Value": 1.0, "SamplingTime": sampling_zero}, pins={"Out": enable_net}, position=(84, ctrl_y + 14), anchor_pin="Out", section="control")
 
     builder.add_signal("duty", "SCOPE_duty - Value", "1")
     builder.add_signal("measured_current", "SCOPE_iL - Value", "A")

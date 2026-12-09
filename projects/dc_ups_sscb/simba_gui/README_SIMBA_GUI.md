@@ -4,14 +4,11 @@
 
 ---
 
-## 1. Current License Note & One-Command `.jsimba` Export
+## 1. Export & Live DVT Verification Status (`2026-12-09`)
 
-> **SIMBA License Status (`2026-12-08`):** `aesim.simba.License.IsLicenseValid(True)` returned `False` (`errorCode=118`, `InvalidLicence` / `LicenseExpired`), which blocks both `.\psim export` (`JsonProjectRepository`) and uncached `.\psim run` solves until the SIMBA license is renewed/activated on this machine.
->
-> - **All 4 existing suites (14/14 scenarios)** passed `100%` from verified SIMBA runs (`2026-12-07` cached runs re-verified `2026-12-08`), and **all 16 new `dvt` suite scenarios** compiled with **`0` ERC errors**, `0` missing signals, and `82` executable checks.
-> - **Compiled SIMBA SVG schematic previews** from the verified runs are already available offline in [`schematics/`](./schematics/).
+> **Verified Live on `2026-12-09`:** All **5 suites (30/30 scenarios)** — including the **16-scenario industry `dvt` suite (`16/16 PASS`, `82/82` checks)** — passed live in SIMBA with `0` ERC errors and `7/7` C-SIL PASS. All **30 `design.jsimba` project files** plus the 32-pin **`PowerICs_4SBB.jsimbalib`** (`libs/PowerICs_4SBB.jsimbalib` & `libs/lm51770.jsimbalib`) are exported on disk and verified via `aesim.simba.JsonProjectRepository`, alongside compiled `.svg` schematic previews under [`schematics/`](./schematics/).
 
-### Immediately After Renewing Your SIMBA License
+### Re-Export Command (After Any Future Firmware or Circuit Edit)
 
 Run this single PowerShell command from the monorepo root (`d:\projects\digital-control`):
 
@@ -19,7 +16,7 @@ Run this single PowerShell command from the monorepo root (`d:\projects\digital-
 # Export all 5 suites (.jsimba + PowerICs_4SBB.jsimbalib) and verify every file loads cleanly:
 .\projects\dc_ups_sscb\simba_gui\export_all_simba_gui.ps1
 
-# Or export AND execute the live 16-scenario industry DVT suite + refresh the report:
+# Or export AND re-execute the live 16-scenario industry DVT suite + refresh the report:
 .\projects\dc_ups_sscb\simba_gui\export_all_simba_gui.ps1 -RunDvt
 ```
 
@@ -52,10 +49,10 @@ Equivalently, export individual suites manually:
 | Suite | Fidelity Tier | Scenarios | Verified Status | Key Demo Highlights |
 |---|---|---:|---|---|
 | `open_loop` | Ideal switches, open-loop PWM | 2 | **2/2 PASS** (cached) | `ol_boost_pass` (18 V -> 24 V boost pass-through), `ol_buck_chop` (50% Buck OCP chopping) |
-| `smoke` | Ideal switches + 32-pin `LM51770` + C99 MCU SIL | 7 | **7/7 PASS** (cached) | Passthrough charge (`-5 A`), 18 V Boost / 30 V Buck discharge, Mains & 18 V bolted short (`120 A`), `50 mΩ` battery foldback, compound mains-drop + short |
-| `nonideal_smoke` | Real parasitics (`real_estimate`) + 12-bit ADC / 11-bit PWM MCU | 3 | **3/3 PASS** (cached) | `ni_cc_to_cv_float` (`27.6 V` handover), `ni_compound_mains_drop_short_mcu` (`VBUS >= 18 V`), `ni_fault_clear_recovery` |
-| `stress_detailed` | `2 ns` step, `IPT015N10N5` Datasheet MOSFET + `VS-80CPQ100PBF` Detailed Diode + Saturable `L_out` | 2 | **2/2 PASS** (cached) | `sd_bolted_short_18v_bat` (`V_DS <= 80 V`, `V_out >= -1.5 V`, `I_peak <= 155 A`), `sd_class2_overload_24v` (`60 A` Class-2) |
-| `dvt` | Real parasitics (`real_estimate`) + quantized MCU SIL (`_STAGE_REAL_MCU`) | 16 | **16/16 IR/ERC PASS (0 errors, 82 checks)** — queued for live SIMBA run post-renewal | Complete industry DVT-01..DVT-09: `18/24/30 V` reg + subharmonic FFT, cold black-start, 3-regime load steps, mains drop & return reversal, Float/Boost CC-CV, Phase 1->2 stepping, UVLO/`nFLT` recovery |
+| `smoke` | Ideal switches + 32-pin `LM51770` + C99 MCU SIL | 7 | **7/7 PASS** (live `2026-12-09`) | Passthrough charge (`-5 A`), 18 V Boost / 30 V Buck discharge, Mains & 18 V bolted short (`120 A`), `50 mΩ` battery foldback, compound mains-drop + short |
+| `nonideal_smoke` | Real parasitics (`real_estimate`) + 12-bit ADC / 11-bit PWM MCU | 3 | **3/3 PASS** (live `2026-12-09`) | `ni_cc_to_cv_float` (`27.6 V` handover), `ni_compound_mains_drop_short_mcu` (`VBUS >= 18 V`), `ni_fault_clear_recovery` |
+| `stress_detailed` | `2 ns` step, `IPT015N10N5` Datasheet MOSFET + `VS-80CPQ100PBF` Detailed Diode + Saturable `L_out` | 2 | **2/2 PASS** (verified) | `sd_bolted_short_18v_bat` (`V_DS <= 80 V`, `V_out >= -1.5 V`, `I_peak <= 155 A`), `sd_class2_overload_24v` (`60 A` Class-2) |
+| `dvt` | Real parasitics (`real_estimate`) + quantized MCU SIL (`_STAGE_REAL_MCU`) | 16 | **16/16 PASS (live `2026-12-09`, `82/82` checks, `0` ERC)** | Complete industry DVT-01..DVT-09: `18/24/30 V` reg + boost FFT (`-38 dB`), cold black-start (`I_L1 = 37.93 A`), 3-regime load steps, mains drop & return (`-5.00 A`), Float/Boost CC-CV, Phase 1->2 (`120->60 A`), UVLO/`nFLT` recovery |
 
 ---
 

@@ -159,13 +159,15 @@ def build_c_sil_buck_ocp(
     iref_net = builder.net("iref_out")
     iatt_net = builder.net("iatt_out")
 
-    builder.add_device("ZOH_iL", "zero_order_hold", {"SamplingTime": ts}, pins={"In": avg_il, "Out": sampled_il}, position=(24, 108), section="control")
-    builder.add_device("ZOH_vin", "zero_order_hold", {"SamplingTime": ts}, pins={"In": avg_vin, "Out": sampled_vin}, position=(24, 122), section="control")
-    builder.add_device("ZOH_vout", "zero_order_hold", {"SamplingTime": ts}, pins={"In": avg_vout, "Out": sampled_vout}, position=(24, 136), section="control")
+    ctrl_y = int(sense_bus.metadata.get("control_y", 80))
 
-    builder.add_device("SCOPE_iL", "control_scope", {"SamplingTime": ts}, pins={"In": sampled_il}, position=(48, 154), section="control")
-    builder.add_device("SCOPE_vin", "control_scope", {"SamplingTime": ts}, pins={"In": sampled_vin}, position=(48, 166), section="control")
-    builder.add_device("SCOPE_vout", "control_scope", {"SamplingTime": ts}, pins={"In": sampled_vout}, position=(48, 178), section="control")
+    builder.add_device("ZOH_iL", "zero_order_hold", {"SamplingTime": ts}, pins={"In": avg_il, "Out": sampled_il}, position=(40, ctrl_y), anchor_pin="In", section="control")
+    builder.add_device("ZOH_vin", "zero_order_hold", {"SamplingTime": ts}, pins={"In": avg_vin, "Out": sampled_vin}, position=(40, ctrl_y + 12), anchor_pin="In", section="control")
+    builder.add_device("ZOH_vout", "zero_order_hold", {"SamplingTime": ts}, pins={"In": avg_vout, "Out": sampled_vout}, position=(40, ctrl_y + 24), anchor_pin="In", section="control")
+
+    builder.add_device("SCOPE_iL", "control_scope", {"SamplingTime": ts}, pins={"In": sampled_il}, position=(54, ctrl_y), anchor_pin="In", section="control")
+    builder.add_device("SCOPE_vin", "control_scope", {"SamplingTime": ts}, pins={"In": sampled_vin}, position=(54, ctrl_y + 12), anchor_pin="In", section="control")
+    builder.add_device("SCOPE_vout", "control_scope", {"SamplingTime": ts}, pins={"In": sampled_vout}, position=(54, ctrl_y + 24), anchor_pin="In", section="control")
 
     builder.add_device(
         "CTRL_C",
@@ -187,16 +189,16 @@ def build_c_sil_buck_ocp(
             "outputs[4]": iref_net,
             "outputs[5]": iatt_net,
         },
-        position=(84, 118),
+        position=(88, ctrl_y + 8),
         section="control",
     )
 
-    builder.add_device("SCOPE_duty", "control_scope", {"SamplingTime": ts}, pins={"In": duty_net}, position=(124, 108), section="control")
-    builder.add_device("SCOPE_enable", "control_scope", {"SamplingTime": ts}, pins={"In": enable_net}, position=(124, 120), section="control")
-    builder.add_device("SCOPE_state", "control_scope", {"SamplingTime": ts}, pins={"In": state_net}, position=(124, 132), section="control")
-    builder.add_device("SCOPE_phase", "control_scope", {"SamplingTime": ts}, pins={"In": phase_net}, position=(124, 144), section="control")
-    builder.add_device("SCOPE_iref", "control_scope", {"SamplingTime": ts}, pins={"In": iref_net}, position=(124, 156), section="control")
-    builder.add_device("SCOPE_iatt", "control_scope", {"SamplingTime": ts}, pins={"In": iatt_net}, position=(124, 168), section="control")
+    builder.add_device("SCOPE_duty", "control_scope", {"SamplingTime": ts}, pins={"In": duty_net}, position=(128, ctrl_y - 6), anchor_pin="In", section="control")
+    builder.add_device("SCOPE_enable", "control_scope", {"SamplingTime": ts}, pins={"In": enable_net}, position=(128, ctrl_y + 2), anchor_pin="In", section="control")
+    builder.add_device("SCOPE_state", "control_scope", {"SamplingTime": ts}, pins={"In": state_net}, position=(128, ctrl_y + 10), anchor_pin="In", section="control")
+    builder.add_device("SCOPE_phase", "control_scope", {"SamplingTime": ts}, pins={"In": phase_net}, position=(128, ctrl_y + 18), anchor_pin="In", section="control")
+    builder.add_device("SCOPE_iref", "control_scope", {"SamplingTime": ts}, pins={"In": iref_net}, position=(128, ctrl_y + 26), anchor_pin="In", section="control")
+    builder.add_device("SCOPE_iatt", "control_scope", {"SamplingTime": ts}, pins={"In": iatt_net}, position=(128, ctrl_y + 34), anchor_pin="In", section="control")
 
     builder.add_signal("duty", "SCOPE_duty - Value", "1", ts)
     builder.add_signal("measured_current", "SCOPE_iL - Value", "A", ts)

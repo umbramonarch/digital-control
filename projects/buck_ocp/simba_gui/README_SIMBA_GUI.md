@@ -4,18 +4,15 @@ This directory organizes ready-to-open SIMBA Desktop GUI schematics and project 
 
 ---
 
-## 1. Current License & Export Status (`2026-12-08`)
+## 1. Export & Verification Status (`2026-12-09`)
 
-- **All 13 `buck_ocp` suites (80/80 scenarios)** compile with **0 IR/ERC errors** (`.\psim inspect buck_ocp`).
-- **Pre-exported offline schematics (`.svg`)** for `open_loop`, `smoke`, and `ac_sweep` are already copied under `schematics/` for immediate inspection in any browser.
-- **SIMBA `.jsimba` export status:** On `2026-12-08`, `aesim.simba` (`JsonProjectRepository` -> `Simba.Data.License.ThrowIfInvalidLicense()`) returned `Invalid License (InvalidLicence)` / `errorCode=118` (and `LicenseExpired` offline), which gates generating new `.jsimba` files until the SIMBA license is refreshed.
-- **One-Command Export After License Refresh:** Once your SIMBA Desktop license or `.env` key is active, run:
+- **All 14 `buck_ocp` suites (82/82 scenarios)** compile with **0 IR/ERC errors** (`.\psim check`).
+- **All 16 SIMBA Desktop GUI `.jsimba` project files** across the 9 progression tiers below (including the flagship complete non-ideal multi-fault `Short / 145 A / 85 A / 50 A + 60 s recovery` simulation) are **exported on disk with textbook left-to-right orthogonal buck schematics and verified via `aesim.simba.JsonProjectRepository`**.
+- **Re-Export Command (after any future edit):**
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\projects\buck_ocp\simba_gui\export_all_simba_gui.ps1
 ```
-
-That script checks license validity, sequentially exports **14 key scenarios** across all 8 progression tiers into numbered subfolders below, and validates every `design.jsimba` via `aesim.simba.JsonProjectRepository`.
 
 ---
 
@@ -37,6 +34,8 @@ That script checks license validity, sequentially exports **14 key scenarios** a
 | **7a** | `07_stress_detailed_semi\short_30v_stress_detailed\design.jsimba` | `stress_detailed` / `short_30v_stress_detailed` | `real_detailed` | Physical SIMBA `Detailed MOSFET (IPT015N10N5)` + `Diode with Reverse Recovery` + `Saturable Inductor (EK55246)`. |
 | **7b** | `07_stress_detailed_semi\short_30v_schottky_detailed\design.jsimba` | `stress_detailed` / `short_30v_schottky_detailed` | `real_detailed` (Schottky) | Physical `IPT015N10N5` + `Detailed Diode (VS-QA400FA10 TMBS Schottky nonlinear C_j)` + `Saturable Inductor`. |
 | **8** | `08_recovery\clear_during_off_recovers\design.jsimba` | `recovery` / `clear_during_off_recovers` | `ideal_numeric` | Fault clears during OFF dwell -> automatic 3 ms soft-start ramp (`state=6`) back to normal pass-through (`state=0`). |
+| **9a** | `09_complete_nonideal_ocp\multi_fault_active_24v\design.jsimba` | `complete_nonideal_ocp` / `multi_fault_active_24v` | `real_macro` | Complete non-ideal 0.60 s zoom of all 4 fault branches (`Short`, `145 A`, `85 A`, `50 A`) -> 120 / 120 / 60 / 30 A OCP -> Latchoff (`state=4`). |
+| **9b** | `09_complete_nonideal_ocp\multi_fault_60s_recovery_24v\design.jsimba` | `complete_nonideal_ocp` / `multi_fault_60s_recovery_24v` | `real_macro` | **Flagship full 60.63 s non-ideal simulation:** Short (`10 mΩ+1 µH`, 5–9 ms) -> 145 A (`0.182 Ω`, 13–18 ms) -> 85 A (`0.358 Ω`, 25–42 ms) -> 50 A (`0.788 Ω`, 80–560 ms) -> **60.0 s Latchoff OFF** (`0.55–60.55 s`) -> 3 ms Soft-Start (`state=6`) -> Normal 24 V / 20.2 A (`state=0`). |
 
 ---
 

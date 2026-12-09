@@ -10,7 +10,7 @@ try {
         exit 1
     }
 
-    $Suites = @("open_loop", "smoke", "nonideal_smoke", "lm51770_core", "lm51770_full")
+    $Suites = @("open_loop", "smoke", "nonideal_smoke", "charge_discharge_nonideal", "lm51770_core", "lm51770_full")
     $LibOut = "projects\lm51770_4sbb\simba_gui\libs"
 
     foreach ($Suite in $Suites) {
@@ -30,7 +30,7 @@ try {
         exit $LASTEXITCODE
     }
 
-    Write-Host "All 5 lm51770_4sbb suites exported and verified for SIMBA Desktop GUI!" -ForegroundColor Green
+    Write-Host "All 6 lm51770_4sbb suites exported and verified for SIMBA Desktop GUI!" -ForegroundColor Green
 }
 finally {
     Pop-Location

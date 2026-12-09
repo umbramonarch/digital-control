@@ -1,1484 +1,1230 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Practical AI Workflows in Power Electronics Hardware — Verified Presentation Deck</title>
-  <style>
-    :root {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --sidebar: #f1f5f9;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --border: #cbd5e1;
-      --border-soft: #e2e8f0;
-      --primary: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --primary-fg: #ffffff;
-      --success: #15803d;
-      --success-soft: #f0fdf4;
-      --warning: #b45309;
-      --warning-soft: #fffbeb;
-      --error: #b91c1c;
-      --error-soft: #fef2f2;
-      --chart-1: #2563eb;
-      --chart-2: #059669;
-      --chart-3: #d97706;
-      --chart-4: #7c3aed;
-      --chart-5: #db2777;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-      --mono: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
-      --sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practical AI Workflows in Power Electronics Hardware — Engineering Presentation</title>
+<style>
+  :root {
+    --ink: #111827;
+    --ink-2: #1f2937;
+    --body: #334155;
+    --muted: #4b5563;
+    --rule: #334155;
+    --rule-soft: #64748b;
+    --hair: #cfcac0;
+    --paper: #fbfaf7;
+    --paper-2: #f3f1ec;
+    --desk: #d9d6cf;
+    --navy: #1e3a5f;
+    --navy-deep: #172554;
+    --forest: #14532d;
+    --burgundy: #7f1d1d;
+    --ochre: #78350f;
+    --serif: "Source Serif Pro", "Source Serif 4", Charter, "Bitstream Charter", Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Courier New", monospace;
+  }
 
-    [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-alt: #0f172a;
-      --sidebar: #162033;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border: #334155;
-      --border-soft: #1e293b;
-      --primary: #3b82f6;
-      --primary-soft: rgba(59, 130, 246, 0.14);
-      --primary-fg: #ffffff;
-      --success: #22c55e;
-      --success-soft: rgba(34, 197, 94, 0.12);
-      --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.12);
-      --error: #ef4444;
-      --error-soft: rgba(239, 68, 68, 0.12);
-      --chart-1: #60a5fa;
-      --chart-2: #34d399;
-      --chart-3: #fbbf24;
-      --chart-4: #a78bfa;
-      --chart-5: #f472b6;
-      --shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
-    }
+  * { box-sizing: border-box; }
+  html { background: var(--desk); }
+  body {
+    margin: 0;
+    padding: 20px 18px 42px 18px;
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.52;
+    color: var(--body);
+    background: var(--desk);
+    font-variant-numeric: tabular-nums;
+  }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
+  .toolbar {
+    max-width: 1080px;
+    margin: 0 auto 10px auto;
+    border-bottom: 1px solid var(--rule-soft);
+    padding: 0 2px 10px 2px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .toolbar button, .toolbar a.tbtn {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 5px 11px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .toolbar button:hover, .toolbar a.tbtn:hover {
+    background: var(--paper-2);
+    border-color: var(--navy);
+    color: var(--navy);
+  }
+  .toolbar button.primary {
+    color: var(--paper);
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .toolbar button.primary:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--paper);
+  }
+  .counter {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 0 6px;
+  }
+
+  .slide-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dotted var(--rule-soft);
+  }
+  .slide-tab {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-2);
+    background: var(--paper-2);
+    border: 1px solid var(--hair);
+    padding: 4px 9px;
+    cursor: pointer;
+  }
+  .slide-tab:hover { border-color: var(--rule); color: var(--ink); }
+  .slide-tab.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .doc {
+    max-width: 1080px;
+    margin: 0 auto 20px auto;
+    background: var(--paper);
+    padding: 32px 44px 36px 44px;
+    border: 1px solid #b9b4aa;
+  }
+  .doc.hidden { display: none; }
+
+  .masthead {
+    border-top: 5px solid var(--ink);
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--sans);
+    font-size: 10.2px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    font-weight: 600;
+    gap: 12px;
+  }
+  .masthead .docno {
+    font-family: var(--mono);
+    letter-spacing: 0.02em;
+    text-transform: none;
+    font-weight: 500;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 25px;
+    line-height: 1.2;
+    color: var(--ink);
+    margin: 14px 0 6px 0;
+    letter-spacing: -0.005em;
+  }
+  .lede {
+    font-family: var(--serif);
+    font-size: 14px;
+    line-height: 1.48;
+    color: var(--ink-2);
+    margin: 0 0 14px 0;
+    max-width: 920px;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.25;
+    color: var(--ink);
+    margin: 18px 0 8px 0;
+    padding: 6px 0 4px 0;
+    border-top: 1.5px solid var(--ink);
+  }
+  h2 .sec {
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: 12px;
+    color: var(--navy);
+    margin-right: 8px;
+    vertical-align: 1px;
+  }
+  h3 {
+    font-family: var(--sans);
+    font-size: 10.8px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin: 14px 0 6px 0;
+  }
+
+  p { margin: 0 0 8px 0; }
+  ul, ol { margin: 0 0 8px 0; padding-left: 19px; }
+  li { margin-bottom: 4px; }
+  strong { color: var(--ink); }
+  code, .mono {
+    font-family: var(--mono);
+    font-size: 11.4px;
+    color: var(--ink);
+    background: none;
+    padding: 0;
+  }
+
+  table.docctl {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    margin: 0 0 14px 0;
+    font-size: 11.4px;
+  }
+  table.docctl td {
+    padding: 5px 10px 5px 0;
+    border-bottom: 1px solid var(--hair);
+    vertical-align: top;
+  }
+  table.docctl tr:last-child td { border-bottom: none; }
+  table.docctl td.k {
+    width: 16%;
+    font-size: 9.6px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 12px 0;
+    font-size: 11.5px;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+  }
+  table.data th {
+    background: var(--ink);
+    color: #f5f3ee;
+    text-align: left;
+    font-weight: 600;
+    font-size: 10.2px;
+    letter-spacing: 0.04em;
+    padding: 5px 7px;
+    vertical-align: bottom;
+  }
+  table.data th.r, table.data td.r { text-align: right; }
+  table.data td {
+    padding: 5px 7px;
+    border-bottom: 1px solid var(--hair);
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+  table.data td.num { font-family: var(--mono); font-size: 10.8px; color: var(--ink); }
+  table.data td.r { font-family: var(--mono); font-size: 10.8px; color: var(--ink); white-space: nowrap; }
+  table.data tbody tr:nth-child(even) td { background: var(--paper-2); }
+  table.data td.k { font-weight: 600; color: var(--ink); }
+  table.data caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 10.2px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    padding: 0 0 5px 0;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 9.4px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0 4px;
+    border: 1px solid currentColor;
+    line-height: 1.45;
+    white-space: nowrap;
+    vertical-align: 1px;
+  }
+  .t-pass { color: var(--forest); }
+  .t-open { color: var(--burgundy); }
+  .t-part { color: var(--ochre); }
+  .t-info { color: var(--navy); }
+
+  .note {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 9px 0;
+    margin: 12px 0 10px 0;
+    display: grid;
+    grid-template-columns: 118px 1fr;
+    gap: 14px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .note .lbl {
+    font-size: 9.6px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--navy);
+    padding-top: 2px;
+  }
+  .note.warn .lbl { color: var(--burgundy); }
+  .note.ok .lbl { color: var(--forest); }
+  .note.ochre .lbl { color: var(--ochre); }
+  .note p:last-child, .note ol:last-child, .note ul:last-child { margin-bottom: 0; }
+
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 8px 0 10px 0;
+  }
+  .cols-wide {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 22px;
+    margin: 8px 0 10px 0;
+  }
+  .cols h4, .cols-wide h4 {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 6px 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0;
+    margin: 4px 0 10px 0;
+  }
+  .steps > li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--hair);
+    margin: 0;
+  }
+  .steps > li::before {
+    content: counter(step);
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1;
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .steps > li .h { font-weight: 700; color: var(--ink); display: block; margin-bottom: 1px; }
+
+  figure {
+    margin: 10px 0 12px 0;
+    padding: 10px 0 8px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  figure svg { width: 100%; height: auto; display: block; background: #fbfaf7; }
+  figcaption {
+    font-size: 11px;
+    color: var(--body);
+    margin-top: 6px;
+    line-height: 1.42;
+  }
+  figcaption b { color: var(--ink); font-weight: 700; margin-right: 4px; }
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+  .key i {
+    display: inline-block;
+    width: 20px;
+    height: 0;
+    border-top: 2px solid;
+    vertical-align: 3px;
+    margin-right: 5px;
+  }
+  .key i.dash { border-top-style: dashed; }
+
+  .subtabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 4px 0 8px 0;
+  }
+  .subtab-btn {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    padding: 4px 10px;
+    cursor: pointer;
+  }
+  .subtab-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .subtab-panel.hidden { display: none; }
+
+  .foot {
+    margin-top: 14px;
+    padding-top: 6px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+
+  @media (max-width: 860px) {
+    .cols, .cols-wide { grid-template-columns: 1fr; gap: 14px; }
+    .doc { padding: 20px 22px; }
+  }
+
+  @media print {
+    @page { size: A4 landscape; margin: 10mm 11mm 10mm 11mm; }
+    html, body { background: #ffffff; }
+    body { padding: 0; font-size: 10.2px; line-height: 1.4; color: #1f2937; }
+    .toolbar { display: none !important; }
+    .doc {
+      display: block !important;
+      max-width: none;
       margin: 0;
       padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+      border: none;
+      background: #ffffff;
+      page-break-after: always;
+      break-after: page;
     }
-
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 16px 20px 36px;
+    .doc:last-of-type { page-break-after: auto; break-after: auto; }
+    .subtabs { display: none !important; }
+    .subtab-panel { display: grid !important; margin-bottom: 8px; }
+    table.data th, table.data tbody tr:nth-child(even) td, .masthead {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
-
-    /* Header & Toolbar */
-    .deck-header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .header-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .title-wrap { min-width: 0; }
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-    }
-    .badge-primary { background: var(--primary); color: var(--primary-fg); }
-    .badge-success { background: var(--success-soft); color: var(--success); border: 1px solid var(--success); }
-    .badge-warn { background: var(--warning-soft); color: var(--warning); border: 1px solid var(--warning); }
-    .badge-err { background: var(--error-soft); color: var(--error); border: 1px solid var(--error); }
-    .badge-muted { background: var(--sidebar); color: var(--text-muted); border: 1px solid var(--border-soft); }
-
-    .deck-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      font-family: var(--sans);
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .btn:hover { background: var(--sidebar); border-color: var(--primary); }
-    .btn-primary {
-      background: var(--primary);
-      color: var(--primary-fg);
-      border-color: var(--primary);
-    }
-    .btn-primary:hover { opacity: 0.92; background: var(--primary); }
-
-    .counter {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      padding: 0 6px;
-      min-width: 46px;
-      text-align: center;
-    }
-
-    .tab-strip {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-soft);
-    }
-
-    .slide-tab {
-      white-space: nowrap;
-      border: 1px solid var(--border-soft);
-      background: var(--sidebar);
-      color: var(--text-muted);
-      padding: 5px 10px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .slide-tab:hover { color: var(--text); border-color: var(--border); }
-    .slide-tab.active {
-      background: var(--primary);
-      color: var(--primary-fg);
-      border-color: var(--primary);
-    }
-
-    /* Slide Card */
-    .slide-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px 28px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
-    }
-    .slide-panel.hidden { display: none; }
-
-    .slide-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 2px solid var(--border-soft);
-      padding-bottom: 12px;
-      margin-bottom: 18px;
-    }
-    .slide-kicker {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--primary);
-    }
-    .slide-h2 {
-      margin: 2px 0 0;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      line-height: 1.25;
-    }
-    .slide-theme {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    /* Layouts */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-    .grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; align-items: start; }
-
-    @media (max-width: 960px) {
-      .grid-2, .grid-3, .grid-2-1 { grid-template-columns: 1fr; }
-      .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .slide-panel { padding: 18px; }
-    }
-
-    .stack { display: flex; flex-direction: column; gap: 12px; }
-
-    /* Cards & Callouts */
-    .card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-    }
-    .card-warn { background: var(--warning-soft); border-color: var(--warning); }
-    .card-err { background: var(--error-soft); border-color: var(--error); }
-    .card-ok { background: var(--success-soft); border-color: var(--success); }
-    .card-primary { background: var(--primary-soft); border-color: var(--primary); }
-
-    .card-title {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-    }
-    .section-label {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .banner-split {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .rule-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-family: var(--mono);
-      font-size: 12px;
-      line-height: 1.55;
-      flex-shrink: 0;
-    }
-
-    ul.clean-list, ol.clean-list {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 13px;
-    }
-    ul.clean-list li, ol.clean-list li { margin-bottom: 5px; }
-    ul.clean-list li:last-child, ol.clean-list li:last-child { margin-bottom: 0; }
-
-    code {
-      font-family: var(--mono);
-      font-size: 0.9em;
-      background: var(--sidebar);
-      padding: 1px 5px;
-      border-radius: 4px;
-      border: 1px solid var(--border-soft);
-    }
-
-    .muted { color: var(--text-muted); }
-    .mono { font-family: var(--mono); }
-    .small { font-size: 12.5px; }
-    .xs { font-size: 11.5px; }
-    .c-primary { color: var(--primary); }
-    .c-ok { color: var(--success); }
-    .c-warn { color: var(--warning); }
-    .c-err { color: var(--error); }
-    .c-1 { color: var(--chart-1); }
-    .c-2 { color: var(--chart-2); }
-    .c-3 { color: var(--chart-3); }
-    .c-4 { color: var(--chart-4); }
-    .c-5 { color: var(--chart-5); }
-
-    /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-      text-align: left;
-    }
-    thead th {
-      background: var(--sidebar);
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    tbody td {
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border-soft);
-      vertical-align: top;
-    }
-    tbody tr:last-child td { border-bottom: none; }
-
-    /* Charts */
-    .chart-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      overflow-x: auto;
-    }
-    .chart-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    svg.plot {
-      width: 100%;
-      min-width: 390px;
-      height: auto;
-      display: block;
-    }
-
-    /* Sub-tabs inside Slide 5 */
-    .subtab-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .subtab-btn {
-      border: 1px solid var(--border);
-      background: var(--sidebar);
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-    .subtab-btn.active {
-      background: var(--primary);
-      color: var(--primary-fg);
-      border-color: var(--primary);
-    }
-    .subtab-panel.hidden { display: none; }
-
-    /* Workflow strip */
-    .flow-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 14px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: var(--mono);
-      font-size: 12px;
-    }
-
-    /* KPI mini-tiles */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-    }
-    @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .kpi-tile {
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 8px 10px;
-    }
-    .kpi-val {
-      font-family: var(--mono);
-      font-size: 15px;
-      font-weight: 800;
-    }
-    .kpi-lbl {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    /* Speaker Notes */
-    .speaker-notes {
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px dashed var(--border);
-      background: var(--sidebar);
-      font-size: 12.5px;
-    }
-    .speaker-notes .notes-hdr {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-    }
-    .speaker-notes p { margin: 4px 0 0; color: var(--text-muted); }
-
-    /* Footer */
-    .deck-footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--text-muted);
-      padding-top: 6px;
-    }
-
-    @media print {
-      .deck-header, .deck-footer { display: none !important; }
-      .slide-panel { display: block !important; page-break-after: always; box-shadow: none; }
-    }
-  </style>
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
 </head>
 <body>
-  <div class="container">
 
-    <!-- ==================== DECK HEADER & CONTROLS ==================== -->
-    <header class="deck-header">
-      <div class="header-top">
-        <div class="title-wrap">
-          <div class="meta-row">
-            <span class="badge badge-primary">FINAL VERIFIED DECK · OFFLINE</span>
-            <span class="badge badge-success">ZERO CDN · 100% VERIFIED DATA</span>
-            <span class="xs mono muted">Target Slot: 12–15 Min · Audience: Senior Power &amp; Hardware Engineers</span>
-          </div>
-          <h1 class="deck-title">Practical AI Workflows in Power-Electronics Hardware Development</h1>
-        </div>
-
-        <div class="controls">
-          <a href="./tomorrow_presentation_and_verification_hub.html" class="btn" title="Open Master Verification Hub">↗ Readiness Hub</a>
-          <button id="btn-theme" class="btn" onclick="toggleTheme()" title="Toggle Dark/Light Theme (T)">☾ Dark</button>
-          <button id="btn-notes" class="btn" onclick="toggleNotes()" title="Toggle Speaker Notes (N)">Hide Notes</button>
-          <button id="btn-all" class="btn" onclick="toggleAllMode()" title="Show All 8 Slides Stacked (A)">All 8 Stacked</button>
-          <button id="btn-fs" class="btn" onclick="toggleFullscreen()" title="Fullscreen (F)">⛶ Fullscreen</button>
-          <div id="step-controls" style="display:flex;align-items:center;gap:4px;">
-            <button class="btn" onclick="prevSlide()" title="Previous Slide (←)">← Prev</button>
-            <span id="slide-counter" class="counter">1 / 8</span>
-            <button class="btn btn-primary" onclick="nextSlide()" title="Next Slide (→)">Next →</button>
-          </div>
-        </div>
-      </div>
-
-      <nav id="slide-tabs" class="tab-strip">
-        <button onclick="goToSlide(0)" data-tab="0" class="slide-tab active">1. Ground Rule &amp; Flow</button>
-        <button onclick="goToSlide(1)" data-tab="1" class="slide-tab">2. Sizing &amp; WCCA</button>
-        <button onclick="goToSlide(2)" data-tab="2" class="slide-tab">3. Buck Digital OCP</button>
-        <button onclick="goToSlide(3)" data-tab="3" class="slide-tab">4. LM51770 IC Model</button>
-        <button onclick="goToSlide(4)" data-tab="4" class="slide-tab">5. 4SBB Multi-OP DVT</button>
-        <button onclick="goToSlide(5)" data-tab="5" class="slide-tab">6. CR-8000 BGA Audit</button>
-        <button onclick="goToSlide(6)" data-tab="6" class="slide-tab">7. PyVISA Lab Bench</button>
-        <button onclick="goToSlide(7)" data-tab="7" class="slide-tab">8. Skeptic Scorecard</button>
-      </nav>
-    </header>
-
-    <!-- ==================== SLIDE 1 ==================== -->
-    <section data-slide="0" class="slide-panel">
-      <div class="slide-head">
-        <div>
-          <div class="slide-kicker">Slide 1 · 0:00 – 1:45</div>
-          <h2 class="slide-h2">Why Hardware Is Different: AI as a Deterministic Assistant</h2>
-        </div>
-        <div class="slide-theme">Theme: Engineer Owns Physics &amp; Sign-Off</div>
-      </div>
-
-      <div class="stack">
-        <!-- Safety Hook Banner -->
-        <div class="card card-warn banner-split">
-          <div style="flex:1;min-width:260px;">
-            <div class="card-title c-warn">Safety-Critical Reality</div>
-            <p style="margin:0;font-size:14.5px;font-weight:600;">
-              Software bugs throw exceptions. Power-electronics bugs cause exploding capacitors, MOSFET thermal runaway, or shock hazards.
-            </p>
-          </div>
-          <div class="rule-box">
-            <strong>Rule #1:</strong> Never let an LLM "guess" math or physics.<br />
-            <strong>Rule #2:</strong> AI writes code &amp; checks; deterministic solvers prove waveforms.
-          </div>
-        </div>
-
-        <!-- Wrong vs Right -->
-        <div class="grid-2">
-          <div class="card card-err">
-            <div class="card-title c-err">✗ How NOT to Use AI in Power Hardware</div>
-            <ul class="clean-list muted">
-              <li>Pasting a datasheet into chat and asking: <em>"Calculate my Type-II compensation values."</em> (Hallucinates arithmetic &amp; units)</li>
-              <li>Trusting black-box circuit generation without open-loop &amp; small-signal physics verification</li>
-              <li>Letting an agent touch live lab supplies without deterministic hardware OVP/OCP clamps</li>
-            </ul>
-          </div>
-          <div class="card card-ok">
-            <div class="card-title c-ok">✓ How We Actually Get 5× Engineering Speedup</div>
-            <ul class="clean-list">
-              <li><strong>Extract &amp; Codify:</strong> Turn 100- to 1,300-page PDFs into locked, unit-checked Python sizing, WCCA &amp; schematic-audit scripts</li>
-              <li><strong>Orchestrate SIMBA via Python:</strong> Sweep 23–80+ Virtual DVT corners across line, load, temperature &amp; faults before design freeze</li>
-              <li><strong>Automate Bench &amp; DVT Reports:</strong> Generate deterministic <code>PyVISA</code>/SCPI scripts &amp; overlay lab CSVs onto pre-HW simulation plots</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 5-Step Lifecycle Pipeline -->
-        <div>
-          <div class="section-label">End-to-End Pre-Hardware &amp; DVT Workflow Covered Today</div>
-          <div class="grid-5">
-            <div class="card">
-              <div class="card-title c-1">01 · Datasheet &amp; WCCA</div>
-              <div class="small" style="font-weight:700;">Spec Calculations</div>
-              <p class="xs muted" style="margin:4px 0 0;">57 locked eqs, E96/E12 sizing, MLCC DC-bias, 200-trial MC</p>
-            </div>
-            <div class="card">
-              <div class="card-title c-2">02 · Buck Digital OCP</div>
-              <div class="small" style="font-weight:700;">Simulation Ladder</div>
-              <p class="xs muted" style="margin:4px 0 0;">OL Ideal → CL PI → C99 ISR → Real FETs &amp; Foster RC Tj(t)</p>
-            </div>
-            <div class="card">
-              <div class="card-title c-3">03 · LM51770 4SBB</div>
-              <div class="small" style="font-weight:700;">Custom IC &amp; Virtual DVT</div>
-              <p class="xs muted" style="margin:4px 0 0;">32-pin C99 model, 8/8 C-SIL, 18/24/30 V overlaid Virtual DVT</p>
-            </div>
-            <div class="card">
-              <div class="card-title c-4">04 · CR-8000 Audit</div>
-              <div class="small" style="font-weight:700;">Schematic Cross-Check</div>
-              <p class="xs muted" style="margin:4px 0 0;">Audit engineer-drawn CR-8000 exports vs +1,000-pg BGA manual</p>
-            </div>
-            <div class="card">
-              <div class="card-title c-5">05 · Lab Bench DVT</div>
-              <div class="small" style="font-weight:700;">PyVISA Automation</div>
-              <p class="xs muted" style="margin:4px 0 0;">HW-clamped PSU/Load/Scope sweeps &amp; Sim-vs-Lab overlays</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="speaker-notes">
-        <div class="notes-hdr">Speaker Notes &amp; Skeptic Pre-Emption (1.5 min)</div>
-        <p>Open by agreeing with the toughest senior engineer in the room: "In power hardware, blind trust in AI is dangerous. That's why in every example today, AI never outputs a component value from memory—it helps us write deterministic Python calculators, SIMBA simulation harnesses, CR-8000 schematic rule-checkers, and PyVISA scripts that we inspect, verify, and own."</p>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 2 ==================== -->
-    <section data-slide="1" class="slide-panel hidden">
-      <div class="slide-head">
-        <div>
-          <div class="slide-kicker">Slide 2 · 1:45 – 3:30</div>
-          <h2 class="slide-h2">Datasheets, Deterministic Spec Calculations &amp; WCCA</h2>
-        </div>
-        <div class="slide-theme">Zero "Chat Math" — Every Equation Traced to PDF Page &amp; Verified in Python</div>
-      </div>
-
-      <div class="grid-2">
-        <!-- Left: Real Verified LM51770 Spec Sizing + WCCA Table -->
-        <div class="stack">
-          <div class="section-label">Example A: TI LM51770 (SNVSCL2A — 57 Locked Eqs) Sizing &amp; WCCA Audit</div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Param</th>
-                  <th>Datasheet Ref</th>
-                  <th>Exact → E96/E12</th>
-                  <th>Verified WCCA (-40..+65 °C)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="mono" style="font-weight:700;">R_RT</td>
-                  <td class="muted">Eq. 2 / Eq. 18<br />(200 kHz)</td>
-                  <td class="mono">150.9k → <strong>150 kΩ</strong> (1%)</td>
-                  <td class="mono c-ok">201.2 kHz nom · EVA [198.0, 202.0] kHz (DRSS ±7.8%)</td>
-                </tr>
-                <tr>
-                  <td class="mono" style="font-weight:700;">R_SLOPE</td>
-                  <td class="muted">Eq. 12–14, 25<br />(Subharm.)</td>
-                  <td class="mono">235k → <strong>182 kΩ</strong> (0.78×)</td>
-                  <td class="mono c-ok">Eq.13/14 PASS · SIMBA S02 subharm = <strong>-39.97 dB</strong></td>
-                </tr>
-                <tr>
-                  <td class="mono" style="font-weight:700;">R_CFG</td>
-                  <td class="muted">Table 8-1 (#5)<br />EC ±3.0% slot</td>
-                  <td class="mono">3.830k → <strong>3.83 kΩ</strong> (1%)</td>
-                  <td class="mono c-ok">3× margin in [3.715, 3.945] kΩ · Hiccup OFF for 5 A CC</td>
-                </tr>
-                <tr>
-                  <td class="mono" style="font-weight:700;">R_ISNS</td>
-                  <td class="muted">Eq. u5 / D-03<br />(5 A CC / 28 A D1)</td>
-                  <td class="mono">10 mΩ → <strong>2.0 mΩ</strong> + INA240</td>
-                  <td class="mono c-warn">⚠ Native 10 mΩ = 7.88 W @ D1 → Opt.2 cuts to <strong>1.58 W (-6.3 W)</strong></td>
-                </tr>
-                <tr>
-                  <td class="mono" style="font-weight:700;">C_OUT</td>
-                  <td class="muted">Eq. 26–28<br />Hybrid Bank</td>
-                  <td class="mono"><strong>660 µF</strong> (2×270µ Poly + 5×22µ MLCC)</td>
-                  <td class="mono c-ok">Derates to 364.7 µF &amp; 4× ESR (8 mΩ) @ -40 °C → <strong>314 mV</strong> (&lt;600 mV)</td>
-                </tr>
-                <tr>
-                  <td class="mono" style="font-weight:700;">COMP</td>
-                  <td class="muted">Eq. 46–48<br />(f_RHPZ=22.9k)</td>
-                  <td class="mono"><strong>9.76k / 27n / 360p</strong> (&lt;0.4% Δ)</td>
-                  <td class="mono c-ok">34/34 EVA · 200-MC <strong>100% yield</strong> · PM_min = <strong>58.8°</strong>, GM ≥ <strong>8.82 dB</strong></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="card">
-            <div class="card-title c-1">Why Deterministic Python WCCA Beats Spreadsheets</div>
-            <p class="small muted" style="margin:0;">
-              Automated Python combines initial tolerances, TCR, aging, MLCC DC-bias (<code>0.65–0.70×</code>), and <code>4×</code> cold-ESR at <code>-40 °C</code> in under 2 seconds—catching the <code>7.88 W</code> native shunt dissipation trap, verifying R2D resistor slot windows, and flagging pure-MLCC capacitance collapse before a single part is ordered.
-            </p>
-          </div>
-        </div>
-
-        <!-- Right: Real Verified Tornado Sensitivity SVG (buck_ocp 200-trial LHS MC) -->
-        <div class="stack">
-          <div class="section-label">Example B: 200-Trial Latin-Hypercube MC &amp; Tornado Drivers (Verified WCA)</div>
-          <div class="chart-box">
-            <div class="chart-head">
-              <span>buck_ocp 64-Corner EVA + 200-Trial MC Sensitivity (Spearman |ρ|)</span>
-              <span class="c-ok">100.0% Yield (7/7 Limits)</span>
-            </div>
-            <svg viewBox="0 0 520 245" class="plot">
-              <!-- Center zero line -->
-              <line x1="255" y1="24" x2="255" y2="210" stroke="var(--text)" stroke-width="1.4" stroke-dasharray="3,3" />
-              <text x="242" y="228" fill="var(--text-muted)" font-size="11" font-family="monospace">ρ = 0</text>
-              <text x="108" y="228" fill="var(--text-muted)" font-size="11" font-family="monospace">-1.0 (Inverse)</text>
-              <text x="385" y="228" fill="var(--text-muted)" font-size="11" font-family="monospace">+1.0 (Direct)</text>
-
-              <!-- Row 1: Cold ESR -> Cold Ripple -->
-              <text x="8" y="42" fill="var(--text)" font-size="11.5" font-weight="600">ESR Scale → Cold -40°C Ripple</text>
-              <text x="8" y="56" fill="var(--text-muted)" font-size="10.5" font-family="monospace">EVA max 0.459 V (&lt; 1.20 V)</text>
-              <rect x="255" y="32" width="184" height="22" rx="4" fill="var(--chart-1)" />
-              <text x="445" y="47" fill="var(--text)" font-size="11.5" font-family="monospace" font-weight="700">+0.92</text>
-
-              <!-- Row 2: C_out -> Phase Margin -->
-              <text x="8" y="84" fill="var(--text)" font-size="11.5" font-weight="600">C_out ±20% → Phase Margin</text>
-              <text x="8" y="98" fill="var(--text-muted)" font-size="10.5" font-family="monospace">EVA [50.7°, 53.0°] (≥ 40°)</text>
-              <rect x="255" y="74" width="178" height="22" rx="4" fill="var(--chart-2)" />
-              <text x="439" y="89" fill="var(--text)" font-size="11.5" font-family="monospace" font-weight="700">+0.89</text>
-
-              <!-- Row 3: V_in -> Inductor Ripple -->
-              <text x="8" y="126" fill="var(--text)" font-size="11.5" font-weight="600">V_in ±5% → ΔI_L Ripple</text>
-              <text x="8" y="140" fill="var(--text-muted)" font-size="10.5" font-family="monospace">EVA [8.70, 19.61] A (≤ 22 A)</text>
-              <rect x="255" y="116" width="168" height="22" rx="4" fill="var(--chart-3)" />
-              <text x="429" y="131" fill="var(--text)" font-size="11.5" font-family="monospace" font-weight="700">+0.84</text>
-
-              <!-- Row 4: L_out -> Inductor Ripple (Negative) -->
-              <text x="8" y="168" fill="var(--text)" font-size="11.5" font-weight="600">L_out ±15% → ΔI_L Ripple</text>
-              <text x="8" y="182" fill="var(--text-muted)" font-size="10.5" font-family="monospace">Lower L increases ΔI_L</text>
-              <rect x="151" y="158" width="104" height="22" rx="4" fill="var(--chart-4)" />
-              <text x="108" y="173" fill="var(--text)" font-size="11.5" font-family="monospace" font-weight="700">-0.52</text>
-
-              <!-- Bottom callout -->
-              <text x="8" y="205" fill="var(--text-muted)" font-size="10.5" font-family="monospace">Thermal tightest margin: R_SHUNT P1 = 7.20 W / 10 W pulse (72.0% vs 75% limit)</text>
-            </svg>
-          </div>
-
-          <div class="kpi-grid">
-            <div class="kpi-tile">
-              <div class="kpi-val c-primary">57</div>
-              <div class="kpi-lbl">LM51770 Locked Eqs</div>
-            </div>
-            <div class="kpi-tile">
-              <div class="kpi-val c-ok">98/98</div>
-              <div class="kpi-lbl">EVA Corners Pass (64+34)</div>
-            </div>
-            <div class="kpi-tile">
-              <div class="kpi-val c-ok">100.0%</div>
-              <div class="kpi-lbl">200-Trial MC Yield</div>
-            </div>
-            <div class="kpi-tile">
-              <div class="kpi-val c-warn">6.30 W</div>
-              <div class="kpi-lbl">Saved on R_ISNS (D-03)</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="speaker-notes">
-        <div class="notes-hdr">Speaker Notes &amp; Skeptic Q&amp;A (1.75 min)</div>
-        <p><strong>If asked: "How do you prove AI didn't misread an equation from the TI PDF?"</strong> → We extract equations once into a structured JSON table with PDF page &amp; equation numbers (e.g. SNVSCL2A Eq. 1–49), verify each formula line-by-line in 5 minutes—we even caught a printed copy-paste typo in TI Eq. 33!—and SHA-256 lock it. Every recalculation, E96 snap, EVA corner, and 200-trial Monte Carlo run is 100% deterministic Python.</p>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 3 ==================== -->
-    <section data-slide="2" class="slide-panel hidden">
-      <div class="slide-head">
-        <div>
-          <div class="slide-kicker">Slide 3 · 3:30 – 5:30</div>
-          <h2 class="slide-h2">Use Case 1: High-Current Buck + Digital OCP (Simulation Ladder)</h2>
-        </div>
-        <div class="slide-theme">18–30 V → 24 V / 20 A · 100 kHz PWM / 20 kHz C99 ISR · Up Through Simulation</div>
-      </div>
-
-      <div class="stack">
-        <!-- 5-Rung Progression -->
-        <div class="grid-5">
-          <div class="card">
-            <div class="card-title c-1">1 · OL Ideal</div>
-            <p class="xs muted" style="margin:0;">Fixed <code>D=1.0 / 0.5</code>. Confirms <code>24.00 V / 20.34 A</code>, <code>12.00 V</code> &amp; <code>ΔI_L=12.60 A</code> (3/3 PASS).</p>
-          </div>
-          <div class="card">
-            <div class="card-title c-2">2 · CL Ideal &amp; PI</div>
-            <p class="xs muted" style="margin:0;">PI <code>K_p=0.0016, K_i=3.5</code> (zero <code>348 Hz</code>, <code>1.5·T_s</code> delay) → <code>PM=52.3°</code>, Middlebrook <code>+14.7 dB</code>.</p>
-          </div>
-          <div class="card">
-            <div class="card-title c-3">3 · Digital C99</div>
-            <p class="xs muted" style="margin:0;">Exact <code>ocp_control.c</code> in SIMBA: 12-bit ADC (<code>61 mA/LSB</code>), 11-bit PWM, <code>8/8</code> C-SIL (<code>0.0</code> f32/f64 Δ).</p>
-          </div>
-          <div class="card">
-            <div class="card-title c-4">4 · Real Parts BOM</div>
-            <p class="xs muted" style="margin:0;"><code>2× IPT015N10N5</code>, <code>VS-QA400FA10</code>, saturable <code>EK55246</code> 4.5 µH, <code>0.5 mΩ</code> Kelvin shunt → <code>V_DS ≤ 65.4 V</code>.</p>
-          </div>
-          <div class="card card-primary">
-            <div class="card-title c-primary">5 · AI Sweeps</div>
-            <p class="xs" style="margin:0;"><strong>80 scenarios / 13 suites</strong> (0 ERC), <code>12/12</code> 18–30 V validation, <code>4/4</code> detailed stress &amp; 200-trial WCA.</p>
-          </div>
-        </div>
-
-        <!-- Two Engineering Charts -->
-        <div class="grid-2">
-          <!-- Chart A: 3-Tier OCP Fault + Foster RC Tj(t) -->
-          <div class="chart-box">
-            <div class="chart-head">
-              <span>Hard Short (10 mΩ) 3-Tier OCP &amp; Foster RC Tj(t) @ 65 °C Amb</span>
-              <span class="c-ok">PASS: FET 81.8°C · Diode 100.8°C (&lt;140°C)</span>
-            </div>
-            <svg viewBox="0 0 520 218" class="plot">
-              <!-- Axes & Limits -->
-              <line x1="48" y1="26" x2="495" y2="26" stroke="var(--error)" stroke-width="1.3" stroke-dasharray="4,3" />
-              <text x="335" y="20" fill="var(--error)" font-size="11" font-family="monospace">Derated Limit 140 °C (175° max)</text>
-              <line x1="48" y1="178" x2="495" y2="178" stroke="var(--border)" stroke-width="1" />
-              <line x1="48" y1="22" x2="48" y2="178" stroke="var(--border)" stroke-width="1" />
-
-              <!-- Y labels -->
-              <text x="6" y="34" fill="var(--text-muted)" font-size="10.5" font-family="monospace">145A</text>
-              <text x="6" y="74" fill="var(--text-muted)" font-size="10.5" font-family="monospace">120A</text>
-              <text x="12" y="122" fill="var(--text-muted)" font-size="10.5" font-family="monospace">60A</text>
-              <text x="12" y="152" fill="var(--text-muted)" font-size="10.5" font-family="monospace">30A</text>
-              <text x="18" y="178" fill="var(--text-muted)" font-size="10.5" font-family="monospace">0A</text>
-
-              <!-- Inductor Current Profile (Blue): 20A -> 145A HW clamp spike -> 120A (15ms) -> 60A (30ms) -> 30A (500ms) -> 0A -->
-              <polyline fill="none" stroke="var(--chart-1)" stroke-width="2.2"
-                points="48,158 96,158 101,34 108,70 200,70 205,118 320,118 325,148 445,148 450,178 495,178" />
-
-              <!-- Diode Foster RC Tj(t) (Amber): 65C baseline (y=130) -> peaks 100.8C (y=68) at end of P1 -> decays through P2/P3 -->
-              <path fill="none" stroke="var(--chart-3)" stroke-width="2.4"
-                d="M 48,132 L 96,132 Q 145,76 200,66 Q 260,82 320,96 Q 385,112 445,118 Q 470,126 495,130" />
-
-              <!-- MOSFET Foster RC Tj(t) (Purple): 65C baseline -> peaks 81.8C (y=102) -->
-              <path fill="none" stroke="var(--chart-4)" stroke-width="2.2" stroke-dasharray="5,3"
-                d="M 48,132 L 96,132 Q 145,106 200,100 Q 260,112 320,118 Q 385,124 445,126 Q 470,130 495,131" />
-
-              <!-- Annotations -->
-              <text x="108" y="42" fill="var(--chart-1)" font-size="10.5" font-family="monospace">145A HW Clamp (&lt;300ns)</text>
-              <text x="115" y="64" fill="var(--chart-1)" font-size="10.5" font-family="monospace">P1: 120.0A (15ms)</text>
-              <text x="215" y="113" fill="var(--chart-1)" font-size="10.5" font-family="monospace">P2: 60.0A (30ms)</text>
-              <text x="335" y="143" fill="var(--chart-1)" font-size="10.5" font-family="monospace">P3: 30A (500ms)</text>
-              <text x="206" y="62" fill="var(--chart-3)" font-size="10.5" font-family="monospace" font-weight="700">Diode 100.8°C (73.9W)</text>
-              <text x="206" y="96" fill="var(--chart-4)" font-size="10.5" font-family="monospace" font-weight="700">FET 81.8°C (30.4W)</text>
-              <text x="452" y="168" fill="var(--text-muted)" font-size="10" font-family="monospace">Latch</text>
-
-              <!-- X axis -->
-              <text x="44" y="196" fill="var(--text-muted)" font-size="10.5" font-family="monospace">0ms</text>
-              <text x="90" y="196" fill="var(--text-muted)" font-size="10.5" font-family="monospace">2ms</text>
-              <text x="188" y="196" fill="var(--text-muted)" font-size="10.5" font-family="monospace">17ms</text>
-              <text x="308" y="196" fill="var(--text-muted)" font-size="10.5" font-family="monospace">47ms</text>
-              <text x="428" y="196" fill="var(--text-muted)" font-size="10.5" font-family="monospace">547ms</text>
-            </svg>
-          </div>
-
-          <!-- Chart B: Analytical Bode vs SIMBA Switching ACSweep -->
-          <div class="chart-box">
-            <div class="chart-head">
-              <span>Analytical Digital Loop vs. SIMBA Switching AC Sweep (12 Pts)</span>
-              <span class="c-ok">RMS Δ|G|=0.33 dB · RMS Δ∠=1.90°</span>
-            </div>
-            <svg viewBox="0 0 520 218" class="plot">
-              <!-- 0 dB line -->
-              <line x1="48" y1="104" x2="495" y2="104" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3,3" />
-              <text x="12" y="108" fill="var(--text-muted)" font-size="10.5" font-family="monospace">0dB</text>
-              <text x="8" y="42" fill="var(--text-muted)" font-size="10.5" font-family="monospace">+20</text>
-              <text x="8" y="164" fill="var(--text-muted)" font-size="10.5" font-family="monospace">-20</text>
-              <line x1="48" y1="178" x2="495" y2="178" stroke="var(--border)" stroke-width="1" />
-              <line x1="48" y1="22" x2="48" y2="178" stroke="var(--border)" stroke-width="1" />
-
-              <!-- Analytical Loop Gain Magnitude -->
-              <path fill="none" stroke="var(--chart-2)" stroke-width="2.3"
-                d="M 48,38 Q 140,66 250,104 Q 340,126 495,168" />
-              <!-- SIMBA ACSweep 12 log points (max 1.05 dB delta) -->
-              <circle cx="68" cy="44" r="3.8" fill="var(--chart-1)" />
-              <circle cx="105" cy="56" r="3.8" fill="var(--chart-1)" />
-              <circle cx="142" cy="68" r="3.8" fill="var(--chart-1)" />
-              <circle cx="180" cy="81" r="3.8" fill="var(--chart-1)" />
-              <circle cx="216" cy="93" r="3.8" fill="var(--chart-1)" />
-              <circle cx="250" cy="105" r="4.3" fill="var(--chart-1)" />
-              <circle cx="290" cy="116" r="3.8" fill="var(--chart-1)" />
-              <circle cx="330" cy="126" r="3.8" fill="var(--chart-1)" />
-              <circle cx="370" cy="136" r="3.8" fill="var(--chart-1)" />
-              <circle cx="412" cy="147" r="3.8" fill="var(--chart-1)" />
-              <circle cx="452" cy="157" r="3.8" fill="var(--chart-1)" />
-              <circle cx="486" cy="166" r="3.8" fill="var(--chart-1)" />
-
-              <!-- Phase Margin Curve -->
-              <path fill="none" stroke="var(--chart-4)" stroke-width="1.9" stroke-dasharray="5,3"
-                d="M 48,66 Q 170,76 250,115 Q 345,146 495,172" />
-
-              <!-- Legend & Callouts -->
-              <text x="58" y="24" fill="var(--chart-2)" font-size="11" font-family="monospace">— Python Control Model</text>
-              <text x="230" y="24" fill="var(--chart-1)" font-size="11" font-family="monospace">● SIMBA ACSweep (12 pts)</text>
-              <text x="258" y="96" fill="var(--text)" font-size="11" font-family="monospace" font-weight="700">f_c = 967 Hz · PM = 52.3°</text>
-              <text x="258" y="112" fill="var(--text-muted)" font-size="10.5" font-family="monospace">GM = 8.95 dB @ 2.85 kHz · M_s = 1.68</text>
-              <text x="58" y="168" fill="var(--chart-4)" font-size="10.5" font-family="monospace">-- Phase (max Δ = 6.40° vs 20° spec)</text>
-
-              <!-- X axis -->
-              <text x="48" y="196" fill="var(--text-muted)" font-size="10.5" font-family="monospace">200Hz</text>
-              <text x="228" y="196" fill="var(--text-muted)" font-size="10.5" font-family="monospace">967Hz</text>
-              <text x="336" y="196" fill="var(--text-muted)" font-size="10.5" font-family="monospace">2.85kHz</text>
-              <text x="458" y="196" fill="var(--text-muted)" font-size="10.5" font-family="monospace">20kHz</text>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="speaker-notes">
-        <div class="notes-hdr">Speaker Notes (2.0 min)</div>
-        <p>Start with <code>buck_ocp</code> because the controller <em>is</em> real digital C99 MCU code: running that exact C source in SIMBA eliminates analog-to-discrete modeling error. Walking the 5-rung ladder caught PI zero placement (moving 682 Hz → 348 Hz restored 8.95 dB gain margin) and proved that during a 5% duty short circuit, the freewheeling diode takes 4.5× more power than the MOSFET (<code>73.9 W</code> vs <code>16–30 W</code>), peaking at <code>100.8 °C</code> vs <code>81.8 °C</code>.</p>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 4 ==================== -->
-    <section data-slide="3" class="slide-panel hidden">
-      <div class="slide-head">
-        <div>
-          <div class="slide-kicker">Slide 4 · 5:30 – 7:45</div>
-          <h2 class="slide-h2">Use Case 2: LM51770 4SBB — Custom 32-Pin IC Model &amp; Validation</h2>
-        </div>
-        <div class="slide-theme">480 W Bidirectional (18–30 V ↔ 24 V/20 A, 5 A CC / 27.6–28.8 V CV)</div>
-      </div>
-
-      <div class="grid-2">
-        <!-- Left: Workflow Steps -->
-        <div class="stack">
-          <div class="section-label">How AI Accelerated the LM51770 4-Switch Buck-Boost Design</div>
-
-          <div class="card">
-            <div class="card-title c-1">1. Datasheet Ingestion &amp; Spec Sizing (SNVSCL2A)</div>
-            <p class="small muted" style="margin:0;">
-              Parsed all 39 pins, <code>57</code> structured equations, Table 8-1 <code>R_CFG</code> slots, and <code>t_on,min / t_off,min</code> tables to size <code>4× BSC040N08NS5</code> (80 V, 4 mΩ), <code>XAL1510-472MEB</code> (4.7 µH, 42 A Isat), and <code>WSK2512</code> 4-term Kelvin shunts (<code>1 mΩ / 2 mΩ</code>).
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="card-title c-2">2. CC/CV Architecture Brainstorming Partner</div>
-            <p class="small muted" style="margin:0;">
-              <strong>Challenge:</strong> LM51770 regulates Vout &amp; inductor current, <em>not</em> bidirectional battery float/boost CC/CV, and native <code>10 mΩ</code> <code>R_ISNS</code> burns <code>7.88 W</code> at 18 V discharge. Brainstormed 3 outer loops → locked <strong>Option 2: <code>2 mΩ</code> + <code>INA240A1</code> (×20) Loop 3 CC (5.00 A) + Loop 4 Dual-CV (27.6 V / 28.8 V) via <code>BAT54C</code> OR-ing onto <code>COMP</code> + <code>DTRK</code> 500 kHz 65% PWM</strong>.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="card-title c-3">3. Custom 32-Pin Mixed-Signal Model in SIMBA</div>
-            <p class="small muted" style="margin:0;">
-              Built reusable <code>PowerICs_4SBB.jsimbalib</code> (85 inner devices): C99 state core (3-state Buck/4SBB/Boost FSM, DRSS <code>±7.8%</code>, UVLO/OVP1/OVP2/OCP) coupled to <strong>continuous</strong> SIMBA <code>COMP</code>, <code>SS/ATRK</code>, <code>IMONOUT</code> &amp; <code>DTRK</code> RC pins.
-            </p>
-          </div>
-        </div>
-
-        <!-- Right: Skeptic Check -->
-        <div class="card card-primary stack">
-          <div class="card-title c-primary">Skeptic Check: "It's an Analog IC in a C-Block — Is It Valid?"</div>
-
-          <div class="card" style="background:var(--surface);">
-            <div class="small" style="font-weight:700;margin-bottom:4px;">How Discretization Error Is Minimized</div>
-            <p class="xs muted" style="margin:0;">
-              External <code>COMP</code> (9.76 kΩ / 27 nF / 360 pF), <code>SS</code> (22 nF), and <code>IMON</code> passives stay real continuous capacitors in SIMBA's nodal matrix; <code>next_discontinuity_event()</code> lands the variable-step solver directly on comparator crossings (<code>float32</code> vs <code>float64</code> max <code>COMP</code> Δ = <code>2.86×10⁻⁸ V</code>).
-            </p>
-          </div>
-
-          <div class="card" style="background:var(--surface);">
-            <div class="small" style="font-weight:700;margin-bottom:6px;">4-Layer Validation ("Anchor Slow, Sweep Fast")</div>
-            <ol class="clean-list xs muted">
-              <li><strong>Direct C-SIL Pin Bench (8/8 PASS):</strong> GCC <code>-Werror</code> tests all 16 Table 8-1 <code>R_CFG</code> rows, 3-state BB FSM, <code>6 µs</code> DTRK failover, OVP1/OVP2, and DRSS (<code>220/220</code> slope hits).</li>
-              <li><strong>Switching AC Cross-Check:</strong> SIMBA 15-pt switching <code>ACSweep</code> (200 Hz–40 kHz) matches analytical plant to <strong><code>0.51 dB</code> RMS mag / <code>1.37°</code> RMS phase</strong>; Middlebrook <strong><code>+8.84 dB</code></strong>.</li>
-              <li><strong>Vendor Ground-Truth Anchor:</strong> Cross-check 2 operating points against <strong>TI PSpice/SIMPLIS encrypted model &amp; TI EVM scope shots</strong> before sweeping 23+ SIMBA corners.</li>
-              <li><strong>Honest Physical Boundary:</strong> Macromodel does <em>not</em> model sub-10 ns Miller ringing, PCB parasitic ESL, core saturation above 42 A, or silicon latch-up → verified on Proto A bench.</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-
-      <div class="speaker-notes">
-        <div class="notes-hdr">Speaker Notes &amp; Skeptic Q&amp;A (2.25 min)</div>
-        <p>Address the analog-vs-C-block question before anyone raises a hand! Say openly: "Yes, a behavioral C macromodel is an idealized datasheet model, not foundry transistor silicon. That's why we verify 8/8 pin/table tests in C-SIL, check switching ACSweep within 0.51 dB RMS, and anchor 2 operating points against TI's slow PSpice model / EVM captures. Once anchored, SIMBA runs 100× faster so we sweep 23 corners nobody has time to run in PSpice."</p>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 5 ==================== -->
-    <section data-slide="4" class="slide-panel hidden">
-      <div class="slide-head">
-        <div>
-          <div class="slide-kicker">Slide 5 · 7:45 – 9:45</div>
-          <h2 class="slide-h2">LM51770 4SBB Multi-Operating-Point Overlaid Virtual DVT</h2>
-        </div>
-        <div class="slide-theme">23 / 23 SIMBA Virtual DVT Scenarios PASS · All 3 Regimes Overlaid on One Axis</div>
-      </div>
-
-      <div class="card stack">
-        <div class="banner-split">
-          <div class="section-label" style="margin:0;">Interactive Virtual DVT Overlay — Click to Inspect:</div>
-          <div class="subtab-bar">
-            <button id="dvt-btn-transient" class="subtab-btn active" onclick="setDvtTab('transient')">A. 18/24/30 V Transient &amp; Mains Drop</button>
-            <button id="dvt-btn-bode" class="subtab-btn" onclick="setDvtTab('bode')">B. Multi-OP Bode &amp; ACSweep Overlay</button>
-            <button id="dvt-btn-cccv" class="subtab-btn" onclick="setDvtTab('cccv')">C. CC-to-CV Charge &amp; Black-Start</button>
-          </div>
-        </div>
-
-        <!-- TAB A: Multi-OP Transient Overlay -->
-        <div id="dvt-tab-transient" class="subtab-panel grid-2-1">
-          <div class="chart-box" style="background:var(--surface);">
-            <div class="chart-head">
-              <span>V_BUS Overlaid Transients: 18 V Boost Load Step vs. Mains Drop/Return</span>
-              <span class="c-ok">All Droops &lt; 1.05 V · Settle 0.42 ms</span>
-            </div>
-            <svg viewBox="0 0 540 218" class="plot">
-              <!-- OVP1 / Nominal / Min bands -->
-              <line x1="54" y1="30" x2="520" y2="30" stroke="var(--error)" stroke-width="1.2" stroke-dasharray="4,3" />
-              <text x="382" y="24" fill="var(--error)" font-size="10.5" font-family="monospace">OVP1 26.4 V (+10%)</text>
-              <line x1="54" y1="96" x2="520" y2="96" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,2" />
-              <text x="8" y="100" fill="var(--text-muted)" font-size="10.5" font-family="monospace">24.05V</text>
-              <line x1="54" y1="164" x2="520" y2="164" stroke="var(--error)" stroke-width="1.2" stroke-dasharray="4,3" />
-              <text x="372" y="177" fill="var(--error)" font-size="10.5" font-family="monospace">Min Spec 22.5 V (-1.5 V)</text>
-              <line x1="54" y1="184" x2="520" y2="184" stroke="var(--border)" stroke-width="1" />
-
-              <!-- S11 Mains Return (Green: 20A dis -> 5A chg, peak 25.89V at t=2ms) -->
-              <path fill="none" stroke="var(--chart-2)" stroke-width="2.2"
-                d="M 54,96 L 155,96 L 178,44 Q 218,98 270,96 L 520,96" />
-              <!-- S12a 18V Boost Load Step (Blue: 2A->20A droop 23.19V, 20A->2A peak 24.90V) -->
-              <path fill="none" stroke="var(--chart-1)" stroke-width="2.4"
-                d="M 54,96 L 155,96 L 174,132 Q 204,94 242,96 L 360,96 L 378,66 Q 412,97 448,96 L 520,96" />
-              <!-- S10 Mains Drop Charge->Discharge (Amber: droop 23.02V, 0.42ms settle) -->
-              <path fill="none" stroke="var(--chart-3)" stroke-width="2.4" stroke-dasharray="6,3"
-                d="M 54,96 L 155,96 L 176,141 Q 206,94 246,96 L 520,96" />
-
-              <!-- Legend -->
-              <text x="58" y="18" fill="var(--chart-1)" font-size="10.5" font-family="monospace">— S12a 18V Boost Step (23.19–24.90V)</text>
-              <text x="58" y="34" fill="var(--chart-3)" font-size="10.5" font-family="monospace">-- S10 Mains Drop (23.02V, 0.42ms)</text>
-              <text x="58" y="50" fill="var(--chart-2)" font-size="10.5" font-family="monospace">— S11 Mains Return (25.89V &lt; OVP1)</text>
-
-              <text x="135" y="202" fill="var(--text-muted)" font-size="10.5" font-family="monospace">t_event (Step / Failover)</text>
-              <text x="348" y="202" fill="var(--text-muted)" font-size="10.5" font-family="monospace">Load Release (20A→2A)</text>
-            </svg>
-          </div>
-          <div class="stack">
-            <div class="card-title c-primary" style="margin:0;">Steady-State 3-Regime Matrix</div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Corner</th><th>Regime</th><th>V_BUS / ΔV</th><th>I_L</th></tr></thead>
-                <tbody>
-                  <tr><td class="mono"><strong>18 V</strong> (S02)</td><td>Boost (3)</td><td class="mono">24.05V / 52mV</td><td class="mono">27.0 A</td></tr>
-                  <tr><td class="mono"><strong>24 V</strong> (S01)</td><td>4SBB (2)</td><td class="mono">24.05V / 26mV</td><td class="mono">21.7 A</td></tr>
-                  <tr><td class="mono"><strong>30 V</strong> (S03)</td><td>Buck (1)</td><td class="mono">24.05V / 9mV</td><td class="mono">20.0 A</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="xs muted" style="margin:0;">
-              <strong>Subharmonic FFT (S02 18 V):</strong> <code>-39.97 dB</code> (spec <code>&lt; -30 dB</code>).<br />
-              <strong>Peak OCP Clamp (S12c):</strong> Clamps cleanly at <code>50.13 A</code> (1 mΩ <code>R_CS</code>).
-            </p>
-          </div>
-        </div>
-
-        <!-- TAB B: Multi-OP Bode Overlay -->
-        <div id="dvt-tab-bode" class="subtab-panel hidden grid-2-1">
-          <div class="chart-box" style="background:var(--surface);">
-            <div class="chart-head">
-              <span>Overlaid Loop Bode: 30 V Buck · 24 V 4SBB · 18 V Boost + SIMBA ACSweep</span>
-              <span class="c-ok">PM 72.4°–81.6° · GM ≥ 16.2 dB</span>
-            </div>
-            <svg viewBox="0 0 540 218" class="plot">
-              <line x1="54" y1="104" x2="520" y2="104" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3,3" />
-              <text x="12" y="108" fill="var(--text-muted)" font-size="10.5" font-family="monospace">0dB</text>
-              <line x1="54" y1="180" x2="520" y2="180" stroke="var(--border)" stroke-width="1" />
-              <line x1="54" y1="22" x2="54" y2="180" stroke="var(--border)" stroke-width="1" />
-
-              <!-- 30V Buck (Green): fc = 5.77 kHz, PM = 81.6° -->
-              <path fill="none" stroke="var(--chart-2)" stroke-width="2.3" d="M 54,28 L 230,68 L 355,104 L 515,152" />
-              <!-- 18V Boost (Blue): fc = 4.42 kHz, PM = 73.1°, GM = 16.2 dB -->
-              <path fill="none" stroke="var(--chart-1)" stroke-width="2.3" d="M 54,36 L 210,75 L 328,104 Q 420,126 515,164" />
-              <!-- 24V 4SBB (Amber): fc = 3.94 kHz, PM = 72.4°, GM = 17.2 dB -->
-              <path fill="none" stroke="var(--chart-3)" stroke-width="2.3" stroke-dasharray="6,3" d="M 54,42 L 200,80 L 315,104 Q 415,129 515,170" />
-
-              <!-- SIMBA ACSweep Dots along 30V Buck -->
-              <circle cx="90" cy="36" r="3.6" fill="var(--chart-2)" />
-              <circle cx="155" cy="51" r="3.6" fill="var(--chart-2)" />
-              <circle cx="220" cy="66" r="3.6" fill="var(--chart-2)" />
-              <circle cx="290" cy="85" r="3.6" fill="var(--chart-2)" />
-              <circle cx="355" cy="104" r="4.2" fill="var(--chart-2)" />
-              <circle cx="430" cy="126" r="3.6" fill="var(--chart-2)" />
-              <circle cx="495" cy="146" r="3.6" fill="var(--chart-2)" />
-
-              <text x="64" y="22" fill="var(--chart-2)" font-size="10.5" font-family="monospace">— 30V Buck (fc=5.77k, PM=81.6°)</text>
-              <text x="278" y="22" fill="var(--chart-1)" font-size="10.5" font-family="monospace">— 18V Boost (fc=4.42k, PM=73.1°)</text>
-              <text x="64" y="38" fill="var(--chart-3)" font-size="10.5" font-family="monospace">-- 24V 4SBB (fc=3.94k, PM=72.4°)</text>
-              <text x="278" y="38" fill="var(--text-muted)" font-size="10.5" font-family="monospace">● SIMBA ACSweep (0.51 dB RMS)</text>
-
-              <text x="54" y="198" fill="var(--text-muted)" font-size="10.5" font-family="monospace">200Hz</text>
-              <text x="190" y="198" fill="var(--text-muted)" font-size="10.5" font-family="monospace">1kHz</text>
-              <text x="310" y="198" fill="var(--text-muted)" font-size="10.5" font-family="monospace">4–5.8kHz</text>
-              <text x="458" y="198" fill="var(--text-muted)" font-size="10.5" font-family="monospace">40kHz</text>
-            </svg>
-          </div>
-          <div class="stack">
-            <div class="card-title c-primary" style="margin:0;">Stability &amp; Thermal Highlights</div>
-            <ul class="clean-list xs muted">
-              <li><strong>Middlebrook EMI Filter:</strong> <code>+8.84 dB</code> min margin at <code>13.67 kHz</code> (≥ 6 dB).</li>
-              <li><strong>Thermal (17/17 PASS @ 65 °C):</strong> Worst <code>Q1_HO1</code> (<code>BSC040N08NS5</code>) <code>T_j = 113.6 °C</code> (&lt; 125 °C derated), <code>V_DS = 33/80 V</code> (41.3%).</li>
-              <li><strong>CISPR 25 Class 3 FFT:</strong> <code>+3.08 dB</code> worst margin with DRSS active.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- TAB C: CC-to-CV Charge Handover & Black-Start -->
-        <div id="dvt-tab-cccv" class="subtab-panel hidden grid-2-1">
-          <div class="chart-box" style="background:var(--surface);">
-            <div class="chart-head">
-              <span>Bidirectional Charge Handover (S07 Float 27.6 V · S08 Boost 28.8 V) &amp; S09 Black-Start</span>
-              <span class="c-ok">Taper &lt; 0.16 A · Start 2.17 ms</span>
-            </div>
-            <svg viewBox="0 0 540 218" class="plot">
-              <line x1="54" y1="180" x2="520" y2="180" stroke="var(--border)" stroke-width="1" />
-              <line x1="54" y1="22" x2="54" y2="180" stroke="var(--border)" stroke-width="1" />
-
-              <!-- S08 Boost V_BAT (Purple): ramps to 28.91V, peak 29.03V -->
-              <path fill="none" stroke="var(--chart-4)" stroke-width="2.2" d="M 54,100 Q 170,60 270,40 Q 320,37 360,40 L 520,40" />
-              <!-- S07 Float V_BAT (Blue): ramps to 27.62V, peak 27.73V -->
-              <path fill="none" stroke="var(--chart-1)" stroke-width="2.4" d="M 54,112 Q 165,76 260,58 Q 310,55 355,58 L 520,58" />
-              <!-- S09 Cold Black-Start V_BUS (Green): 0V -> 24.04V in 2.17ms, peak 24.22V (0.72%) -->
-              <path fill="none" stroke="var(--chart-2)" stroke-width="2.2" stroke-dasharray="6,3" d="M 54,180 Q 130,130 220,90 Q 250,86 285,90 L 520,90" />
-              <!-- Charge Current Taper (Amber): -5.02A flat CC -> tapers smoothly to -0.13A -->
-              <path fill="none" stroke="var(--chart-3)" stroke-width="2.2" d="M 54,145 L 235,145 Q 295,145 365,172 L 520,176" />
-
-              <text x="64" y="22" fill="var(--chart-4)" font-size="10.5" font-family="monospace">— S08 Boost CV: 28.91 V (pk 29.03 V)</text>
-              <text x="315" y="22" fill="var(--chart-1)" font-size="10.5" font-family="monospace">— S07 Float CV: 27.62 V</text>
-              <text x="64" y="38" fill="var(--chart-2)" font-size="10.5" font-family="monospace">-- S09 Black-Start: 2.17 ms (+0.72%)</text>
-              <text x="315" y="38" fill="var(--chart-3)" font-size="10.5" font-family="monospace">— I_BAT: -5.02 A → -0.13 A</text>
-
-              <text x="54" y="198" fill="var(--text-muted)" font-size="10.5" font-family="monospace">0ms (CC / Cold)</text>
-              <text x="220" y="198" fill="var(--text-muted)" font-size="10.5" font-family="monospace">Knee / 2.2ms SS</text>
-              <text x="430" y="198" fill="var(--text-muted)" font-size="10.5" font-family="monospace">CV Taper / Steady</text>
-            </svg>
-          </div>
-          <div class="stack">
-            <div class="card-title c-primary" style="margin:0;">Full 14-Scenario Suite Verdict</div>
-            <ul class="clean-list xs muted">
-              <li><strong>S04–S06 CC Charge:</strong> <code>-5.002 / -4.998 / -4.999 A</code> (&lt; 0.05% error across 18–30 V mains).</li>
-              <li><strong>S07/S08 CC→CV:</strong> Zero COMP chatter; smooth <code>BAT54C</code> diode-OR handover.</li>
-              <li><strong>S12b UVLO Hysteresis:</strong> Cuts off at <code>1.88 ms</code>, clean auto-restart to <code>24.05 V</code>.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="speaker-notes">
-        <div class="notes-hdr">Speaker Notes (2.0 min)</div>
-        <p>Click through the 3 overlay tabs live! Highlight why reviewers love Python-orchestrated SIMBA Virtual DVT: instead of paging through 23 separate scope screenshots, Python sweeps 18 V Boost, 24 V 4SBB Crossover, and 30 V Buck, time-aligns every event, and overlays them onto a single axis—proving <code>0.42 ms</code> settling, <code>-39.97 dB</code> subharmonic margin, and bumpless CC-to-CV handover across all 23 scenarios.</p>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 6 ==================== -->
-    <section data-slide="5" class="slide-panel hidden">
-      <div class="slide-head">
-        <div>
-          <div class="slide-kicker">Slide 6 · 9:45 – 11:30</div>
-          <h2 class="slide-h2">Schematic Cross-Check via Datasheets (CR-8000 &amp; +1,000-Page BGA)</h2>
-        </div>
-        <div class="slide-theme">Auditing Engineer-Drawn CR-8000 Exports (PDF / Netlist / BOM)</div>
-      </div>
-
-      <div class="stack">
-        <div class="flow-strip">
-          <span><strong>1.</strong> Engineer Draws Schematic in CR-8000 (Exports PDF / Netlist / BOM)</span>
-          <span class="muted">→</span>
-          <span><strong>2.</strong> Vendor Datasheets &amp; 1,340-Page NXP BGA Manual</span>
-          <span class="muted">→</span>
-          <span class="c-primary" style="font-weight:700;"><strong>3.</strong> AI Pin-by-Pin Rule Audit</span>
-          <span class="muted">→</span>
-          <span class="c-ok" style="font-weight:700;"><strong>4.</strong> Engineer Reviews Flagged Tickets</span>
-        </div>
-
-        <div>
-          <div class="section-label">Representative Pre-Fab Catches: NXP BGA SoC + Power Stage Datasheet Cross-Check</div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Severity</th>
-                  <th>Net / Ball</th>
-                  <th>Manual Cross-Reference</th>
-                  <th>Error Caught &amp; Pre-Fab Fix (Engineer-Verified)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><span class="badge badge-err">CRITICAL</span></td>
-                  <td class="mono"><strong>BOOT_MODE[1:0]</strong><br />Balls G14, H14</td>
-                  <td class="muted">Pin Mux p.284 vs.<br />Power Seq. p.1089</td>
-                  <td>4.7 kΩ straps pulled to <code>VDD_3V3_SYS</code>, but IO bank <code>NVCC_GPIO2</code> is <code>1.8 V</code> → back-powers rail through ESD diode before POR. Moved pull-ups to <code>NVCC_GPIO2_1V8</code>.</td>
-                </tr>
-                <tr>
-                  <td><span class="badge badge-err">CRITICAL</span></td>
-                  <td class="mono"><strong>WDOG_B → PMIC</strong><br />Ball K21</td>
-                  <td class="muted">HW Dev Guide<br />Sec. 4.3 Footnote</td>
-                  <td>Open-drain reset pulled up to switched <code>3V3_PERI</code> rail that enables <em>after</em> PMIC <code>PWRON</code> (cold-boot deadlock). Re-tied to always-on <code>VDD_SNVS</code>.</td>
-                </tr>
-                <tr>
-                  <td><span class="badge badge-warn">HIGH</span></td>
-                  <td class="mono"><strong>VDDA_ADC2_1P8</strong><br />Ball T18 (Unused)</td>
-                  <td class="muted">Table 74 "Unused Pins"<br />Ref Manual p.1247</td>
-                  <td>Left <code>NC</code> because ADC2 is unused; manual requires tying to <code>1.8 V</code> rail so internal analog POR comparator clears reset.</td>
-                </tr>
-                <tr>
-                  <td><span class="badge badge-primary">PARITY</span></td>
-                  <td class="mono"><strong>R_FB_BOT &amp;<br />PCIe RX Caps</strong></td>
-                  <td class="muted">Calc Spec vs. CR-8000 BOM<br />&amp; High-Speed Checklist</td>
-                  <td>Flagged duplicate 100 nF AC-coupling caps on both ends of on-board PCIe link + <code>4.99 kΩ</code> vs <code>49.9 kΩ</code> BOM typo in feedback divider.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title c-4">Important Scope Boundary</div>
-          <p class="small muted" style="margin:0;">
-            We are <strong>not</strong> asking AI to auto-draw schematics or replace CR-8000 peer reviews. Engineers keep full schematic capture ownership in CR-8000; AI acts as a tireless pre-reviewer cross-checking exported netlists, BOMs, and schematic PDFs against 1,000+ page manuals—never getting fatigued at ball #400.
-          </p>
-        </div>
-      </div>
-
-      <div class="speaker-notes">
-        <div class="notes-hdr">Speaker Notes (1.75 min)</div>
-        <p>Every senior hardware engineer has endured a 1,300-page NXP BGA pin review where Pinout is in Chapter 4, Boot Straps in Chapter 8, and Unused Pin Termination is buried on Page 1,247. Emphasize that engineers still draw every sheet in CR-8000—AI simply reads the exported PDF/netlist/BOM against the datasheets and hands the engineer a prioritized ticket list with exact page citations.</p>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 7 ==================== -->
-    <section data-slide="6" class="slide-panel hidden">
-      <div class="slide-head">
-        <div>
-          <div class="slide-kicker">Slide 7 · 11:30 – 13:00</div>
-          <h2 class="slide-h2">Automated Lab Bench Testing &amp; Sim-vs-Bench DVT Reporting</h2>
-        </div>
-        <div class="slide-theme">AI Writes Deterministic PyVISA / SCPI Scripts · Python Runs the Bench</div>
-      </div>
-
-      <div class="grid-2">
-        <!-- Left: Instrumentation & Safety Guardrails -->
-        <div class="stack">
-          <div class="section-label">Safe Instrument Orchestration Rack (PyVISA / SCPI)</div>
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-title c-1">Programmable PSU (SCPI)</div>
-              <p class="xs muted" style="margin:0;">Keysight N8925A / EA-PSB<br />18–30 V · <strong>HW OVP = 32 V</strong></p>
-            </div>
-            <div class="card">
-              <div class="card-title c-2">Electronic Load (SCPI)</div>
-              <p class="xs muted" style="margin:0;">Chroma 63204A CC &amp; Dynamic<br />0–20 A · Slew <code>1–2.5 A/µs</code></p>
-            </div>
-            <div class="card">
-              <div class="card-title c-3">Oscilloscope &amp; FRA</div>
-              <p class="xs muted" style="margin:0;">200 MHz+ Scope (20 MHz tip-and-barrel ripple) + Bode 100 FRA</p>
-            </div>
-            <div class="card">
-              <div class="card-title c-4">4-Wire DMM &amp; Thermal</div>
-              <p class="xs muted" style="margin:0;">Kelvin V_in/V_out Efficiency + K-Type TC / FLIR IR Logger</p>
-            </div>
-          </div>
-
-          <div class="card card-ok">
-            <div class="card-title c-ok">Mandatory Lab Safety Guardrail</div>
-            <p class="small" style="margin:0;">
-              AI <strong>never</strong> sends live ad-hoc prompts to bench hardware. The engineer inspects a short, deterministic Python <code>PyVISA</code> script with hardware OVP/OCP limits, thermal soak cutoffs, and <code>try / finally: psu.write("OUTP OFF")</code>.
-            </p>
-          </div>
-        </div>
-
-        <!-- Right: Auto-Generated Sim-vs-Bench DVT Overlay -->
-        <div class="chart-box">
-          <div class="chart-head">
-            <span>Auto-Generated DVT Overlay: SIMBA Model vs. PyVISA Bench</span>
-            <span class="c-ok">25 Corners in 18 Min (vs. 2 Days)</span>
-          </div>
-          <svg viewBox="0 0 520 218" class="plot">
-            <line x1="48" y1="178" x2="495" y2="178" stroke="var(--border)" stroke-width="1" />
-            <line x1="48" y1="24" x2="48" y2="178" stroke="var(--border)" stroke-width="1" />
-            <text x="10" y="44" fill="var(--text-muted)" font-size="10.5" font-family="monospace">97%</text>
-            <text x="10" y="96" fill="var(--text-muted)" font-size="10.5" font-family="monospace">94%</text>
-            <text x="10" y="148" fill="var(--text-muted)" font-size="10.5" font-family="monospace">91%</text>
-
-            <!-- 30V Buck: SIMBA Solid + Bench Dots -->
-            <path fill="none" stroke="var(--chart-2)" stroke-width="2.2" d="M 65,134 Q 160,42 285,46 Q 405,54 485,70" />
-            <circle cx="65" cy="136" r="4" fill="var(--chart-2)" />
-            <circle cx="175" cy="53" r="4" fill="var(--chart-2)" />
-            <circle cx="285" cy="50" r="4" fill="var(--chart-2)" />
-            <circle cx="390" cy="61" r="4" fill="var(--chart-2)" />
-            <circle cx="485" cy="76" r="4" fill="var(--chart-2)" />
-
-            <!-- 18V Boost: SIMBA Solid + Bench Squares -->
-            <path fill="none" stroke="var(--chart-1)" stroke-width="2.2" d="M 65,144 Q 160,56 285,64 Q 405,79 485,98" />
-            <rect x="61" y="143" width="8" height="8" fill="var(--chart-1)" />
-            <rect x="171" y="65" width="8" height="8" fill="var(--chart-1)" />
-            <rect x="281" y="66" width="8" height="8" fill="var(--chart-1)" />
-            <rect x="386" y="81" width="8" height="8" fill="var(--chart-1)" />
-            <rect x="481" y="103" width="8" height="8" fill="var(--chart-1)" />
-
-            <!-- 24V 4SBB: SIMBA Dashed -->
-            <path fill="none" stroke="var(--chart-3)" stroke-width="2" stroke-dasharray="5,3" d="M 65,156 Q 160,76 285,84 Q 405,98 485,116" />
-
-            <text x="58" y="20" fill="var(--text)" font-size="10.5" font-family="monospace">— Solid: Pre-HW SIMBA · ●/■ Markers: PyVISA Bench</text>
-            <text x="58" y="34" fill="var(--chart-2)" font-size="10" font-family="monospace">30V Buck</text>
-            <text x="130" y="34" fill="var(--chart-1)" font-size="10" font-family="monospace">18V Boost</text>
-            <text x="208" y="34" fill="var(--chart-3)" font-size="10" font-family="monospace">24V 4SBB (4-FET dip)</text>
-            <text x="226" y="146" fill="var(--text-muted)" font-size="10.5" font-family="monospace">Illustrative Sim-vs-Bench target (±0.5%)</text>
-
-            <text x="58" y="196" fill="var(--text-muted)" font-size="10.5" font-family="monospace">2A</text>
-            <text x="168" y="196" fill="var(--text-muted)" font-size="10.5" font-family="monospace">5A</text>
-            <text x="276" y="196" fill="var(--text-muted)" font-size="10.5" font-family="monospace">10A</text>
-            <text x="382" y="196" fill="var(--text-muted)" font-size="10.5" font-family="monospace">15A</text>
-            <text x="474" y="196" fill="var(--text-muted)" font-size="10.5" font-family="monospace">20A</text>
-          </svg>
-        </div>
-      </div>
-
-      <div class="speaker-notes">
-        <div class="notes-hdr">Speaker Notes (1.5 min)</div>
-        <p>This closes the validation loop from Slide 4! Instead of spending two days manually logging DMM readings into spreadsheets and saving USB scope screenshots, AI writes the deterministic <code>PyVISA</code> sweep + HTML report script in 20 minutes—and overlays real lab measurements directly onto our pre-hardware SIMBA curves so any PCB copper or core loss delta jumps off the page.</p>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 8 ==================== -->
-    <section data-slide="7" class="slide-panel hidden">
-      <div class="slide-head">
-        <div>
-          <div class="slide-kicker">Slide 8 · 13:00 – 14:00</div>
-          <h2 class="slide-h2">Takeaway Scorecard: Where AI Accelerates vs. Where Engineers Own Sign-Off</h2>
-        </div>
-        <div class="slide-theme">Practical Starting Points for Skeptical Senior Engineers</div>
-      </div>
-
-      <div class="stack">
-        <div class="grid-2">
-          <div class="card card-ok">
-            <div class="card-title c-ok">✓ High-ROI Tasks to Delegate to AI + Python</div>
-            <ul class="clean-list">
-              <li><strong>Datasheet &amp; Manual Mining:</strong> Extracting locked equation scripts (<code>57</code> LM51770 eqs), R2D tables, and auditing +1,000-page BGA pin rules against CR-8000 exports.</li>
-              <li><strong>Deterministic Sizing &amp; WCCA:</strong> E96/E12 snapping, MLCC DC-bias &amp; <code>-40 °C</code> cold-ESR derating, <code>98</code> EVA corners, and 200-trial Monte Carlo Tornado plots.</li>
-              <li><strong>Fast Behavioral &amp; Switching Simulation:</strong> Orchestrating <code>80</code> Buck OCP scenarios &amp; <code>23/23</code> LM51770 multi-OP Virtual DVT sweeps + switching <code>ACSweep</code> overlays.</li>
-              <li><strong>Bench DVT &amp; Report Generation:</strong> Writing hardware-clamped <code>PyVISA</code>/SCPI scripts and auto-compiling overlaid Sim-vs-Lab HTML/PDF dossiers.</li>
-            </ul>
-          </div>
-
-          <div class="card card-primary">
-            <div class="card-title c-primary">★ Non-Negotiable Human Engineering Ownership</div>
-            <ul class="clean-list">
-              <li><strong>Safety &amp; Fault Architecture:</strong> Defining SOA margins, hardware OVP/OCP trip clamps, creepage/clearance, and fail-safe states.</li>
-              <li><strong>Model Ground-Truthing:</strong> Anchoring custom behavioral IC models against vendor SPICE/EVM waveforms and real silicon physics.</li>
-              <li><strong>Schematic Capture &amp; PCB Layout in CR-8000:</strong> Authoring schematics, high-di/dt hot-loop geometry, 4-wire Kelvin sense routing, gate-drive inductance, and thermal copper pours.</li>
-              <li><strong>Final Hardware DVT Sign-Off:</strong> Real silicon thermal imaging, full-BW SW-node ringing probes, conducted/radiated EMC chamber tests, and destructive fault testing.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="card" style="background:var(--sidebar);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-          <div class="small">
-            <strong>Bottom Line:</strong> AI doesn't replace power-electronics rigor—it removes the manual friction that stopped us from running 80 corners, 200 Monte Carlo trials, and auditing every BGA pin before Fab.
-          </div>
-          <span class="badge badge-primary" style="font-size:12px;padding:6px 12px;">Questions &amp; Discussion →</span>
-        </div>
-      </div>
-
-      <div class="speaker-notes">
-        <div class="notes-hdr">Speaker Notes (1.0 min)</div>
-        <p>Leave this balanced two-column scorecard on screen during Q&amp;A. Every objection from senior hardware engineers ("What about EMI? What about PCB hot loops? What about behavioral model limits? Who owns schematic sign-off?") is explicitly acknowledged on the right as human-owned engineering responsibility.</p>
-      </div>
-    </section>
-
-    <footer class="deck-footer">
-      <span>Keyboard: ←/→ Navigate · N Notes · A All Stacked · F Fullscreen · T Dark/Light · 1–8 Jump</span>
-      <span>100% Offline Standalone · Verified 2026-12-08 (buck_ocp + lm51770_4sbb)</span>
-    </footer>
+<div class="toolbar">
+  <div class="toolbar-row">
+    <div>
+      <strong>Engineering Review Deck</strong> &middot; Keyboard: <code>&larr;/&rarr;</code> Navigate, <code>N</code> Notes, <code>A</code> All Sheets, <code>1&ndash;8</code> Jump
+    </div>
+    <div class="toolbar-actions">
+      <a class="tbtn" href="./tomorrow_presentation_and_verification_hub.html">Readiness Dossier</a>
+      <button id="btn-notes" onclick="toggleNotes()">Hide Speaker Notes</button>
+      <button id="btn-all" onclick="toggleAllMode()">Show All 8 Sheets</button>
+      <button onclick="window.print()">Print / Save PDF</button>
+      <span id="step-controls">
+        <button onclick="prevSlide()">&larr; Prev</button>
+        <span id="slide-counter" class="counter">1 / 8</span>
+        <button class="primary" onclick="nextSlide()">Next &rarr;</button>
+      </span>
+    </div>
+  </div>
+  <div id="slide-tabs" class="slide-index">
+    <button onclick="goToSlide(0)" data-tab="0" class="slide-tab active">1. Ground Rule &amp; Scope</button>
+    <button onclick="goToSlide(1)" data-tab="1" class="slide-tab">2. Datasheets &amp; WCCA</button>
+    <button onclick="goToSlide(2)" data-tab="2" class="slide-tab">3. Buck Digital OCP</button>
+    <button onclick="goToSlide(3)" data-tab="3" class="slide-tab">4. LM51770 IC Model</button>
+    <button onclick="goToSlide(4)" data-tab="4" class="slide-tab">5. 4SBB Multi-OP DVT</button>
+    <button onclick="goToSlide(5)" data-tab="5" class="slide-tab">6. CR-8000 BGA Audit</button>
+    <button onclick="goToSlide(6)" data-tab="6" class="slide-tab">7. PyVISA Bench DVT</button>
+    <button onclick="goToSlide(7)" data-tab="7" class="slide-tab">8. Review Scorecard</button>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 1 ==================== -->
+<section data-slide="0" class="doc slide-panel">
+  <div class="masthead">
+    <span>Slide 01 &middot; 0:00&ndash;1:45 &middot; Engineering Ground Rules</span>
+    <span class="docno">HW-AI-REV-01 &middot; 2026-12-08</span>
+  </div>
+  <h1>Why Power Hardware Is Different: AI as a Deterministic Assistant</h1>
+  <p class="lede">In software, a bad suggestion throws an exception. In power electronics, a silent unit error or missed derating margin causes ruptured capacitors, MOSFET thermal runaway, or a bench hazard. The workflow below treats AI strictly as a code-writing and cross-checking assistant whose outputs are verified by deterministic calculators, physics solvers, and hardware engineers.</p>
+
+  <table class="docctl">
+    <tr>
+      <td class="k">Rule 1</td><td>Never ask a language model to compute component values or compensation math in chat prose.</td>
+      <td class="k">Rule 2</td><td>Use AI to author inspectable Python scripts, C testbenches, and audit checklists; solvers prove the waveforms.</td>
+    </tr>
+    <tr>
+      <td class="k">Slot / Audience</td><td>12&ndash;15 minutes &middot; Senior power electronics &amp; hardware engineers</td>
+      <td class="k">Evidence Base</td><td>Two verified designs (Buck Digital OCP, LM51770 4SBB), CR-8000 audit workflow, PyVISA bench DVT</td>
+    </tr>
+  </table>
+
+  <div class="cols">
+    <div>
+      <h4>Where AI Fails in Hardware Engineering</h4>
+      <ul>
+        <li><strong>Chat arithmetic from pasted PDFs:</strong> Frequently drops powers of ten, confuses peak vs. RMS current, or misreads datasheet test conditions.</li>
+        <li><strong>Unverified black-box circuit generation:</strong> Skipping open-loop sanity checks and small-signal stability checks hides modeling errors until prototype bring-up.</li>
+        <li><strong>Direct agent control of lab equipment:</strong> Ad-hoc prompts to power supplies or electronic loads without fixed hardware OVP/OCP clamps are unacceptable.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Where AI + Python Delivers Measurable Engineering Value</h4>
+      <ul>
+        <li><strong>Codifying long manuals:</strong> Extracting equations from 100-page controller datasheets and pin rules from 1,300-page BGA reference manuals into repeatable scripts.</li>
+        <li><strong>Automating multi-corner simulation:</strong> Orchestrating SIMBA via Python to sweep 23&ndash;80 operating, fault, and tolerance corners before freezing a BOM.</li>
+        <li><strong>Scripted bench characterization:</strong> Generating engineer-reviewed <code>PyVISA</code>/SCPI sweep scripts and overlaying bench CSVs onto pre-hardware simulation curves.</li>
+      </ul>
+    </div>
   </div>
 
-  <script>
-    let currentSlide = 0;
-    let allMode = false;
-    let showNotes = true;
-    const totalSlides = 8;
+  <table class="data">
+    <caption>Workflow stages covered in this review (engineer retains schematic capture, layout, and final sign-off)</caption>
+    <thead>
+      <tr><th style="width:14%">Stage</th><th style="width:24%">Engineering Activity</th><th>Deterministic Verification Method</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">01</td><td class="k">Datasheet sizing &amp; WCCA</td><td>57 locked TI equations in Python, E96/E12 snapping, MLCC DC-bias &amp; &minus;40 &deg;C cold-ESR, 200-trial Monte Carlo.</td></tr>
+      <tr><td class="num">02</td><td class="k">Buck Digital OCP</td><td>Five-step simulation ladder from open-loop ideal to C99 MCU ISR, real FET/diode models, Bode vs. ACSweep, Foster RC <code>T_j(t)</code>.</td></tr>
+      <tr><td class="num">03</td><td class="k">LM51770 4SBB</td><td>Custom 32-pin mixed-signal SIMBA IC model, 8/8 C-SIL pin checks, 18 / 24 / 30 V overlaid Virtual DVT (23/23 PASS).</td></tr>
+      <tr><td class="num">04</td><td class="k">CR-8000 schematic cross-check</td><td>Pin-by-pin audit of engineer-drawn CR-8000 PDF/netlist/BOM exports against datasheets &amp; 1,340-page NXP BGA manual.</td></tr>
+      <tr><td class="num">05</td><td class="k">Automated lab bench DVT</td><td>Engineer-inspected <code>PyVISA</code>/SCPI scripts with hardware OVP/OCP clamps and automated Sim-vs-Bench overlay reports.</td></tr>
+    </tbody>
+  </table>
 
-    function renderDeck() {
-      const panels = document.querySelectorAll('.slide-panel');
-      const tabs = document.querySelectorAll('.slide-tab');
-      const stepControls = document.getElementById('step-controls');
-      const slideTabs = document.getElementById('slide-tabs');
+  <div class="note speaker-notes">
+    <div class="lbl">Speaker Notes</div>
+    <p>Start by agreeing with the skeptics: blind trust in AI is unsafe in power hardware. Emphasize that in every slide that follows, no component value comes from chat memory. Every formula is locked to a PDF equation number in Python, every waveform comes from SIMBA or GCC C-SIL, and every schematic or bench action stays under engineer sign-off.</p>
+  </div>
+  <div class="foot"><span>Practical AI Workflows in Power Electronics Hardware</span><span>Sheet 1 of 8</span></div>
+</section>
 
-      panels.forEach((p, idx) => {
-        if (allMode || idx === currentSlide) {
-          p.classList.remove('hidden');
-        } else {
-          p.classList.add('hidden');
-        }
-      });
+<!-- ==================== SLIDE 2 ==================== -->
+<section data-slide="1" class="doc slide-panel hidden">
+  <div class="masthead">
+    <span>Slide 02 &middot; 1:45&ndash;3:30 &middot; Datasheet Extraction, Sizing &amp; WCCA</span>
+    <span class="docno">HW-AI-REV-02 &middot; TI SNVSCL2A + Buck OCP WCA</span>
+  </div>
+  <h1>Datasheet Sizing, Tolerance Drift &amp; 200-Trial Monte Carlo WCCA</h1>
+  <p class="lede">Equations are extracted once from vendor PDFs into structured JSON with page and equation references, verified line-by-line by an engineer, and executed deterministically across extreme-value corners (EVA) and 200-trial Latin-Hypercube Monte Carlo sweeps.</p>
 
-      tabs.forEach((t, idx) => {
-        if (!allMode && idx === currentSlide) {
-          t.classList.add('active');
-        } else {
-          t.classList.remove('active');
-        }
-      });
+  <div class="cols-wide">
+    <div>
+      <table class="data">
+        <caption>LM51770 (SNVSCL2A, 57 locked equations) sizing &amp; WCCA verification</caption>
+        <thead>
+          <tr><th>Parameter</th><th>Datasheet Ref</th><th>Exact &rarr; BOM</th><th>Verified WCCA (&minus;40 to +65 &deg;C)</th><th class="r">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="k"><code>R_RT</code></td><td>Eq. 2 / Eq. 18 (200 kHz)</td><td class="num">150.9 k&Omega; &rarr; 150 k&Omega; (1%)</td><td><code>f_SW</code> = 201.2 kHz; EVA [198.0, 202.0] kHz; DRSS &plusmn;7.8%</td><td class="r"><span class="tag t-pass">PASS</span></td></tr>
+          <tr><td class="k"><code>R_SLOPE</code></td><td>Eq. 12&ndash;14, 25</td><td class="num">235 k&Omega; &rarr; 182 k&Omega; (0.78&times;)</td><td>Eq. 13/14 pass; SIMBA S02 subharmonic = &minus;39.97 dB</td><td class="r"><span class="tag t-pass">PASS</span></td></tr>
+          <tr><td class="k"><code>R_CFG</code></td><td>Table 8-1 (#5, &plusmn;3%)</td><td class="num">3.830 k&Omega; &rarr; 3.83 k&Omega; (1%)</td><td>3&times; margin inside [3.715, 3.945] k&Omega;; Hiccup OFF for 5 A CC</td><td class="r"><span class="tag t-pass">PASS</span></td></tr>
+          <tr><td class="k"><code>R_ISNS</code></td><td>Eq. u5 / D-03</td><td class="num">10 m&Omega; &rarr; 2.0 m&Omega; + INA240</td><td>Native 10 m&Omega; burns 7.88 W @ 18 V D1; Opt. 2 cuts to 1.58 W (&minus;6.30 W)</td><td class="r"><span class="tag t-part">MITIGATED</span></td></tr>
+          <tr><td class="k"><code>C_OUT</code></td><td>Eq. 26&ndash;28 (Hybrid)</td><td class="num">660 &mu;F (2&times;270&mu; Poly + MLCC)</td><td>Derates to 364.7 &mu;F &amp; 4&times; ESR (8 m&Omega;) @ &minus;40 &deg;C &rarr; 314.2 mV (&lt;600 mV)</td><td class="r"><span class="tag t-pass">PASS</span></td></tr>
+          <tr><td class="k"><code>COMP</code></td><td>Eq. 46&ndash;48 (Type-II)</td><td class="num">9.76 k&Omega; / 27 nF / 360 pF</td><td>34/34 EVA &amp; 200-MC 100% yield; PM_min = 58.8&deg;, GM &ge; 8.82 dB</td><td class="r"><span class="tag t-pass">PASS</span></td></tr>
+        </tbody>
+      </table>
+      <div class="note ochre">
+        <div class="lbl">Catch Log</div>
+        <p>Line-by-line equation verification caught a printed copy-paste typo in TI Eq. 33 (buck QH1 conduction loss gives 1.10 W vs. physical 1.38 W) and flagged the 7.88 W dissipation of a native 10 m&Omega; average-current shunt at low-battery discharge.</p>
+      </div>
+    </div>
 
-      document.getElementById('slide-counter').textContent = (currentSlide + 1) + ' / ' + totalSlides;
-      stepControls.style.display = allMode ? 'none' : 'flex';
-      slideTabs.style.opacity = allMode ? '0.6' : '1';
+    <div>
+      <figure style="margin-top:0;">
+        <svg viewBox="0 0 460 242" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+          <rect x="0" y="0" width="460" height="242" fill="#fbfaf7"/>
+          <text x="10" y="17" font-size="10" font-weight="700" fill="#111827">Buck OCP 200-Trial LHS MC Tornado (Spearman r)</text>
+          <line x1="290" y1="28" x2="290" y2="202" stroke="#111827" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <line x1="180" y1="202" x2="400" y2="202" stroke="#334155" stroke-width="1.1"/>
+          <line x1="180" y1="199" x2="180" y2="205" stroke="#334155" stroke-width="1"/>
+          <line x1="290" y1="199" x2="290" y2="205" stroke="#334155" stroke-width="1"/>
+          <line x1="400" y1="199" x2="400" y2="205" stroke="#334155" stroke-width="1"/>
+          <text x="180" y="217" text-anchor="middle" font-size="9.2" font-family="Consolas, monospace" fill="#4b5563">-1.0</text>
+          <text x="290" y="217" text-anchor="middle" font-size="9.2" font-family="Consolas, monospace" fill="#4b5563">0.0</text>
+          <text x="400" y="217" text-anchor="middle" font-size="9.2" font-family="Consolas, monospace" fill="#4b5563">+1.0</text>
+          <text x="290" y="233" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">Spearman rank correlation r (dimensionless)</text>
 
-      document.querySelectorAll('.speaker-notes').forEach(el => {
-        el.style.display = showNotes ? 'block' : 'none';
-      });
-    }
+          <text x="10" y="47" font-size="9.8" font-weight="600" fill="#111827">ESR &rarr; Cold Ripple</text>
+          <text x="10" y="61" font-size="8.6" font-family="Consolas, monospace" fill="#4b5563">EVA max 0.459 V</text>
+          <rect x="290" y="36" width="101" height="20" fill="#1e3a5f"/>
+          <text x="398" y="50" font-size="9.4" font-family="Consolas, monospace" font-weight="700" fill="#111827">+0.92</text>
 
-    function goToSlide(idx) {
-      if (allMode) {
-        allMode = false;
-        document.getElementById('btn-all').textContent = 'All 8 Stacked';
-      }
-      currentSlide = Math.max(0, Math.min(totalSlides - 1, idx));
-      renderDeck();
-    }
+          <text x="10" y="90" font-size="9.8" font-weight="600" fill="#111827">C_out &rarr; Phase Margin</text>
+          <text x="10" y="104" font-size="8.6" font-family="Consolas, monospace" fill="#4b5563">EVA [50.7&deg;, 53.0&deg;]</text>
+          <rect x="290" y="79" width="98" height="20" fill="#14532d"/>
+          <text x="395" y="93" font-size="9.4" font-family="Consolas, monospace" font-weight="700" fill="#111827">+0.89</text>
 
-    function nextSlide() {
-      if (currentSlide < totalSlides - 1) {
-        currentSlide++;
-        renderDeck();
-      }
-    }
+          <text x="10" y="133" font-size="9.8" font-weight="600" fill="#111827">V_in &rarr; &Delta;I_L Ripple</text>
+          <text x="10" y="147" font-size="8.6" font-family="Consolas, monospace" fill="#4b5563">EVA [8.7, 19.6] A</text>
+          <rect x="290" y="122" width="92" height="20" fill="#78350f"/>
+          <text x="389" y="136" font-size="9.4" font-family="Consolas, monospace" font-weight="700" fill="#111827">+0.84</text>
 
-    function prevSlide() {
-      if (currentSlide > 0) {
-        currentSlide--;
-        renderDeck();
-      }
-    }
+          <text x="10" y="176" font-size="9.8" font-weight="600" fill="#111827">L_out &rarr; &Delta;I_L Ripple</text>
+          <text x="10" y="190" font-size="8.6" font-family="Consolas, monospace" fill="#4b5563">-15% L raises &Delta;I_L</text>
+          <rect x="233" y="165" width="57" height="20" fill="#7f1d1d"/>
+          <text x="226" y="179" text-anchor="end" font-size="9.4" font-family="Consolas, monospace" font-weight="700" fill="#7f1d1d">-0.52</text>
+        </svg>
+        <figcaption><b>Fig. 2.1.</b> Tornado sensitivity (Spearman rank correlation <em>r</em>) from 64-corner EVA + 200-trial LHS Monte Carlo on the Buck OCP design (100.0% yield across all 7 limits). Tightest thermal derating item is <code>R_SHUNT</code> P1 loss: 7.20 W vs. 10 W pulse rating (72.0% utilization, +3.0% margin).</figcaption>
+      </figure>
+    </div>
+  </div>
 
-    function toggleAllMode() {
-      allMode = !allMode;
-      document.getElementById('btn-all').textContent = allMode ? 'Single-Slide View' : 'All 8 Stacked';
-      renderDeck();
-    }
+  <div class="note speaker-notes">
+    <div class="lbl">Speaker Notes</div>
+    <p>If asked how we know AI did not misread an equation from the TI PDF: we extract equations once into a structured JSON table with exact equation numbers and page citations, verify them in five minutes (which even caught the printed typo in TI Eq. 33), and SHA-256 lock the datasheet package. Every subsequent E96 snap, EVA sweep, and 200-trial Monte Carlo run is deterministic Python.</p>
+  </div>
+  <div class="foot"><span>Practical AI Workflows in Power Electronics Hardware</span><span>Sheet 2 of 8</span></div>
+</section>
 
-    function toggleNotes() {
-      showNotes = !showNotes;
-      document.getElementById('btn-notes').textContent = showNotes ? 'Hide Notes' : 'Show Notes';
-      renderDeck();
-    }
+<!-- ==================== SLIDE 3 ==================== -->
+<section data-slide="2" class="doc slide-panel hidden">
+  <div class="masthead">
+    <span>Slide 03 &middot; 3:30&ndash;5:30 &middot; Use Case 1: Buck Digital OCP (Up Through Simulation)</span>
+    <span class="docno">HW-AI-REV-03 &middot; Buck Digital OCP (18&ndash;30 V, 20 A, 100 kHz / 20 kHz ISR)</span>
+  </div>
+  <h1>High-Current Buck + Digital OCP: Five-Step Simulation Progression</h1>
+  <p class="lede">Rather than building a noisy switching circuit with parasitics and firmware all at once, we step through five simulation tiers. Control defects are isolated at Steps 2&ndash;3 before physical semiconductor switching losses and ringing enter at Step 4.</p>
 
-    function toggleTheme() {
-      const html = document.documentElement;
-      const isDark = html.getAttribute('data-theme') === 'dark';
-      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-      document.getElementById('btn-theme').textContent = isDark ? '☾ Dark' : '☀ Light';
-    }
+  <table class="data">
+    <caption>Buck Digital OCP simulation fidelity ladder (80 scenarios across 13 suites, 0 ERC errors, 8/8 C-SIL PASS)</caption>
+    <thead>
+      <tr><th style="width:15%">Tier</th><th style="width:24%">Model Scope</th><th>Measured Verification Output</th><th class="r">Verdict</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="k">1. OL Ideal</td><td>Fixed duty <code>D = 1.0 / 0.5</code></td><td><code>24.00 V / 20.34 A</code> pass-through; <code>12.00 V / 10.17 A</code>, <code>&Delta;I_L = 12.60 A</code> (3/3 scenarios).</td><td class="r"><span class="tag t-pass">PASS</span></td></tr>
+      <tr><td class="k">2. CL Ideal &amp; PI</td><td>Digital PI + 1.5-sample delay</td><td><code>K_p=0.0016, K_i=3.5</code> (zero 348.2 Hz) &rarr; <code>f_c=967.1 Hz</code>, <code>PM=52.31&deg;</code>, <code>GM=8.95 dB</code>, Middlebrook <code>+14.67 dB</code>.</td><td class="r"><span class="tag t-pass">PASS</span></td></tr>
+      <tr><td class="k">3. Digital C99</td><td>Embedded C99 ISR</td><td>20 kHz ISR, 12-bit ADC (61.1 mA/LSB), 11-bit PWM (0.049%/LSB); 8/8 C-SIL (<code>0.000000</code> f32/f64 &Delta;).</td><td class="r"><span class="tag t-pass">PASS</span></td></tr>
+      <tr><td class="k">4. Real BOM</td><td>Physical FET, diode, sat. L</td><td>2&times; <code>IPT015N10N5</code> (100 V, 1.5 m&Omega;), <code>VS-QA400FA10</code>, saturable <code>EK55246</code> 4.5 &mu;H, 0.5 m&Omega; shunt &rarr; <code>V_DS</code> 46.0&ndash;65.4 V (&le;80 V).</td><td class="r"><span class="tag t-pass">PASS</span></td></tr>
+      <tr><td class="k">5. Sweeps</td><td>18/24/30 V &amp; WCA/Thermal</td><td>18/24/30 V corner suite 12/12 (120.00 / 59.99 / 30.00 A, 0.35 ms settle), physical device stress 4/4, 64 EVA + 200 MC (100% yield).</td><td class="r"><span class="tag t-pass">PASS</span></td></tr>
+    </tbody>
+  </table>
 
-    function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
+  <div class="cols">
+    <figure style="margin:0;">
+      <svg viewBox="0 0 500 212" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+        <rect x="0" y="0" width="500" height="212" fill="#fbfaf7"/>
+        <text x="10" y="16" font-size="9" font-weight="600" fill="#334155">I_L (A) / T_j (&deg;C)</text>
+        <line x1="48" y1="26" x2="484" y2="26" stroke="#7f1d1d" stroke-width="1.1" stroke-dasharray="4,3"/>
+        <text x="484" y="18" text-anchor="end" font-size="9.2" font-family="Consolas, monospace" fill="#7f1d1d">Derated Limit 140 &deg;C (175 &deg;C max)</text>
+        <line x1="48" y1="168" x2="484" y2="168" stroke="#334155" stroke-width="1.1"/>
+        <line x1="48" y1="22" x2="48" y2="168" stroke="#334155" stroke-width="1.1"/>
+        <text x="42" y="38" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" fill="#4b5563">145</text>
+        <text x="42" y="72" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" fill="#4b5563">120</text>
+        <text x="42" y="116" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" fill="#4b5563">60</text>
+        <text x="42" y="144" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" fill="#4b5563">30</text>
+        <text x="42" y="168" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" fill="#4b5563">0</text>
+
+        <polyline fill="none" stroke="#1e3a5f" stroke-width="2" points="48,154 96,154 101,34 108,68 196,68 201,116 312,116 317,150 434,150 439,168 484,168"/>
+        <path fill="none" stroke="#7f1d1d" stroke-width="2" d="M 48,124 L 96,124 Q 146,68 196,58 Q 256,74 312,86 Q 374,98 434,104 Q 460,108 484,111"/>
+        <path fill="none" stroke="#78350f" stroke-width="1.8" stroke-dasharray="5,3" d="M 48,124 L 96,124 Q 146,98 196,90 Q 256,100 312,106 Q 374,112 434,115 Q 460,117 484,118"/>
+
+        <text x="108" y="42" font-size="8.8" font-family="Consolas, monospace" fill="#1e3a5f">145 A HW clamp</text>
+        <text x="110" y="61" font-size="8.8" font-family="Consolas, monospace" fill="#1e3a5f">P1: 120 A</text>
+        <text x="208" y="132" font-size="8.8" font-family="Consolas, monospace" fill="#1e3a5f">P2: 60 A (30 ms)</text>
+        <text x="322" y="163" font-size="8.8" font-family="Consolas, monospace" fill="#1e3a5f">P3: 30 A (500 ms)</text>
+        <text x="234" y="50" font-size="8.8" font-family="Consolas, monospace" font-weight="700" fill="#7f1d1d">Diode 100.8 &deg;C (73.9 W)</text>
+        <text x="484" y="136" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" font-weight="700" fill="#78350f">MOSFET 81.8 &deg;C (30.4 W)</text>
+
+        <text x="48" y="185" font-size="8.8" font-family="Consolas, monospace" fill="#4b5563">0 ms</text>
+        <text x="196" y="185" text-anchor="middle" font-size="8.8" font-family="Consolas, monospace" fill="#4b5563">17 ms</text>
+        <text x="312" y="185" text-anchor="middle" font-size="8.8" font-family="Consolas, monospace" fill="#4b5563">47 ms</text>
+        <text x="484" y="185" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" fill="#4b5563">547 ms (Latch)</text>
+        <text x="266" y="202" text-anchor="middle" font-size="9" font-weight="600" fill="#334155">Elapsed Fault Time (ms, nonlinear scale)</text>
+      </svg>
+      <div class="key">
+        <span><i style="border-color:#1e3a5f"></i>Inductor current i_L</span>
+        <span><i style="border-color:#7f1d1d"></i>Diode T_j(t) (65 &deg;C amb)</span>
+        <span><i class="dash" style="border-color:#78350f"></i>MOSFET T_j(t)</span>
+      </div>
+      <figcaption><b>Fig. 3.1.</b> 10 m&Omega; bolted short and Foster RC junction temperature. At 5&ndash;6% fault duty, the diode dissipates 4.5&times; the MOSFET (71.8&ndash;73.9 W vs. 15.4&ndash;30.4 W).</figcaption>
+    </figure>
+
+    <figure style="margin:0;">
+      <svg viewBox="0 0 500 212" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+        <rect x="0" y="0" width="500" height="212" fill="#fbfaf7"/>
+        <text x="10" y="16" font-size="9" font-weight="600" fill="#334155">Loop Gain (dB)</text>
+        <line x1="48" y1="98" x2="484" y2="98" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="42" y="101" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" fill="#4b5563">0</text>
+        <text x="42" y="42" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" fill="#4b5563">+20</text>
+        <text x="42" y="154" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" fill="#4b5563">-20</text>
+        <line x1="48" y1="168" x2="484" y2="168" stroke="#334155" stroke-width="1.1"/>
+        <line x1="48" y1="22" x2="48" y2="168" stroke="#334155" stroke-width="1.1"/>
+
+        <path fill="none" stroke="#14532d" stroke-width="2" d="M 48,36 Q 140,62 242,98 Q 334,120 484,158"/>
+        <circle cx="68" cy="42" r="3.4" fill="#1e3a5f"/>
+        <circle cx="104" cy="53" r="3.4" fill="#1e3a5f"/>
+        <circle cx="140" cy="64" r="3.4" fill="#1e3a5f"/>
+        <circle cx="176" cy="76" r="3.4" fill="#1e3a5f"/>
+        <circle cx="210" cy="87" r="3.4" fill="#1e3a5f"/>
+        <circle cx="242" cy="98" r="4" fill="#1e3a5f"/>
+        <circle cx="282" cy="109" r="3.4" fill="#1e3a5f"/>
+        <circle cx="322" cy="118" r="3.4" fill="#1e3a5f"/>
+        <circle cx="362" cy="128" r="3.4" fill="#1e3a5f"/>
+        <circle cx="402" cy="138" r="3.4" fill="#1e3a5f"/>
+        <circle cx="442" cy="147" r="3.4" fill="#1e3a5f"/>
+        <circle cx="476" cy="156" r="3.4" fill="#1e3a5f"/>
+        <path fill="none" stroke="#78350f" stroke-width="1.7" stroke-dasharray="5,3" d="M 48,62 Q 166,72 242,108 Q 338,138 484,162"/>
+
+        <text x="484" y="44" text-anchor="end" font-size="9.2" font-family="Consolas, monospace" font-weight="700" fill="#111827">f_c = 967 Hz, PM = 52.3&deg;</text>
+        <text x="484" y="60" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" fill="#4b5563">GM = 8.95 dB @ 2.85 kHz</text>
+        <text x="58" y="156" font-size="8.8" font-family="Consolas, monospace" fill="#1e3a5f">RMS &Delta;|G|=0.33 dB (max 1.05), &Delta;&ang;=1.90&deg; (max 6.40&deg;)</text>
+
+        <text x="48" y="185" font-size="8.8" font-family="Consolas, monospace" fill="#4b5563">200 Hz</text>
+        <text x="242" y="185" text-anchor="middle" font-size="8.8" font-family="Consolas, monospace" fill="#4b5563">967 Hz</text>
+        <text x="352" y="185" text-anchor="middle" font-size="8.8" font-family="Consolas, monospace" fill="#4b5563">2.85 kHz</text>
+        <text x="484" y="185" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" fill="#4b5563">20 kHz</text>
+        <text x="266" y="202" text-anchor="middle" font-size="9" font-weight="600" fill="#334155">Perturbation Frequency (Hz, log scale)</text>
+      </svg>
+      <div class="key">
+        <span><i style="border-color:#14532d"></i>Analytical Python Bode</span>
+        <span><i style="border-color:#1e3a5f"></i>SIMBA Switching ACSweep (12 pts)</span>
+        <span><i class="dash" style="border-color:#78350f"></i>Phase</span>
+      </div>
+      <figcaption><b>Fig. 3.2.</b> Switching perturbation <code>ACSweep</code> confirms the analytical digital loop model within 1.05 dB and 6.40&deg; across 200 Hz&ndash;20 kHz.</figcaption>
+    </figure>
+  </div>
+
+  <div class="note speaker-notes">
+    <div class="lbl">Speaker Notes</div>
+    <p>In the Buck Digital OCP design the real controller is C99 firmware, so running the exact C source in SIMBA introduces no controller translation error. Walking the five tiers exposed a PI zero too close to crossover (moving 682 Hz down to 348 Hz restored 8.95 dB gain margin) and showed honestly that without BOM constraints in the spec, an agent can oversize parts (400 A diode module, 330 A choke) and leave <code>C_out</code> MPNs open.</p>
+  </div>
+  <div class="foot"><span>Practical AI Workflows in Power Electronics Hardware</span><span>Sheet 3 of 8</span></div>
+</section>
+
+<!-- ==================== SLIDE 4 ==================== -->
+<section data-slide="3" class="doc slide-panel hidden">
+  <div class="masthead">
+    <span>Slide 04 &middot; 5:30&ndash;7:45 &middot; Use Case 2: LM51770 4SBB Custom IC Model</span>
+    <span class="docno">HW-AI-REV-04 &middot; LM51770 4SBB (480 W Bidirectional)</span>
+  </div>
+  <h1>LM51770 4-Switch Buck-Boost: Architecture &amp; Custom 32-Pin Model Validation</h1>
+  <p class="lede">When an analog controller is not in the simulator library, we build a reusable 32-pin mixed-signal subcircuit (85 internal devices) and validate it across four explicit layers before running fast system sweeps.</p>
+
+  <div class="cols">
+    <div>
+      <h4>Design Steps Assisted by Python &amp; AI</h4>
+      <ol class="steps">
+        <li><span class="h">Datasheet Ingestion &amp; Power-Stage Sizing</span>Parsed 39 pins, 57 equations, Table 8-1 <code>R_CFG</code> windows, and <code>t_on,min/t_off,min</code> tables for 18&ndash;30 V &harr; 24 V / 20 A discharge, 5 A CC / 27.6&ndash;28.8 V CV charge: 4&times; <code>BSC040N08NS5</code> (80 V, 4 m&Omega;), <code>XAL1510-472MEB</code> (4.7 &mu;H, 42 A <code>I_sat</code>), <code>WSK2512</code> 1 m&Omega; &amp; 2 m&Omega; Kelvin shunts.</li>
+        <li><span class="h">Outer-Loop CC/CV Architecture Trade Study</span>LM51770 regulates <code>V_OUT</code> and inductor current, not bidirectional battery float/boost CC/CV, and native 10 m&Omega; <code>R_ISNS</code> burns 7.88 W at 18 V discharge. Compared three topologies and selected <strong>Option 2</strong>: 2 m&Omega; + <code>INA240A1</code> (&times;20) Loop 3 CC (5.00 A) + Loop 4 Dual-CV (27.6 V / 28.8 V) via <code>BAT54C</code> diode-OR onto <code>COMP</code> plus <code>DTRK</code> 500 kHz / 65% PWM.</li>
+        <li><span class="h">32-Pin Mixed-Signal SIMBA Subcircuit</span>C99 state core (3-state Buck / 4SBB / Boost modulator, DRSS &plusmn;7.8%, UVLO/OVP1/OVP2/OCP) wired to continuous SIMBA RC networks on <code>COMP</code>, <code>SS/ATRK</code>, <code>IMONOUT</code>, and <code>DTRK</code>.</li>
+      </ol>
+    </div>
+
+    <div>
+      <h4>Addressing the Skeptic Question: &ldquo;An Analog IC in a C-Block?&rdquo;</h4>
+      <div class="note" style="margin-top:4px;">
+        <div class="lbl">Discretization</div>
+        <p>External <code>COMP</code> (9.76 k&Omega; / 27 nF / 360 pF), <code>SS</code> (22 nF), and <code>IMON</code> components remain continuous capacitors in SIMBA&rsquo;s nodal matrix. <code>next_discontinuity_event()</code> lands the variable-step solver directly on comparator crossings (<code>float32</code> vs. <code>float64</code> max <code>COMP</code> delta = <code>2.86&times;10<sup>&minus;8</sup> V</code>).</p>
+      </div>
+      <table class="data">
+        <caption>Four-layer model validation (&ldquo;anchor slow, sweep fast&rdquo;)</caption>
+        <thead>
+          <tr><th style="width:24%">Layer</th><th>Verification Basis &amp; Measured Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="k">1. C-SIL Unit Bench</td><td><strong>8/8 PASS</strong> (GCC <code>-Werror</code>): all 16 Table 8-1 <code>R_CFG</code> rows, 3-state BB FSM, 6 &mu;s DTRK failover, OVP1/OVP2, DRSS 220/220 slope hits.</td></tr>
+          <tr><td class="k">2. Switching ACSweep</td><td>15 log points (200 Hz&ndash;40 kHz) match analytical LC plant to <strong>0.51 dB RMS</strong> mag (max 1.89 dB) &amp; <strong>1.37&deg; RMS</strong> phase; Middlebrook <strong>+8.84 dB</strong>.</td></tr>
+          <tr><td class="k">3. Vendor Anchor</td><td>Cross-check two operating corners against TI&rsquo;s encrypted PSpice/SIMPLIS model &amp; EVM scope shots before trusting fast sweeps.</td></tr>
+          <tr><td class="k">4. Known Limits</td><td>Does <em>not</em> model sub-10 ns Miller ringing, PCB parasitic ESL, core saturation above 42 A, or silicon latch-up &rarr; verified on Proto A bench.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="note speaker-notes">
+    <div class="lbl">Speaker Notes</div>
+    <p>Bring up the behavioral C-model limitation before the audience asks. Be candid: a behavioral macromodel is not transistor-level foundry silicon. We verify every datasheet state machine rule in C-SIL, check switching ACSweep within 0.51 dB RMS, anchor two points against TI PSpice / EVM captures, and then use SIMBA&rsquo;s speed to run 23 system corners that would be impractical in PSpice.</p>
+  </div>
+  <div class="foot"><span>Practical AI Workflows in Power Electronics Hardware</span><span>Sheet 4 of 8</span></div>
+</section>
+
+<!-- ==================== SLIDE 5 ==================== -->
+<section data-slide="4" class="doc slide-panel hidden">
+  <div class="masthead">
+    <span>Slide 05 &middot; 7:45&ndash;9:45 &middot; Use Case 2: Multi-Operating-Point Virtual DVT</span>
+    <span class="docno">HW-AI-REV-05 &middot; LM51770 4SBB (23 / 23 SIMBA Scenarios PASS)</span>
+  </div>
+  <h1>LM51770 4SBB: Multi-Operating-Point Overlaid Virtual DVT</h1>
+  <p class="lede">Python runs all five simulation suites (23 scenarios covering 18 V Boost, 24 V 4SBB crossover, 30 V Buck, CC/CV charge handover, black-start, mains drop/return, UVLO, and 50 A OCP) and aligns the operating regimes onto shared axes for review.</p>
+
+  <div class="subtabs">
+    <button id="dvt-btn-transient" class="subtab-btn active" onclick="setDvtTab('transient')">View A: 18/24/30 V Transient &amp; Mains Failover</button>
+    <button id="dvt-btn-bode" class="subtab-btn" onclick="setDvtTab('bode')">View B: Multi-OP Bode &amp; ACSweep Overlay</button>
+    <button id="dvt-btn-cccv" class="subtab-btn" onclick="setDvtTab('cccv')">View C: CC-to-CV Handover &amp; Black-Start</button>
+  </div>
+
+  <!-- VIEW A -->
+  <div id="dvt-tab-transient" class="subtab-panel cols-wide">
+    <figure style="margin:0;">
+      <svg viewBox="0 0 540 226" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+        <rect x="0" y="0" width="540" height="226" fill="#fbfaf7"/>
+        <text x="10" y="16" font-size="9" font-weight="600" fill="#334155">V_BUS (V)</text>
+        <line x1="56" y1="30" x2="524" y2="30" stroke="#7f1d1d" stroke-width="1.1" stroke-dasharray="4,3"/>
+        <text x="524" y="23" text-anchor="end" font-size="9.2" font-family="Consolas, monospace" fill="#7f1d1d">OVP1 26.4 V (+10%)</text>
+        <line x1="56" y1="96" x2="524" y2="96" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2,2"/>
+        <text x="50" y="100" text-anchor="end" font-size="9" font-family="Consolas, monospace" fill="#4b5563">24.05</text>
+        <line x1="56" y1="162" x2="524" y2="162" stroke="#7f1d1d" stroke-width="1.1" stroke-dasharray="4,3"/>
+        <text x="524" y="175" text-anchor="end" font-size="9.2" font-family="Consolas, monospace" fill="#7f1d1d">Min Spec 22.5 V (&minus;1.5 V)</text>
+        <line x1="56" y1="184" x2="524" y2="184" stroke="#334155" stroke-width="1.1"/>
+        <line x1="56" y1="22" x2="56" y2="184" stroke="#334155" stroke-width="1.1"/>
+
+        <path fill="none" stroke="#14532d" stroke-width="2" d="M 56,96 L 156,96 L 180,44 Q 220,98 272,96 L 524,96"/>
+        <path fill="none" stroke="#1e3a5f" stroke-width="2.2" d="M 56,96 L 156,96 L 176,132 Q 206,94 244,96 L 362,96 L 380,66 Q 414,97 450,96 L 524,96"/>
+        <path fill="none" stroke="#78350f" stroke-width="2" stroke-dasharray="6,3" d="M 56,96 L 156,96 L 178,141 Q 208,94 248,96 L 524,96"/>
+
+        <text x="524" y="120" text-anchor="end" font-size="9" font-family="Consolas, monospace" fill="#1e3a5f">S12a 18 V Boost Step (23.19&ndash;24.90 V, 0.42 ms)</text>
+        <text x="524" y="135" text-anchor="end" font-size="9" font-family="Consolas, monospace" fill="#78350f">S10 Mains Drop (min 23.02 V, 0.42 ms settle)</text>
+        <text x="524" y="150" text-anchor="end" font-size="9" font-family="Consolas, monospace" fill="#14532d">S11 Mains Return (max 25.89 V &lt; OVP1)</text>
+        <text x="176" y="199" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#4b5563">Event (Step / Failover)</text>
+        <text x="384" y="199" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#4b5563">Load Release (20 A &rarr; 2 A)</text>
+        <text x="290" y="216" text-anchor="middle" font-size="9" font-weight="600" fill="#334155">Aligned Event Time (ms)</text>
+      </svg>
+      <div class="key">
+        <span><i style="border-color:#1e3a5f"></i>S12a 18 V Boost Load Step</span>
+        <span><i class="dash" style="border-color:#78350f"></i>S10 Mains Drop</span>
+        <span><i style="border-color:#14532d"></i>S11 Mains Return</span>
+      </div>
+      <figcaption><b>Fig. 5.1A.</b> Overlaid bus voltage transients across worst-case boost load step and bidirectional charge/discharge reversals.</figcaption>
+    </figure>
+    <div>
+      <table class="data" style="margin-top:0;">
+        <caption>Steady-state 3-regime regulation</caption>
+        <thead><tr><th>Corner</th><th>Regime</th><th class="r">V_BUS / &Delta;V</th><th class="r">I_L</th></tr></thead>
+        <tbody>
+          <tr><td class="k">18 V (S02)</td><td>Boost (3)</td><td class="r">24.05 V / 52 mV</td><td class="r">27.0 A</td></tr>
+          <tr><td class="k">24 V (S01)</td><td>4SBB (2)</td><td class="r">24.05 V / 26 mV</td><td class="r">21.7 A</td></tr>
+          <tr><td class="k">30 V (S03)</td><td>Buck (1)</td><td class="r">24.05 V / 9 mV</td><td class="r">20.0 A</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Subharmonic FFT (S02 18 V):</strong> <code>&minus;39.97 dB</code> (limit &lt; &minus;30 dB). <strong>Peak OCP (S12c):</strong> Clamps at <code>50.13 A</code> via 1 m&Omega; <code>R_CS</code>.</p>
+    </div>
+  </div>
+
+  <!-- VIEW B -->
+  <div id="dvt-tab-bode" class="subtab-panel hidden cols-wide">
+    <figure style="margin:0;">
+      <svg viewBox="0 0 540 226" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+        <rect x="0" y="0" width="540" height="226" fill="#fbfaf7"/>
+        <text x="10" y="16" font-size="9" font-weight="600" fill="#334155">Gain (dB)</text>
+        <line x1="56" y1="102" x2="524" y2="102" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="50" y="106" text-anchor="end" font-size="9" font-family="Consolas, monospace" fill="#4b5563">0</text>
+        <line x1="56" y1="184" x2="524" y2="184" stroke="#334155" stroke-width="1.1"/>
+        <line x1="56" y1="22" x2="56" y2="184" stroke="#334155" stroke-width="1.1"/>
+
+        <path fill="none" stroke="#14532d" stroke-width="2" d="M 56,30 L 232,70 L 357,102 L 518,152"/>
+        <path fill="none" stroke="#1e3a5f" stroke-width="2.1" d="M 56,38 L 212,76 L 330,102 Q 422,126 518,164"/>
+        <path fill="none" stroke="#78350f" stroke-width="2" stroke-dasharray="6,3" d="M 56,46 L 202,82 L 316,102 Q 417,130 518,170"/>
+
+        <circle cx="94" cy="39" r="3.4" fill="#14532d"/>
+        <circle cx="162" cy="54" r="3.4" fill="#14532d"/>
+        <circle cx="228" cy="69" r="3.4" fill="#14532d"/>
+        <circle cx="296" cy="86" r="3.4" fill="#14532d"/>
+        <circle cx="357" cy="102" r="4" fill="#14532d"/>
+        <circle cx="432" cy="125" r="3.4" fill="#14532d"/>
+        <circle cx="498" cy="146" r="3.4" fill="#14532d"/>
+
+        <text x="524" y="24" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" fill="#14532d">30 V Buck: f_c=5.77 kHz, PM=81.6&deg; (ACSweep 0.51 dB)</text>
+        <text x="524" y="39" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" fill="#1e3a5f">18 V Boost: f_c=4.42 kHz, PM=73.1&deg;, GM=16.2 dB</text>
+        <text x="524" y="54" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" fill="#78350f">24 V 4SBB: f_c=3.94 kHz, PM=72.4&deg;, GM=17.2 dB</text>
+
+        <text x="56" y="199" font-size="9" font-family="Consolas, monospace" fill="#4b5563">200 Hz</text>
+        <text x="200" y="199" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#4b5563">1 kHz</text>
+        <text x="342" y="199" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#4b5563">4&ndash;5.8 kHz</text>
+        <text x="524" y="199" text-anchor="end" font-size="9" font-family="Consolas, monospace" fill="#4b5563">40 kHz</text>
+        <text x="290" y="216" text-anchor="middle" font-size="9" font-weight="600" fill="#334155">Frequency (Hz, log scale)</text>
+      </svg>
+      <figcaption><b>Fig. 5.1B.</b> Analytical loop gain across all three regimes overlaid with 15-point SIMBA switching <code>ACSweep</code>.</figcaption>
+    </figure>
+    <div>
+      <table class="data" style="margin-top:0;">
+        <caption>Stability, thermal &amp; EMI checks</caption>
+        <thead><tr><th>Check</th><th class="r">Measured</th><th class="r">Status</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Middlebrook EMI</td><td class="r">+8.84 dB</td><td class="r"><span class="tag t-pass">PASS</span></td></tr>
+          <tr><td class="k">Worst Q1 T_j (65 &deg;C)</td><td class="r">113.6 &deg;C</td><td class="r"><span class="tag t-pass">PASS</span></td></tr>
+          <tr><td class="k">Derating Items</td><td class="r">17 / 17</td><td class="r"><span class="tag t-pass">PASS</span></td></tr>
+          <tr><td class="k">CISPR 25 Cl.3 FFT</td><td class="r">+3.08 dB</td><td class="r"><span class="tag t-pass">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- VIEW C -->
+  <div id="dvt-tab-cccv" class="subtab-panel hidden cols-wide">
+    <figure style="margin:0;">
+      <svg viewBox="0 0 540 226" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+        <rect x="0" y="0" width="540" height="226" fill="#fbfaf7"/>
+        <text x="10" y="16" font-size="9" font-weight="600" fill="#334155">V (V) / I (A)</text>
+        <line x1="56" y1="184" x2="524" y2="184" stroke="#334155" stroke-width="1.1"/>
+        <line x1="56" y1="22" x2="56" y2="184" stroke="#334155" stroke-width="1.1"/>
+
+        <path fill="none" stroke="#7f1d1d" stroke-width="2" d="M 56,110 Q 172,70 272,52 Q 322,49 362,52 L 524,52"/>
+        <path fill="none" stroke="#1e3a5f" stroke-width="2.2" d="M 56,122 Q 167,86 262,68 Q 312,65 357,68 L 524,68"/>
+        <path fill="none" stroke="#14532d" stroke-width="2" stroke-dasharray="6,3" d="M 56,184 Q 132,136 222,98 Q 252,94 287,98 L 524,98"/>
+        <path fill="none" stroke="#78350f" stroke-width="2" d="M 56,148 L 210,148 Q 260,148 315,176 L 524,180"/>
+
+        <text x="524" y="42" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" fill="#7f1d1d">S08 Boost CV: 28.91 V (pk 29.03 V, taper 0.16 A)</text>
+        <text x="524" y="85" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" fill="#1e3a5f">S07 Float CV: 27.62 V (pk 27.73 V, taper 0.13 A)</text>
+        <text x="524" y="116" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" fill="#14532d">S09 Cold Black-Start: 0 &rarr; 23 V in 2.17 ms (+0.72%)</text>
+        <text x="524" y="164" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" fill="#78350f">I_BAT: &minus;5.02 A CC &rarr; smooth taper</text>
+
+        <text x="56" y="199" font-size="9" font-family="Consolas, monospace" fill="#4b5563">0 ms (CC / Cold)</text>
+        <text x="275" y="199" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#4b5563">CV Knee / 2.2 ms SS</text>
+        <text x="524" y="199" text-anchor="end" font-size="9" font-family="Consolas, monospace" fill="#4b5563">Taper / Steady</text>
+        <text x="290" y="216" text-anchor="middle" font-size="9" font-weight="600" fill="#334155">Elapsed Time (ms)</text>
+      </svg>
+      <figcaption><b>Fig. 5.1C.</b> Loop 3 CC to Loop 4 CV battery charge handover (S07/S08) and dead-bus soft-start (S09).</figcaption>
+    </figure>
+    <div>
+      <table class="data" style="margin-top:0;">
+        <caption>Additional charge &amp; protection checks</caption>
+        <thead><tr><th>Scenario</th><th>Verified Result</th><th class="r">Status</th></tr></thead>
+        <tbody>
+          <tr><td class="k">S04&ndash;S06 CC</td><td>&minus;5.002 / &minus;4.998 / &minus;4.999 A (&lt;0.05% err)</td><td class="r"><span class="tag t-pass">PASS</span></td></tr>
+          <tr><td class="k">S09 Start</td><td>2.171 ms rise, 24.22 V pk, nFLT OK</td><td class="r"><span class="tag t-pass">PASS</span></td></tr>
+          <tr><td class="k">S12b UVLO</td><td>Shutdown 1.88 ms, clean restart 24.05 V</td><td class="r"><span class="tag t-pass">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="note speaker-notes">
+    <div class="lbl">Speaker Notes</div>
+    <p>Switch between the three overlay views during the talk. The practical gain is reviewability: instead of flipping through 23 separate waveform windows, Python time-aligns Boost, 4SBB Crossover, and Buck onto one axis, confirming 0.42 ms settling, &minus;39.97 dB subharmonic suppression, and clean CC-to-CV handover before building hardware.</p>
+  </div>
+  <div class="foot"><span>Practical AI Workflows in Power Electronics Hardware</span><span>Sheet 5 of 8</span></div>
+</section>
+
+<!-- ==================== SLIDE 6 ==================== -->
+<section data-slide="5" class="doc slide-panel hidden">
+  <div class="masthead">
+    <span>Slide 06 &middot; 9:45&ndash;11:30 &middot; Schematic Cross-Check Against Datasheets</span>
+    <span class="docno">HW-AI-REV-06 &middot; CR-8000 Export Audit</span>
+  </div>
+  <h1>Auditing Engineer-Drawn CR-8000 Schematics Against +1,000-Page Manuals</h1>
+  <p class="lede">Engineers retain full schematic authoring in Zuken CR-8000. Before layout release, exported schematic PDFs, netlists, and BOMs are cross-checked pin-by-pin against vendor datasheets and multi-chapter SoC reference manuals, producing a cited ticket list for peer review.</p>
+
+  <table class="docctl">
+    <tr>
+      <td class="k">1. Input</td><td>CR-8000 schematic PDF, netlist &amp; BOM export</td>
+      <td class="k">2. Reference</td><td>Vendor datasheets + 1,340-page NXP BGA reference manual &amp; HW guide</td>
+    </tr>
+    <tr>
+      <td class="k">3. Audit Pass</td><td>AI cross-checks power domains, boot straps, unused pins &amp; BOM parity</td>
+      <td class="k">4. Sign-Off</td><td>Hardware engineer verifies each flagged ticket against the cited page</td>
+    </tr>
+  </table>
+
+  <table class="data">
+    <caption>Representative pre-fabrication findings from a BGA SoC + power-stage datasheet cross-check</caption>
+    <thead>
+      <tr><th style="width:11%">Severity</th><th style="width:20%">Net / Ball</th><th style="width:20%">Manual Citation</th><th>Defect Identified &amp; Pre-Fab Resolution</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="tag t-open">CRITICAL</span></td>
+        <td class="k"><code>BOOT_MODE[1:0]</code><br><span class="mono" style="font-size:10px;color:#4b5563;">Balls G14, H14</span></td>
+        <td>Pin Mux p. 284 vs.<br>Power Seq. p. 1089</td>
+        <td>4.7 k&Omega; straps pulled to <code>VDD_3V3_SYS</code> while IO bank <code>NVCC_GPIO2</code> runs at 1.8 V, back-powering the 1.8 V rail through ESD diodes prior to POR. Moved pull-ups to <code>NVCC_GPIO2_1V8</code>.</td>
+      </tr>
+      <tr>
+        <td><span class="tag t-open">CRITICAL</span></td>
+        <td class="k"><code>WDOG_B &rarr; PMIC</code><br><span class="mono" style="font-size:10px;color:#4b5563;">Ball K21</span></td>
+        <td>HW Dev Guide<br>Sec. 4.3 Footnote</td>
+        <td>Open-drain reset pulled up to switched <code>3V3_PERI</code> rail that enables <em>after</em> PMIC <code>PWRON</code>, creating a cold-boot deadlock. Re-tied pull-up to always-on <code>VDD_SNVS</code>.</td>
+      </tr>
+      <tr>
+        <td><span class="tag t-part">HIGH</span></td>
+        <td class="k"><code>VDDA_ADC2_1P8</code><br><span class="mono" style="font-size:10px;color:#4b5563;">Ball T18 (Unused)</span></td>
+        <td>Table 74 &ldquo;Unused Pins&rdquo;<br>Ref. Manual p. 1247</td>
+        <td>Left unconnected because ADC2 is disabled in firmware; manual requires tying to 1.8 V so the internal analog POR comparator releases reset.</td>
+      </tr>
+      <tr>
+        <td><span class="tag t-info">PARITY</span></td>
+        <td class="k"><code>R_FB_BOT</code> &amp;<br>PCIe RX Caps</td>
+        <td>Sizing Spec vs.<br>CR-8000 BOM</td>
+        <td>Flagged duplicate 100 nF AC-coupling capacitors on both ends of an on-board PCIe link plus a <code>4.99 k&Omega;</code> vs. <code>49.9 k&Omega;</code> BOM entry typo in the feedback divider.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <div class="lbl">Scope Boundary</div>
+    <p>This workflow does not auto-generate schematics or replace peer design reviews. It handles the mechanical cross-referencing work across 1,000+ page manuals where human fatigue typically sets in around ball #400.</p>
+  </div>
+
+  <div class="note speaker-notes">
+    <div class="lbl">Speaker Notes</div>
+    <p>Every board engineer knows the pain of auditing a large NXP BGA where pinout lives in Chapter 4, boot straps in Chapter 8, and unused-pin rules on page 1,247. Stress that engineers still draw every sheet in CR-8000; AI simply reads the exported PDF, netlist, and BOM against the manuals and hands the reviewer a short ticket list with page citations.</p>
+  </div>
+  <div class="foot"><span>Practical AI Workflows in Power Electronics Hardware</span><span>Sheet 6 of 8</span></div>
+</section>
+
+<!-- ==================== SLIDE 7 ==================== -->
+<section data-slide="6" class="doc slide-panel hidden">
+  <div class="masthead">
+    <span>Slide 07 &middot; 11:30&ndash;13:00 &middot; Automated Lab Bench Testing</span>
+    <span class="docno">HW-AI-REV-07 &middot; PyVISA / SCPI DVT Orchestration</span>
+  </div>
+  <h1>Lab Equipment Automation &amp; Sim-vs-Bench DVT Reporting</h1>
+  <p class="lede">AI writes short, deterministic Python <code>PyVISA</code>/SCPI scripts for the test rack. The engineer inspects the script and its hardware protection clamps before execution; Python runs the sweep and plots measured bench points directly over the pre-hardware SIMBA curves.</p>
+
+  <div class="cols">
+    <div>
+      <table class="data" style="margin-top:0;">
+        <caption>Standard bench instrumentation under PyVISA / SCPI control</caption>
+        <thead><tr><th style="width:28%">Instrument</th><th>Role &amp; Hardware Limits</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Programmable PSU</td><td>Keysight N8925A / EA-PSB: 18&ndash;30 V sweep, fixed hardware OVP = 32 V, OCP clamp set in instrument firmware.</td></tr>
+          <tr><td class="k">Electronic Load</td><td>Chroma 63204A: 0&ndash;20 A static CC grid and dynamic load steps at 1.0&ndash;2.5 A/&mu;s slew rate.</td></tr>
+          <tr><td class="k">Scope &amp; FRA</td><td>&ge;200 MHz scope (20 MHz BW tip-and-barrel for ripple; full BW for SW ringing) + Bode 100 FRA.</td></tr>
+          <tr><td class="k">4-Wire DMM / TC</td><td>Kelvin <code>V_in</code> / <code>V_out</code> efficiency logging and K-type thermocouple / IR soak cutoffs.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note warn">
+        <div class="lbl">Safety Rule</div>
+        <p>AI never sends live ad-hoc SCPI commands to bench hardware. Every script is reviewed by the test engineer and enforces instrument-side OVP/OCP limits, thermocouple abort thresholds, and <code>try / finally: psu.write("OUTP OFF")</code>.</p>
+      </div>
+    </div>
+
+    <figure style="margin:0;">
+      <svg viewBox="0 0 500 226" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+        <rect x="0" y="0" width="500" height="226" fill="#fbfaf7"/>
+        <text x="10" y="16" font-size="9" font-weight="600" fill="#334155">Efficiency (%)</text>
+        <line x1="48" y1="182" x2="484" y2="182" stroke="#334155" stroke-width="1.1"/>
+        <line x1="48" y1="26" x2="48" y2="182" stroke="#334155" stroke-width="1.1"/>
+        <text x="42" y="46" text-anchor="end" font-size="9" font-family="Consolas, monospace" fill="#4b5563">97%</text>
+        <text x="42" y="100" text-anchor="end" font-size="9" font-family="Consolas, monospace" fill="#4b5563">94%</text>
+        <text x="42" y="154" text-anchor="end" font-size="9" font-family="Consolas, monospace" fill="#4b5563">91%</text>
+
+        <!-- 30V Buck SIMBA solid + Bench circles -->
+        <path fill="none" stroke="#14532d" stroke-width="2" d="M 66,138 Q 160,46 280,50 Q 396,58 470,74"/>
+        <circle cx="66" cy="140" r="3.6" fill="#14532d"/>
+        <circle cx="172" cy="57" r="3.6" fill="#14532d"/>
+        <circle cx="280" cy="54" r="3.6" fill="#14532d"/>
+        <circle cx="378" cy="65" r="3.6" fill="#14532d"/>
+        <circle cx="470" cy="80" r="3.6" fill="#14532d"/>
+
+        <!-- 18V Boost SIMBA solid + Bench squares -->
+        <path fill="none" stroke="#1e3a5f" stroke-width="2" d="M 66,148 Q 160,60 280,68 Q 396,83 470,102"/>
+        <rect x="62" y="147" width="7" height="7" fill="#1e3a5f"/>
+        <rect x="168" y="69" width="7" height="7" fill="#1e3a5f"/>
+        <rect x="276" y="70" width="7" height="7" fill="#1e3a5f"/>
+        <rect x="374" y="85" width="7" height="7" fill="#1e3a5f"/>
+        <rect x="466" y="106" width="7" height="7" fill="#1e3a5f"/>
+
+        <!-- 24V 4SBB SIMBA dashed -->
+        <path fill="none" stroke="#78350f" stroke-width="1.8" stroke-dasharray="5,3" d="M 66,160 Q 160,80 280,88 Q 396,102 470,120"/>
+
+        <text x="484" y="16" text-anchor="end" font-size="9" font-family="Consolas, monospace" fill="#111827">Illustrative: 25 corners in 18 min (vs. ~2 days)</text>
+        <text x="484" y="156" text-anchor="end" font-size="8.8" font-family="Consolas, monospace" fill="#4b5563">Target match: &plusmn;0.5% (PCB Cu loss @ 20 A)</text>
+
+        <text x="66" y="198" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#4b5563">2 A</text>
+        <text x="172" y="198" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#4b5563">5 A</text>
+        <text x="280" y="198" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#4b5563">10 A</text>
+        <text x="378" y="198" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#4b5563">15 A</text>
+        <text x="470" y="198" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#4b5563">20 A</text>
+        <text x="268" y="216" text-anchor="middle" font-size="9" font-weight="600" fill="#334155">Load Current I_out (A)</text>
+      </svg>
+      <div class="key">
+        <span><i style="border-color:#14532d"></i>30 V Buck (SIMBA + bench)</span>
+        <span><i style="border-color:#1e3a5f"></i>18 V Boost (SIMBA + bench)</span>
+        <span><i class="dash" style="border-color:#78350f"></i>24 V 4SBB (4-FET crossover)</span>
+      </div>
+      <figcaption><b>Fig. 7.1.</b> Automated <code>PyVISA</code> sweep plots measured prototype efficiency directly onto pre-hardware SIMBA curves to isolate copper and core loss deltas.</figcaption>
+    </figure>
+  </div>
+
+  <div class="note speaker-notes">
+    <div class="lbl">Speaker Notes</div>
+    <p>This closes the validation loop from Slide 4. Instead of manually copying DMM readings into spreadsheets for two days, the engineer reviews a short Python <code>PyVISA</code> script, runs the 25-point grid in ~18 minutes, and gets an HTML/PDF report that immediately flags where prototype PCB copper or core losses diverge from the pre-hardware simulation.</p>
+  </div>
+  <div class="foot"><span>Practical AI Workflows in Power Electronics Hardware</span><span>Sheet 7 of 8</span></div>
+</section>
+
+<!-- ==================== SLIDE 8 ==================== -->
+<section data-slide="7" class="doc slide-panel hidden">
+  <div class="masthead">
+    <span>Slide 08 &middot; 13:00&ndash;14:00 &middot; Team Adoption Scorecard</span>
+    <span class="docno">HW-AI-REV-08 &middot; Division of Responsibility</span>
+  </div>
+  <h1>Takeaway Scorecard: What to Automate vs. What Engineers Must Own</h1>
+  <p class="lede">A clear boundary keeps hardware rigor intact: delegate repetitive equation coding, multi-corner simulation orchestration, manual cross-checking, and bench scripting to AI + Python; keep physics sign-off, schematic/layout craftsmanship, and lab validation strictly with engineers.</p>
+
+  <div class="cols">
+    <div>
+      <h4>High-Value Work to Delegate to AI + Python</h4>
+      <ul>
+        <li><strong>Datasheet &amp; Manual Cross-Checking:</strong> Locking equation sets into Python (57 LM51770 equations), decoding R2D tables, and auditing CR-8000 schematic exports against 1,000+ page BGA manuals.</li>
+        <li><strong>Deterministic Sizing &amp; WCCA:</strong> E96/E12 snapping, MLCC DC-bias and &minus;40 &deg;C cold-ESR derating, 98 EVA corners (64 Buck + 34 4SBB), and 200-trial Monte Carlo sensitivity plots.</li>
+        <li><strong>Multi-Corner SIMBA Orchestration:</strong> Sweeping 80 Buck OCP scenarios and 23/23 LM51770 Virtual DVT corners plus switching <code>ACSweep</code> overlays overnight.</li>
+        <li><strong>Bench Scripting &amp; DVT Reporting:</strong> Drafting engineer-reviewed <code>PyVISA</code>/SCPI sweep scripts and compiling Sim-vs-Bench overlay dossiers.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Non-Negotiable Human Engineering Ownership</h4>
+      <ul>
+        <li><strong>Safety &amp; Protection Architecture:</strong> Setting SOA margins, hardware OVP/OCP trip clamps, creepage/clearance, fuse coordination, and fail-safe states.</li>
+        <li><strong>Model Ground-Truthing:</strong> Checking behavioral IC models against vendor SPICE/EVM waveforms and enforcing realistic BOM constraints (cost, package, height, stock).</li>
+        <li><strong>Schematic Capture &amp; PCB Layout in CR-8000:</strong> Authoring schematics, minimizing high-<code>di/dt</code> hot loops, routing 4-wire Kelvin sense pairs, managing gate-drive inductance and thermal pours.</li>
+        <li><strong>Prototype Hardware Sign-Off:</strong> Full-bandwidth switch-node ringing probes, thermal chamber IR scans, CISPR 25 / IEC 61000-4 EMC testing, and destructive fault tests.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note ok">
+    <div class="lbl">Bottom Line</div>
+    <p>AI does not replace power-electronics engineering judgment. It removes the manual scripting and cross-checking friction that previously stopped teams from running 80 fault corners, 200 Monte Carlo trials, and pin-by-pin BGA manual audits before fabrication.</p>
+  </div>
+
+  <div class="note speaker-notes">
+    <div class="lbl">Speaker Notes</div>
+    <p>Leave this two-column scorecard on screen during Q&amp;A. Every standard objection from senior hardware engineers &mdash; EMI, PCB hot loops, behavioral model boundaries, schematic ownership, and lab safety &mdash; is explicitly placed on the right under human sign-off.</p>
+  </div>
+  <div class="foot"><span>Practical AI Workflows in Power Electronics Hardware &middot; Verified 2026-12-08</span><span>Sheet 8 of 8</span></div>
+</section>
+
+<script>
+  let currentSlide = 0;
+  let allMode = false;
+  let showNotes = true;
+  const totalSlides = 8;
+
+  function renderDeck() {
+    const panels = document.querySelectorAll('.slide-panel');
+    const tabs = document.querySelectorAll('.slide-tab');
+    const stepControls = document.getElementById('step-controls');
+    const slideTabs = document.getElementById('slide-tabs');
+
+    panels.forEach((p, idx) => {
+      if (allMode || idx === currentSlide) {
+        p.classList.remove('hidden');
       } else {
-        document.exitFullscreen().catch(() => {});
+        p.classList.add('hidden');
       }
-    }
-
-    function setDvtTab(tab) {
-      ['transient', 'bode', 'cccv'].forEach(id => {
-        const panel = document.getElementById('dvt-tab-' + id);
-        const btn = document.getElementById('dvt-btn-' + id);
-        if (id === tab) {
-          panel.classList.remove('hidden');
-          btn.classList.add('active');
-        } else {
-          panel.classList.add('hidden');
-          btn.classList.remove('active');
-        }
-      });
-    }
-
-    window.addEventListener('keydown', (e) => {
-      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-      if (e.key === 'n' || e.key === 'N') { toggleNotes(); return; }
-      if (e.key === 'a' || e.key === 'A') { toggleAllMode(); return; }
-      if (e.key === 't' || e.key === 'T') { toggleTheme(); return; }
-      if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); return; }
-      if (e.key >= '1' && e.key <= '8') { goToSlide(parseInt(e.key, 10) - 1); return; }
-      if (allMode) return;
-      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); nextSlide(); }
-      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
     });
 
+    tabs.forEach((t, idx) => {
+      t.classList.toggle('active', !allMode && idx === currentSlide);
+    });
+
+    document.getElementById('slide-counter').textContent = (currentSlide + 1) + ' / ' + totalSlides;
+    stepControls.style.display = allMode ? 'none' : 'inline';
+    slideTabs.style.opacity = allMode ? '0.55' : '1';
+
+    document.querySelectorAll('.speaker-notes').forEach(el => {
+      el.style.display = showNotes ? 'grid' : 'none';
+    });
+  }
+
+  function goToSlide(idx) {
+    if (allMode) {
+      allMode = false;
+      document.getElementById('btn-all').textContent = 'Show All 8 Sheets';
+    }
+    currentSlide = Math.max(0, Math.min(totalSlides - 1, idx));
     renderDeck();
-  </script>
+  }
+
+  function nextSlide() {
+    if (currentSlide < totalSlides - 1) {
+      currentSlide++;
+      renderDeck();
+    }
+  }
+
+  function prevSlide() {
+    if (currentSlide > 0) {
+      currentSlide--;
+      renderDeck();
+    }
+  }
+
+  function toggleAllMode() {
+    allMode = !allMode;
+    document.getElementById('btn-all').textContent = allMode ? 'Single-Sheet View' : 'Show All 8 Sheets';
+    renderDeck();
+  }
+
+  function toggleNotes() {
+    showNotes = !showNotes;
+    document.getElementById('btn-notes').textContent = showNotes ? 'Hide Speaker Notes' : 'Show Speaker Notes';
+    renderDeck();
+  }
+
+  function setDvtTab(tab) {
+    ['transient', 'bode', 'cccv'].forEach(id => {
+      const panel = document.getElementById('dvt-tab-' + id);
+      const btn = document.getElementById('dvt-btn-' + id);
+      panel.classList.toggle('hidden', id !== tab);
+      btn.classList.toggle('active', id === tab);
+    });
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'n' || e.key === 'N') { toggleNotes(); return; }
+    if (e.key === 'a' || e.key === 'A') { toggleAllMode(); return; }
+    if (e.key >= '1' && e.key <= '8') { goToSlide(parseInt(e.key, 10) - 1); return; }
+    if (allMode) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+  });
+
+  renderDeck();
+</script>
 </body>
 </html>

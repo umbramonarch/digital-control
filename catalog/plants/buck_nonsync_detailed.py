@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from catalog.common import ORIENT_DOWN, ORIENT_HORIZ, ORIENT_UP, RailCursor, ShuntColumn
 from powersim.ir import CircuitBuilder, PowerBus
 from powersim.schema import ProjectSpec, ScenarioSpec, StageSpec
 
@@ -45,58 +46,75 @@ def build_buck_nonsync_detailed(
         vgs_init = 0.0
         vds_init = vin - initial_output_v
 
-    input_pos = builder.power("input_source_positive")
-    gnd = builder.ground("input_source_return")
-    cable_series = builder.power("cable_series")
-    vbus = builder.power("vbus")
-    cin_a = builder.power("input_capacitor_series_a")
-    cin_b = builder.power("input_capacitor_series_b")
-    cin_ret = builder.ground("input_capacitor_return")
-    switch_node = builder.power("switch_node")
-    diode_series = builder.power("diode_series")
-    inductor_dcr = builder.power("inductor_dcr")
-    inductor_out = builder.power("inductor_out")
-    vout = builder.power("vout")
-    cout_esr = builder.power("output_capacitor_esr")
-    cout_series = builder.power("output_capacitor_series")
-    cout_ret = builder.ground("output_capacitor_return")
-    base_ret = builder.ground("base_load_return")
-    gate_drv_pos = builder.power("gate_driver_output")
-    mosfet_gate = builder.power("mosfet_gate")
+    rail_y = 24
+    input_pos = builder.power("input_source_positive", style="wire")
+    gnd = builder.ground("input_source_return", style="local_ground")
+    cable_series = builder.power("cable_series", style="wire")
+    vbus = builder.power("vbus", style="rail", rail_y=rail_y)
+    cin_a = builder.power("input_capacitor_series_a", style="wire")
+    cin_b = builder.power("input_capacitor_series_b", style="wire")
+    cin_ret = builder.ground("input_capacitor_return", style="local_ground")
+    switch_node = builder.power("switch_node", style="rail", rail_y=rail_y)
+    diode_series = builder.power("diode_series", style="auto")
+    inductor_dcr = builder.power("inductor_dcr", style="wire")
+    inductor_out = builder.power("inductor_out", style="wire")
+    vout = builder.power("vout", style="rail", rail_y=rail_y)
+    cout_esr = builder.power("output_capacitor_esr", style="wire")
+    cout_series = builder.power("output_capacitor_series", style="wire")
+    cout_ret = builder.ground("output_capacitor_return", style="local_ground")
+    base_ret = builder.ground("base_load_return", style="local_ground")
+    gate_drv_pos = builder.power("gate_driver_output", style="wire")
+    mosfet_gate = builder.power("mosfet_gate", style="auto")
     gate_drive_v_cmd = builder.net("gate_drive_voltage_command")
 
-    builder.add_device("V_in", "dc_voltage_source", {"Voltage": vin}, pins={"P": input_pos, "N": gnd}, position=(0, 18), section="power")
-    builder.add_device("GND_in", "ground", pins={"G": gnd}, position=(1, 34), section="power")
-    builder.add_device("R_cable", "resistor", {"Value": profile.cable_resistance_ohm}, pins={"P": input_pos, "N": cable_series}, position=(12, 16), section="power")
-    builder.add_device("L_cable", "inductor", {"Value": profile.cable_inductance_h, "Iinit": initial_inductor_a}, pins={"P": cable_series, "N": vbus}, position=(24, 16), section="power")
-    builder.add_device("R_cin_esr", "resistor", {"Value": profile.input_capacitor_esr_ohm}, pins={"P": vbus, "N": cin_a}, position=(36, 36), section="power")
-    builder.add_device("L_cin_esl", "inductor", {"Value": profile.input_capacitor_esl_h, "Iinit": 0.0}, pins={"P": cin_a, "N": cin_b}, position=(46, 36), section="power")
-    builder.add_device("C_in", "capacitor", {"Value": profile.input_capacitance_f, "Vinit": vin}, pins={"P": cin_b, "N": cin_ret}, position=(56, 36), section="power")
-    builder.add_device("GND_cin", "ground", pins={"G": cin_ret}, position=(65, 42), section="power")
+    builder.add_device("V_in", "dc_voltage_source", {"Voltage": vin}, pins={"P": input_pos, "N": gnd}, position=(8, rail_y + 6), anchor_pin="P", section="power")
+    builder.add_device("GND_in", "ground", pins={"G": gnd}, position=(8, rail_y + 18), anchor_pin="G", section="power")
 
+    rail = RailCursor(16, rail_y, series_gap=4)
+    rail.place_series(builder, "R_cable", "resistor", {"Value": profile.cable_resistance_ohm}, pins={"P": input_pos, "N": cable_series})
+    rail.place_series(builder, "L_cable", "inductor", {"Value": profile.cable_inductance_h, "Iinit": initial_inductor_a}, pins={"P": cable_series, "N": vbus})
+
+    x_cin = rail.x + 2
+    cin_col = ShuntColumn(x_cin, rail_y, drop=6, step_gap=2)
+    cin_col.place_down(builder, "R_cin_esr", "resistor", {"Value": profile.input_capacitor_esr_ohm}, pins={"P": vbus, "N": cin_a})
+    cin_col.place_down(builder, "L_cin_esl", "inductor", {"Value": profile.input_capacitor_esl_h, "Iinit": 0.0}, pins={"P": cin_a, "N": cin_b})
+    cin_end_y = cin_col.place_down(builder, "C_in", "capacitor", {"Value": profile.input_capacitance_f, "Vinit": vin}, pins={"P": cin_b, "N": cin_ret})
+    builder.add_device("GND_cin", "ground", pins={"G": cin_ret}, position=(x_cin, cin_end_y + 2), anchor_pin="G", section="power")
+
+    last_in_x = x_cin
+    if profile.include_local_decoupling:
+        x_dec = x_cin + 10
+        dec_esr = builder.power("decoupling_esr", style="wire")
+        dec_series = builder.power("decoupling_series", style="wire")
+        dec_ret = builder.ground("decoupling_return", style="local_ground")
+        dec_col = ShuntColumn(x_dec, rail_y, drop=6, step_gap=2)
+        dec_col.place_down(builder, "R_dec_esr", "resistor", {"Value": profile.local_decoupling_esr_ohm}, pins={"P": vbus, "N": dec_esr})
+        dec_col.place_down(builder, "L_dec_esl", "inductor", {"Value": profile.local_decoupling_esl_h, "Iinit": 0.0}, pins={"P": dec_esr, "N": dec_series})
+        dec_end_y = dec_col.place_down(builder, "C_dec", "capacitor", {"Value": profile.local_decoupling_capacitance_f, "Vinit": vin}, pins={"P": dec_series, "N": dec_ret})
+        builder.add_device("GND_dec", "ground", pins={"G": dec_ret}, position=(x_dec, dec_end_y + 2), anchor_pin="G", section="power")
+        last_in_x = x_dec
+
+    x_ip_start = last_in_x + 14
+    rail.x = x_ip_start
     if stage.include_stress_signals:
-        mosfet_drain = builder.power("mosfet_drain")
+        mosfet_drain = builder.power("mosfet_drain", style="auto")
         sw_curr_meas = builder.net("switch_current_measurement")
-        builder.add_device(
+        rail.place_series(
+            builder,
             "IP_switch",
             "current_probe",
             {"Gain": i_gain, "SamplingTime": sampling_zero},
             pins={"P": vbus, "N": mosfet_drain, "Out": sw_curr_meas},
-            position=(58, 16),
-            section="power",
-        )
-        builder.add_device(
-            "SCOPE_switch_current",
-            "control_scope",
-            {"SamplingTime": sampling_zero},
-            pins={"In": sw_curr_meas},
-            position=(58, 4),
-            section="power",
+            width=4,
+            gap_after=6,
         )
     else:
         mosfet_drain = vbus
+        sw_curr_meas = None
 
-    builder.add_device(
+    x_sw_start = rail.x
+    x_sw_end = rail.place_series(
+        builder,
         "S_main",
         "detailed_mosfet_datasheet",
         {
@@ -113,16 +131,21 @@ def build_buck_nonsync_detailed(
             "VgsInit": vgs_init,
         },
         pins={"Drain": mosfet_drain, "Source": switch_node, "Gate": mosfet_gate},
-        position=(74, 15),
-        section="power",
+        anchor_pin="Drain",
+        width=6,
+        rotation=ORIENT_UP,
+        gap_after=10,
     )
 
+    x_gate = x_sw_start + 3
     builder.add_device(
-        "G_gate_scale",
-        "gain",
-        {"Value": profile.gate_drive_high_voltage_v, "SamplingTime": sampling_zero},
-        pins={"Out": gate_drive_v_cmd},
-        position=(42, 68),
+        "R_gate_ext",
+        "resistor",
+        {"Value": profile.gate_drive_external_resistance_ohm},
+        pins={"P": gate_drv_pos, "N": mosfet_gate},
+        position=(x_gate, rail_y + 8),
+        rotation=ORIENT_UP,
+        anchor_pin="N",
         section="power",
     )
     builder.add_device(
@@ -130,42 +153,40 @@ def build_buck_nonsync_detailed(
         "controlled_voltage_source",
         {},
         pins={"In": gate_drive_v_cmd, "P": gate_drv_pos, "N": switch_node},
-        position=(56, 68),
+        position=(x_gate, rail_y + 18),
+        anchor_pin="P",
         section="power",
     )
     builder.add_device(
-        "R_gate_ext",
-        "resistor",
-        {"Value": profile.gate_drive_external_resistance_ohm},
-        pins={"P": gate_drv_pos, "N": mosfet_gate},
-        position=(66, 26),
+        "G_gate_scale",
+        "gain",
+        {"Value": profile.gate_drive_high_voltage_v, "SamplingTime": sampling_zero},
+        pins={"Out": gate_drive_v_cmd},
+        position=(x_gate - 10, rail_y + 22),
+        anchor_pin="Out",
         section="power",
     )
 
+    if profile.include_snubbers:
+        sn_sw_series = builder.power("snubber_switch_series", style="wire")
+        snub_y = rail_y - 10
+        builder.add_device("R_sn_switch", "resistor", {"Value": profile.snubber_resistance_ohm}, pins={"P": vbus, "N": sn_sw_series}, position=(x_ip_start - 4, snub_y), rotation=ORIENT_HORIZ, anchor_pin="P", section="power")
+        builder.add_device("C_sn_switch", "capacitor", {"Value": profile.snubber_capacitance_f, "Vinit": vin - initial_output_v}, pins={"P": sn_sw_series, "N": switch_node}, position=(x_sw_start + 2, snub_y), rotation=ORIENT_HORIZ, anchor_pin="P", section="power")
+
+    x_dfree = x_sw_end + 10
+    dfree_col = ShuntColumn(x_dfree, rail_y, drop=6, step_gap=2)
+    dfree_col.place_down(builder, "L_diode", "inductor", {"Value": profile.diode_series_inductance_h, "Iinit": 0.0}, pins={"P": switch_node, "N": diode_series})
+
     if stage.include_stress_signals:
-        diode_anode = builder.power("diode_anode")
+        diode_anode = builder.power("diode_anode", style="wire")
         diode_curr_meas = builder.net("diode_current_measurement")
-        builder.add_device(
-            "IP_diode",
-            "current_probe",
-            {"Gain": i_gain, "SamplingTime": sampling_zero},
-            pins={"P": gnd, "N": diode_anode, "Out": diode_curr_meas},
-            position=(72, 56),
-            section="power",
-        )
-        builder.add_device(
-            "SCOPE_diode_current",
-            "control_scope",
-            {"SamplingTime": sampling_zero},
-            pins={"In": diode_curr_meas},
-            position=(72, 86),
-            section="power",
-        )
     else:
         diode_anode = gnd
+        diode_curr_meas = None
 
     if profile.diode_model_type == "detailed_diode":
-        builder.add_device(
+        dfree_col.place_diode_up(
+            builder,
             "D_free",
             "detailed_diode",
             {
@@ -174,11 +195,10 @@ def build_buck_nonsync_detailed(
                 "Vinit": -vin if duty_initial >= 0.5 else profile.diode_forward_voltage_v,
             },
             pins={"Anode": diode_anode, "Cathode": diode_series},
-            position=(86, 56),
-            section="power",
         )
     else:
-        builder.add_device(
+        dfree_col.place_diode_up(
+            builder,
             "D_free",
             "diode_reverse_recovery",
             {
@@ -191,12 +211,34 @@ def build_buck_nonsync_detailed(
                 "Lrr": profile.diode_rr_lrr_h,
             },
             pins={"Anode": diode_anode, "Cathode": diode_series},
-            position=(86, 56),
-            section="power",
         )
-    builder.add_device("L_diode", "inductor", {"Value": profile.diode_series_inductance_h, "Iinit": 0.0}, pins={"P": switch_node, "N": diode_series}, position=(98, 56), section="power")
 
-    builder.add_device(
+    if stage.include_stress_signals and diode_curr_meas is not None:
+        dfree_col.place_down(
+            builder,
+            "IP_diode",
+            "current_probe",
+            {"Gain": i_gain, "SamplingTime": sampling_zero},
+            pins={"P": gnd, "N": diode_anode, "Out": diode_curr_meas},
+            anchor_pin="N",
+            height=4,
+            rotation=ORIENT_UP,
+        )
+
+    last_sw_x = x_dfree
+    if profile.include_snubbers:
+        x_snd = x_dfree + 18
+        sn_d_series = builder.power("snubber_diode_series", style="wire")
+        sn_d_ret = builder.ground("snubber_diode_return", style="local_ground")
+        snd_col = ShuntColumn(x_snd, rail_y, drop=6, step_gap=2)
+        snd_col.place_down(builder, "R_sn_diode", "resistor", {"Value": profile.snubber_resistance_ohm}, pins={"P": switch_node, "N": sn_d_series})
+        snd_end_y = snd_col.place_down(builder, "C_sn_diode", "capacitor", {"Value": profile.snubber_capacitance_f, "Vinit": 0.0}, pins={"P": sn_d_series, "N": sn_d_ret})
+        builder.add_device("GND_sn_diode", "ground", pins={"G": sn_d_ret}, position=(x_snd, snd_end_y + 2), anchor_pin="G", section="power")
+        last_sw_x = x_snd
+
+    rail.x = last_sw_x + 10
+    rail.place_series(
+        builder,
         "L_out",
         "saturable_inductor",
         {
@@ -204,54 +246,47 @@ def build_buck_nonsync_detailed(
             "Iinit": initial_inductor_a,
         },
         pins={"P": switch_node, "N": inductor_dcr},
-        position=(124, 16),
-        section="power",
     )
-    builder.add_device("R_dcr", "resistor", {"Value": profile.output_inductor_dcr_ohm}, pins={"P": inductor_dcr, "N": inductor_out}, position=(136, 16), section="power")
-    builder.add_device("R_cout_esr", "resistor", {"Value": profile.output_capacitor_esr_ohm}, pins={"P": vout, "N": cout_esr}, position=(184, 36), section="power")
-    builder.add_device("L_cout_esl", "inductor", {"Value": profile.output_capacitor_esl_h, "Iinit": 0.0}, pins={"P": cout_esr, "N": cout_series}, position=(194, 36), section="power")
-    builder.add_device("C_out", "capacitor", {"Value": profile.output_capacitance_f, "Vinit": initial_output_v}, pins={"P": cout_series, "N": cout_ret}, position=(204, 36), section="power")
-    builder.add_device("GND_cout", "ground", pins={"G": cout_ret}, position=(213, 42), section="power")
-    builder.add_device("R_base", "resistor", {"Value": base_load}, pins={"P": vout, "N": base_ret}, position=(184, 46), section="power")
-    builder.add_device("GND_base", "ground", pins={"G": base_ret}, position=(193, 52), section="power")
+    x_after_dcr = rail.place_series(builder, "R_dcr", "resistor", {"Value": profile.output_inductor_dcr_ohm}, pins={"P": inductor_dcr, "N": inductor_out})
 
+    x_afe_start = x_after_dcr + 4
+    afe_span = 30
+    x_cout = x_afe_start + afe_span + 4
+
+    cout_col = ShuntColumn(x_cout, rail_y, drop=6, step_gap=2)
+    cout_col.place_down(builder, "R_cout_esr", "resistor", {"Value": profile.output_capacitor_esr_ohm}, pins={"P": vout, "N": cout_esr})
+    cout_col.place_down(builder, "L_cout_esl", "inductor", {"Value": profile.output_capacitor_esl_h, "Iinit": 0.0}, pins={"P": cout_esr, "N": cout_series})
+    cout_end_y = cout_col.place_down(builder, "C_out", "capacitor", {"Value": profile.output_capacitance_f, "Vinit": initial_output_v}, pins={"P": cout_series, "N": cout_ret})
+    builder.add_device("GND_cout", "ground", pins={"G": cout_ret}, position=(x_cout, cout_end_y + 2), anchor_pin="G", section="power")
+
+    next_vout_x = x_cout + 10
     if profile.include_output_reverse_clamp:
-        clamp_series = builder.power("output_clamp_series")
-        builder.add_device(
+        clamp_series = builder.power("output_clamp_series", style="wire")
+        clamp_col = ShuntColumn(next_vout_x, rail_y, drop=6, step_gap=2)
+        clamp_col.place_down(
+            builder,
+            "L_clamp",
+            "inductor",
+            {"Value": profile.output_clamp_series_inductance_h, "Iinit": 0.0},
+            pins={"P": vout, "N": clamp_series},
+            anchor_pin="P",
+            rotation=ORIENT_DOWN,
+        )
+        clamp_col.place_diode_up(
+            builder,
             "D_clamp",
             "ideal_diode",
             {"Rd": profile.output_clamp_diode_resistance_ohm, "Vf": profile.output_clamp_diode_forward_voltage_v},
             pins={"Anode": gnd, "Cathode": clamp_series},
-            position=(184, 56),
-            section="power",
         )
-        builder.add_device(
-            "L_clamp",
-            "inductor",
-            {"Value": profile.output_clamp_series_inductance_h, "Iinit": 0.0},
-            pins={"P": clamp_series, "N": vout},
-            position=(194, 56),
-            section="power",
-        )
+        next_vout_x += 10
 
-    if profile.include_local_decoupling:
-        dec_esr = builder.power("decoupling_esr")
-        dec_series = builder.power("decoupling_series")
-        dec_ret = builder.ground("decoupling_return")
-        builder.add_device("R_dec_esr", "resistor", {"Value": profile.local_decoupling_esr_ohm}, pins={"P": vbus, "N": dec_esr}, position=(36, 46), section="power")
-        builder.add_device("L_dec_esl", "inductor", {"Value": profile.local_decoupling_esl_h, "Iinit": 0.0}, pins={"P": dec_esr, "N": dec_series}, position=(46, 46), section="power")
-        builder.add_device("C_dec", "capacitor", {"Value": profile.local_decoupling_capacitance_f, "Vinit": vin}, pins={"P": dec_series, "N": dec_ret}, position=(56, 46), section="power")
-        builder.add_device("GND_dec", "ground", pins={"G": dec_ret}, position=(65, 52), section="power")
+    x_base = next_vout_x
+    base_col = ShuntColumn(x_base, rail_y, drop=6, step_gap=2)
+    base_end_y = base_col.place_down(builder, "R_base", "resistor", {"Value": base_load}, pins={"P": vout, "N": base_ret})
+    builder.add_device("GND_base", "ground", pins={"G": base_ret}, position=(x_base, base_end_y + 2), anchor_pin="G", section="power")
 
-    if profile.include_snubbers:
-        sn_sw_series = builder.power("snubber_switch_series")
-        sn_d_series = builder.power("snubber_diode_series")
-        sn_d_ret = builder.ground("snubber_diode_return")
-        builder.add_device("R_sn_switch", "resistor", {"Value": profile.snubber_resistance_ohm}, pins={"P": vbus, "N": sn_sw_series}, position=(86, 36), section="power")
-        builder.add_device("C_sn_switch", "capacitor", {"Value": profile.snubber_capacitance_f, "Vinit": vin - initial_output_v}, pins={"P": sn_sw_series, "N": switch_node}, position=(96, 36), section="power")
-        builder.add_device("R_sn_diode", "resistor", {"Value": profile.snubber_resistance_ohm}, pins={"P": switch_node, "N": sn_d_series}, position=(86, 66), section="power")
-        builder.add_device("C_sn_diode", "capacitor", {"Value": profile.snubber_capacitance_f, "Vinit": 0.0}, pins={"P": sn_d_series, "N": sn_d_ret}, position=(96, 66), section="power")
-        builder.add_device("GND_sn_diode", "ground", pins={"G": sn_d_ret}, position=(105, 72), section="power")
+    x_fault_start = x_base + 12
 
     builder.add_scope("L_out", ("Current",))
     builder.add_scope("C_out", ("Voltage",))
@@ -270,16 +305,21 @@ def build_buck_nonsync_detailed(
         diode_cath_meas = builder.net("diode_cathode_measurement")
         sw_vds_meas = builder.net("switch_vds_measurement")
         sw_vgs_meas = builder.net("switch_vgs_measurement")
-        builder.add_device("VP_switch_node", "voltage_probe", {"Gain": v_gain, "SamplingTime": sampling_zero}, pins={"P": switch_node, "Out": sw_node_meas}, position=(86, 76), section="power")
-        builder.add_device("SCOPE_switch_node", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": sw_node_meas}, position=(96, 76), section="power")
-        builder.add_device("VP_output_node", "voltage_probe", {"Gain": v_gain, "SamplingTime": sampling_zero}, pins={"P": vout, "Out": out_node_meas}, position=(184, 78), section="power")
-        builder.add_device("SCOPE_output_node", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": out_node_meas}, position=(194, 78), section="power")
-        builder.add_device("VP_diode_cathode", "voltage_probe", {"Gain": v_gain, "SamplingTime": sampling_zero}, pins={"P": diode_series, "Out": diode_cath_meas}, position=(108, 76), section="power")
-        builder.add_device("SCOPE_diode_cathode", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": diode_cath_meas}, position=(118, 76), section="power")
-        builder.add_device("VP_switch_vds", "differential_voltage_probe", {"Gain": v_gain, "SamplingTime": sampling_zero}, pins={"P": mosfet_drain, "N": switch_node, "Out": sw_vds_meas}, position=(74, 4), section="power")
-        builder.add_device("SCOPE_switch_vds", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": sw_vds_meas}, position=(86, 4), section="power")
-        builder.add_device("VP_switch_vgs", "differential_voltage_probe", {"Gain": v_gain, "SamplingTime": sampling_zero}, pins={"P": mosfet_gate, "N": switch_node, "Out": sw_vgs_meas}, position=(98, 4), section="power")
-        builder.add_device("SCOPE_switch_vgs", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": sw_vgs_meas}, position=(110, 4), section="power")
+        probe_y = 132
+        builder.add_device("VP_switch_node", "voltage_probe", {"Gain": v_gain, "SamplingTime": sampling_zero}, pins={"P": switch_node, "Out": sw_node_meas}, position=(18, probe_y), anchor_pin="P", section="power")
+        builder.add_device("SCOPE_switch_node", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": sw_node_meas}, position=(28, probe_y), anchor_pin="In", section="power")
+        builder.add_device("VP_diode_cathode", "voltage_probe", {"Gain": v_gain, "SamplingTime": sampling_zero}, pins={"P": diode_series, "Out": diode_cath_meas}, position=(52, probe_y), anchor_pin="P", section="power")
+        builder.add_device("SCOPE_diode_cathode", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": diode_cath_meas}, position=(62, probe_y), anchor_pin="In", section="power")
+        builder.add_device("VP_output_node", "voltage_probe", {"Gain": v_gain, "SamplingTime": sampling_zero}, pins={"P": vout, "Out": out_node_meas}, position=(86, probe_y), anchor_pin="P", section="power")
+        builder.add_device("SCOPE_output_node", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": out_node_meas}, position=(96, probe_y), anchor_pin="In", section="power")
+        builder.add_device("VP_switch_vds", "differential_voltage_probe", {"Gain": v_gain, "SamplingTime": sampling_zero}, pins={"P": mosfet_drain, "N": switch_node, "Out": sw_vds_meas}, position=(18, probe_y + 12), anchor_pin="P", section="power")
+        builder.add_device("SCOPE_switch_vds", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": sw_vds_meas}, position=(28, probe_y + 12), anchor_pin="In", section="power")
+        builder.add_device("VP_switch_vgs", "differential_voltage_probe", {"Gain": v_gain, "SamplingTime": sampling_zero}, pins={"P": mosfet_gate, "N": switch_node, "Out": sw_vgs_meas}, position=(52, probe_y + 12), anchor_pin="P", section="power")
+        builder.add_device("SCOPE_switch_vgs", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": sw_vgs_meas}, position=(62, probe_y + 12), anchor_pin="In", section="power")
+        if sw_curr_meas is not None:
+            builder.add_device("SCOPE_switch_current", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": sw_curr_meas}, position=(96, probe_y + 12), anchor_pin="In", section="power")
+        if diode_curr_meas is not None:
+            builder.add_device("SCOPE_diode_current", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": diode_curr_meas}, position=(124, probe_y + 12), anchor_pin="In", section="power")
 
         builder.add_signal("switch_current", "SCOPE_switch_current - Value", "A")
         builder.add_signal("switch_voltage", "SCOPE_switch_vds - Value", "V")
@@ -302,5 +342,16 @@ def build_buck_nonsync_detailed(
             "vout_v": initial_output_v,
             "il_a": initial_inductor_a,
         },
-        metadata={"topology": "buck_nonsync_detailed"},
+        metadata={
+            "topology": "buck_nonsync_detailed",
+            "layout": {
+                "rail_y": rail_y,
+                "x_vbus_probe": x_cin,
+                "x_afe_start": x_afe_start,
+                "x_vout_probe": x_cout,
+                "x_fault_start": x_fault_start,
+                "control_y": 80,
+                "diag_y": 132,
+            },
+        },
     )

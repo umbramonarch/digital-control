@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from catalog.common import piecewise_points
+from catalog.common import ORIENT_HORIZ, piecewise_points
 from powersim.ir import CircuitBuilder, GateBus, SenseBus
 from powersim.schema import ProjectSpec, ScenarioSpec, StageSpec
 
@@ -24,6 +24,7 @@ def build_lm51770_supervisor(
     gate_bus: GateBus,
     project_root: Path,
 ) -> None:
+    _ = (stage, project_root)
     ctrl = spec.control
     extra = ctrl.extra
     sampling_zero = float(ctrl.continuous_sampling_time)
@@ -34,10 +35,10 @@ def build_lm51770_supervisor(
     mode = gate_bus.channel("mode")
     sync = gate_bus.channel("sync")
 
-    dtrk_pwm = builder.net("sup_dtrk_pwm")
-    dtrk_vcc = builder.net("sup_dtrk_vcc")
-    dtrk_sel = builder.net("sup_dtrk_sel")
-    dtrk_out = builder.net("sup_dtrk_out")
+    dtrk_pwm = builder.net("sup_dtrk_pwm", style="wire")
+    dtrk_vcc = builder.net("sup_dtrk_vcc", style="wire")
+    dtrk_sel = builder.net("sup_dtrk_sel", style="wire")
+    dtrk_out = builder.net("sup_dtrk_out", style="wire")
 
     builder.add_device(
         "SQ_DTRK",
@@ -51,6 +52,9 @@ def build_lm51770_supervisor(
             "SamplingTime": sampling_zero,
         },
         pins={"Out": dtrk_pwm},
+        position=(150, 78),
+        rotation=ORIENT_HORIZ,
+        anchor_pin="Out",
         section="control",
     )
     builder.add_device(
@@ -58,6 +62,9 @@ def build_lm51770_supervisor(
         "constant",
         {"Value": extra["dtrk_discharge_level_v"], "SamplingTime": sampling_zero},
         pins={"Out": dtrk_vcc},
+        position=(150, 84),
+        rotation=ORIENT_HORIZ,
+        anchor_pin="Out",
         section="control",
     )
     select_matrix = piecewise_points(
@@ -72,6 +79,9 @@ def build_lm51770_supervisor(
         "piecewise_linear",
         {"TimeValueMatrix": select_matrix, "SamplingTime": sampling_zero},
         pins={"Out": dtrk_sel},
+        position=(156, 92),
+        rotation=ORIENT_HORIZ,
+        anchor_pin="Out",
         section="control",
     )
     builder.add_device(
@@ -79,12 +89,18 @@ def build_lm51770_supervisor(
         "signal_selector",
         {"NumberOfInputs": 2, "SamplingTime": sampling_zero},
         pins={"i1": dtrk_pwm, "i2": dtrk_vcc, "Selector": dtrk_sel, "Out": dtrk_out},
+        position=(160, 80),
+        rotation=ORIENT_HORIZ,
+        anchor_pin="i1",
         section="control",
     )
     builder.add_device(
         "V_DTRK_DRV",
         "controlled_voltage_source",
         pins={"P": dtrk, "N": gnd, "In": dtrk_out},
+        position=(176, 77),
+        rotation=ORIENT_HORIZ,
+        anchor_pin="P",
         section="control",
     )
 
@@ -94,6 +110,9 @@ def build_lm51770_supervisor(
         "dc_voltage_source",
         {"Voltage": mode_level},
         pins={"P": mode, "N": gnd},
+        position=(176, 94),
+        rotation=ORIENT_HORIZ,
+        anchor_pin="P",
         section="control",
     )
 
@@ -104,5 +123,8 @@ def build_lm51770_supervisor(
         "dc_voltage_source",
         {"Voltage": sync_level},
         pins={"P": sync, "N": gnd},
+        position=(188, 94),
+        rotation=ORIENT_HORIZ,
+        anchor_pin="P",
         section="control",
     )

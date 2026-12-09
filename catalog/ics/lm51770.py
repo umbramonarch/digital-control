@@ -5,7 +5,7 @@ import functools
 from pathlib import Path
 from typing import Any
 
-from catalog.common import fmt_c_double, strip_c_includes
+from catalog.common import ORIENT_HORIZ, fmt_c_double, strip_c_includes
 from powersim.datasheets import DatasheetPackage, find_specs, get_equation, load_datasheet
 from powersim.ir import CircuitBuilder, DeviceSpec, NetSpec, ScopeSpec, SenseBus, SubsystemPinSpec, SubsystemSpec
 from powersim.schema import ProjectSpec, ScenarioSpec, StageSpec
@@ -13,42 +13,42 @@ from powersim.schema import ProjectSpec, ScenarioSpec, StageSpec
 LIBRARY_NAME = "PowerICs_4SBB"
 SUBCIRCUIT_NAME = "LM51770"
 DEFAULT_INSTANCE_KEY = "U_LM51770"
-DEFAULT_BOARD_POSITION: tuple[int, int] = (180, 60)
-SYMBOL_SIZE: tuple[int, int] = (24, 32)
+DEFAULT_BOARD_POSITION: tuple[int, int] = (74, 54)
+SYMBOL_SIZE: tuple[int, int] = (28, 46)
 
 PIN_LAYOUT: tuple[tuple[str, str, int, int], ...] = (
     ("VIN", "top", 6, 0),
-    ("BIAS", "top", 10, 0),
-    ("VCC", "top", 14, 0),
-    ("VOUT", "top", 18, 0),
+    ("VCC", "top", 12, 0),
+    ("BIAS", "top", 18, 0),
+    ("VOUT", "top", 23, 0),
     ("EN_UVLO", "left", 0, 6),
-    ("SS_ATRK", "left", 0, 8),
-    ("DTRK", "left", 0, 10),
-    ("FB", "left", 0, 12),
-    ("COMP", "left", 0, 14),
-    ("IMONOUT", "left", 0, 16),
-    ("RT", "left", 0, 18),
-    ("SLOPE", "left", 0, 20),
-    ("CFG", "left", 0, 22),
-    ("MODE", "left", 0, 24),
-    ("SYNC", "left", 0, 26),
-    ("nFLT", "left", 0, 28),
-    ("CSA", "right", 24, 4),
-    ("CSB", "right", 24, 6),
-    ("HB1", "right", 24, 8),
-    ("HO1", "right", 24, 10),
-    ("SW1", "right", 24, 12),
-    ("LO1", "right", 24, 14),
-    ("HB2", "right", 24, 16),
-    ("HO2", "right", 24, 18),
-    ("SW2", "right", 24, 20),
-    ("LO2", "right", 24, 22),
-    ("ISNSP", "right", 24, 24),
-    ("ISNSN", "right", 24, 26),
-    ("HO1_LL", "right", 24, 28),
-    ("HO2_LL", "right", 24, 30),
-    ("AGND", "bottom", 10, 32),
-    ("PGND", "bottom", 14, 32),
+    ("SS_ATRK", "left", 0, 9),
+    ("DTRK", "left", 0, 12),
+    ("FB", "left", 0, 15),
+    ("COMP", "left", 0, 18),
+    ("IMONOUT", "left", 0, 21),
+    ("RT", "left", 0, 24),
+    ("SLOPE", "left", 0, 27),
+    ("CFG", "left", 0, 30),
+    ("MODE", "left", 0, 33),
+    ("SYNC", "left", 0, 36),
+    ("nFLT", "left", 0, 39),
+    ("CSA", "right", 28, 4),
+    ("CSB", "right", 28, 7),
+    ("HB1", "right", 28, 10),
+    ("HO1", "right", 28, 13),
+    ("SW1", "right", 28, 16),
+    ("LO1", "right", 28, 19),
+    ("HB2", "right", 28, 22),
+    ("HO2", "right", 28, 25),
+    ("SW2", "right", 28, 28),
+    ("LO2", "right", 28, 31),
+    ("ISNSP", "right", 28, 34),
+    ("ISNSN", "right", 28, 37),
+    ("HO1_LL", "right", 28, 40),
+    ("HO2_LL", "right", 28, 43),
+    ("AGND", "bottom", 10, 46),
+    ("PGND", "bottom", 18, 46),
 )
 
 OPTIONAL_PINS: frozenset[str] = frozenset({"HO1_LL", "HO2_LL"})
@@ -495,43 +495,48 @@ def _symbol_svg() -> str:
         str(body_w),
         '" height="',
         str(body_h),
-        '" rx="6" ry="6" fill="#1f2937" stroke="#111827" stroke-width="3"/>',
+        '" rx="6" ry="6" fill="#EEF3FA" stroke="#1E3A5F" stroke-width="3"/>',
         '<circle cx="',
-        str(inset + 12),
+        str(inset + 14),
         '" cy="',
-        str(inset + 12),
-        '" r="5" fill="#9ca3af"/>',
+        str(inset + 14),
+        '" r="5" fill="#1E3A5F"/>',
         '<text x="',
         str(cx),
         '" y="',
-        str(h_px // 2 - 8),
-        '" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#f9fafb">TI LM51770</text>',
+        str(h_px // 2 - 10),
+        '" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#0F2942">TI LM51770</text>',
         '<text x="',
         str(cx),
         '" y="',
-        str(h_px // 2 + 18),
-        '" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#d1d5db">4SBB 32-Pin</text>',
+        str(h_px // 2 + 16),
+        '" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#334E68">4SBB Controller</text>',
         "</svg>",
     ])
 
 
-_COLUMN_X: dict[str, int] = {
-    "pin": 0,
-    "sense": 30,
-    "probe": 60,
-    "core": 100,
-    "drive": 150,
-    "aux": 190,
-    "scope": 230,
-}
-_ROW_STEP: int = 10
+_RIGHT_SIDE_PINS: frozenset[str] = frozenset({
+    "HO1",
+    "LO1",
+    "HO2",
+    "LO2",
+    "HO1_LL",
+    "HO2_LL",
+    "HB1",
+    "HB2",
+    "VCC",
+    "nFLT",
+})
 
 
 class _InnerCircuit:
     def __init__(self) -> None:
         self.devices: list[DeviceSpec] = []
         self.nets: dict[str, list[str]] = {}
-        self._rows: dict[str, int] = {}
+        self.net_styles: dict[str, str] = {}
+
+    def set_style(self, net_name: str, style: str) -> None:
+        self.net_styles[net_name] = style
 
     def add(
         self,
@@ -539,17 +544,37 @@ class _InnerCircuit:
         dev_type: str,
         parameters: dict[str, Any],
         pins: dict[str, str],
-        column: str,
+        position: tuple[int, int],
+        rotation: int = ORIENT_HORIZ,
+        flip_h: bool = False,
+        flip_v: bool = False,
+        anchor_pin: str | None = None,
     ) -> None:
-        row = self._rows.get(column, 0)
-        self._rows[column] = row + 1
-        position = (float(_COLUMN_X[column]), float(row * _ROW_STEP))
-        self.devices.append(DeviceSpec(key=key, type=dev_type, parameters=dict(parameters), position=position))
+        self.devices.append(
+            DeviceSpec(
+                key=key,
+                type=dev_type,
+                parameters=dict(parameters),
+                position=position,
+                rotation=rotation,
+                flip_h=flip_h,
+                flip_v=flip_v,
+                anchor_pin=anchor_pin,
+            )
+        )
         for pin_name, net_name in pins.items():
             self.nets.setdefault(net_name, []).append(key + "." + pin_name)
 
     def net_specs(self) -> tuple[NetSpec, ...]:
-        return tuple(NetSpec(key=name, endpoints=tuple(eps)) for name, eps in self.nets.items())
+        return tuple(
+            NetSpec(
+                key=name,
+                endpoints=tuple(eps),
+                kind="signal" if name.startswith("c_") else "power",
+                style=self.net_styles.get(name, "auto"),
+            )
+            for name, eps in self.nets.items()
+        )
 
 
 def _pin_net(pin_name: str) -> str:
@@ -562,7 +587,7 @@ def build_lm51770_subsystem(
     scenario: ScenarioSpec,
     project_root: Path,
     instance_key: str = DEFAULT_INSTANCE_KEY,
-    position: tuple[float, float] | None = (110, 60),
+    position: tuple[float, float] | None = DEFAULT_BOARD_POSITION,
 ) -> SubsystemSpec:
     c_extra = spec.control.extra
     ctrl = spec.control
@@ -577,35 +602,47 @@ def build_lm51770_subsystem(
     sw_off = float(profile.switch_control_off_threshold)
 
     inner = _InnerCircuit()
-    for pin_name, _side, _x, _y in PIN_LAYOUT:
-        inner.add(pin_name, "electrical_pin", {}, {"P": _pin_net(pin_name)}, "pin")
-
     agnd = _pin_net("AGND")
     pgnd = _pin_net("PGND")
+    inner.set_style(agnd, "label")
+    inner.set_style(pgnd, "label")
+    for pin_name, _side, _x, _y in PIN_LAYOUT:
+        if pin_name not in _RIGHT_SIDE_PINS:
+            inner.set_style(_pin_net(pin_name), "label")
+
+    left_pin_y = 8
+    for pin_name, _side, _x, _y in PIN_LAYOUT:
+        if pin_name in _RIGHT_SIDE_PINS:
+            continue
+        inner.add(pin_name, "electrical_pin", {}, {"P": _pin_net(pin_name)}, (8, left_pin_y), anchor_pin="P")
+        left_pin_y += 10
+
+    for idx, (key, pin_p, pin_n, signal) in enumerate(VOLTAGE_PROBES):
+        inner.add(
+            key,
+            "differential_voltage_probe",
+            {"Gain": v_gain, "SamplingTime": sampling},
+            {"P": _pin_net(pin_p), "N": _pin_net(pin_n), "Out": "c_" + signal},
+            (32, 8 + idx * 12),
+            anchor_pin="P",
+        )
 
     sense_sources = (
         ("RT", float(cfg["v_rt_reg_v"]), "i_rt"),
         ("SLOPE", float(c_extra["ic_v_sense_bias_v"]), "i_slope"),
         ("CFG", float(c_extra["ic_v_sense_bias_v"]), "i_cfg"),
     )
-    for pin_name, bias_v, signal in sense_sources:
+    for idx, (pin_name, bias_v, signal) in enumerate(sense_sources):
+        sy = 182 + idx * 18
         src_node = "n_" + pin_name.lower() + "_src"
-        inner.add("V_" + pin_name, "dc_voltage_source", {"Voltage": bias_v}, {"P": src_node, "N": agnd}, "sense")
+        inner.add("V_" + pin_name, "dc_voltage_source", {"Voltage": bias_v}, {"P": src_node, "N": agnd}, (32, sy), anchor_pin="P")
         inner.add(
             "I_" + pin_name,
             "current_probe",
             {"Gain": i_gain, "SamplingTime": sampling},
             {"P": src_node, "N": _pin_net(pin_name), "Out": "c_" + signal},
-            "sense",
-        )
-
-    for key, pin_p, pin_n, signal in VOLTAGE_PROBES:
-        inner.add(
-            key,
-            "differential_voltage_probe",
-            {"Gain": v_gain, "SamplingTime": sampling},
-            {"P": _pin_net(pin_p), "N": _pin_net(pin_n), "Out": "c_" + signal},
-            "probe",
+            (40, sy),
+            anchor_pin="P",
         )
 
     core_pins: dict[str, str] = {}
@@ -623,56 +660,65 @@ def build_lm51770_subsystem(
             "Code": render_lm51770_c_code(spec, stage, scenario, project_root),
         },
         core_pins,
-        "core",
+        (86, 60),
     )
 
-    inner.add("CCS_COMP", "controlled_current_source", {}, {"P": _pin_net("COMP"), "N": agnd, "In": "c_i_comp"}, "drive")
-    inner.add("CCS_IMON", "controlled_current_source", {}, {"P": _pin_net("IMONOUT"), "N": agnd, "In": "c_i_imon"}, "drive")
-    inner.add("CCS_SS", "controlled_current_source", {}, {"P": _pin_net("SS_ATRK"), "N": agnd, "In": "c_i_ss"}, "drive")
-    inner.add("CCS_UVLO", "controlled_current_source", {}, {"P": agnd, "N": _pin_net("EN_UVLO"), "In": "c_i_uvlo_hyst"}, "drive")
+    for idx, (pin_name, ref_pin, signal, drv_node) in enumerate(GATE_DRIVERS):
+        gy = 8 + idx * 18
+        node = "n_" + drv_node
+        inner.add("DRV_" + pin_name, "controlled_voltage_source", {}, {"P": node, "N": _pin_net(ref_pin), "In": "c_" + signal}, (152, gy), anchor_pin="P")
+        inner.add("R_" + pin_name, "resistor", {"Value": r_drv}, {"P": node, "N": _pin_net(pin_name)}, (160, gy), anchor_pin="P")
+        inner.add(pin_name, "electrical_pin", {}, {"P": _pin_net(pin_name)}, (172, gy), flip_h=True, anchor_pin="P")
 
-    inner.add("BUF_IMON_CL", "controlled_voltage_source", {}, {"P": "n_imon_cl_buf", "N": agnd, "In": "c_v_ipeak_clamp_lo"}, "aux")
-    inner.add("R_IMON_CL", "resistor", {"Value": float(c_extra["ic_r_clamp_ohm"])}, {"P": "n_imon_cl_buf", "N": "n_imon_cl_ano"}, "aux")
+    inner.add("CCS_COMP", "controlled_current_source", {}, {"P": _pin_net("COMP"), "N": agnd, "In": "c_i_comp"}, (152, 120), anchor_pin="P")
+    inner.add("CCS_IMON", "controlled_current_source", {}, {"P": _pin_net("IMONOUT"), "N": agnd, "In": "c_i_imon"}, (152, 138), anchor_pin="P")
+    inner.add("CCS_SS", "controlled_current_source", {}, {"P": _pin_net("SS_ATRK"), "N": agnd, "In": "c_i_ss"}, (152, 156), anchor_pin="P")
+    inner.add("CCS_UVLO", "controlled_current_source", {}, {"P": agnd, "N": _pin_net("EN_UVLO"), "In": "c_i_uvlo_hyst"}, (152, 174), anchor_pin="P")
+
+    inner.add("BUF_IMON_CL", "controlled_voltage_source", {}, {"P": "n_imon_cl_buf", "N": agnd, "In": "c_v_ipeak_clamp_lo"}, (152, 194), anchor_pin="P")
+    inner.add("R_IMON_CL", "resistor", {"Value": float(c_extra["ic_r_clamp_ohm"])}, {"P": "n_imon_cl_buf", "N": "n_imon_cl_ano"}, (160, 194), anchor_pin="P")
     inner.add(
         "D_IMON_CL",
         "ideal_diode",
         {"Vf": 0.0, "Rd": float(c_extra["ic_ipeak_clamp_rd_ohm"])},
         {"Anode": "n_imon_cl_ano", "Cathode": _pin_net("COMP")},
-        "aux",
+        (170, 194),
+        anchor_pin="Anode",
     )
+
+    inner.set_style(_pin_net("VCC"), "label")
+    inner.add("LDO_VCC", "controlled_voltage_source", {}, {"P": "n_vcc_ldo", "N": pgnd, "In": "c_v_vcc_cmd"}, (152, 214), anchor_pin="P")
+    inner.add("R_VCC_LDO", "resistor", {"Value": float(c_extra["ic_ldo_r_out_ohm"])}, {"P": "n_vcc_ldo", "N": _pin_net("VCC")}, (160, 214), anchor_pin="P")
+    inner.add("VCC", "electrical_pin", {}, {"P": _pin_net("VCC")}, (172, 214), flip_h=True, anchor_pin="P")
+
+    bst_params = {"Vf": float(c_extra["ic_bst_diode_vf_v"]), "Rd": float(c_extra["ic_bst_diode_rd_ohm"])}
+    inner.add("D_BST1", "ideal_diode", bst_params, {"Anode": _pin_net("VCC"), "Cathode": _pin_net("HB1")}, (158, 232), anchor_pin="Anode")
+    inner.add("HB1", "electrical_pin", {}, {"P": _pin_net("HB1")}, (170, 232), flip_h=True, anchor_pin="P")
+    inner.add("D_BST2", "ideal_diode", bst_params, {"Anode": _pin_net("VCC"), "Cathode": _pin_net("HB2")}, (158, 242), anchor_pin="Anode")
+    inner.add("HB2", "electrical_pin", {}, {"P": _pin_net("HB2")}, (170, 242), flip_h=True, anchor_pin="P")
 
     inner.add(
         "S_SS_DISCH",
         "controlled_switch_threshold",
         {"OnValue": sw_on, "OffValue": sw_off, "Ron": float(c_extra["ic_ss_disch_r_ohm"])},
         {"P": _pin_net("SS_ATRK"), "N": agnd, "In": "c_ss_discharge"},
-        "aux",
+        (158, 254),
+        anchor_pin="P",
     )
-
-    inner.add("LDO_VCC", "controlled_voltage_source", {}, {"P": "n_vcc_ldo", "N": pgnd, "In": "c_v_vcc_cmd"}, "aux")
-    inner.add("R_VCC_LDO", "resistor", {"Value": float(c_extra["ic_ldo_r_out_ohm"])}, {"P": "n_vcc_ldo", "N": _pin_net("VCC")}, "aux")
-
-    bst_params = {"Vf": float(c_extra["ic_bst_diode_vf_v"]), "Rd": float(c_extra["ic_bst_diode_rd_ohm"])}
-    inner.add("D_BST1", "ideal_diode", bst_params, {"Anode": _pin_net("VCC"), "Cathode": _pin_net("HB1")}, "aux")
-    inner.add("D_BST2", "ideal_diode", bst_params, {"Anode": _pin_net("VCC"), "Cathode": _pin_net("HB2")}, "aux")
-
-    for pin_name, ref_pin, signal, drv_node in GATE_DRIVERS:
-        node = "n_" + drv_node
-        inner.add("DRV_" + pin_name, "controlled_voltage_source", {}, {"P": node, "N": _pin_net(ref_pin), "In": "c_" + signal}, "drive")
-        inner.add("R_" + pin_name, "resistor", {"Value": r_drv}, {"P": node, "N": _pin_net(pin_name)}, "drive")
-
     inner.add(
         "S_NFLT",
         "controlled_switch_threshold",
         {"OnValue": sw_on, "OffValue": sw_off, "Ron": float(c_extra["ic_nflt_ron_ohm"])},
         {"P": _pin_net("nFLT"), "N": agnd, "In": "c_nflt_pull_low"},
-        "aux",
+        (158, 266),
+        anchor_pin="P",
     )
-    inner.add("R_NFLT_OFF", "resistor", {"Value": float(c_extra["ic_nflt_roff_ohm"])}, {"P": _pin_net("nFLT"), "N": agnd}, "aux")
+    inner.add("R_NFLT_OFF", "resistor", {"Value": float(c_extra["ic_nflt_roff_ohm"])}, {"P": _pin_net("nFLT"), "N": agnd}, (158, 276), anchor_pin="P")
+    inner.add("nFLT", "electrical_pin", {}, {"P": _pin_net("nFLT")}, (174, 266), flip_h=True, anchor_pin="P")
 
     scopes: list[ScopeSpec] = []
-    for scope_key, signal, _tele_key, _unit in TELEMETRY_SCOPES:
-        inner.add(scope_key, "control_scope", {"SamplingTime": sampling}, {"In": "c_" + signal}, "scope")
+    for idx, (scope_key, signal, _tele_key, _unit) in enumerate(TELEMETRY_SCOPES):
+        inner.add(scope_key, "control_scope", {"SamplingTime": sampling}, {"In": "c_" + signal}, (200, 14 + idx * 14), anchor_pin="In")
         scopes.append(ScopeSpec(device=scope_key))
 
     pins = tuple(
@@ -717,8 +763,11 @@ def build_lm51770_ic(
     project_root: Path,
 ) -> None:
     instance_key = str(stage.plugin_params.get("ic_instance_key", DEFAULT_INSTANCE_KEY))
-    raw_pos = stage.plugin_params.get("ic_position", DEFAULT_BOARD_POSITION)
-    pos = (float(raw_pos[0]), float(raw_pos[1]))
+    raw_pos = stage.plugin_params.get(
+        "ic_position",
+        sense_bus.metadata.get("ic_position", DEFAULT_BOARD_POSITION),
+    )
+    pos = (int(round(float(raw_pos[0]))), int(round(float(raw_pos[1]))))
     subsystem = build_lm51770_subsystem(
         spec,
         stage,

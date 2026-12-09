@@ -27,8 +27,10 @@ try {
         @{ Suite = "sil_mcu_validation"; Scenario = "short_24v";                   Out = "projects\buck_ocp\simba_gui\05_sil_mcu_quantized\short_24v" },
         @{ Suite = "stress";             Scenario = "short_30v_stress";            Out = "projects\buck_ocp\simba_gui\06_stress_real_estimate\short_30v_stress" },
         @{ Suite = "stress_detailed";    Scenario = "short_30v_stress_detailed";   Out = "projects\buck_ocp\simba_gui\07_stress_detailed_semi\short_30v_stress_detailed" },
-        @{ Suite = "stress_detailed";    Scenario = "short_30v_schottky_detailed"; Out = "projects\buck_ocp\simba_gui\07_stress_detailed_semi\short_30v_schottky_detailed" },
-        @{ Suite = "recovery";           Scenario = "clear_during_off_recovers";   Out = "projects\buck_ocp\simba_gui\08_recovery\clear_during_off_recovers" }
+        @{ Suite = "stress_detailed";       Scenario = "short_30v_schottky_detailed";  Out = "projects\buck_ocp\simba_gui\07_stress_detailed_semi\short_30v_schottky_detailed" },
+        @{ Suite = "recovery";              Scenario = "clear_during_off_recovers";    Out = "projects\buck_ocp\simba_gui\08_recovery\clear_during_off_recovers" },
+        @{ Suite = "complete_nonideal_ocp"; Scenario = "multi_fault_active_24v";       Out = "projects\buck_ocp\simba_gui\09_complete_nonideal_ocp\multi_fault_active_24v" },
+        @{ Suite = "complete_nonideal_ocp"; Scenario = "multi_fault_60s_recovery_24v"; Out = "projects\buck_ocp\simba_gui\09_complete_nonideal_ocp\multi_fault_60s_recovery_24v" }
     )
 
     foreach ($Item in $Exports) {
@@ -41,13 +43,13 @@ try {
 
     Write-Host ""
     Write-Host "Verifying every exported design.jsimba via aesim.simba.JsonProjectRepository..." -ForegroundColor Cyan
-    uv run python -c "from pathlib import Path; from powersim.backends.simba import _get_simba_module; s = _get_simba_module(); files = sorted(Path('projects/buck_ocp/simba_gui').rglob('design.jsimba')); assert len(files) >= 14, f'Expected >=14 files, got {len(files)}'; [print(f'OK: {f} | designs={len(list(s.JsonProjectRepository(str(f)).GetDesigns()))} | devs={len(list(list(s.JsonProjectRepository(str(f)).GetDesigns())[0].Circuit.Devices))}') for f in files]"
+    uv run python -c "from pathlib import Path; from powersim.backends.simba import _get_simba_module; s = _get_simba_module(); files = sorted(Path('projects/buck_ocp/simba_gui').rglob('design.jsimba')); assert len(files) >= 16, f'Expected >=16 files, got {len(files)}'; [print(f'OK: {f} | designs={len(list(s.JsonProjectRepository(str(f)).GetDesigns()))} | devs={len(list(list(s.JsonProjectRepository(str(f)).GetDesigns())[0].Circuit.Devices))}') for f in files]"
     if ($LASTEXITCODE -ne 0) {
         throw "Verification of exported .jsimba files failed."
     }
 
     Write-Host ""
-    Write-Host "All 14 Buck OCP SIMBA Desktop GUI projects exported and verified!" -ForegroundColor Green
+    Write-Host "All 16 Buck OCP SIMBA Desktop GUI projects exported and verified!" -ForegroundColor Green
 }
 finally {
     Pop-Location

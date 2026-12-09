@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from catalog.common import ORIENT_DOWN, ORIENT_HORIZ, ORIENT_LEFT, ShuntColumn
 from powersim.ir import CircuitBuilder, PowerBus
 from powersim.schema import ProjectSpec, ScenarioSpec, StageSpec
 
@@ -74,32 +75,39 @@ def build_sbb_4switch_lm51770(
     else:
         init_vcomp = float(control_extra["cv_vref_v"])
 
-    gnd = builder.ground("gnd")
-    vbat = builder.power("vbat")
-    vin = builder.power("vin")
-    sw1 = builder.power("sw1")
-    cs_l = builder.power("cs_l")
-    sw2 = builder.power("sw2")
-    vout = builder.power("vout")
-    ho1 = builder.power("ho1")
-    lo1 = builder.power("lo1")
-    lo2 = builder.power("lo2")
-    ho2 = builder.power("ho2")
+    rail_y = 20
 
-    builder.add_device("GND", "ground", pins={"G": gnd}, section="power")
+    gnd = builder.ground("gnd")
+    vbat = builder.power("vbat", style="rail", rail_y=rail_y)
+    vin = builder.power("vin", style="rail", rail_y=rail_y)
+    sw1 = builder.power("sw1", style="rail", rail_y=rail_y)
+    cs_l = builder.power("cs_l", style="rail", rail_y=rail_y)
+    sw2 = builder.power("sw2", style="rail", rail_y=rail_y)
+    vout = builder.power("vout", style="rail", rail_y=rail_y)
+    ho1 = builder.power("ho1", style="label")
+    lo1 = builder.power("lo1", style="label")
+    lo2 = builder.power("lo2", style="label")
+    ho2 = builder.power("ho2", style="label")
+
+    builder.add_device("GND", "ground", pins={"G": gnd}, position=(10, 42), section="power")
 
     builder.add_device(
         "R_ISNS",
         "resistor",
         {"Value": profile.battery_shunt_resistance_ohm},
         pins={"P": vbat, "N": vin},
+        position=(28, rail_y),
+        rotation=ORIENT_HORIZ,
+        anchor_pin="P",
         section="power",
     )
 
+    cin_col = ShuntColumn(42, rail_y, drop=4, step_gap=2)
     cin_top = vin
     if float(profile.battery_capacitor_esr_ohm) > 0.0:
-        cin_esr = builder.power("cin_esr")
-        builder.add_device(
+        cin_esr = builder.power("cin_esr", style="wire")
+        cin_col.place_down(
+            builder,
             "R_CIN_ESR",
             "resistor",
             {"Value": profile.battery_capacitor_esr_ohm},
@@ -107,7 +115,10 @@ def build_sbb_4switch_lm51770(
             section="power",
         )
         cin_top = cin_esr
-    builder.add_device(
+    else:
+        cin_col.y = rail_y + 6
+    cin_col.place_down(
+        builder,
         "C_IN",
         "capacitor",
         {"Value": profile.battery_capacitance_f, "Vinit": init_vbat},
@@ -126,6 +137,10 @@ def build_sbb_4switch_lm51770(
         "voltage_controlled_switch",
         switch_params,
         pins={"P": vin, "N": sw1, "CP": ho1, "CN": sw1},
+        position=(52, rail_y),
+        rotation=ORIENT_HORIZ,
+        flip_v=True,
+        anchor_pin="P",
         section="power",
     )
     builder.add_device(
@@ -133,6 +148,10 @@ def build_sbb_4switch_lm51770(
         "voltage_controlled_switch",
         switch_params,
         pins={"P": sw1, "N": gnd, "CP": lo1, "CN": gnd},
+        position=(64, rail_y + 6),
+        rotation=ORIENT_DOWN,
+        flip_v=False,
+        anchor_pin="P",
         section="power",
     )
     builder.add_device(
@@ -140,25 +159,37 @@ def build_sbb_4switch_lm51770(
         "resistor",
         {"Value": plant_extra["r_cs_ohm"]},
         pins={"P": sw1, "N": cs_l},
+        position=(72, rail_y),
+        rotation=ORIENT_HORIZ,
+        anchor_pin="P",
         section="power",
     )
 
     l_bottom = sw2
     if float(profile.inductor_dcr_ohm) > 0.0:
-        l_mid = builder.power("l1_dcr_mid")
+        l_mid = builder.power("l1_dcr_mid", style="rail", rail_y=rail_y)
         builder.add_device(
             "R_L1_DCR",
             "resistor",
             {"Value": profile.inductor_dcr_ohm},
             pins={"P": l_mid, "N": sw2},
+            position=(96, rail_y),
+            rotation=ORIENT_HORIZ,
+            anchor_pin="P",
             section="power",
         )
         l_bottom = l_mid
+        l_x = 84
+    else:
+        l_x = 90
     builder.add_device(
         "L1",
         "inductor",
         {"Value": profile.inductance_h, "Iinit": init_il},
         pins={"P": cs_l, "N": l_bottom},
+        position=(l_x, rail_y),
+        rotation=ORIENT_HORIZ,
+        anchor_pin="P",
         section="power",
     )
 
@@ -167,20 +198,30 @@ def build_sbb_4switch_lm51770(
         "voltage_controlled_switch",
         switch_params,
         pins={"P": sw2, "N": gnd, "CP": lo2, "CN": gnd},
+        position=(110, rail_y + 6),
+        rotation=ORIENT_DOWN,
+        flip_v=True,
+        anchor_pin="P",
         section="power",
     )
     builder.add_device(
         "Q3_HO2",
         "voltage_controlled_switch",
         switch_params,
-        pins={"P": sw2, "N": vout, "CP": ho2, "CN": sw2},
+        pins={"P": vout, "N": sw2, "CP": ho2, "CN": sw2},
+        position=(118, rail_y),
+        rotation=ORIENT_LEFT,
+        flip_v=False,
+        anchor_pin="N",
         section="power",
     )
 
+    cout_col = ShuntColumn(136, rail_y, drop=4, step_gap=2)
     cout_top = vout
     if float(profile.bus_capacitor_esr_ohm) > 0.0:
-        cout_esr = builder.power("cout_esr")
-        builder.add_device(
+        cout_esr = builder.power("cout_esr", style="wire")
+        cout_col.place_down(
+            builder,
             "R_COUT_ESR",
             "resistor",
             {"Value": profile.bus_capacitor_esr_ohm},
@@ -188,7 +229,10 @@ def build_sbb_4switch_lm51770(
             section="power",
         )
         cout_top = cout_esr
-    builder.add_device(
+    else:
+        cout_col.y = rail_y + 6
+    cout_col.place_down(
+        builder,
         "C_OUT",
         "capacitor",
         {"Value": profile.bus_capacitance_f, "Vinit": init_vbus},
@@ -234,5 +278,13 @@ def build_sbb_4switch_lm51770(
         metadata={
             "topology": "sbb_4switch_lm51770",
             "port_orientation": spec.electrical.port_orientation,
+            "layout": {
+                "rail_y": rail_y,
+                "bat_port_x": 22,
+                "bus_port_x": 150,
+                "hbridge_center_x": 94,
+                "ic_x": 80,
+                "ic_y": 56,
+            },
         },
     )

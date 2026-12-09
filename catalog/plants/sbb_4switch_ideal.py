@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from catalog.common import ORIENT_DOWN, ORIENT_HORIZ, ORIENT_LEFT, ShuntColumn
 from powersim.ir import CircuitBuilder, PowerBus
 from powersim.schema import ProjectSpec, ScenarioSpec, StageSpec
 
@@ -65,50 +66,55 @@ def build_sbb_4switch_ideal(
             r_bat = float(scenario.battery_load_ohm)
             init_il = (init_vbat / r_bat) / boost_comp
 
-    vbus = builder.power("vbus")
-    bus_bridge = builder.power("bus_bridge")
-    sw1 = builder.power("sw1")
-    inductor_out = builder.power("inductor_out")
-    sw2 = builder.power("sw2")
-    bat_bridge = builder.power("bat_bridge")
-    vbat = builder.power("vbat")
+    rail_y = 20
+
+    vbus = builder.power("vbus", style="rail", rail_y=rail_y)
+    bus_bridge = builder.power("bus_bridge", style="rail", rail_y=rail_y)
+    sw1 = builder.power("sw1", style="rail", rail_y=rail_y)
+    inductor_out = builder.power("inductor_out", style="rail", rail_y=rail_y)
+    sw2 = builder.power("sw2", style="rail", rail_y=rail_y)
+    bat_bridge = builder.power("bat_bridge", style="rail", rail_y=rail_y)
+    vbat = builder.power("vbat", style="rail", rail_y=rail_y)
     gnd = builder.ground("power_gnd")
 
     has_cbus_esr = float(profile.bus_capacitor_esr_ohm) > 0.0
     has_cbus_esl = float(profile.bus_capacitor_esl_h) > 0.0
     cbus_ret = builder.ground("bus_cap_return")
+    cbus_col = ShuntColumn(56, rail_y, drop=4, step_gap=2)
     cbus_top = bus_bridge
     if has_cbus_esr:
-        cbus_esr_n = builder.power("bus_cap_esr")
-        builder.add_device(
+        cbus_esr_n = builder.power("bus_cap_esr", style="wire")
+        cbus_col.place_down(
+            builder,
             "R_cbus_esr",
             "resistor",
             {"Value": profile.bus_capacitor_esr_ohm},
             pins={"P": cbus_top, "N": cbus_esr_n},
-            position=(44, 34),
             section="power",
         )
         cbus_top = cbus_esr_n
     if has_cbus_esl:
-        cbus_esl_n = builder.power("bus_cap_esl")
-        builder.add_device(
+        cbus_esl_n = builder.power("bus_cap_esl", style="wire")
+        cbus_col.place_down(
+            builder,
             "L_cbus_esl",
             "inductor",
             {"Value": profile.bus_capacitor_esl_h, "Iinit": 0.0},
             pins={"P": cbus_top, "N": cbus_esl_n},
-            position=(54, 34),
             section="power",
         )
         cbus_top = cbus_esl_n
-    builder.add_device(
+    if not has_cbus_esr and not has_cbus_esl:
+        cbus_col.y = rail_y + 6
+    cbus_end_y = cbus_col.place_down(
+        builder,
         "C_bus",
         "capacitor",
         {"Value": profile.bus_capacitance_f, "Vinit": init_vbus},
         pins={"P": cbus_top, "N": cbus_ret},
-        position=(64, 34),
         section="power",
     )
-    builder.add_device("GND_cbus", "ground", pins={"G": cbus_ret}, position=(72, 42), section="power")
+    builder.add_device("GND_cbus", "ground", pins={"G": cbus_ret}, position=(56, cbus_end_y + 2), anchor_pin="G", section="power")
 
     sw_params = {
         "OnValue": profile.switch_control_on_threshold,
@@ -120,7 +126,10 @@ def build_sbb_4switch_ideal(
         "controlled_switch_threshold",
         sw_params,
         pins={"P": bus_bridge, "N": sw1},
-        position=(84, 16),
+        position=(66, rail_y),
+        rotation=ORIENT_HORIZ,
+        flip_v=True,
+        anchor_pin="P",
         section="power",
     )
     builder.add_device(
@@ -128,19 +137,24 @@ def build_sbb_4switch_ideal(
         "controlled_switch_threshold",
         sw_params,
         pins={"P": sw1, "N": gnd},
-        position=(96, 48),
+        position=(78, rail_y + 6),
+        rotation=ORIENT_DOWN,
+        flip_v=False,
+        anchor_pin="P",
         section="power",
     )
 
     has_dcr = float(profile.inductor_dcr_ohm) > 0.0
     if has_dcr:
-        ind_mid = builder.power("inductor_dcr_node")
+        ind_mid = builder.power("inductor_dcr_node", style="rail", rail_y=rail_y)
         builder.add_device(
             "L_main",
             "inductor",
             {"Value": profile.inductance_h, "Iinit": init_il},
             pins={"P": sw1, "N": ind_mid},
-            position=(112, 16),
+            position=(86, rail_y),
+            rotation=ORIENT_HORIZ,
+            anchor_pin="P",
             section="power",
         )
         builder.add_device(
@@ -148,7 +162,9 @@ def build_sbb_4switch_ideal(
             "resistor",
             {"Value": profile.inductor_dcr_ohm},
             pins={"P": ind_mid, "N": inductor_out},
-            position=(126, 16),
+            position=(96, rail_y),
+            rotation=ORIENT_HORIZ,
+            anchor_pin="P",
             section="power",
         )
     else:
@@ -157,7 +173,9 @@ def build_sbb_4switch_ideal(
             "inductor",
             {"Value": profile.inductance_h, "Iinit": init_il},
             pins={"P": sw1, "N": inductor_out},
-            position=(118, 16),
+            position=(90, rail_y),
+            rotation=ORIENT_HORIZ,
+            anchor_pin="P",
             section="power",
         )
 
@@ -166,7 +184,10 @@ def build_sbb_4switch_ideal(
         "controlled_switch_threshold",
         sw_params,
         pins={"P": sw2, "N": gnd},
-        position=(164, 48),
+        position=(128, rail_y + 6),
+        rotation=ORIENT_DOWN,
+        flip_v=True,
+        anchor_pin="P",
         section="power",
     )
     builder.add_device(
@@ -174,46 +195,52 @@ def build_sbb_4switch_ideal(
         "controlled_switch_threshold",
         sw_params,
         pins={"P": bat_bridge, "N": sw2},
-        position=(176, 16),
+        position=(136, rail_y),
+        rotation=ORIENT_LEFT,
+        flip_v=False,
+        anchor_pin="N",
         section="power",
     )
-    builder.add_device("GND_power", "ground", pins={"G": gnd}, position=(130, 62), section="power")
+    builder.add_device("GND_power", "ground", pins={"G": gnd}, position=(78, rail_y + 14), anchor_pin="G", section="power")
 
     has_cbat_esr = float(profile.battery_capacitor_esr_ohm) > 0.0
     has_cbat_esl = float(profile.battery_capacitor_esl_h) > 0.0
     cbat_ret = builder.ground("bat_cap_return")
+    cbat_col = ShuntColumn(152, rail_y, drop=4, step_gap=2)
     cbat_top = bat_bridge
     if has_cbat_esr:
-        cbat_esr_n = builder.power("bat_cap_esr")
-        builder.add_device(
+        cbat_esr_n = builder.power("bat_cap_esr", style="wire")
+        cbat_col.place_down(
+            builder,
             "R_cbat_esr",
             "resistor",
             {"Value": profile.battery_capacitor_esr_ohm},
             pins={"P": cbat_top, "N": cbat_esr_n},
-            position=(194, 34),
             section="power",
         )
         cbat_top = cbat_esr_n
     if has_cbat_esl:
-        cbat_esl_n = builder.power("bat_cap_esl")
-        builder.add_device(
+        cbat_esl_n = builder.power("bat_cap_esl", style="wire")
+        cbat_col.place_down(
+            builder,
             "L_cbat_esl",
             "inductor",
             {"Value": profile.battery_capacitor_esl_h, "Iinit": 0.0},
             pins={"P": cbat_top, "N": cbat_esl_n},
-            position=(204, 34),
             section="power",
         )
         cbat_top = cbat_esl_n
-    builder.add_device(
+    if not has_cbat_esr and not has_cbat_esl:
+        cbat_col.y = rail_y + 6
+    cbat_end_y = cbat_col.place_down(
+        builder,
         "C_bat",
         "capacitor",
         {"Value": profile.battery_capacitance_f, "Vinit": init_vbat},
         pins={"P": cbat_top, "N": cbat_ret},
-        position=(214, 34),
         section="power",
     )
-    builder.add_device("GND_cbat", "ground", pins={"G": cbat_ret}, position=(222, 42), section="power")
+    builder.add_device("GND_cbat", "ground", pins={"G": cbat_ret}, position=(152, cbat_end_y + 2), anchor_pin="G", section="power")
 
     builder.add_scope("L_main", ("Current",))
     builder.add_scope("C_bus", ("Voltage",))
@@ -229,12 +256,12 @@ def build_sbb_4switch_ideal(
         builder.add_signal("battery_capacitor_current", "C_bat - Current", "A")
 
     if stage.include_stress_signals:
-        sw1_meas = builder.net("sw1_voltage_meas")
-        sw2_meas = builder.net("sw2_voltage_meas")
-        builder.add_device("VP_sw1", "voltage_probe", {"Gain": v_gain, "SamplingTime": sampling_zero}, pins={"P": sw1, "Out": sw1_meas}, position=(96, 72), section="power")
-        builder.add_device("SCOPE_sw1", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": sw1_meas}, position=(108, 72), section="power")
-        builder.add_device("VP_sw2", "voltage_probe", {"Gain": v_gain, "SamplingTime": sampling_zero}, pins={"P": sw2, "Out": sw2_meas}, position=(164, 72), section="power")
-        builder.add_device("SCOPE_sw2", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": sw2_meas}, position=(176, 72), section="power")
+        sw1_meas = builder.net("sw1_voltage_meas", style="wire")
+        sw2_meas = builder.net("sw2_voltage_meas", style="wire")
+        builder.add_device("VP_sw1", "voltage_probe", {"Gain": v_gain, "SamplingTime": sampling_zero}, pins={"P": sw1, "Out": sw1_meas}, position=(84, 42), anchor_pin="P", section="power")
+        builder.add_device("SCOPE_sw1", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": sw1_meas}, position=(94, 42), anchor_pin="In", section="power")
+        builder.add_device("VP_sw2", "voltage_probe", {"Gain": v_gain, "SamplingTime": sampling_zero}, pins={"P": sw2, "Out": sw2_meas}, position=(108, 42), anchor_pin="P", section="power")
+        builder.add_device("SCOPE_sw2", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": sw2_meas}, position=(118, 42), anchor_pin="In", section="power")
         builder.add_signal("sw1_voltage", "SCOPE_sw1 - Value", "V")
         builder.add_signal("sw2_voltage", "SCOPE_sw2 - Value", "V")
         for key, prefix in (("Q1", "q1"), ("Q2", "q2"), ("Q3", "q3"), ("Q4", "q4")):
@@ -266,5 +293,10 @@ def build_sbb_4switch_ideal(
         metadata={
             "topology": "sbb_4switch_ideal",
             "port_orientation": elec.port_orientation,
+            "layout": {
+                "rail_y": rail_y,
+                "bus_port_x": 32,
+                "bat_port_x": 182,
+            },
         },
     )

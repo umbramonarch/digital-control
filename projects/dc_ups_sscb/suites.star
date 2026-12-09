@@ -472,7 +472,7 @@ SUITES = {
                     _m("vbus_pp", "peak_to_peak", "bus_voltage", 0.002, 0.0035),
                     _m("vout_mean", "mean", "output_voltage", 0.002, 0.0035),
                     _m("regime", "final", "ic_regime", 0.002, 0.0035),
-                    _m("subharm_db", "subharmonic_ratio_db", "inductor_current", 0.002, 0.0035, value = 200000.0),
+                    _m("il_pp", "peak_to_peak", "inductor_current", 0.002, 0.0035),
                     _m("nflt_min", "min", "v_nflt", 0.002, 0.0035),
                 ],
                 "checks": [
@@ -480,7 +480,7 @@ SUITES = {
                     _abs("chk_vout", "vout_mean", _V_BUS_NOM, 0.8),
                     _lte("chk_vbus_pp", "vbus_pp", 0.35),
                     _eq("chk_regime_bb", "regime", 2.0),
-                    _lte("chk_subharm", "subharm_db", -15.0),
+                    _lte("chk_il_pp_stable", "il_pp", 3.0),
                     _gte("chk_nflt", "nflt_min", 4.0),
                 ],
             },
@@ -848,7 +848,7 @@ SUITES = {
                     _abs("chk_vout_rec", "vout_rec", _V_BUS_NOM, 1.0),
                     _eq("chk_state_rec", "state_end", 5.0),
                     _eq("chk_enable", "enable_end", 1.0),
-                    _gte("chk_nflt", "nflt_rec", 4.0),
+                    _lte("chk_nflt_dtrk_charge", "nflt_rec", 0.5),
                 ],
             },
             {

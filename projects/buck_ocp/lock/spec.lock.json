@@ -890,6 +890,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002,
@@ -962,6 +963,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002,
@@ -1045,6 +1047,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.01,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002,
@@ -1141,6 +1144,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.01,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002,
@@ -1237,6 +1241,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.01,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002,
@@ -1333,6 +1338,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.01,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002,
@@ -1409,6 +1415,905 @@
       },
       "system_overrides": {}
     },
+    "complete_nonideal_ocp": {
+      "artifact_max_points": 40000,
+      "export_jsimba": false,
+      "export_svg": true,
+      "id": "complete_nonideal_ocp",
+      "kind": "validation",
+      "max_workers": 1,
+      "optimization": null,
+      "scenarios": [
+        {
+          "base_load_ohm": 1.18,
+          "checks": [
+            {
+              "id": "pre_fault_normal_current",
+              "max": null,
+              "metric": "pre_fault_current",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 20.2,
+              "tolerance": 1.0,
+              "value": null
+            },
+            {
+              "id": "short_phase1_120a",
+              "max": null,
+              "metric": "short_reg_current",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 120.0,
+              "tolerance": 6.0,
+              "value": null
+            },
+            {
+              "id": "fault_145a_phase1_120a",
+              "max": null,
+              "metric": "fault_145a_reg_current",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 120.0,
+              "tolerance": 6.0,
+              "value": null
+            },
+            {
+              "id": "fault_85a_phase2_60a",
+              "max": null,
+              "metric": "fault_85a_reg_current",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 60.0,
+              "tolerance": 3.0,
+              "value": null
+            },
+            {
+              "id": "fault_50a_phase3_30a",
+              "max": null,
+              "metric": "fault_50a_reg_current",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 30.0,
+              "tolerance": 1.5,
+              "value": null
+            },
+            {
+              "id": "reaches_latchoff",
+              "max": null,
+              "metric": "final_state",
+              "min": null,
+              "op": "eq",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 4.0
+            },
+            {
+              "id": "peak_il_bounded",
+              "max": null,
+              "metric": "max_inductor_current",
+              "min": null,
+              "op": "lte",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 240.0
+            }
+          ],
+          "cost_terms": [],
+          "duty_events": [],
+          "end_time_s": 0.6,
+          "fault_branches": [
+            {
+              "events": [
+                {
+                  "time_s": 0.005,
+                  "value": 1.0
+                },
+                {
+                  "time_s": 0.009,
+                  "value": 0.0
+                }
+              ],
+              "id": "short",
+              "inductance_h": 1e-06,
+              "resistance_ohm": 0.01
+            },
+            {
+              "events": [
+                {
+                  "time_s": 0.013,
+                  "value": 1.0
+                },
+                {
+                  "time_s": 0.018,
+                  "value": 0.0
+                }
+              ],
+              "id": "145a",
+              "inductance_h": null,
+              "resistance_ohm": 0.182
+            },
+            {
+              "events": [
+                {
+                  "time_s": 0.025,
+                  "value": 1.0
+                },
+                {
+                  "time_s": 0.042,
+                  "value": 0.0
+                }
+              ],
+              "id": "85a",
+              "inductance_h": null,
+              "resistance_ohm": 0.358
+            },
+            {
+              "events": [
+                {
+                  "time_s": 0.08,
+                  "value": 1.0
+                },
+                {
+                  "time_s": 0.56,
+                  "value": 0.0
+                }
+              ],
+              "id": "50a",
+              "inductance_h": null,
+              "resistance_ohm": 0.788
+            }
+          ],
+          "fault_events": [],
+          "fault_inductance_h": null,
+          "fault_resistance_ohm": null,
+          "id": "multi_fault_active_24v",
+          "initial_duty": 1.0,
+          "initial_inductor_current_a": 0.0,
+          "initial_output_voltage_v": 0.0,
+          "initialize_from_duty": true,
+          "input_voltage_v": 24.0,
+          "metrics": [
+            {
+              "end_s": 0.0045,
+              "id": "pre_fault_current",
+              "missing_value": null,
+              "signal": "measured_current",
+              "start_s": 0.001,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.0045,
+              "id": "pre_fault_vout",
+              "missing_value": null,
+              "signal": "measured_output_voltage",
+              "start_s": 0.001,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.009,
+              "id": "short_peak_il",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.005,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.0085,
+              "id": "short_reg_current",
+              "missing_value": null,
+              "signal": "measured_current",
+              "start_s": 0.006,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.009,
+              "id": "short_branch_peak",
+              "missing_value": null,
+              "signal": "fault_current_short",
+              "start_s": 0.005,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.018,
+              "id": "fault_145a_peak_il",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.013,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.0175,
+              "id": "fault_145a_reg_current",
+              "missing_value": null,
+              "signal": "measured_current",
+              "start_s": 0.0145,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.018,
+              "id": "fault_145a_branch_peak",
+              "missing_value": null,
+              "signal": "fault_current_145a",
+              "start_s": 0.013,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.042,
+              "id": "fault_85a_peak_il",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.025,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.041,
+              "id": "fault_85a_reg_current",
+              "missing_value": null,
+              "signal": "measured_current",
+              "start_s": 0.03,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.042,
+              "id": "fault_85a_branch_peak",
+              "missing_value": null,
+              "signal": "fault_current_85a",
+              "start_s": 0.025,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.55,
+              "id": "fault_50a_peak_il",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.08,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.54,
+              "id": "fault_50a_reg_current",
+              "missing_value": null,
+              "signal": "measured_current",
+              "start_s": 0.15,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.55,
+              "id": "fault_50a_branch_peak",
+              "missing_value": null,
+              "signal": "fault_current_50a",
+              "start_s": 0.08,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.6,
+              "id": "final_state",
+              "missing_value": null,
+              "signal": "state",
+              "start_s": 0.58,
+              "target": null,
+              "tolerance": null,
+              "type": "final",
+              "value": null
+            },
+            {
+              "end_s": 0.6,
+              "id": "max_inductor_current",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.0,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            }
+          ],
+          "params": {},
+          "signal_keys": null,
+          "solver": {},
+          "system_overrides": {}
+        },
+        {
+          "base_load_ohm": 1.18,
+          "checks": [
+            {
+              "id": "pre_fault_normal_current",
+              "max": null,
+              "metric": "pre_fault_current",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 20.2,
+              "tolerance": 1.0,
+              "value": null
+            },
+            {
+              "id": "short_branch_engaged",
+              "max": null,
+              "metric": "short_branch_peak",
+              "min": null,
+              "op": "gte",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 200.0
+            },
+            {
+              "id": "short_phase1_120a",
+              "max": null,
+              "metric": "short_reg_current",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 120.0,
+              "tolerance": 6.0,
+              "value": null
+            },
+            {
+              "id": "fault_145a_branch_engaged",
+              "max": null,
+              "metric": "fault_145a_branch_peak",
+              "min": null,
+              "op": "gte",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 115.0
+            },
+            {
+              "id": "fault_145a_phase1_120a",
+              "max": null,
+              "metric": "fault_145a_reg_current",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 120.0,
+              "tolerance": 6.0,
+              "value": null
+            },
+            {
+              "id": "fault_85a_branch_engaged",
+              "max": null,
+              "metric": "fault_85a_branch_peak",
+              "min": null,
+              "op": "gte",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 55.0
+            },
+            {
+              "id": "fault_85a_phase2_60a",
+              "max": null,
+              "metric": "fault_85a_reg_current",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 60.0,
+              "tolerance": 3.0,
+              "value": null
+            },
+            {
+              "id": "fault_50a_branch_engaged",
+              "max": null,
+              "metric": "fault_50a_branch_peak",
+              "min": null,
+              "op": "gte",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 25.0
+            },
+            {
+              "id": "fault_50a_phase3_30a",
+              "max": null,
+              "metric": "fault_50a_reg_current",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 30.0,
+              "tolerance": 1.5,
+              "value": null
+            },
+            {
+              "id": "full_60s_latchoff_dwell",
+              "max": 60.001,
+              "metric": "latchoff_duration_s",
+              "min": 59.999,
+              "op": "between",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": null
+            },
+            {
+              "id": "latchoff_output_zero_current",
+              "max": null,
+              "metric": "latchoff_current",
+              "min": null,
+              "op": "lte",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 0.1
+            },
+            {
+              "id": "latchoff_output_zero_voltage",
+              "max": null,
+              "metric": "latchoff_vout",
+              "min": null,
+              "op": "lte",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 0.1
+            },
+            {
+              "id": "entered_softstart_recovery",
+              "max": null,
+              "metric": "softstart_entries",
+              "min": null,
+              "op": "eq",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 1.0
+            },
+            {
+              "id": "returned_to_normal_state",
+              "max": null,
+              "metric": "final_state",
+              "min": null,
+              "op": "eq",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 0.0
+            },
+            {
+              "id": "recovered_normal_current",
+              "max": null,
+              "metric": "recovered_current",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 20.2,
+              "tolerance": 1.0,
+              "value": null
+            },
+            {
+              "id": "recovered_normal_vout",
+              "max": null,
+              "metric": "recovered_vout",
+              "min": null,
+              "op": "abs_lte",
+              "severity": "blocking",
+              "target": 23.85,
+              "tolerance": 0.5,
+              "value": null
+            },
+            {
+              "id": "peak_il_bounded",
+              "max": null,
+              "metric": "max_inductor_current",
+              "min": null,
+              "op": "lte",
+              "severity": "blocking",
+              "target": null,
+              "tolerance": null,
+              "value": 240.0
+            }
+          ],
+          "cost_terms": [],
+          "duty_events": [],
+          "end_time_s": 60.63,
+          "fault_branches": [
+            {
+              "events": [
+                {
+                  "time_s": 0.005,
+                  "value": 1.0
+                },
+                {
+                  "time_s": 0.009,
+                  "value": 0.0
+                }
+              ],
+              "id": "short",
+              "inductance_h": 1e-06,
+              "resistance_ohm": 0.01
+            },
+            {
+              "events": [
+                {
+                  "time_s": 0.013,
+                  "value": 1.0
+                },
+                {
+                  "time_s": 0.018,
+                  "value": 0.0
+                }
+              ],
+              "id": "145a",
+              "inductance_h": null,
+              "resistance_ohm": 0.182
+            },
+            {
+              "events": [
+                {
+                  "time_s": 0.025,
+                  "value": 1.0
+                },
+                {
+                  "time_s": 0.042,
+                  "value": 0.0
+                }
+              ],
+              "id": "85a",
+              "inductance_h": null,
+              "resistance_ohm": 0.358
+            },
+            {
+              "events": [
+                {
+                  "time_s": 0.08,
+                  "value": 1.0
+                },
+                {
+                  "time_s": 0.56,
+                  "value": 0.0
+                }
+              ],
+              "id": "50a",
+              "inductance_h": null,
+              "resistance_ohm": 0.788
+            }
+          ],
+          "fault_events": [],
+          "fault_inductance_h": null,
+          "fault_resistance_ohm": null,
+          "id": "multi_fault_60s_recovery_24v",
+          "initial_duty": 1.0,
+          "initial_inductor_current_a": 0.0,
+          "initial_output_voltage_v": 0.0,
+          "initialize_from_duty": true,
+          "input_voltage_v": 24.0,
+          "metrics": [
+            {
+              "end_s": 0.0045,
+              "id": "pre_fault_current",
+              "missing_value": null,
+              "signal": "measured_current",
+              "start_s": 0.001,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.0045,
+              "id": "pre_fault_vout",
+              "missing_value": null,
+              "signal": "measured_output_voltage",
+              "start_s": 0.001,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.009,
+              "id": "short_peak_il",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.005,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.0085,
+              "id": "short_reg_current",
+              "missing_value": null,
+              "signal": "measured_current",
+              "start_s": 0.006,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.009,
+              "id": "short_branch_peak",
+              "missing_value": null,
+              "signal": "fault_current_short",
+              "start_s": 0.005,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.018,
+              "id": "fault_145a_peak_il",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.013,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.0175,
+              "id": "fault_145a_reg_current",
+              "missing_value": null,
+              "signal": "measured_current",
+              "start_s": 0.0145,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.018,
+              "id": "fault_145a_branch_peak",
+              "missing_value": null,
+              "signal": "fault_current_145a",
+              "start_s": 0.013,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.042,
+              "id": "fault_85a_peak_il",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.025,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.041,
+              "id": "fault_85a_reg_current",
+              "missing_value": null,
+              "signal": "measured_current",
+              "start_s": 0.03,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.042,
+              "id": "fault_85a_branch_peak",
+              "missing_value": null,
+              "signal": "fault_current_85a",
+              "start_s": 0.025,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.55,
+              "id": "fault_50a_peak_il",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.08,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 0.54,
+              "id": "fault_50a_reg_current",
+              "missing_value": null,
+              "signal": "measured_current",
+              "start_s": 0.15,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 0.55,
+              "id": "fault_50a_branch_peak",
+              "missing_value": null,
+              "signal": "fault_current_50a",
+              "start_s": 0.08,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            },
+            {
+              "end_s": 60.63,
+              "id": "latchoff_duration_s",
+              "missing_value": null,
+              "signal": "state",
+              "start_s": 0.0,
+              "target": null,
+              "tolerance": null,
+              "type": "duration_eq",
+              "value": 4.0
+            },
+            {
+              "end_s": 60.0,
+              "id": "latchoff_current",
+              "missing_value": null,
+              "signal": "measured_current",
+              "start_s": 1.0,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 60.0,
+              "id": "latchoff_vout",
+              "missing_value": null,
+              "signal": "measured_output_voltage",
+              "start_s": 1.0,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": null,
+              "id": "softstart_entries",
+              "missing_value": null,
+              "signal": "state",
+              "start_s": null,
+              "target": null,
+              "tolerance": null,
+              "type": "transition_count",
+              "value": 6.0
+            },
+            {
+              "end_s": 60.63,
+              "id": "final_state",
+              "missing_value": null,
+              "signal": "state",
+              "start_s": 60.620000000000005,
+              "target": null,
+              "tolerance": null,
+              "type": "final",
+              "value": null
+            },
+            {
+              "end_s": 60.63,
+              "id": "recovered_current",
+              "missing_value": null,
+              "signal": "measured_current",
+              "start_s": 60.6,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 60.63,
+              "id": "recovered_vout",
+              "missing_value": null,
+              "signal": "measured_output_voltage",
+              "start_s": 60.6,
+              "target": null,
+              "tolerance": null,
+              "type": "mean",
+              "value": null
+            },
+            {
+              "end_s": 60.63,
+              "id": "max_inductor_current",
+              "missing_value": null,
+              "signal": "inductor_current",
+              "start_s": 0.0,
+              "target": null,
+              "tolerance": null,
+              "type": "max",
+              "value": null
+            }
+          ],
+          "params": {},
+          "signal_keys": null,
+          "solver": {},
+          "system_overrides": {}
+        }
+      ],
+      "signal_keys": [
+        "inductor_current",
+        "output_voltage",
+        "measured_current",
+        "measured_output_voltage",
+        "current_reference",
+        "attainable_current",
+        "state",
+        "phase",
+        "duty",
+        "enable",
+        "fault_current_short",
+        "fault_current_145a",
+        "fault_current_85a",
+        "fault_current_50a"
+      ],
+      "stage": {
+        "afe_plugin": "buck_afe",
+        "component_profile": "real_macro",
+        "controller_plugin": "c_sil_buck_ocp",
+        "ic_plugin": null,
+        "id": "nonideal_complete_ocp",
+        "include_power_diagnostics": true,
+        "include_stress_signals": false,
+        "plant_plugin": "buck_nonsync",
+        "plugin_params": {},
+        "sil_tier": "float",
+        "solver": {
+          "extra": {
+            "CompressScopes": true
+          },
+          "time_step_s": 5e-09
+        },
+        "stimulus_plugin": "fault_load"
+      },
+      "system_overrides": {}
+    },
     "fault_timing": {
       "artifact_max_points": 20000,
       "export_jsimba": false,
@@ -1458,6 +2363,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001999,
@@ -1552,6 +2458,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001999,
@@ -1646,6 +2553,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001999,
@@ -1742,6 +2650,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002,
@@ -1836,6 +2745,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002,
@@ -1930,6 +2840,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002,
@@ -2026,6 +2937,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002001,
@@ -2120,6 +3032,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002001,
@@ -2214,6 +3127,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002001,
@@ -2310,6 +3224,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002003,
@@ -2404,6 +3319,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002003,
@@ -2498,6 +3414,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002003,
@@ -2594,6 +3511,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002007,
@@ -2688,6 +3606,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002007,
@@ -2782,6 +3701,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002007,
@@ -2878,6 +3798,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002013,
@@ -2972,6 +3893,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002013,
@@ -3066,6 +3988,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002013,
@@ -3162,6 +4085,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002029,
@@ -3256,6 +4180,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002029,
@@ -3350,6 +4275,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002029,
@@ -3446,6 +4372,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002049,
@@ -3540,6 +4467,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002049,
@@ -3634,6 +4562,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002049,
@@ -3763,6 +4692,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.06,
+          "fault_branches": [],
           "fault_events": [],
           "fault_inductance_h": null,
           "fault_resistance_ohm": null,
@@ -3918,6 +4848,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.56,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.005,
@@ -4166,6 +5097,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.56,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.005,
@@ -4469,6 +5401,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.56,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.005,
@@ -4695,6 +5628,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.06,
+          "fault_branches": [],
           "fault_events": [],
           "fault_inductance_h": null,
           "fault_resistance_ohm": null,
@@ -4850,6 +5784,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.56,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.005,
@@ -5098,6 +6033,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.56,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.005,
@@ -5401,6 +6337,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.56,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.005,
@@ -5627,6 +6564,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.06,
+          "fault_branches": [],
           "fault_events": [],
           "fault_inductance_h": null,
           "fault_resistance_ohm": null,
@@ -5782,6 +6720,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.56,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.005,
@@ -6030,6 +6969,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.56,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.005,
@@ -6333,6 +7273,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.56,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.005,
@@ -6583,6 +7524,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.005,
+          "fault_branches": [],
           "fault_events": [],
           "fault_inductance_h": null,
           "fault_resistance_ohm": null,
@@ -6661,6 +7603,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.005,
+          "fault_branches": [],
           "fault_events": [],
           "fault_inductance_h": null,
           "fault_resistance_ohm": null,
@@ -6739,6 +7682,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.005,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002,
@@ -6920,6 +7864,7 @@
           ],
           "duty_events": [],
           "end_time_s": 0.025,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002,
@@ -7081,6 +8026,7 @@
           ],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002,
@@ -7177,6 +8123,7 @@
           ],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002,
@@ -7379,6 +8326,7 @@
           ],
           "duty_events": [],
           "end_time_s": 0.025,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002,
@@ -7540,6 +8488,7 @@
           ],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002,
@@ -7636,6 +8585,7 @@
           ],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002,
@@ -7767,6 +8717,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.12,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.005,
@@ -7878,6 +8829,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.12,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.005,
@@ -8011,6 +8963,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.12,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.005,
@@ -8177,6 +9130,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 60.63,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.005,
@@ -8275,6 +9229,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 60.63,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.005,
@@ -8394,6 +9349,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.002,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001,
@@ -8609,6 +9565,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.002,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001,
@@ -8830,6 +9787,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.002,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001,
@@ -9051,6 +10009,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.002,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001,
@@ -9272,6 +10231,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.002,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001,
@@ -9493,6 +10453,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.002,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001,
@@ -9714,6 +10675,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.002,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001,
@@ -9935,6 +10897,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.002,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001,
@@ -10156,6 +11119,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.002,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001,
@@ -10378,6 +11342,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.002,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001,
@@ -10588,6 +11553,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.002,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001,
@@ -10851,6 +11817,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.06,
+          "fault_branches": [],
           "fault_events": [],
           "fault_inductance_h": null,
           "fault_resistance_ohm": null,
@@ -11006,6 +11973,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.56,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.005,
@@ -11254,6 +12222,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.56,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.005,
@@ -11557,6 +12526,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.56,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.005,
@@ -11807,6 +12777,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [],
           "fault_inductance_h": null,
           "fault_resistance_ohm": null,
@@ -11896,6 +12867,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.02,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.002,
@@ -12142,6 +13114,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.005,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001,
@@ -12467,6 +13440,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.005,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001,
@@ -12792,6 +13766,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.005,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001,
@@ -13146,6 +14121,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.003,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001,
@@ -13482,6 +14458,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.003,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001,
@@ -13818,6 +14795,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.003,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001,
@@ -14154,6 +15132,7 @@
           "cost_terms": [],
           "duty_events": [],
           "end_time_s": 0.003,
+          "fault_branches": [],
           "fault_events": [
             {
               "time_s": 0.001,

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from catalog.common import fmt_c_double, piecewise_points, strip_c_includes
+from catalog.common import ORIENT_HORIZ, fmt_c_double, piecewise_points, strip_c_includes
 from powersim.ir import CircuitBuilder, GateBus, SenseBus
 from powersim.schema import ProjectSpec, ScenarioSpec, StageSpec
 
@@ -177,16 +177,16 @@ def build_c_sil(
     ts = 1.0 / float(spec.electrical.control_update_frequency_hz)
     code_str = _render_c_sil_code(spec, stage, scenario, project_root)
 
-    sampled_vbus = builder.net("sampled_vbus")
-    sampled_vbat = builder.net("sampled_vbat")
-    sampled_il = builder.net("sampled_il")
-    sampled_ibus = builder.net("sampled_ibus")
-    sampled_ibat = builder.net("sampled_ibat")
+    sampled_vbus = builder.net("sampled_vbus", style="wire")
+    sampled_vbat = builder.net("sampled_vbat", style="wire")
+    sampled_il = builder.net("sampled_il", style="wire")
+    sampled_ibus = builder.net("sampled_ibus", style="wire")
+    sampled_ibat = builder.net("sampled_ibat", style="wire")
 
-    mode_cmd = builder.net("c_sil_mode_cmd")
-    enable_cmd = builder.net("c_sil_enable_cmd")
-    region_out = builder.net("c_sil_region_out")
-    iref_out = builder.net("c_sil_iref_out")
+    mode_cmd = builder.net("c_sil_mode_cmd", style="label")
+    enable_cmd = builder.net("c_sil_enable_cmd", style="label")
+    region_out = builder.net("c_sil_region_out", style="label")
+    iref_out = builder.net("c_sil_iref_out", style="label")
 
     mode_matrix = piecewise_points(
         _initial_mode_code(scenario),
@@ -197,20 +197,20 @@ def build_c_sil(
     )
     enable_val = 0.0 if scenario.mode == "idle" else 1.0
 
-    builder.add_device("PWL_mode_cmd", "piecewise_linear", {"TimeValueMatrix": mode_matrix, "SamplingTime": sampling_zero}, pins={"Out": mode_cmd}, position=(24, 180), section="control")
-    builder.add_device("K_ENABLE_CMD", "constant", {"Value": enable_val, "SamplingTime": sampling_zero}, pins={"Out": enable_cmd}, position=(24, 194), section="control")
+    builder.add_device("PWL_mode_cmd", "piecewise_linear", {"TimeValueMatrix": mode_matrix, "SamplingTime": sampling_zero}, pins={"Out": mode_cmd}, position=(74, 102), rotation=ORIENT_HORIZ, anchor_pin="Out", section="control")
+    builder.add_device("K_ENABLE_CMD", "constant", {"Value": enable_val, "SamplingTime": sampling_zero}, pins={"Out": enable_cmd}, position=(74, 112), rotation=ORIENT_HORIZ, anchor_pin="Out", section="control")
 
-    builder.add_device("ZOH_vbus", "zero_order_hold", {"SamplingTime": ts}, pins={"In": sense_bus.net("avg_vbus"), "Out": sampled_vbus}, position=(24, 108), section="control")
-    builder.add_device("ZOH_vbat", "zero_order_hold", {"SamplingTime": ts}, pins={"In": sense_bus.net("avg_vbat"), "Out": sampled_vbat}, position=(24, 122), section="control")
-    builder.add_device("ZOH_iL", "zero_order_hold", {"SamplingTime": ts}, pins={"In": sense_bus.net("avg_il"), "Out": sampled_il}, position=(24, 136), section="control")
-    builder.add_device("ZOH_ibus", "zero_order_hold", {"SamplingTime": ts}, pins={"In": sense_bus.net("avg_ibus"), "Out": sampled_ibus}, position=(24, 150), section="control")
-    builder.add_device("ZOH_ibat", "zero_order_hold", {"SamplingTime": ts}, pins={"In": sense_bus.net("avg_ibat"), "Out": sampled_ibat}, position=(24, 164), section="control")
+    builder.add_device("ZOH_vbus", "zero_order_hold", {"SamplingTime": ts}, pins={"In": sense_bus.net("avg_vbus"), "Out": sampled_vbus}, position=(32, 62), rotation=ORIENT_HORIZ, anchor_pin="In", section="control")
+    builder.add_device("ZOH_vbat", "zero_order_hold", {"SamplingTime": ts}, pins={"In": sense_bus.net("avg_vbat"), "Out": sampled_vbat}, position=(32, 72), rotation=ORIENT_HORIZ, anchor_pin="In", section="control")
+    builder.add_device("ZOH_iL", "zero_order_hold", {"SamplingTime": ts}, pins={"In": sense_bus.net("avg_il"), "Out": sampled_il}, position=(32, 82), rotation=ORIENT_HORIZ, anchor_pin="In", section="control")
+    builder.add_device("ZOH_ibus", "zero_order_hold", {"SamplingTime": ts}, pins={"In": sense_bus.net("avg_ibus"), "Out": sampled_ibus}, position=(32, 92), rotation=ORIENT_HORIZ, anchor_pin="In", section="control")
+    builder.add_device("ZOH_ibat", "zero_order_hold", {"SamplingTime": ts}, pins={"In": sense_bus.net("avg_ibat"), "Out": sampled_ibat}, position=(32, 102), rotation=ORIENT_HORIZ, anchor_pin="In", section="control")
 
-    builder.add_device("SCOPE_vbus", "control_scope", {"SamplingTime": ts}, pins={"In": sampled_vbus}, position=(52, 108), section="control")
-    builder.add_device("SCOPE_vbat", "control_scope", {"SamplingTime": ts}, pins={"In": sampled_vbat}, position=(52, 122), section="control")
-    builder.add_device("SCOPE_iL", "control_scope", {"SamplingTime": ts}, pins={"In": sampled_il}, position=(52, 136), section="control")
-    builder.add_device("SCOPE_ibus", "control_scope", {"SamplingTime": ts}, pins={"In": sampled_ibus}, position=(52, 150), section="control")
-    builder.add_device("SCOPE_ibat", "control_scope", {"SamplingTime": ts}, pins={"In": sampled_ibat}, position=(52, 164), section="control")
+    builder.add_device("SCOPE_vbus", "control_scope", {"SamplingTime": ts}, pins={"In": sampled_vbus}, position=(46, 62), rotation=ORIENT_HORIZ, anchor_pin="In", section="control")
+    builder.add_device("SCOPE_vbat", "control_scope", {"SamplingTime": ts}, pins={"In": sampled_vbat}, position=(46, 72), rotation=ORIENT_HORIZ, anchor_pin="In", section="control")
+    builder.add_device("SCOPE_iL", "control_scope", {"SamplingTime": ts}, pins={"In": sampled_il}, position=(46, 82), rotation=ORIENT_HORIZ, anchor_pin="In", section="control")
+    builder.add_device("SCOPE_ibus", "control_scope", {"SamplingTime": ts}, pins={"In": sampled_ibus}, position=(46, 92), rotation=ORIENT_HORIZ, anchor_pin="In", section="control")
+    builder.add_device("SCOPE_ibat", "control_scope", {"SamplingTime": ts}, pins={"In": sampled_ibat}, position=(46, 102), rotation=ORIENT_HORIZ, anchor_pin="In", section="control")
 
     duty_buck = gate_bus.channel("duty_buck")
     duty_boost = gate_bus.channel("duty_boost")
@@ -241,16 +241,16 @@ def build_c_sil(
             "outputs[4]": region_out,
             "outputs[5]": iref_out,
         },
-        position=(88, 128),
+        position=(104, 68),
         section="control",
     )
 
-    builder.add_device("SCOPE_duty_buck", "control_scope", {"SamplingTime": ts}, pins={"In": duty_buck}, position=(128, 108), section="control")
-    builder.add_device("SCOPE_duty_boost", "control_scope", {"SamplingTime": ts}, pins={"In": duty_boost}, position=(128, 122), section="control")
-    builder.add_device("SCOPE_enable", "control_scope", {"SamplingTime": ts}, pins={"In": enable}, position=(128, 136), section="control")
-    builder.add_device("SCOPE_mode", "control_scope", {"SamplingTime": ts}, pins={"In": mode}, position=(128, 150), section="control")
-    builder.add_device("SCOPE_region", "control_scope", {"SamplingTime": ts}, pins={"In": region_out}, position=(128, 164), section="control")
-    builder.add_device("SCOPE_iref", "control_scope", {"SamplingTime": ts}, pins={"In": iref_out}, position=(128, 178), section="control")
+    builder.add_device("SCOPE_duty_buck", "control_scope", {"SamplingTime": ts}, pins={"In": duty_buck}, position=(146, 62), rotation=ORIENT_HORIZ, anchor_pin="In", section="control")
+    builder.add_device("SCOPE_duty_boost", "control_scope", {"SamplingTime": ts}, pins={"In": duty_boost}, position=(146, 70), rotation=ORIENT_HORIZ, anchor_pin="In", section="control")
+    builder.add_device("SCOPE_enable", "control_scope", {"SamplingTime": ts}, pins={"In": enable}, position=(146, 78), rotation=ORIENT_HORIZ, anchor_pin="In", section="control")
+    builder.add_device("SCOPE_mode", "control_scope", {"SamplingTime": ts}, pins={"In": mode}, position=(146, 86), rotation=ORIENT_HORIZ, anchor_pin="In", section="control")
+    builder.add_device("SCOPE_region", "control_scope", {"SamplingTime": ts}, pins={"In": region_out}, position=(146, 94), rotation=ORIENT_HORIZ, anchor_pin="In", section="control")
+    builder.add_device("SCOPE_iref", "control_scope", {"SamplingTime": ts}, pins={"In": iref_out}, position=(146, 102), rotation=ORIENT_HORIZ, anchor_pin="In", section="control")
 
     builder.add_signal("duty_buck", "SCOPE_duty_buck - Value", "1", ts)
     builder.add_signal("duty_boost", "SCOPE_duty_boost - Value", "1", ts)
