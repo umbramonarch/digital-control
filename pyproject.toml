@@ -4,17 +4,25 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "digital-control"
-version = "0.4.0"
+version = "0.5.0"
 requires-python = ">=3.12"
 dependencies = [
-    "powersim",
+    "aesim.simba>=2026.11",
+    "pythonnet>=3.2",
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "pydantic>=2.10",
+    "starlark-pyo3>=2026.1",
+    "control>=0.10",
+    "starlette>=0.40",
+    "uvicorn>=0.30",
+    "sse-starlette>=2.0",
+    "psutil>=7.0",
+    "schemdraw>=0.19",
 ]
 
-[tool.uv.workspace]
-members = ["packages/powersim"]
-
-[tool.uv.sources]
-powersim = { workspace = true }
+[project.scripts]
+lab = "lab.cli.main:main"
 
 [tool.setuptools.packages.find]
-include = ["catalog*"]
+include = ["lab*"]

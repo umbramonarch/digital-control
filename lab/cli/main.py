@@ -1,0 +1,15 @@
+import argparse
+import sys
+from lab.cli import check
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="lab")
+    sub = parser.add_subparsers(dest="command", required=True)
+    check.register(sub)
+    args = parser.parse_args(argv)
+    return int(args.handler(args))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
