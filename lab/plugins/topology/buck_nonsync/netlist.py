@@ -18,8 +18,6 @@ def build_buck_netlist(
     ac_sweep_cfg: dict[str, Any] | None = None,
     resolved_params: dict[str, float] | None = None,
     time_step_s: float | None = None,
-    fixed_time_step: bool = False,
-    initial_enable: float = 1.0,
     name: str = "buck_ocp",
 ) -> NetlistSpec:
     rp = resolved_params or {}
@@ -124,8 +122,14 @@ def build_buck_netlist(
 
     ctrl_y = 48
     phi_deg = spec.control.pwm_carrier_phase_deg if control_mode == "firmware" else 0.0
+    is_fw = control_mode == "firmware"
+    pwm_off_f = spec.control.control_hz / 4
+    pwm_min_f = pwm_off_f if is_fw else spec.power_stage.fsw_hz
+    c_fsw_val = (spec.power_stage.fsw_hz - pwm_off_f) if is_fw else spec.power_stage.fsw_hz
+    c_fsw_x = 10 if is_fw else 24
+    c_fsw_y = 44 if is_fw else ctrl_y - 5
     devices.extend([
-        DevicePlacement("C_fsw", "Constant", 24, ctrl_y - 5, parameters={"Value": spec.power_stage.fsw_hz}),
+        DevicePlacement("C_fsw", "Constant", c_fsw_x, c_fsw_y, parameters={"Value": c_fsw_val}),
         DevicePlacement("C_phi", "Constant", 24, ctrl_y + 7, parameters={"Value": phi_deg}),
         DevicePlacement(
             "PWM",
@@ -133,7 +137,7 @@ def build_buck_netlist(
             36,
             ctrl_y,
             parameters={
-                "MinimalFrequency": spec.power_stage.fsw_hz,
+                "MinimalFrequency": pwm_min_f,
                 "RiseTime": gate_rise_s,
                 "FallTime": gate_rise_s,
                 "SamplingTime": 0.0,
@@ -141,10 +145,29 @@ def build_buck_netlist(
             scopes=("Out", "Duty Cycle"),
         ),
     ])
-    wires.extend([
-        WireConnection([("C_fsw", "Out"), (32, ctrl_y - 3), (32, ctrl_y + 1), ("PWM", "Frequency")]),
-        WireConnection([("C_phi", "Out"), (32, ctrl_y + 9), (32, ctrl_y + 5), ("PWM", "PhaseShift")]),
-    ])
+    wires.append(WireConnection([("C_phi", "Out"), (32, ctrl_y + 9), (32, ctrl_y + 5), ("PWM", "PhaseShift")]))
+    if is_fw:
+        devices.extend([
+            DevicePlacement("RX_EN_F", "Control Output Connector Label", 10, 40, parameters={"Name": "sig_en"}),
+            DevicePlacement("PROD_F", "Product", 18, 41, parameters={"SamplingTime": 0.0}),
+            DevicePlacement("C_FOFF", "Constant", 18, 46, parameters={"Value": pwm_off_f}),
+            DevicePlacement(
+                "SUM_F",
+                "Sum",
+                26,
+                42,
+                parameters={"NumberOfInputs": 2, "Gains": "[1 1]", "SamplingTime": 0.0},
+            ),
+        ])
+        wires.extend([
+            WireConnection([("C_fsw", "Out"), ("PROD_F", "In1")]),
+            WireConnection([("RX_EN_F", "P"), ("PROD_F", "In2")]),
+            WireConnection([("PROD_F", "Out"), ("SUM_F", "inputs[0]")]),
+            WireConnection([("C_FOFF", "Out"), ("SUM_F", "inputs[1]")]),
+            WireConnection([("SUM_F", "Out"), (32, 43), (32, ctrl_y + 1), ("PWM", "Frequency")]),
+        ])
+    else:
+        wires.append(WireConnection([("C_fsw", "Out"), (32, ctrl_y - 3), (32, ctrl_y + 1), ("PWM", "Frequency")]))
 
     signals: list[SignalBinding] = [
         SignalBinding("i_l", "L_out - Current", "A"),
@@ -159,7 +182,7 @@ def build_buck_netlist(
             WireConnection([("R_shunt", "N"), ("CP_il", "P")]),
             WireConnection([("CP_il", "N"), (86, rail_y), (96, rail_y), ("R_load", "P")]),
         ])
-        _attach_firmware_control(devices, wires, signals, spec, firmware_code, initial_enable)
+        _attach_firmware_control(devices, wires, signals, spec, firmware_code)
     else:
         wires.append(WireConnection([("R_shunt", "N"), (86, rail_y), (96, rail_y), ("R_load", "P")]))
         wires.append(WireConnection([("PWM", "Out"), (46, ctrl_y + 3), ("Q_main", "Gate")]))
@@ -199,7 +222,7 @@ def build_buck_netlist(
         signals=signals,
         end_time_s=end_time_s,
         time_step_s=ts_step,
-        fixed_time_step=fixed_time_step,
+        fixed_time_step=False,
         ac_sweep=ac_sweep_cfg,
     )
 
@@ -210,7 +233,6 @@ def _attach_firmware_control(
     signals: list[SignalBinding],
     spec: SpecModel,
     firmware_code: str,
-    initial_enable: float = 1.0,
 ) -> None:
     ts = 1.0 / spec.control.control_hz
     tau_aa = 1.0 / (2 * math.pi * spec.control.anti_alias_hz)
@@ -233,7 +255,7 @@ def _attach_firmware_control(
             parameters={"NumberOfInputs": 3, "NumberOfOutputs": 6, "SamplingTime": ts, "Code": firmware_code},
         ),
         DevicePlacement("D_comp", "Memory", 98, 46, parameters={"InitialValue": 0.0, "SamplingTime": ts}),
-        DevicePlacement("D_en", "Memory", 98, 50, parameters={"InitialValue": initial_enable, "SamplingTime": ts}),
+        DevicePlacement("D_en", "Memory", 98, 50, parameters={"InitialValue": 1.0, "SamplingTime": ts}),
         DevicePlacement("TX_DUTY", "Control Input Connector Label", 108, 47, parameters={"Name": "sig_duty"}),
         DevicePlacement("TX_EN", "Control Input Connector Label", 108, 51, parameters={"Name": "sig_en"}),
         DevicePlacement("SCOPE_duty", "Control Scope", 108, 43, parameters={"SamplingTime": ts}, scopes=("Value",)),

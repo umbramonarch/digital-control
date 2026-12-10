@@ -64,24 +64,27 @@ def extract_fault_episodes(
     return episodes
 
 
-def build_pwl_branch(
-    name: str,
-    r_target_ohm: float,
-    t_on_s: float,
-    t_off_s: float | None = None,
+def build_load_sequence_branches(
+    events: list[Any],
+    nom_load_ohm: float,
+    end_time_s: float,
     edge_s: float | None = None,
-) -> dict[str, Any]:
+) -> list[dict[str, Any]]:
     step_edge = edge_s if edge_s is not None else 1.0 / (1000 * 1000 * 10)
-    pts: list[tuple[float, float]] = [
-        (0.0, 0.0),
-        (max(0.0, t_on_s - step_edge), 0.0),
-        (t_on_s, 1.0),
-    ]
-    if t_off_s is not None and t_off_s > t_on_s:
-        pts.append((max(t_on_s, t_off_s - step_edge), 1.0))
-        pts.append((t_off_s, 0.0))
-    return {
-        "name": name,
-        "r_target_ohm": float(r_target_ohm),
-        "events": pts,
-    }
+    episodes = extract_fault_episodes(events, nom_load_ohm, end_time_s)
+    grouped: dict[float, dict[str, Any]] = {}
+    for ep in episodes:
+        key = round(ep.load_ohm, 6)
+        if key not in grouped:
+            grouped[key] = {
+                "name": f"seq_{ep.label}",
+                "r_target_ohm": ep.load_ohm,
+                "events": [(0.0, 0.0)],
+            }
+        pts = grouped[key]["events"]
+        pts.append((max(0.0, ep.fault_time_s - step_edge), 0.0))
+        pts.append((ep.fault_time_s, 1.0))
+        if ep.clear_time_s is not None and ep.clear_time_s > ep.fault_time_s:
+            pts.append((max(ep.fault_time_s, ep.clear_time_s - step_edge), 1.0))
+            pts.append((ep.clear_time_s, 0.0))
+    return list(grouped.values())

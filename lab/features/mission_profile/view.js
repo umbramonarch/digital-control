@@ -41,7 +41,7 @@ export async function mount(ctx) {
 
   ctx.slots.primary.innerHTML = `
     <div class="panel">
-      <div class="panel-head"><h3>Full 182.78 s Mission Profile (25 &deg;C vs 70 &deg;C)</h3><span class="tag">Live SIMBA 7-Segment</span></div>
+      <div class="panel-head"><h3>Full 182.78 s Mission Profile (25 &deg;C vs 70 &deg;C)</h3><span class="tag">Live SIMBA Continuous (182.78 s)</span></div>
       <div id="mp-overview-plot" class="plot-box"></div>
     </div>
     <div class="panel">
@@ -91,7 +91,7 @@ export async function mount(ctx) {
       <div class="kpi-card"><div class="kpi-label">Mission Verdict</div><div class="kpi-val">${data.ok ? "PASS" : "FAIL"} (${passCnt}/${data.assertions.length})</div><div class="kpi-sub">182.78 s continuous FSM</div></div>
       <div class="kpi-card"><div class="kpi-label">Worst Reaction (25 / 70 C)</div><div class="kpi-val">${t25 ? t25.worst_reaction_ms.toFixed(3) : "--"} / ${t70 ? t70.worst_reaction_ms.toFixed(3) : "--"} ms</div><div class="kpi-sub">Limit &le; 1.000 ms</div></div>
       <div class="kpi-card"><div class="kpi-label">60 s Latches (PWM OFF)</div><div class="kpi-val">${t25 ? t25.latches_verified : 0} / ${t70 ? t70.latches_verified : 0}</div><div class="kpi-sub">3 latches + 3 soft-starts</div></div>
-      <div class="kpi-card"><div class="kpi-label">SIMBA Mission Time</div><div class="kpi-val">${data.wall_time_s.toFixed(1)} s</div><div class="kpi-sub">${data.cached ? "Cache hit" : "Live multi-segment"}</div></div>
+      <div class="kpi-card"><div class="kpi-label">SIMBA Mission Time</div><div class="kpi-val">${data.wall_time_s.toFixed(1)} s</div><div class="kpi-sub">${data.cached ? "Cache hit" : "Live continuous run"}</div></div>
     `;
 
     const ovTraces = [];
