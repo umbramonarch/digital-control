@@ -53,6 +53,7 @@ SPEC = {
         "dpwm_bits": 11,
         "shunt_amp_gain": 20.0,
         "anti_alias_hz": 25000.0,
+        "pwm_carrier_phase_deg": 220.0,
         "duty_saturation_tolerance": 0.001,
         "tuning": {
             "kp": 0.0013373294,

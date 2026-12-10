@@ -29,6 +29,24 @@ def measure_waveform_reaction(
     return float(ts[idx] - t_step_s)
 
 
+def cycle_average_waveform(
+    time_s: np.ndarray,
+    values: np.ndarray,
+    t_start_s: float,
+    t_end_s: float,
+    period_s: float,
+) -> tuple[np.ndarray, np.ndarray]:
+    if len(time_s) < 2 or period_s <= 0.0 or t_end_s <= t_start_s + period_s:
+        return np.array([], dtype=float), np.array([], dtype=float)
+    grid = np.arange(t_start_s, t_end_s, period_s)
+    if len(grid) < 2:
+        return np.array([], dtype=float), np.array([], dtype=float)
+    edges = np.append(grid, grid[-1] + period_s)
+    cum = np.concatenate(([0.0], np.cumsum(0.5 * (values[:-1] + values[1:]) * np.diff(time_s))))
+    vals = np.interp(edges, time_s, cum)
+    return grid + 0.5 * period_s, np.diff(vals) / period_s
+
+
 def evaluate_averaged_reaction_suite(
     spec: SpecModel,
     profiles: dict[str, ComponentProfile],

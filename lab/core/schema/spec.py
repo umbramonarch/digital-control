@@ -83,6 +83,7 @@ class ControlSpec(BaseModel):
     dpwm_bits: int = Field(ge=1)
     shunt_amp_gain: float = Field(gt=0.0)
     anti_alias_hz: float = Field(gt=0.0)
+    pwm_carrier_phase_deg: float = Field(default=0.0, ge=0.0, lt=360)
     duty_saturation_tolerance: float = Field(gt=0.0)
     tuning: TuningSpec
     loop_design: LoopDesignSpec

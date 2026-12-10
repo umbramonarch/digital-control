@@ -2,13 +2,15 @@ export async function mount(ctx) {
   const cfg = ctx.slide.config || {};
   const control = cfg.control || "open_loop";
   const parts = cfg.parts || "ideal";
+  const isClosed = control === "firmware";
   let state = {
     control,
     parts,
     vin_v: 24,
-    iout_a: 10.2,
+    iout_a: isClosed ? 20.0 : 10.2,
     duty: control === "open_loop" ? 0.5 : 0.98,
     temp_c: parts === "selected" ? 70 : 25,
+    fault_type: isClosed ? "short" : "none",
   };
 
   ctx.slots.controls.innerHTML = `
@@ -16,14 +18,26 @@ export async function mount(ctx) {
       <label class="ctrl-label"><span>V_in</span><strong id="tr-vin-val">24 V</strong></label>
       <input id="tr-vin" type="range" min="18" max="30" step="1" value="${state.vin_v}" />
     </div>
+    ${isClosed ? `
+    <div class="ctrl-group">
+      <label class="ctrl-label"><span>Fault Scenario</span></label>
+      <div class="seg-group" id="tr-fault">
+        <button type="button" class="seg-btn active" data-val="short">Short</button>
+        <button type="button" class="seg-btn" data-val="85a">85 A</button>
+        <button type="button" class="seg-btn" data-val="45a">45 A</button>
+        <button type="button" class="seg-btn" data-val="none">Nominal</button>
+      </div>
+    </div>
+    ` : `
     <div class="ctrl-group">
       <label class="ctrl-label"><span>I_load</span><strong id="tr-iout-val">${state.iout_a.toFixed(1)} A</strong></label>
       <input id="tr-iout" type="range" min="5" max="120" step="1" value="${state.iout_a}" />
     </div>
     <div class="ctrl-group">
       <label class="ctrl-label"><span>Duty</span><strong id="tr-duty-val">${state.duty.toFixed(2)}</strong></label>
-      <input id="tr-duty" type="range" min="0.1" max="0.98" step="0.02" value="${state.duty}" ${control === "open_loop" ? "" : "disabled"} />
+      <input id="tr-duty" type="range" min="0.1" max="0.98" step="0.02" value="${state.duty}" />
     </div>
+    `}
     <div class="ctrl-group">
       <label class="ctrl-label"><span>T_amb</span></label>
       <div class="seg-group" id="tr-temp">
@@ -47,6 +61,8 @@ export async function mount(ctx) {
     </div>
   `;
 
+  const stateNames = ["SoftStart", "Normal", "Detect", "Classify", "Phase1", "Phase2", "Phase3", "Latched"];
+
   async function refresh() {
     ctx.setStatus("Submitting live SIMBA simulation job...", "busy");
     try {
@@ -59,12 +75,25 @@ export async function mount(ctx) {
         return;
       }
       const m = data.metrics || {};
-      ctx.slots.kpis.innerHTML = `
-        <div class="kpi-card"><div class="kpi-label">V_out Mean</div><div class="kpi-val">${(m.vout_mean_v || 0).toFixed(3)} V</div><div class="kpi-sub">Ripple ${((m.vout_ripple_v || 0) * 1000).toFixed(1)} mV</div></div>
-        <div class="kpi-card"><div class="kpi-label">I_L Mean</div><div class="kpi-val">${(m.il_mean_a || 0).toFixed(2)} A</div><div class="kpi-sub">Peak ${(m.il_peak_a || 0).toFixed(2)} A</div></div>
-        <div class="kpi-card"><div class="kpi-label">Delta i_L</div><div class="kpi-val">${(m.delta_il_a || 0).toFixed(2)} A</div><div class="kpi-sub">Switch peak ${(m.vsw_peak_v || 0).toFixed(1)} V</div></div>
-        <div class="kpi-card"><div class="kpi-label">SIMBA Solver</div><div class="kpi-val">${data.wall_time_s.toFixed(3)} s</div><div class="kpi-sub">${data.cached ? "Cache hit" : "Live run"}</div></div>
-      `;
+      if (isClosed) {
+        const rxStr = m.reaction_ms !== undefined && m.reaction_ms >= 0 ? `${m.reaction_ms.toFixed(3)} ms` : "--";
+        const stIdx = Math.round(m.final_state || 0);
+        const stName = stateNames[stIdx] || String(stIdx);
+        const settledStr = m.settled_i_a !== undefined ? `${m.settled_i_a.toFixed(2)} A` : `${(m.il_mean_a || 0).toFixed(2)} A`;
+        ctx.slots.kpis.innerHTML = `
+          <div class="kpi-card"><div class="kpi-label">Reaction Time</div><div class="kpi-val">${rxStr}</div><div class="kpi-sub">Target &le; 1.000 ms</div></div>
+          <div class="kpi-card"><div class="kpi-label">Peak / Settled i_L</div><div class="kpi-val">${(m.peak_i_a || 0).toFixed(1)} A</div><div class="kpi-sub">Settled ${settledStr}</div></div>
+          <div class="kpi-card"><div class="kpi-label">FSM State &amp; V_out</div><div class="kpi-val">${escapeHtml(stName)}</div><div class="kpi-sub">V_out ${(m.vout_mean_v || 0).toFixed(2)} V</div></div>
+          <div class="kpi-card"><div class="kpi-label">SIMBA Solver</div><div class="kpi-val">${data.wall_time_s.toFixed(3)} s</div><div class="kpi-sub">${data.cached ? "Cache hit" : "Live run"}</div></div>
+        `;
+      } else {
+        ctx.slots.kpis.innerHTML = `
+          <div class="kpi-card"><div class="kpi-label">V_out Mean</div><div class="kpi-val">${(m.vout_mean_v || 0).toFixed(3)} V</div><div class="kpi-sub">Ripple ${((m.vout_ripple_v || 0) * 1000).toFixed(1)} mV</div></div>
+          <div class="kpi-card"><div class="kpi-label">I_L Mean</div><div class="kpi-val">${(m.il_mean_a || 0).toFixed(2)} A</div><div class="kpi-sub">Peak ${(m.il_peak_a || 0).toFixed(2)} A</div></div>
+          <div class="kpi-card"><div class="kpi-label">Delta i_L</div><div class="kpi-val">${(m.delta_il_a || 0).toFixed(2)} A</div><div class="kpi-sub">Switch peak ${(m.vsw_peak_v || 0).toFixed(1)} V</div></div>
+          <div class="kpi-card"><div class="kpi-label">SIMBA Solver</div><div class="kpi-val">${data.wall_time_s.toFixed(3)} s</div><div class="kpi-sub">${data.cached ? "Cache hit" : "Live run"}</div></div>
+        `;
+      }
 
       const schem = ctx.slots.secondary.querySelector("#tr-schematic");
       if (schem) schem.innerHTML = data.schematic_svg;
@@ -75,24 +104,52 @@ export async function mount(ctx) {
       const vo = data.traces.v_out;
       const vsw = data.traces.v_sw;
 
-      ctx.api.renderPlot(ctx.slots.primary.querySelector("#tr-plot-il"), [
+      const currentTraces = [
         { x: il.time_s.map((t) => t * 1000), y: il.values, name: "i_L (A)", type: "scatter", mode: "lines", line: { width: 1.8 } },
         { x: iq.time_s.map((t) => t * 1000), y: iq.values, name: "i_Q (A)", type: "scatter", mode: "lines", line: { width: 1.1 } },
         { x: id.time_s.map((t) => t * 1000), y: id.values, name: "i_D (A)", type: "scatter", mode: "lines", line: { width: 1.1 } },
-      ], {
-        title: { text: "Inductor, Switch & Diode Currents", font: { size: 13 } },
+      ];
+      if (data.traces.iref) {
+        const ir = data.traces.iref;
+        currentTraces.push({
+          x: ir.time_s.map((t) => t * 1000),
+          y: ir.values,
+          name: "I_ref (A)",
+          type: "scatter",
+          mode: "lines",
+          line: { width: 1.8, dash: "dash" },
+        });
+      }
+
+      ctx.api.renderPlot(ctx.slots.primary.querySelector("#tr-plot-il"), currentTraces, {
+        title: { text: isClosed ? "Closed-Loop Current Limiting & Switch/Diode Currents" : "Inductor, Switch & Diode Currents", font: { size: 13 } },
         xaxis: { title: "Time (ms)" },
         yaxis: { title: "Current (A)" },
         height: 255,
       });
 
-      ctx.api.renderPlot(ctx.slots.primary.querySelector("#tr-plot-v"), [
+      const voltTraces = [
         { x: vo.time_s.map((t) => t * 1000), y: vo.values, name: "V_out (V)", type: "scatter", mode: "lines", line: { width: 2.0 } },
         { x: vsw.time_s.map((t) => t * 1000), y: vsw.values, name: "V_sw (V)", type: "scatter", mode: "lines", line: { width: 1.0 } },
-      ], {
-        title: { text: "Output & Switch-Node Voltages", font: { size: 13 } },
+      ];
+      if (data.traces.duty) {
+        const dt = data.traces.duty;
+        voltTraces.push({
+          x: dt.time_s.map((t) => t * 1000),
+          y: dt.values.map((d) => d * 100),
+          name: "Duty (%)",
+          type: "scatter",
+          mode: "lines",
+          yaxis: "y2",
+          line: { width: 1.3, dash: "dot" },
+        });
+      }
+
+      ctx.api.renderPlot(ctx.slots.primary.querySelector("#tr-plot-v"), voltTraces, {
+        title: { text: isClosed ? "Output / Switch Voltages & Duty" : "Output & Switch-Node Voltages", font: { size: 13 } },
         xaxis: { title: "Time (ms)" },
         yaxis: { title: "Voltage (V)" },
+        yaxis2: { title: "Duty (%)", overlaying: "y", side: "right", range: [0, 105] },
         height: 240,
       });
 
@@ -102,25 +159,38 @@ export async function mount(ctx) {
     }
   }
 
-  const trigger = ctx.debounce(refresh, 300);
+  const trigger = ctx.debounce(refresh, 250);
   const vinEl = ctx.slots.controls.querySelector("#tr-vin");
-  const ioutEl = ctx.slots.controls.querySelector("#tr-iout");
-  const dutyEl = ctx.slots.controls.querySelector("#tr-duty");
   vinEl.addEventListener("input", () => {
     state.vin_v = Number(vinEl.value);
     ctx.slots.controls.querySelector("#tr-vin-val").textContent = `${state.vin_v} V`;
     trigger();
   });
-  ioutEl.addEventListener("input", () => {
-    state.iout_a = Number(ioutEl.value);
-    ctx.slots.controls.querySelector("#tr-iout-val").textContent = `${state.iout_a.toFixed(1)} A`;
-    trigger();
-  });
-  dutyEl.addEventListener("input", () => {
-    state.duty = Number(dutyEl.value);
-    ctx.slots.controls.querySelector("#tr-duty-val").textContent = state.duty.toFixed(2);
-    trigger();
-  });
+
+  if (isClosed) {
+    for (const btn of ctx.slots.controls.querySelectorAll("#tr-fault .seg-btn")) {
+      btn.addEventListener("click", () => {
+        for (const b of ctx.slots.controls.querySelectorAll("#tr-fault .seg-btn")) b.classList.remove("active");
+        btn.classList.add("active");
+        state.fault_type = btn.dataset.val;
+        refresh();
+      });
+    }
+  } else {
+    const ioutEl = ctx.slots.controls.querySelector("#tr-iout");
+    const dutyEl = ctx.slots.controls.querySelector("#tr-duty");
+    ioutEl.addEventListener("input", () => {
+      state.iout_a = Number(ioutEl.value);
+      ctx.slots.controls.querySelector("#tr-iout-val").textContent = `${state.iout_a.toFixed(1)} A`;
+      trigger();
+    });
+    dutyEl.addEventListener("input", () => {
+      state.duty = Number(dutyEl.value);
+      ctx.slots.controls.querySelector("#tr-duty-val").textContent = state.duty.toFixed(2);
+      trigger();
+    });
+  }
+
   for (const btn of ctx.slots.controls.querySelectorAll("#tr-temp .seg-btn")) {
     btn.addEventListener("click", () => {
       for (const b of ctx.slots.controls.querySelectorAll("#tr-temp .seg-btn")) b.classList.remove("active");

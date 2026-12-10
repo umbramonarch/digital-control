@@ -1,3 +1,4 @@
+import math
 from typing import Any
 from lab.core.schema import ComponentProfile, SpecModel
 from lab.core.simba import DevicePlacement, NetlistSpec, SignalBinding, WireConnection
@@ -13,8 +14,9 @@ def build_buck_netlist(
     end_time_s: float,
     control_mode: str = "open_loop",
     firmware_code: str = "",
-    fault_events: list[tuple[float, float]] | None = None,
+    fault_events: list[dict[str, Any]] | None = None,
     ac_sweep_cfg: dict[str, Any] | None = None,
+    time_step_s: float | None = None,
     name: str = "buck_ocp",
 ) -> NetlistSpec:
     temps = spec.thermal.temperatures_c
@@ -67,8 +69,8 @@ def build_buck_netlist(
             parameters={"Value": profile.l_out_h, "Iinit": il_init},
             scopes=("Current",),
         ),
-        DevicePlacement("R_dcr", "Resistor", 66, rail_y - 1, parameters={"Value": r_dcr}),
-        DevicePlacement("R_shunt", "Resistor", 74, rail_y - 1, parameters={"Value": profile.r_shunt_ohm}),
+        DevicePlacement("R_dcr", "Resistor", 65, rail_y - 1, parameters={"Value": r_dcr}),
+        DevicePlacement("R_shunt", "Resistor", 72, rail_y - 1, parameters={"Value": profile.r_shunt_ohm}),
         DevicePlacement("R_cout_esr", "Resistor", 83, 24, rotation=90, parameters={"Value": cout_esr}),
         DevicePlacement(
             "C_out",
@@ -98,7 +100,6 @@ def build_buck_netlist(
         WireConnection([("VP_vsw", "Out"), ("SCOPE_vsw", "In")]),
         WireConnection([("L_out", "N"), ("R_dcr", "P")]),
         WireConnection([("R_dcr", "N"), ("R_shunt", "P")]),
-        WireConnection([("R_shunt", "N"), (86, rail_y), (96, rail_y), ("R_load", "P")]),
         WireConnection([(86, rail_y), ("R_cout_esr", "P")]),
         WireConnection([("R_cout_esr", "N"), ("C_out", "P")]),
         WireConnection([(86, rail_y), (86, 13), ("VP_vout", "P")]),
@@ -112,9 +113,10 @@ def build_buck_netlist(
     ]
 
     ctrl_y = 48
+    phi_deg = spec.control.pwm_carrier_phase_deg if control_mode == "firmware" else 0.0
     devices.extend([
         DevicePlacement("C_fsw", "Constant", 24, ctrl_y - 5, parameters={"Value": spec.power_stage.fsw_hz}),
-        DevicePlacement("C_phi", "Constant", 24, ctrl_y + 7, parameters={"Value": 0.0}),
+        DevicePlacement("C_phi", "Constant", 24, ctrl_y + 7, parameters={"Value": phi_deg}),
         DevicePlacement(
             "PWM",
             "Controlled PWM Generator",
@@ -129,6 +131,70 @@ def build_buck_netlist(
         WireConnection([("C_phi", "Out"), (32, ctrl_y + 9), (32, ctrl_y + 5), ("PWM", "PhaseShift")]),
     ])
 
+    signals: list[SignalBinding] = [
+        SignalBinding("i_l", "L_out - Current", "A"),
+        SignalBinding("v_out", "SCOPE_vout - Value", "V"),
+        SignalBinding("v_sw", "SCOPE_vsw - Value", "V"),
+        SignalBinding("i_q", "Q_main - Current", "A"),
+        SignalBinding("i_d", "D_free - Current", "A"),
+    ]
+
+    if control_mode == "firmware":
+        wires.extend([
+            WireConnection([("R_shunt", "N"), ("CP_il", "P")]),
+            WireConnection([("CP_il", "N"), (86, rail_y), (96, rail_y), ("R_load", "P")]),
+        ])
+        _attach_firmware_control(devices, wires, signals, spec, profile, firmware_code)
+    else:
+        wires.append(WireConnection([("R_shunt", "N"), (86, rail_y), (96, rail_y), ("R_load", "P")]))
+        _wire_direct_gate(devices, wires, profile, ctrl_y)
+        if control_mode == "ac_sweep" and ac_sweep_cfg is not None:
+            devices.extend([
+                DevicePlacement("K_DUTY", "Constant", 12, ctrl_y, parameters={"Value": duty, "SamplingTime": 0.0}),
+                DevicePlacement("AC_PERT", "AC Sweep Perturbation", 12, ctrl_y + 6, parameters={"SamplingTime": 0.0}),
+                DevicePlacement(
+                    "SUM1",
+                    "Sum",
+                    24,
+                    ctrl_y + 1,
+                    parameters={"NumberOfInputs": 2, "Gains": "[1 1]", "SamplingTime": 0.0},
+                ),
+            ])
+            wires.extend([
+                WireConnection([("K_DUTY", "Out"), (20, ctrl_y + 2), (20, ctrl_y + 2), ("SUM1", "inputs[0]")]),
+                WireConnection([("AC_PERT", "Out"), (20, ctrl_y + 8), (20, ctrl_y + 4), ("SUM1", "inputs[1]")]),
+                WireConnection([("SUM1", "Out"), ("PWM", "DutyCycle")]),
+            ])
+        elif control_mode == "open_loop":
+            devices.append(DevicePlacement("C_duty", "Constant", 24, ctrl_y + 1, parameters={"Value": duty}))
+            devices.append(DevicePlacement("SCOPE_duty", "Control Scope", 44, ctrl_y + 13, parameters={"SamplingTime": 0.0}, scopes=("Value",)))
+            wires.append(WireConnection([("C_duty", "Out"), ("PWM", "DutyCycle")]))
+            wires.append(WireConnection([("C_duty", "Out"), (30, ctrl_y + 3), (30, ctrl_y + 14), ("SCOPE_duty", "In")]))
+            signals.append(SignalBinding("duty", "SCOPE_duty - Value", "-"))
+
+    if fault_events:
+        _attach_fault_branches(devices, wires, fault_events, load_ohm, rail_y, gnd_y)
+
+    divisor = 500 if control_mode == "firmware" else 100
+    ts_step = time_step_s if time_step_s is not None else 1.0 / (spec.power_stage.fsw_hz * divisor)
+    return NetlistSpec(
+        name=name,
+        devices=devices,
+        wires=wires,
+        signals=signals,
+        end_time_s=end_time_s,
+        time_step_s=ts_step,
+        fixed_time_step=False,
+        ac_sweep=ac_sweep_cfg,
+    )
+
+
+def _wire_direct_gate(
+    devices: list[DevicePlacement],
+    wires: list[WireConnection],
+    profile: ComponentProfile,
+    ctrl_y: int,
+) -> None:
     if profile.gate_rise_s > 0.0:
         devices.append(
             DevicePlacement(
@@ -146,85 +212,144 @@ def build_buck_netlist(
     else:
         wires.append(WireConnection([("PWM", "Out"), (46, ctrl_y + 3), ("Q_main", "Gate")]))
 
-    signals: list[SignalBinding] = [
-        SignalBinding("i_l", "L_out - Current", "A"),
-        SignalBinding("v_out", "SCOPE_vout - Value", "V"),
-        SignalBinding("v_sw", "SCOPE_vsw - Value", "V"),
-        SignalBinding("i_q", "Q_main - Current", "A"),
-        SignalBinding("i_d", "D_free - Current", "A"),
-    ]
 
-    if control_mode == "ac_sweep" and ac_sweep_cfg is not None:
-        devices.extend([
-            DevicePlacement("K_DUTY", "Constant", 12, ctrl_y, parameters={"Value": duty, "SamplingTime": 0.0}),
-            DevicePlacement("AC_PERT", "AC Sweep Perturbation", 12, ctrl_y + 6, parameters={"SamplingTime": 0.0}),
-            DevicePlacement(
-                "SUM1",
-                "Sum",
-                24,
-                ctrl_y + 1,
-                parameters={"NumberOfInputs": 2, "Gains": "[1 1]", "SamplingTime": 0.0},
-            ),
-        ])
-        wires.extend([
-            WireConnection([("K_DUTY", "Out"), (20, ctrl_y + 2), (20, ctrl_y + 2), ("SUM1", "inputs[0]")]),
-            WireConnection([("AC_PERT", "Out"), (20, ctrl_y + 8), (20, ctrl_y + 4), ("SUM1", "inputs[1]")]),
-            WireConnection([("SUM1", "Out"), ("PWM", "DutyCycle")]),
-        ])
-    elif control_mode == "open_loop":
-        devices.append(DevicePlacement("C_duty", "Constant", 24, ctrl_y + 1, parameters={"Value": duty}))
-        devices.append(DevicePlacement("SCOPE_duty", "Control Scope", 44, ctrl_y + 13, parameters={"SamplingTime": 0.0}, scopes=("Value",)))
-        wires.append(WireConnection([("C_duty", "Out"), ("PWM", "DutyCycle")]))
-        wires.append(WireConnection([("C_duty", "Out"), (30, ctrl_y + 3), (30, ctrl_y + 14), ("SCOPE_duty", "In")]))
-        signals.append(SignalBinding("duty", "SCOPE_duty - Value", "-"))
-
-    if fault_events:
-        _attach_fault_branch(devices, wires, fault_events, rail_y, gnd_y)
-
-    ts_step = 1.0 / (spec.power_stage.fsw_hz * 100)
-    return NetlistSpec(
-        name=name,
-        devices=devices,
-        wires=wires,
-        signals=signals,
-        end_time_s=end_time_s,
-        time_step_s=ts_step,
-        fixed_time_step=False,
-        ac_sweep=ac_sweep_cfg,
-    )
-
-
-def _attach_fault_branch(
+def _attach_firmware_control(
     devices: list[DevicePlacement],
     wires: list[WireConnection],
-    fault_events: list[tuple[float, float]],
+    signals: list[SignalBinding],
+    spec: SpecModel,
+    profile: ComponentProfile,
+    firmware_code: str,
+) -> None:
+    ts = 1.0 / spec.control.control_hz
+    tau_aa = 1.0 / (2 * math.pi * spec.control.anti_alias_hz)
+    devices.extend([
+        DevicePlacement("CP_il", "Current Probe", 79, 19, parameters={"Gain": 1.0, "SamplingTime": 0.0}),
+        DevicePlacement("VP_vin", "Voltage Probe", 12, 12, parameters={"SamplingTime": 0.0}),
+        DevicePlacement("TX_IL", "Control Input Connector Label", 84, 24, parameters={"Name": "sig_il"}),
+        DevicePlacement("TX_VIN", "Control Input Connector Label", 20, 12, parameters={"Name": "sig_vin"}),
+        DevicePlacement("TX_VOUT", "Control Input Connector Label", 96, 12, parameters={"Name": "sig_vout"}),
+        DevicePlacement("RX_GATE", "Control Output Connector Label", 38, 25, parameters={"Name": "sig_gate"}),
+        DevicePlacement("RX_IL", "Control Output Connector Label", 48, 47, parameters={"Name": "sig_il"}),
+        DevicePlacement("H_aa", "First-Order Transfer Function", 56, 46, parameters={"K": 1.0, "Tau": tau_aa, "SamplingTime": 0.0}),
+        DevicePlacement("RX_VIN", "Control Output Connector Label", 58, 50, parameters={"Name": "sig_vin"}),
+        DevicePlacement("RX_VOUT", "Control Output Connector Label", 58, 53, parameters={"Name": "sig_vout"}),
+        DevicePlacement(
+            "MCU",
+            "C Code",
+            78,
+            44,
+            parameters={"NumberOfInputs": 3, "NumberOfOutputs": 6, "SamplingTime": ts, "Code": firmware_code},
+        ),
+        DevicePlacement("D_comp", "Memory", 98, 46, parameters={"InitialValue": 0.0, "SamplingTime": ts}),
+        DevicePlacement("D_en", "Memory", 98, 50, parameters={"InitialValue": 1.0, "SamplingTime": ts}),
+        DevicePlacement("TX_DUTY", "Control Input Connector Label", 108, 47, parameters={"Name": "sig_duty"}),
+        DevicePlacement("TX_EN", "Control Input Connector Label", 108, 51, parameters={"Name": "sig_en"}),
+        DevicePlacement("SCOPE_duty", "Control Scope", 108, 43, parameters={"SamplingTime": ts}, scopes=("Value",)),
+        DevicePlacement("SCOPE_enable", "Control Scope", 114, 51, parameters={"SamplingTime": ts}, scopes=("Value",)),
+        DevicePlacement("SCOPE_state", "Control Scope", 108, 55, parameters={"SamplingTime": ts}, scopes=("Value",)),
+        DevicePlacement("SCOPE_iref", "Control Scope", 108, 59, parameters={"SamplingTime": ts}, scopes=("Value",)),
+        DevicePlacement("RX_DUTY", "Control Output Connector Label", 26, 50, parameters={"Name": "sig_duty"}),
+        DevicePlacement("RX_EN", "Control Output Connector Label", 42, 60, parameters={"Name": "sig_en"}),
+        DevicePlacement("GATE_EN", "Product", 50, 58, parameters={"SamplingTime": 0.0}),
+        DevicePlacement("TX_GATE", "Control Input Connector Label", 58, 60, parameters={"Name": "sig_gate"}),
+    ])
+
+    wires.extend([
+        WireConnection([("V_in", "P"), (10, 20), (10, 12), ("VP_vin", "P")]),
+        WireConnection([("CP_il", "Out"), (81, 25), ("TX_IL", "P")]),
+        WireConnection([("VP_vin", "Out"), ("TX_VIN", "P")]),
+        WireConnection([("VP_vout", "Out"), (94, 13), ("TX_VOUT", "P")]),
+        WireConnection([("RX_IL", "P"), ("H_aa", "In")]),
+        WireConnection([("H_aa", "Out"), ("MCU", "inputs[0]")]),
+        WireConnection([("RX_VIN", "P"), ("MCU", "inputs[1]")]),
+        WireConnection([("RX_VOUT", "P"), ("MCU", "inputs[2]")]),
+        WireConnection([("MCU", "outputs[0]"), ("D_comp", "In")]),
+        WireConnection([("D_comp", "Out"), (104, 48), ("TX_DUTY", "P")]),
+        WireConnection([(104, 48), (104, 44), ("SCOPE_duty", "In")]),
+        WireConnection([("MCU", "outputs[1]"), (94, 49), (94, 52), ("D_en", "In")]),
+        WireConnection([("D_en", "Out"), (104, 52), ("TX_EN", "P")]),
+        WireConnection([(104, 52), (104, 54), (112, 54), (112, 52), ("SCOPE_enable", "In")]),
+        WireConnection([("MCU", "outputs[2]"), (95, 50), (95, 56), ("SCOPE_state", "In")]),
+        WireConnection([("MCU", "outputs[4]"), (93, 52), (93, 60), ("SCOPE_iref", "In")]),
+        WireConnection([("RX_DUTY", "P"), ("PWM", "DutyCycle")]),
+        WireConnection([("PWM", "Out"), (46, 51), (46, 59), ("GATE_EN", "In1")]),
+        WireConnection([("RX_EN", "P"), ("GATE_EN", "In2")]),
+        WireConnection([("GATE_EN", "Out"), ("TX_GATE", "P")]),
+    ])
+
+    if profile.gate_rise_s > 0.0:
+        devices.append(
+            DevicePlacement(
+                "GATE_DRV",
+                "First-Order Transfer Function",
+                43,
+                29,
+                parameters={"K": 1.0, "Tau": profile.gate_rise_s, "SamplingTime": 0.0},
+            )
+        )
+        wires.extend([
+            WireConnection([("RX_GATE", "P"), (42, 26), (42, 31), ("GATE_DRV", "In")]),
+            WireConnection([("GATE_DRV", "Out"), (49, 31), (49, 25), (46, 25), ("Q_main", "Gate")]),
+        ])
+    else:
+        wires.append(WireConnection([("RX_GATE", "P"), (46, 26), ("Q_main", "Gate")]))
+
+    signals.extend([
+        SignalBinding("duty", "SCOPE_duty - Value", "-", uniform_ts_s=ts),
+        SignalBinding("enable", "SCOPE_enable - Value", "-", uniform_ts_s=ts),
+        SignalBinding("state", "SCOPE_state - Value", "-", uniform_ts_s=ts),
+        SignalBinding("iref", "SCOPE_iref - Value", "A", uniform_ts_s=ts),
+    ])
+
+
+def _attach_fault_branches(
+    devices: list[DevicePlacement],
+    wires: list[WireConnection],
+    fault_branches: list[dict[str, Any]],
+    load_ohm: float,
     rail_y: int,
     gnd_y: int,
 ) -> None:
-    matrix_rows = "; ".join(f"{t:.9g} {v:.9g}" for t, v in fault_events)
-    r_fault = min(r for _, r in fault_events if r > 0.0)
-    devices.extend([
-        DevicePlacement(
-            "S_fault",
-            "Controlled Switch with Threshold",
-            103,
-            23,
-            rotation=90,
-            parameters={"Ron": r_fault, "OnValue": 0.5, "OffValue": 0.5},
-        ),
-        DevicePlacement(
-            "FAULT_CMD",
-            "Piecewise Linear",
-            114,
-            24,
-            parameters={"TimeValueMatrix": f"[{matrix_rows}]", "SamplingTime": 0.0},
-        ),
-    ])
-    wires.extend([
-        WireConnection([(96, rail_y), (106, rail_y), ("S_fault", "P")]),
-        WireConnection([("S_fault", "N"), (106, gnd_y), (96, gnd_y)]),
-        WireConnection([("FAULT_CMD", "Out"), (110, 26), (110, 25), ("S_fault", "In")]),
-    ])
+    prev_x = 96
+    for idx, br in enumerate(fault_branches):
+        sw_name = f"S_{br['name']}"
+        pwl_name = f"PWL_{br['name']}"
+        r_target = float(br["r_target_ohm"])
+        r_branch = (load_ohm * r_target) / (load_ohm - r_target) if 0.0 < r_target < load_ohm else max(r_target, _profile_floor())
+        events = list(br["events"])
+        matrix_rows = "; ".join(f"{t:.9g} {2.0 if v > 0.5 else 0.0:.9g}" for t, v in events)
+        sw_x = 103 + idx * 18
+        pin_x = sw_x + 3
+        pwl_x = sw_x + 11
+        wire_x = sw_x + 9
+        devices.extend([
+            DevicePlacement(
+                sw_name,
+                "Controlled Switch with Threshold",
+                sw_x,
+                23,
+                rotation=90,
+                parameters={"Ron": r_branch, "OnValue": 1.0, "OffValue": 0.5},
+            ),
+            DevicePlacement(
+                pwl_name,
+                "Piecewise Linear",
+                pwl_x,
+                24,
+                parameters={"TimeValueMatrix": f"[{matrix_rows}]", "SamplingTime": 0.0},
+            ),
+        ])
+        wires.extend([
+            WireConnection([(prev_x, rail_y), (pin_x, rail_y), (sw_name, "P")]),
+            WireConnection([(sw_name, "N"), (pin_x, gnd_y), (prev_x, gnd_y)]),
+            WireConnection([(pwl_name, "Out"), (wire_x, 26), (wire_x, 25), (sw_name, "In")]),
+        ])
+        prev_x = pin_x
+
+
+def _profile_floor() -> float:
+    return 1.0 / (1000 * 1000)
 
 
 def _interp(val_low: float, val_high: float, temp_c: float, t_low: float, t_high: float) -> float:
