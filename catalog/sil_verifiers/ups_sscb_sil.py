@@ -51,12 +51,15 @@ class UpsOcpConfigStruct(ctypes.Structure):
         ("adc_current_full_scale_a", ctypes.c_double),
         ("adc_voltage_full_scale_v", ctypes.c_double),
         ("pwm_bits", ctypes.c_int),
+        ("mains_present_hysteresis_v", ctypes.c_double),
+        ("recovery_pending_clear_time_s", ctypes.c_double),
     ]
 
 
 class UpsOcpRegistersStruct(ctypes.Structure):
     _fields_ = [
         ("primed", ctypes.c_int),
+        ("mains_present", ctypes.c_int),
         ("state", ctypes.c_int),
         ("phase", ctypes.c_int),
         ("fault_class", ctypes.c_int),
@@ -174,6 +177,8 @@ def _build_ups_config(bundle: ProjectBundle, quantize: bool) -> UpsOcpConfigStru
         adc_current_full_scale_a=adc_i_fs,
         adc_voltage_full_scale_v=adc_v_fs,
         pwm_bits=pwm_bits,
+        mains_present_hysteresis_v=float(prot.mains_present_hysteresis_v),
+        recovery_pending_clear_time_s=float(prot.recovery_pending_clear_time_s),
     )
 
 
@@ -441,6 +446,49 @@ def verify_ups_sscb_sil(
             expected_idx = 1
             break
     checks.append(check_result("lm51770_r_cfg_511_r2d_1", decoded_r2d == expected_idx, f"decoded=#{decoded_r2d}"))
+
+    s_hyst = _UpsSilSession(lib, cfg)
+    for _ in range(5):
+        r_nom = s_hyst.step(nom_i, vbus_nom, vbus_nom, vbat_min, vbus_nom, 0.0, vcc_hi)
+    v_thr = float(prot.mains_present_threshold_v)
+    v_hyst = float(prot.mains_present_hysteresis_v)
+    v_sag_lo = v_thr - 2.0
+    v_mid_band = v_thr + 0.5 * v_hyst
+    v_rec_hi = v_thr + v_hyst + 1.0
+    r_sag = s_hyst.step(nom_i, vbus_nom, vbus_nom, vbat_min, v_sag_lo, 0.0, vcc_hi)
+    r_hold = s_hyst.step(nom_i, vbus_nom, vbus_nom, vbat_min, v_mid_band, 0.0, vcc_hi)
+    r_rec = s_hyst.step(nom_i, vbus_nom, vbus_nom, vbat_min, v_rec_hi, 0.0, vcc_hi)
+    hyst_ok = r_nom[6] == 1 and r_sag[6] == 2 and (r_hold[6] == 2 if v_hyst > 0.0 else True) and r_rec[6] == 1
+    checks.append(
+        check_result(
+            "mains_brownout_hysteresis",
+            hyst_ok,
+            f"dtrk={r_nom[6]}->{r_sag[6]}->{r_hold[6]}->{r_rec[6]}",
+        )
+    )
+
+    s_rec = _UpsSilSession(lib, cfg)
+    for _ in range(5):
+        s_rec.step(nom_i, vbus_nom, vbus_nom, vbat_nom, vbus_nom, 0.0, vcc_hi)
+    for _ in range(25):
+        s_rec.step(i_c3, vbus_nom, vbus_nom, vbat_nom, vbus_nom, 0.0, vcc_hi)
+    rel_ticks = int(round(float(prot.recovery_release_time_s) / ts)) + 25
+    entered_st5 = False
+    for _ in range(rel_ticks):
+        r_rel = s_rec.step(nom_i, vbus_nom, vbus_nom, vbat_nom, vbus_nom, 0.0, vcc_hi)
+        if r_rel[0] == 5:
+            entered_st5 = True
+            break
+    clr_t = float(prot.recovery_pending_clear_time_s)
+    if clr_t > 0.0:
+        clr_ticks = int(round(clr_t / ts)) + 10
+        r_clr = s_rec.run_steps(nom_i, vbus_nom, vbus_nom, vbat_nom, vbus_nom, clr_ticks)
+        for _ in range(10):
+            r_fresh_c1 = s_rec.step(i_c1, vbus_nom, v_short, vbat_nom, vbus_nom, 0.0, vcc_hi)
+        rec_clr_ok = entered_st5 and r_clr[0] == 0 and r_fresh_c1[0] == 1 and r_fresh_c1[4] >= float(prot.phase_one_current_a) - 1.0
+    else:
+        rec_clr_ok = entered_st5
+    checks.append(check_result("recovery_pending_clean_reset", rec_clr_ok, f"entered_st5={entered_st5},clr_t={clr_t}"))
 
     return {
         "ok": all(bool(item["ok"]) for item in checks),

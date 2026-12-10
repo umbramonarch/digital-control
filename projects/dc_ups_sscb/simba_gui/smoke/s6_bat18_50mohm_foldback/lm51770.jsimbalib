@@ -11,7 +11,7 @@
       "VF": false,
       "Disabled": false,
       "Name": "Sc1",
-      "ID": "b29f44eb-199e-4df1-9df7-7d3c986ace10",
+      "ID": "cfa98dc8-27b1-4fb9-b6b9-f5eb5fa37046",
       "Parameters": {
         "Name": "Sc1",
         "DefinitionName": "LM51770",
@@ -19,7 +19,7 @@
       },
       "EnabledScopes": [],
       "SubcircuitDefinition": {
-        "Id": "d2ee24a2-0587-4ad8-a57f-21c19ba7ec0b",
+        "Id": "bfc8f02c-4cc2-4436-a4e8-12f06810fb07",
         "Devices": [
           {
             "LibraryName": "Electrical Pin",
@@ -30,7 +30,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VIN",
-            "ID": "f537ef37-a236-4aa7-917f-2f5c292ffb89",
+            "ID": "1ab84aa9-652d-4132-8aab-d7ee99c8bf58",
             "Parameters": {
               "Name": "VIN"
             },
@@ -58,7 +58,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "BIAS",
-            "ID": "9c44e466-4aff-4f03-85e5-70f813a27192",
+            "ID": "12fa92f5-7933-4c2e-940f-5fcd4075e1ff",
             "Parameters": {
               "Name": "BIAS"
             },
@@ -86,7 +86,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VOUT",
-            "ID": "d5af48cc-bb14-4737-a123-7412d3f6d28b",
+            "ID": "6cfddcde-52b4-40e6-a418-2300a3a74395",
             "Parameters": {
               "Name": "VOUT"
             },
@@ -114,7 +114,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "EN_UVLO",
-            "ID": "64354b04-a981-4239-a4b4-7c73c2e6750e",
+            "ID": "a9a7c64d-27c6-4a93-a8bf-a6e3da7a7465",
             "Parameters": {
               "Name": "EN_UVLO"
             },
@@ -142,7 +142,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "SS_ATRK",
-            "ID": "82ab025c-e3f8-49b8-890a-86bee271d031",
+            "ID": "1fef7223-8df9-436e-91cd-b7627f80a4ff",
             "Parameters": {
               "Name": "SS_ATRK"
             },
@@ -170,7 +170,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "DTRK",
-            "ID": "26ea9462-6e17-46f0-b8f5-af4daf5ebd22",
+            "ID": "7c60c6f2-51c3-4e9f-9122-caebcf6574a2",
             "Parameters": {
               "Name": "DTRK"
             },
@@ -198,7 +198,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "FB",
-            "ID": "df8b6678-00cb-4fa3-8f73-ae89f9717642",
+            "ID": "31fec2f3-6ed2-47b6-ae20-0979eca9436b",
             "Parameters": {
               "Name": "FB"
             },
@@ -226,7 +226,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "COMP",
-            "ID": "2374a2ee-38cc-491e-a83a-a1a4c260c394",
+            "ID": "3c0106b5-080b-4caf-adc2-d6151606b575",
             "Parameters": {
               "Name": "COMP"
             },
@@ -254,7 +254,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "IMONOUT",
-            "ID": "93bd8dbf-da6a-4ea6-a757-c12a5fbdd17f",
+            "ID": "ec5eff20-10f9-49ba-a9f2-05326f923ed8",
             "Parameters": {
               "Name": "IMONOUT"
             },
@@ -282,7 +282,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "RT",
-            "ID": "26074a7e-a90d-47f2-977b-27745afaa09b",
+            "ID": "db633898-18b1-42aa-bda4-fef695443da1",
             "Parameters": {
               "Name": "RT"
             },
@@ -310,7 +310,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "SLOPE",
-            "ID": "796ebeea-7368-4723-81c0-0fd3dc43d1fe",
+            "ID": "3a18f8a1-f980-4647-9ec0-fdb785c458cc",
             "Parameters": {
               "Name": "SLOPE"
             },
@@ -338,7 +338,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "CFG",
-            "ID": "d06da9bc-f8d7-4342-86ac-5c9b4171e0c3",
+            "ID": "cbc6511f-8a35-418a-be3c-51ce6e8ee0c3",
             "Parameters": {
               "Name": "CFG"
             },
@@ -366,7 +366,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "MODE",
-            "ID": "f146959c-2de3-4597-94c9-94c9ae130fb3",
+            "ID": "5168aa2a-780f-4543-a672-8251d97d8c4a",
             "Parameters": {
               "Name": "MODE"
             },
@@ -394,7 +394,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "SYNC",
-            "ID": "49d2dc0f-0fc0-4c6c-becc-08a535f89cd6",
+            "ID": "8e7ce3da-9c85-42f2-bf2c-967331107552",
             "Parameters": {
               "Name": "SYNC"
             },
@@ -422,7 +422,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "CSA",
-            "ID": "b2933bc3-84fd-4ce6-ad7b-62c558837b00",
+            "ID": "d7c54dd1-fc4b-4213-b7ea-f8a739184ec9",
             "Parameters": {
               "Name": "CSA"
             },
@@ -450,7 +450,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "CSB",
-            "ID": "5325a90f-9e9c-4495-8183-ed734fb5853d",
+            "ID": "e1ca1a7f-fa63-4532-8bc2-8d5115ac66ef",
             "Parameters": {
               "Name": "CSB"
             },
@@ -478,7 +478,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "SW1",
-            "ID": "45c154ac-a1c0-41d7-aa70-4056eacbe1cc",
+            "ID": "a6960543-9221-44a5-8972-c0ba52c7ce34",
             "Parameters": {
               "Name": "SW1"
             },
@@ -506,7 +506,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "SW2",
-            "ID": "954b888d-7c4c-4d6c-829b-86102c1711a9",
+            "ID": "18cb35d7-ca57-495a-ba15-9b78f1104b4c",
             "Parameters": {
               "Name": "SW2"
             },
@@ -534,7 +534,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "ISNSP",
-            "ID": "67e770ee-ffa5-44b7-ae28-59a3c1520ae0",
+            "ID": "5fb9b0ef-8c13-45f0-8b2e-0d3742677548",
             "Parameters": {
               "Name": "ISNSP"
             },
@@ -562,7 +562,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "ISNSN",
-            "ID": "86b8affb-fd0b-49d5-a3ca-cbc9bb024c86",
+            "ID": "e5f801cb-9baa-45de-9f33-350916b7671c",
             "Parameters": {
               "Name": "ISNSN"
             },
@@ -590,7 +590,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "AGND",
-            "ID": "cf3e8f57-9e25-4c09-9e82-6198a013325d",
+            "ID": "6e16d51f-1046-4ea6-bf96-8d33a7b9e9d6",
             "Parameters": {
               "Name": "AGND"
             },
@@ -618,7 +618,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "PGND",
-            "ID": "ace014f8-c57c-49b9-ab2f-d38fe5601b72",
+            "ID": "4fa76ac9-13a7-43dd-951b-be4030998985",
             "Parameters": {
               "Name": "PGND"
             },
@@ -646,7 +646,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_VIN",
-            "ID": "78820a4e-fa9d-41f6-97f8-f2f3e5391b86",
+            "ID": "f50baff3-e325-4e6a-b577-4d2c458e971f",
             "Parameters": {
               "Gain": "1.0",
               "Name": "VP_VIN",
@@ -698,7 +698,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_BIAS",
-            "ID": "f69477a0-79f6-44e5-8ade-609395177284",
+            "ID": "4ee30913-441e-43eb-ace2-f15db116dbac",
             "Parameters": {
               "Gain": "1.0",
               "Name": "VP_BIAS",
@@ -750,7 +750,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_VOUT",
-            "ID": "fb81bb37-f00e-4ec5-82e8-4005700cf065",
+            "ID": "92059c48-99ea-4562-96ac-31c6b4dde2d4",
             "Parameters": {
               "Gain": "1.0",
               "Name": "VP_VOUT",
@@ -802,7 +802,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_VCC",
-            "ID": "a919848d-8c55-41d6-92f2-ad7e5603f451",
+            "ID": "54c69fa2-0560-441c-9455-c1612fedfa25",
             "Parameters": {
               "Gain": "1.0",
               "Name": "VP_VCC",
@@ -854,7 +854,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_EN_UVLO",
-            "ID": "d03766d1-2d6e-46c3-b7bc-919bf7375b10",
+            "ID": "d689bd3c-827b-4483-a0ae-ed6c0bc1fbd8",
             "Parameters": {
               "Gain": "1.0",
               "Name": "VP_EN_UVLO",
@@ -906,7 +906,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_FB",
-            "ID": "be272d66-0485-4036-a820-b060a9d8cd1e",
+            "ID": "87fea7b4-2159-4beb-9e22-0abe8dc9f84f",
             "Parameters": {
               "Gain": "1.0",
               "Name": "VP_FB",
@@ -958,7 +958,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_COMP",
-            "ID": "15b897c3-e645-402a-a00b-9cc59c6d9065",
+            "ID": "11500aa3-afd8-41ed-aef5-af17ab4df087",
             "Parameters": {
               "Gain": "1.0",
               "Name": "VP_COMP",
@@ -1010,7 +1010,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_SS_ATRK",
-            "ID": "4d7ad79c-e879-43f4-8a7b-f3f8c3bc94ae",
+            "ID": "00a71d7a-d7ba-460e-8da4-ac82e9b97a8b",
             "Parameters": {
               "Gain": "1.0",
               "Name": "VP_SS_ATRK",
@@ -1062,7 +1062,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_DTRK",
-            "ID": "0af74220-d741-43a6-8948-ffbee95ef824",
+            "ID": "12997e90-d02b-451b-bfaf-3fe1491fc730",
             "Parameters": {
               "Gain": "1.0",
               "Name": "VP_DTRK",
@@ -1114,7 +1114,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_MODE",
-            "ID": "b97163bb-08ca-4188-a12f-74104188510b",
+            "ID": "7c20254e-bea9-43c9-8ceb-2e4f2b501387",
             "Parameters": {
               "Gain": "1.0",
               "Name": "VP_MODE",
@@ -1166,7 +1166,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_SYNC",
-            "ID": "a25f3559-903c-42f8-ae1a-1e0500f0f456",
+            "ID": "78dea0fb-a9a2-4658-bd30-e5f04b03e531",
             "Parameters": {
               "Gain": "1.0",
               "Name": "VP_SYNC",
@@ -1218,7 +1218,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_CS",
-            "ID": "41fafc72-7a8d-420a-b285-49607fcf8309",
+            "ID": "4f925536-afbf-4470-b613-cebc7142541f",
             "Parameters": {
               "Gain": "1.0",
               "Name": "VP_CS",
@@ -1270,7 +1270,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_ISNS",
-            "ID": "03f57ff8-0ba8-43c4-8c83-4717d33c7e80",
+            "ID": "08eff9d8-bebc-448c-865e-0feffc999617",
             "Parameters": {
               "Gain": "1.0",
               "Name": "VP_ISNS",
@@ -1322,7 +1322,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VP_IMON",
-            "ID": "198fcf9e-e68e-4f3f-8404-8d6de203f991",
+            "ID": "2842a0ef-a68b-4af7-b9e3-b13457862559",
             "Parameters": {
               "Gain": "1.0",
               "Name": "VP_IMON",
@@ -1374,7 +1374,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "V_RT",
-            "ID": "da24c5e7-f36d-464b-b373-0b1a8acd3178",
+            "ID": "090f08d7-b417-4b2f-b6ec-2cd634d6ec5f",
             "Parameters": {
               "Name": "V_RT",
               "Voltage": "0.75"
@@ -1414,7 +1414,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "I_RT",
-            "ID": "a3c80a2a-10d9-4f54-b470-92a2a6cacbc4",
+            "ID": "165cf7f2-9440-47f8-bfdf-22e5a4a10911",
             "Parameters": {
               "Gain": "1.0",
               "Name": "I_RT",
@@ -1466,7 +1466,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "V_SLOPE",
-            "ID": "58ae66d7-a8c8-4879-a32c-4270f0fc70db",
+            "ID": "0abfa285-2caa-4588-b06a-379f61026f07",
             "Parameters": {
               "Name": "V_SLOPE",
               "Voltage": "1.0"
@@ -1506,7 +1506,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "I_SLOPE",
-            "ID": "2e431496-3e3d-4b35-b625-208ab88c0b3f",
+            "ID": "3ad99f40-fc49-49c6-afe6-fb720f3966d7",
             "Parameters": {
               "Gain": "1.0",
               "Name": "I_SLOPE",
@@ -1558,7 +1558,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "V_CFG",
-            "ID": "66b6022e-eddf-4457-a80b-064bdb7310aa",
+            "ID": "80774d96-3036-41ba-8106-c9b4d5be7acc",
             "Parameters": {
               "Name": "V_CFG",
               "Voltage": "1.0"
@@ -1598,7 +1598,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "I_CFG",
-            "ID": "4ff7d44b-b6ab-4d50-bfe0-e4a9318f0460",
+            "ID": "34d5f467-6429-4bc8-9ec4-dd8b5b980e9b",
             "Parameters": {
               "Gain": "1.0",
               "Name": "I_CFG",
@@ -1650,7 +1650,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "IC_CORE",
-            "ID": "dc9fa988-1efa-48b9-9143-75c28f80bacc",
+            "ID": "a1218f78-d8d1-40fa-ba52-02f6ece8b33e",
             "Parameters": {
               "Code": "#include \u0022simba_library.h\u0022\n#include \u003Cstdlib.h\u003E\n#include \u003Cstring.h\u003E\n#include \u003Cmath.h\u003E\n#ifndef LM51770_CORE_H\n#define LM51770_CORE_H\n\n#define LM51770_FAULT_UVLO 1\n#define LM51770_FAULT_VDET 2\n#define LM51770_FAULT_OVP1 4\n#define LM51770_FAULT_OVP2 8\n#define LM51770_FAULT_OCP 16\n#define LM51770_FAULT_PG_BAD 32\n\n#define LM51770_CFG_BIT_DRSS 1\n#define LM51770_CFG_BIT_HICCUP 2\n#define LM51770_CFG_BIT_CL_EN 4\n#define LM51770_CFG_BIT_PSM15 8\n\ntypedef struct Lm51770Config {\n    double v_ref_v, gm_ea_s, i_ea_max_a, v_comp_lo_v, v_comp_hi_v, v_comp_cl0_v;\n    double a_cs_v_per_v, v_cs_lim_v, gm_ilim_s, gm_imon_s, i_ilim_max_a, dv_isns_lim_v;\n    double v_en_rise_v, v_en_fall_v, v_uvlo_rise_v, v_uvlo_fall_v, i_uvlo_hyst_a, td_uvlo_s;\n    double v_vdet_rise_v, v_vdet_fall_v, v_vcc_nom_v, v_vcc_uvlo_rise_v, v_vcc_uvlo_fall_v;\n    double i_ss_charge_a, v_ss_clamp_v, v_rt_reg_v, rt_gain_ohm_per_s, rt_offset_s;\n    double slope_gain_v_per_as, drss_span_frac, drss_lf_amp_frac, drss_hf_amp_frac, drss_fmod_hz;\n    double v_dtrk_hi_v, v_dtrk_lo_v, fc_dtrk_lpf_hz, dtrk_timeout_s;\n    double ovp1_rise_frac, ovp1_fall_frac, td_ovp1_s, v_ovp2_rise_v, v_ovp2_fall_v;\n    double pg_rise_frac, pg_fall_frac, v_mode_hi_v, v_mode_lo_v, v_ifb_sel_v;\n    double r_clamp_ohm, ea_rolloff_v, l_est_h, r_cs_est_ohm, f_sw_default_hz, r_slope_default_ohm;\n    double r_cfg_default_ohm, dtrk_init_lpf_v;\n    int cfg_default_index, init_steady_state, sync_init_low;\n} Lm51770Config;\n\ntypedef struct Lm51770Inputs {\n    double v_vin, v_bias, v_vout, v_vcc, v_en_uvlo, v_fb, v_comp, v_ss_atrk, v_dtrk, v_mode, v_sync;\n    double v_cs_diff, v_isns_diff, v_imon, i_rt, i_slope, i_cfg;\n} Lm51770Inputs;\n\ntypedef struct Lm51770Outputs {\n    double v_ho1, v_lo1, v_lo2, v_ho2, v_ho1_ll, v_ho2_ll;\n    double i_comp, i_imon, i_ss, i_uvlo_hyst, v_vcc_cmd, nflt_pull_low;\n    double regime_id, state_id, f_sw_hz, fault_mask, v_ref_eff, v_comp_eff;\n    double v_ipeak_clamp_lo, ss_discharge;\n} Lm51770Outputs;\n\ntypedef struct Lm51770State {\n    int initialized;\n    int active;\n    int en_on;\n    int uvlo_ok;\n    int vdet_ok;\n    int vcc_ok;\n    int uvlo_fall_pending;\n    int vdet_fall_pending;\n    int cfg_latched;\n    int cfg_index;\n    int drss_en;\n    int hiccup_en;\n    int cl_en;\n    int psm15;\n    int neg_ilim_polarity;\n    int internal_fb;\n    int regime;\n    int state;\n    int trans_cnt;\n    int tripped;\n    int ocp_cycle;\n    int ocp_now;\n    int ss_done;\n    int ss_bypass;\n    int ovp1;\n    int ovp1_pending;\n    int ovp2;\n    int pg_ok;\n    int dtrk_prev_high;\n    int dtrk_edge_count;\n    int dtrk_active;\n    int hiccup_off;\n    unsigned int lfsr;\n    int psm_mode;\n    double t_clk;\n    double t_sw_cur;\n    double t_sw_nom;\n    double t_state_enter;\n    double t_state1_dur;\n    double t_state3_dur;\n    double t_on_min;\n    double t_off_min;\n    double slope_k;\n    double drss_df;\n    double prev_time;\n    double prev_vcs;\n    double learned_dvcs_dt;\n    double next_ev_time;\n    double dtrk_last_edge_t;\n    double dtrk_lpf_v;\n    double t_uvlo_fall_start;\n    double t_vdet_fall_start;\n    double t_ovp1_start;\n    double ocp_accum_s;\n    double t_hiccup_end;\n    double v_ref_eff;\n} Lm51770State;\n\nvoid lm51770_init(Lm51770State* st, const Lm51770Config* cfg);\nint lm51770_decode_cfg_r2d(double r_cfg_ohm);\nint lm51770_step(const Lm51770Config* cfg, Lm51770State* st, const Lm51770Inputs* in_vals, double time_s, double dt_hint_s, Lm51770Outputs* out_vals);\ndouble lm51770_next_event_time(const Lm51770State* st, double time_s);\n\n#endif\n\n\n#define LM_PI 3.14159265358979323846\n#define LM_T_EPS 1e-12\n#define LM_EV_EPS 1e-13\n#define LM_V_EPS 1e-12\n#define LM_PRED_FLOOR_S 1e-11\n#define LM_I_EPS 1e-9\n#define LM_FSW_MIN_HZ 75e3\n#define LM_FSW_MAX_HZ 2.5e6\n#define LM_BUCK_BLANK_S 120e-9\n#define LM_BB_S1_GUARD_S 40e-9\n#define LM_LEARN_MIN_DT_S 5e-10\n#define LM_LEARN_MIN_TMAG_S 10e-9\n#define LM_PRED_MIN_TMAG_S 15e-9\n#define LM_SLOPE_MIN_V_PER_S 1e2\n#define LM_IFB_RATIO 20.0\n#define LM_ISNS_MAX_V 0.055\n#define LM_IMON_HEADROOM_V 0.3\n#define LM_HICCUP_ON_S 1e-3\n#define LM_HICCUP_OFF_S 24e-3\n#define LM_LFSR_SEED 0xACE1u\n#define LM_DEBOUNCE_CYCLES 3\n#define LM_DTRK_MAX_EDGES 10\n#define LM_VIN_VALID_V 1.0\n#define LM_SLOPE_VOUT_MIN_V 1.0\n#define LM_VCC_SUPPLY_MIN_V 3.5\n#define LM_R2D_COUNT 16\n#define LM_TBL_COUNT 7\n\nstatic const double lm_r2d_min_ohm[LM_R2D_COUNT] = {\n    0.0, 495.67, 1115.5, 1813.9, 2657.8, 3715.1, 4956.7, 6295.3,\n    8002.5, 10185.0, 12901.0, 15714.0, 19885.0, 24153.0, 29197.0, 35405.0\n};\n\nstatic const double lm_r2d_max_ohm[LM_R2D_COUNT] = {\n    100.0, 526.33, 1184.5, 1926.1, 2822.2, 3944.9, 5263.3, 6684.7,\n    8497.5, 10815.0, 13699.0, 16686.0, 21115.0, 25647.0, 31003.0, 37595.0\n};\n\nstatic const double lm_tbl_f_hz[LM_TBL_COUNT] = {\n    100e3, 200e3, 300e3, 400e3, 500e3, 1000e3, 1800e3\n};\n\nstatic const double lm_tbl_ton_min_boost_s[LM_TBL_COUNT] = {\n    440e-9, 300e-9, 235e-9, 195e-9, 170e-9, 100e-9, 88e-9\n};\n\nstatic const double lm_tbl_toff_min_buck_s[LM_TBL_COUNT] = {\n    500e-9, 355e-9, 290e-9, 250e-9, 225e-9, 150e-9, 148e-9\n};\n\nstatic int lm_is_tripped(int tripped)\n{\n    return (tripped == 1 || tripped == 3 || tripped == 4) ? 1 : 0;\n}\n\nstatic double lm_clamp(double v, double lo, double hi)\n{\n    if (v \u003C lo) {\n        return lo;\n    }\n    if (v \u003E hi) {\n        return hi;\n    }\n    return v;\n}\n\nstatic double lm_max(double a, double b)\n{\n    return (a \u003E b) ? a : b;\n}\n\nstatic double lm_min(double a, double b)\n{\n    return (a \u003C b) ? a : b;\n}\n\nstatic double lm_interp_log_f(const double* ys, double f_hz)\n{\n    int i;\n    double lx, l0, l1, w;\n    if (f_hz \u003C= lm_tbl_f_hz[0]) {\n        return ys[0];\n    }\n    if (f_hz \u003E= lm_tbl_f_hz[LM_TBL_COUNT - 1]) {\n        return ys[LM_TBL_COUNT - 1];\n    }\n    lx = log(f_hz);\n    for (i = 1; i \u003C LM_TBL_COUNT; \u002B\u002Bi) {\n        if (f_hz \u003C= lm_tbl_f_hz[i]) {\n            l0 = log(lm_tbl_f_hz[i - 1]);\n            l1 = log(lm_tbl_f_hz[i]);\n            w = (lx - l0) / (l1 - l0);\n            return ys[i - 1] \u002B w * (ys[i] - ys[i - 1]);\n        }\n    }\n    return ys[LM_TBL_COUNT - 1];\n}\n\nstatic double lm_fsw_nom_hz(const Lm51770Config* cfg, double i_rt)\n{\n    double f_hz;\n    double r_rt;\n    if (i_rt \u003E LM_I_EPS \u0026\u0026 cfg-\u003Ev_rt_reg_v \u003E 0.0 \u0026\u0026 cfg-\u003Ert_gain_ohm_per_s \u003E 0.0) {\n        r_rt = cfg-\u003Ev_rt_reg_v / i_rt;\n        f_hz = 1.0 / (r_rt / cfg-\u003Ert_gain_ohm_per_s \u002B cfg-\u003Ert_offset_s);\n    } else {\n        f_hz = cfg-\u003Ef_sw_default_hz;\n    }\n    return lm_clamp(f_hz, LM_FSW_MIN_HZ, LM_FSW_MAX_HZ);\n}\n\nstatic double lm_slope_k(const Lm51770Config* cfg, double i_slope)\n{\n    double r_slope;\n    if (i_slope \u003E LM_I_EPS) {\n        r_slope = 1.0 / i_slope;\n    } else {\n        r_slope = cfg-\u003Er_slope_default_ohm;\n    }\n    if (r_slope \u003C= 0.0) {\n        return 0.0;\n    }\n    return 0.5 * cfg-\u003Ea_cs_v_per_v * cfg-\u003Eslope_gain_v_per_as / r_slope;\n}\n\nstatic double lm_drss_df(const Lm51770Config* cfg, Lm51770State* st, double t_now)\n{\n    double ph, tri, hf;\n    unsigned int b;\n    ph = fmod(t_now * cfg-\u003Edrss_fmod_hz, 1.0);\n    if (ph \u003C 0.0) {\n        ph \u002B= 1.0;\n    }\n    tri = (ph \u003C 0.5) ? (-1.0 \u002B 4.0 * ph) : (3.0 - 4.0 * ph);\n    b = ((st-\u003Elfsr \u003E\u003E 15) ^ (st-\u003Elfsr \u003E\u003E 13) ^ (st-\u003Elfsr \u003E\u003E 12) ^ (st-\u003Elfsr \u003E\u003E 10)) \u0026 1u;\n    st-\u003Elfsr = ((st-\u003Elfsr \u003C\u003C 1) | b) \u0026 0xFFFFu;\n    if (st-\u003Elfsr == 0u) {\n        st-\u003Elfsr = LM_LFSR_SEED;\n    }\n    hf = ((double)(st-\u003Elfsr \u0026 0xFFu) / 127.5) - 1.0;\n    return lm_clamp(cfg-\u003Edrss_lf_amp_frac * tri \u002B cfg-\u003Edrss_hf_amp_frac * hf, -cfg-\u003Edrss_span_frac, cfg-\u003Edrss_span_frac);\n}\n\nstatic void lm_update_timing(const Lm51770Config* cfg, Lm51770State* st, const Lm51770Inputs* in_vals, double t_now)\n{\n    double f_nom = lm_fsw_nom_hz(cfg, in_vals-\u003Ei_rt);\n    st-\u003Et_sw_nom = 1.0 / f_nom;\n    st-\u003Et_on_min = lm_interp_log_f(lm_tbl_ton_min_boost_s, f_nom);\n    st-\u003Et_off_min = lm_interp_log_f(lm_tbl_toff_min_buck_s, f_nom);\n    if (st-\u003Edrss_en) {\n        st-\u003Edrss_df = lm_drss_df(cfg, st, t_now);\n    } else {\n        st-\u003Edrss_df = 0.0;\n    }\n    st-\u003Et_sw_cur = 1.0 / (f_nom * (1.0 \u002B st-\u003Edrss_df));\n}\n\nstatic int lm_initial_regime(const Lm51770State* st, const Lm51770Inputs* in_vals)\n{\n    double m, f_nom, m_lo, m_hi, den;\n    if (in_vals-\u003Ev_vin \u003C= LM_VIN_VALID_V) {\n        return 1;\n    }\n    f_nom = 1.0 / st-\u003Et_sw_nom;\n    m = in_vals-\u003Ev_vout / in_vals-\u003Ev_vin;\n    m_lo = 1.0 - st-\u003Et_off_min * f_nom;\n    den = 1.0 - st-\u003Et_on_min * f_nom;\n    m_hi = (den \u003E 0.0) ? (1.0 / den) : 2.0;\n    if (m \u003E m_hi) {\n        return 3;\n    }\n    if (m \u003C m_lo) {\n        return 1;\n    }\n    return 2;\n}\n\nstatic void lm_latch_startup(const Lm51770Config* cfg, Lm51770State* st, const Lm51770Inputs* in_vals, int first_call)\n{\n    int idx;\n    if (in_vals-\u003Ei_cfg \u003E LM_I_EPS) {\n        idx = lm51770_decode_cfg_r2d(1.0 / in_vals-\u003Ei_cfg);\n        st-\u003Ecfg_latched = 2;\n    } else if (cfg-\u003Er_cfg_default_ohm \u003E 0.0) {\n        idx = lm51770_decode_cfg_r2d(cfg-\u003Er_cfg_default_ohm);\n        st-\u003Ecfg_latched = 1;\n    } else {\n        idx = cfg-\u003Ecfg_default_index;\n        if (idx \u003C 0) {\n            idx = 0;\n        }\n        if (idx \u003E LM_R2D_COUNT - 1) {\n            idx = LM_R2D_COUNT - 1;\n        }\n        st-\u003Ecfg_latched = 1;\n    }\n    st-\u003Ecfg_index = idx;\n    st-\u003Edrss_en = (idx \u0026 LM51770_CFG_BIT_DRSS) ? 1 : 0;\n    st-\u003Ehiccup_en = (idx \u0026 LM51770_CFG_BIT_HICCUP) ? 1 : 0;\n    st-\u003Ecl_en = (idx \u0026 LM51770_CFG_BIT_CL_EN) ? 1 : 0;\n    st-\u003Epsm15 = (idx \u0026 LM51770_CFG_BIT_PSM15) ? 1 : 0;\n    st-\u003Eneg_ilim_polarity = (in_vals-\u003Ev_sync \u003C cfg-\u003Ev_mode_lo_v) ? 1 : 0;\n    if (first_call \u0026\u0026 cfg-\u003Einit_steady_state \u0026\u0026 cfg-\u003Esync_init_low) {\n        st-\u003Eneg_ilim_polarity = 1;\n    }\n    st-\u003Einternal_fb = (in_vals-\u003Ev_fb \u003E cfg-\u003Ev_ifb_sel_v) ? 1 : 0;\n}\n\nstatic void lm_start_power_stage(const Lm51770Config* cfg, Lm51770State* st, const Lm51770Inputs* in_vals, double time_s)\n{\n    st-\u003Et_clk = time_s;\n    lm_update_timing(cfg, st, in_vals, time_s);\n    st-\u003Eregime = lm_initial_regime(st, in_vals);\n    st-\u003Estate = (st-\u003Eregime == 3) ? 1 : 2;\n    st-\u003Et_state_enter = time_s;\n    st-\u003Et_state1_dur = st-\u003Et_off_min;\n    st-\u003Et_state3_dur = st-\u003Et_off_min;\n    st-\u003Etripped = 0;\n    st-\u003Etrans_cnt = 0;\n    st-\u003Eocp_cycle = 0;\n    st-\u003Eocp_accum_s = 0.0;\n    st-\u003Elearned_dvcs_dt = 0.0;\n    st-\u003Eprev_vcs = in_vals-\u003Ev_cs_diff;\n}\n\nstatic void lm_clock_edge(const Lm51770Config* cfg, Lm51770State* st, const Lm51770Inputs* in_vals, double time_s, int dcm, double v_cmd_raw)\n{\n    int want = st-\u003Eregime;\n    int prev_regime = st-\u003Eregime;\n    int immediate_drop = 0;\n    double tsw_prev = st-\u003Et_sw_cur;\n    if (st-\u003Etripped == 2) {\n        want = st-\u003Eregime;\n    } else if (st-\u003Eregime == 3) {\n        if (st-\u003Etripped == 4) {\n            want = 2;\n            immediate_drop = 1;\n        } else {\n            if (!st-\u003Etripped) {\n                st-\u003Et_state1_dur = tsw_prev;\n            }\n            if (st-\u003Et_state1_dur \u003C st-\u003Et_on_min) {\n                want = 2;\n            }\n        }\n    } else if (st-\u003Eregime == 1) {\n        if (!st-\u003Etripped) {\n            st-\u003Et_state3_dur = 0.0;\n        } else {\n            st-\u003Et_state3_dur = (st-\u003Et_clk \u002B tsw_prev) - st-\u003Et_state_enter;\n        }\n        if (st-\u003Et_state3_dur \u003C st-\u003Et_off_min || st-\u003Etripped == 3) {\n            want = 2;\n        }\n    } else {\n        if (!st-\u003Etripped) {\n            st-\u003Et_state1_dur = 2.0 * st-\u003Et_off_min;\n            st-\u003Et_state3_dur = 0.0;\n        } else {\n            st-\u003Et_state3_dur = (st-\u003Et_clk \u002B tsw_prev) - st-\u003Et_state_enter;\n        }\n        if (st-\u003Et_state3_dur \u003C 0.5 * st-\u003Et_off_min \u0026\u0026 !st-\u003Eocp_cycle \u0026\u0026 in_vals-\u003Ev_vout \u003E= in_vals-\u003Ev_vin) {\n            want = 3;\n        } else if (st-\u003Et_state1_dur \u003C 0.5 * st-\u003Et_on_min) {\n            want = 1;\n        }\n    }\n    if (immediate_drop) {\n        st-\u003Eregime = want;\n        st-\u003Etrans_cnt = 0;\n    } else if (want \u003E st-\u003Eregime) {\n        st-\u003Etrans_cnt = (st-\u003Etrans_cnt \u003E 0) ? (st-\u003Etrans_cnt \u002B 1) : 1;\n        if (st-\u003Etrans_cnt \u003E= LM_DEBOUNCE_CYCLES) {\n            st-\u003Eregime = want;\n            st-\u003Etrans_cnt = 0;\n        }\n    } else if (want \u003C st-\u003Eregime) {\n        st-\u003Etrans_cnt = (st-\u003Etrans_cnt \u003C 0) ? (st-\u003Etrans_cnt - 1) : -1;\n        if (st-\u003Etrans_cnt \u003C= -LM_DEBOUNCE_CYCLES) {\n            st-\u003Eregime = want;\n            st-\u003Etrans_cnt = 0;\n        }\n    } else if (st-\u003Etripped != 2) {\n        st-\u003Etrans_cnt = 0;\n    }\n    if (st-\u003Eregime != prev_regime) {\n        st-\u003Elearned_dvcs_dt = 0.0;\n    }\n    if (st-\u003Eocp_cycle) {\n        st-\u003Eocp_accum_s \u002B= tsw_prev;\n    } else {\n        st-\u003Eocp_accum_s = 0.0;\n    }\n    st-\u003Et_clk \u002B= tsw_prev;\n    lm_update_timing(cfg, st, in_vals, st-\u003Et_clk);\n    while (time_s \u003E= st-\u003Et_clk \u002B st-\u003Et_sw_cur - LM_T_EPS) {\n        st-\u003Et_clk \u002B= st-\u003Et_sw_cur;\n        lm_update_timing(cfg, st, in_vals, st-\u003Et_clk);\n    }\n    st-\u003Et_state_enter = st-\u003Et_clk;\n    st-\u003Eocp_cycle = 0;\n    if (dcm \u0026\u0026 v_cmd_raw \u003C= 0.0) {\n        st-\u003Estate = 0;\n        st-\u003Etripped = 2;\n    } else {\n        st-\u003Estate = (st-\u003Eregime == 3) ? 1 : 2;\n        st-\u003Etripped = 0;\n    }\n}\n\nstatic void lm_add_event(double* best, double cand, double time_s)\n{\n    if (cand \u003E time_s \u002B LM_EV_EPS \u0026\u0026 cand \u003C *best) {\n        *best = cand;\n    }\n}\n\nvoid lm51770_init(Lm51770State* st, const Lm51770Config* cfg)\n{\n    double f_nom;\n    memset(st, 0, sizeof(*st));\n    f_nom = lm_clamp(cfg-\u003Ef_sw_default_hz, LM_FSW_MIN_HZ, LM_FSW_MAX_HZ);\n    st-\u003Et_sw_nom = 1.0 / f_nom;\n    st-\u003Et_sw_cur = st-\u003Et_sw_nom;\n    st-\u003Et_on_min = lm_interp_log_f(lm_tbl_ton_min_boost_s, f_nom);\n    st-\u003Et_off_min = lm_interp_log_f(lm_tbl_toff_min_buck_s, f_nom);\n    st-\u003Et_state1_dur = st-\u003Et_off_min;\n    st-\u003Et_state3_dur = st-\u003Et_off_min;\n    st-\u003Elfsr = LM_LFSR_SEED;\n    st-\u003Ecfg_index = cfg-\u003Ecfg_default_index;\n    st-\u003Ess_done = cfg-\u003Einit_steady_state ? 1 : 0;\n    st-\u003Edtrk_last_edge_t = -1.0;\n    st-\u003Edtrk_lpf_v = cfg-\u003Einit_steady_state ? cfg-\u003Edtrk_init_lpf_v : 0.0;\n    st-\u003Enext_ev_time = -1.0;\n    st-\u003Ev_ref_eff = cfg-\u003Ev_ref_v;\n}\n\nint lm51770_decode_cfg_r2d(double r_cfg_ohm)\n{\n    int k;\n    int idx = 0;\n    double boundary;\n    if (!(r_cfg_ohm \u003E 0.0)) {\n        return 0;\n    }\n    for (k = 1; k \u003C LM_R2D_COUNT; \u002B\u002Bk) {\n        boundary = 0.5 * (lm_r2d_max_ohm[k - 1] \u002B lm_r2d_min_ohm[k]);\n        if (r_cfg_ohm \u003E= boundary) {\n            idx = k;\n        }\n    }\n    return idx;\n}\n\nint lm51770_step(const Lm51770Config* cfg, Lm51770State* st, const Lm51770Inputs* in_vals, double time_s, double dt_hint_s, Lm51770Outputs* out_vals)\n{\n    int changed = 0;\n    int first_call = 0;\n    int active_new, dcm, dtrk_high, switching, ovp1_enabled;\n    double dt = 0.0;\n    double v_fb_eff, v_ss, v_ref_eff, v_comp_eff, v_cmd, v_cmd_raw, s_e, v_ramp_cmp;\n    double tau = 0.0, t_mag = 0.0, t_bb_win, t_ii_end, max_on;\n    double ev, i_ea, i_comp, i_imon, i_ss, drv, supply, rolloff, r_clamp;\n    double v_ho1 = 0.0, v_lo1 = 0.0, v_lo2 = 0.0, v_ho2 = 0.0;\n    int fault = 0;\n    (void)dt_hint_s;\n\n    if (!st-\u003Einitialized) {\n        first_call = 1;\n        st-\u003Einitialized = 1;\n        st-\u003Eprev_time = time_s;\n        st-\u003Eprev_vcs = in_vals-\u003Ev_cs_diff;\n        st-\u003Edtrk_prev_high = (in_vals-\u003Ev_dtrk \u003E 0.5 * (cfg-\u003Ev_dtrk_hi_v \u002B cfg-\u003Ev_dtrk_lo_v)) ? 1 : 0;\n        st-\u003Epsm_mode = (in_vals-\u003Ev_mode \u003C 0.5 * (cfg-\u003Ev_mode_hi_v \u002B cfg-\u003Ev_mode_lo_v)) ? 1 : 0;\n        if (cfg-\u003Einit_steady_state) {\n            st-\u003Edtrk_edge_count = 2;\n            st-\u003Edtrk_last_edge_t = time_s;\n            st-\u003Edtrk_lpf_v = cfg-\u003Edtrk_init_lpf_v;\n            st-\u003Ess_done = 1;\n            st-\u003Ess_bypass = (in_vals-\u003Ev_ss_atrk \u003C cfg-\u003Ev_ref_v) ? 1 : 0;\n        } else {\n            st-\u003Edtrk_edge_count = 0;\n            st-\u003Edtrk_last_edge_t = time_s;\n            st-\u003Ess_done = 0;\n            st-\u003Ess_bypass = 0;\n        }\n    } else {\n        dt = time_s - st-\u003Eprev_time;\n        if (dt \u003C 0.0) {\n            dt = 0.0;\n        }\n    }\n\n    r_clamp = (cfg-\u003Er_clamp_ohm \u003E 0.0) ? cfg-\u003Er_clamp_ohm : 1.0;\n    rolloff = (cfg-\u003Eea_rolloff_v \u003E 0.0) ? cfg-\u003Eea_rolloff_v : LM_T_EPS;\n\n    if (!st-\u003Een_on \u0026\u0026 in_vals-\u003Ev_en_uvlo \u003E= cfg-\u003Ev_en_rise_v) {\n        st-\u003Een_on = 1;\n    } else if (st-\u003Een_on \u0026\u0026 in_vals-\u003Ev_en_uvlo \u003C cfg-\u003Ev_en_fall_v) {\n        st-\u003Een_on = 0;\n    }\n\n    if (!st-\u003Een_on) {\n        st-\u003Euvlo_ok = 0;\n        st-\u003Euvlo_fall_pending = 0;\n    } else if (!st-\u003Euvlo_ok) {\n        st-\u003Euvlo_fall_pending = 0;\n        if (in_vals-\u003Ev_en_uvlo \u003E= cfg-\u003Ev_uvlo_rise_v) {\n            st-\u003Euvlo_ok = 1;\n        }\n    } else if (in_vals-\u003Ev_en_uvlo \u003C cfg-\u003Ev_uvlo_fall_v) {\n        if (!st-\u003Euvlo_fall_pending) {\n            st-\u003Euvlo_fall_pending = 1;\n            st-\u003Et_uvlo_fall_start = time_s;\n        }\n        if (time_s - st-\u003Et_uvlo_fall_start \u003E= cfg-\u003Etd_uvlo_s - LM_T_EPS) {\n            st-\u003Euvlo_ok = 0;\n            st-\u003Euvlo_fall_pending = 0;\n        }\n    } else {\n        st-\u003Euvlo_fall_pending = 0;\n    }\n\n    if (!st-\u003Evdet_ok) {\n        st-\u003Evdet_fall_pending = 0;\n        if (in_vals-\u003Ev_vin \u003E= cfg-\u003Ev_vdet_rise_v) {\n            st-\u003Evdet_ok = 1;\n        }\n    } else if (in_vals-\u003Ev_vin \u003C cfg-\u003Ev_vdet_fall_v) {\n        if (!st-\u003Evdet_fall_pending) {\n            st-\u003Evdet_fall_pending = 1;\n            st-\u003Et_vdet_fall_start = time_s;\n        }\n        if (time_s - st-\u003Et_vdet_fall_start \u003E= cfg-\u003Etd_uvlo_s - LM_T_EPS) {\n            st-\u003Evdet_ok = 0;\n            st-\u003Evdet_fall_pending = 0;\n        }\n    } else {\n        st-\u003Evdet_fall_pending = 0;\n    }\n\n    if (!st-\u003Evcc_ok \u0026\u0026 in_vals-\u003Ev_vcc \u003E= cfg-\u003Ev_vcc_uvlo_rise_v) {\n        st-\u003Evcc_ok = 1;\n    } else if (st-\u003Evcc_ok \u0026\u0026 in_vals-\u003Ev_vcc \u003C cfg-\u003Ev_vcc_uvlo_fall_v) {\n        st-\u003Evcc_ok = 0;\n    }\n\n    if (in_vals-\u003Ev_mode \u003C cfg-\u003Ev_mode_lo_v) {\n        st-\u003Epsm_mode = 1;\n    } else if (in_vals-\u003Ev_mode \u003E cfg-\u003Ev_mode_hi_v) {\n        st-\u003Epsm_mode = 0;\n    }\n\n    if (st-\u003Ehiccup_off \u0026\u0026 time_s \u003E= st-\u003Et_hiccup_end - LM_T_EPS) {\n        st-\u003Ehiccup_off = 0;\n    }\n\n    active_new = (st-\u003Een_on \u0026\u0026 st-\u003Euvlo_ok \u0026\u0026 st-\u003Evdet_ok \u0026\u0026 st-\u003Evcc_ok \u0026\u0026 !st-\u003Ehiccup_off) ? 1 : 0;\n\n    if (active_new \u0026\u0026 !st-\u003Eactive) {\n        lm_latch_startup(cfg, st, in_vals, first_call);\n        if (!first_call || !cfg-\u003Einit_steady_state) {\n            st-\u003Ess_done = 0;\n            st-\u003Ess_bypass = 0;\n        }\n        lm_start_power_stage(cfg, st, in_vals, time_s);\n        if ((!st-\u003Ess_done || st-\u003Epsm_mode) \u0026\u0026 (lm_clamp(in_vals-\u003Ev_comp, cfg-\u003Ev_comp_lo_v, cfg-\u003Ev_comp_hi_v) - cfg-\u003Ev_comp_cl0_v) \u003C= 0.0) {\n            st-\u003Estate = 0;\n            st-\u003Etripped = 2;\n        }\n        st-\u003Eactive = 1;\n        changed = 1;\n    } else if (!active_new \u0026\u0026 st-\u003Eactive) {\n        st-\u003Eactive = 0;\n        st-\u003Ecfg_latched = 0;\n        st-\u003Estate = 0;\n        st-\u003Eregime = 0;\n        st-\u003Ess_done = 0;\n        st-\u003Ess_bypass = 0;\n        st-\u003Epg_ok = 0;\n        st-\u003Eovp1 = 0;\n        st-\u003Eovp1_pending = 0;\n        st-\u003Etripped = 0;\n        changed = 1;\n    } else if (st-\u003Eactive \u0026\u0026 st-\u003Ecfg_latched == 1 \u0026\u0026 in_vals-\u003Ei_cfg \u003E LM_I_EPS \u0026\u0026 time_s \u003C= st-\u003Et_clk \u002B st-\u003Et_sw_cur) {\n        lm_latch_startup(cfg, st, in_vals, 1);\n        lm_update_timing(cfg, st, in_vals, time_s);\n    }\n\n    if (dt \u003E 0.0 \u0026\u0026 cfg-\u003Efc_dtrk_lpf_hz \u003E 0.0) {\n        double target_v = st-\u003Edtrk_prev_high ? cfg-\u003Ev_ref_v : 0.0;\n        double alpha = 1.0 - exp(-dt * 2.0 * LM_PI * cfg-\u003Efc_dtrk_lpf_hz);\n        st-\u003Edtrk_lpf_v \u002B= alpha * (target_v - st-\u003Edtrk_lpf_v);\n    }\n    if (in_vals-\u003Ev_dtrk \u003E cfg-\u003Ev_dtrk_hi_v) {\n        dtrk_high = 1;\n    } else if (in_vals-\u003Ev_dtrk \u003C cfg-\u003Ev_dtrk_lo_v) {\n        dtrk_high = 0;\n    } else {\n        dtrk_high = st-\u003Edtrk_prev_high;\n    }\n    if (dtrk_high != st-\u003Edtrk_prev_high) {\n        st-\u003Edtrk_prev_high = dtrk_high;\n        st-\u003Edtrk_last_edge_t = time_s;\n        if (st-\u003Edtrk_edge_count \u003C LM_DTRK_MAX_EDGES) {\n            st-\u003Edtrk_edge_count \u002B= 1;\n        }\n    }\n    if ((time_s - st-\u003Edtrk_last_edge_t) \u003E= cfg-\u003Edtrk_timeout_s) {\n        st-\u003Edtrk_edge_count = 0;\n    }\n    {\n        int dtrk_act_new = (st-\u003Edtrk_edge_count \u003E= 2 \u0026\u0026 (time_s - st-\u003Edtrk_last_edge_t) \u003C cfg-\u003Edtrk_timeout_s) ? 1 : 0;\n        if (dtrk_act_new != st-\u003Edtrk_active) {\n            st-\u003Edtrk_active = dtrk_act_new;\n            changed = 1;\n        }\n    }\n\n    v_ss = lm_max(in_vals-\u003Ev_ss_atrk, 0.0);\n    if (st-\u003Ess_bypass \u0026\u0026 v_ss \u003E= cfg-\u003Ev_ref_v) {\n        st-\u003Ess_bypass = 0;\n    }\n    if (st-\u003Eactive \u0026\u0026 !st-\u003Ess_done \u0026\u0026 v_ss \u003E= cfg-\u003Ev_ref_v) {\n        st-\u003Ess_done = 1;\n    }\n    v_ref_eff = cfg-\u003Ev_ref_v;\n    if (!st-\u003Ess_bypass) {\n        v_ref_eff = lm_min(v_ref_eff, v_ss);\n    }\n    if (st-\u003Edtrk_active) {\n        v_ref_eff = lm_min(v_ref_eff, st-\u003Edtrk_lpf_v);\n    }\n    st-\u003Ev_ref_eff = v_ref_eff;\n\n    v_fb_eff = st-\u003Einternal_fb ? (in_vals-\u003Ev_vout / LM_IFB_RATIO) : in_vals-\u003Ev_fb;\n\n    if (!st-\u003Eovp2 \u0026\u0026 in_vals-\u003Ev_vout \u003E cfg-\u003Ev_ovp2_rise_v) {\n        st-\u003Eovp2 = 1;\n        changed = 1;\n    } else if (st-\u003Eovp2 \u0026\u0026 in_vals-\u003Ev_vout \u003C cfg-\u003Ev_ovp2_fall_v) {\n        st-\u003Eovp2 = 0;\n        changed = 1;\n    }\n\n    v_comp_eff = lm_clamp(in_vals-\u003Ev_comp, cfg-\u003Ev_comp_lo_v, cfg-\u003Ev_comp_hi_v);\n    v_cmd_raw = v_comp_eff - cfg-\u003Ev_comp_cl0_v;\n    v_cmd = lm_clamp(v_cmd_raw, -cfg-\u003Ea_cs_v_per_v * cfg-\u003Ev_cs_lim_v, cfg-\u003Ea_cs_v_per_v * cfg-\u003Ev_cs_lim_v);\n    dcm = (st-\u003Eactive \u0026\u0026 (!st-\u003Ess_done || st-\u003Epsm_mode)) ? 1 : 0;\n    if (dcm) {\n        v_cmd = lm_max(v_cmd, 0.0);\n    }\n    st-\u003Eslope_k = lm_slope_k(cfg, in_vals-\u003Ei_slope);\n    s_e = st-\u003Eslope_k * lm_max(in_vals-\u003Ev_vout, LM_SLOPE_VOUT_MIN_V);\n    if (st-\u003Edrss_en \u0026\u0026 st-\u003Et_sw_cur \u003E 0.0) {\n        s_e *= (st-\u003Et_sw_nom / st-\u003Et_sw_cur);\n    }\n\n    st-\u003Eocp_now = (fabs(in_vals-\u003Ev_cs_diff) \u003E= cfg-\u003Ev_cs_lim_v) ? 1 : 0;\n\n    ev = 1e300;\n    if (st-\u003Eactive) {\n        if (st-\u003Eocp_now) {\n            st-\u003Eocp_cycle = 1;\n        }\n        if (time_s \u003E= st-\u003Et_clk \u002B st-\u003Et_sw_cur - LM_T_EPS) {\n            lm_clock_edge(cfg, st, in_vals, time_s, dcm, v_cmd_raw);\n            if (st-\u003Eocp_now) {\n                st-\u003Eocp_cycle = 1;\n            }\n            changed = 1;\n            if (st-\u003Edrss_en \u0026\u0026 st-\u003Et_sw_cur \u003E 0.0) {\n                s_e = st-\u003Eslope_k * lm_max(in_vals-\u003Ev_vout, LM_SLOPE_VOUT_MIN_V) * (st-\u003Et_sw_nom / st-\u003Et_sw_cur);\n            }\n        }\n        if (st-\u003Ehiccup_en \u0026\u0026 st-\u003Eocp_accum_s \u003E= LM_HICCUP_ON_S) {\n            st-\u003Ehiccup_off = 1;\n            st-\u003Et_hiccup_end = time_s \u002B LM_HICCUP_OFF_S;\n            st-\u003Eocp_accum_s = 0.0;\n            st-\u003Eactive = 0;\n            st-\u003Estate = 0;\n            st-\u003Eregime = 0;\n            st-\u003Ess_done = 0;\n            st-\u003Ess_bypass = 0;\n            st-\u003Epg_ok = 0;\n            st-\u003Eovp1 = 0;\n            st-\u003Eovp1_pending = 0;\n            changed = 1;\n        }\n    }\n\n    if (st-\u003Eactive) {\n        int in_mag;\n        tau = lm_max(time_s - st-\u003Et_clk, 0.0);\n        t_bb_win = 2.0 * st-\u003Et_off_min;\n        t_ii_end = st-\u003Et_sw_cur - t_bb_win;\n        max_on = st-\u003Et_sw_cur - st-\u003Et_off_min;\n        if (st-\u003Eregime == 2 \u0026\u0026 st-\u003Estate == 2 \u0026\u0026 st-\u003Etripped == 0) {\n            if (in_vals-\u003Ev_cs_diff \u003E= cfg-\u003Ev_cs_lim_v) {\n                st-\u003Et_state1_dur = 0.0;\n                st-\u003Estate = 3;\n                st-\u003Et_state_enter = time_s;\n                st-\u003Etripped = 1;\n                st-\u003Eocp_cycle = 1;\n                changed = 1;\n            } else if (in_vals-\u003Ev_cs_diff \u003C= -cfg-\u003Ev_cs_lim_v) {\n                st-\u003Estate = 1;\n                st-\u003Et_state_enter = time_s;\n                st-\u003Etripped = 0;\n                st-\u003Eocp_cycle = 1;\n                changed = 1;\n            } else if (tau \u003E= t_ii_end - LM_T_EPS) {\n                st-\u003Estate = 1;\n                st-\u003Et_state_enter = st-\u003Et_clk \u002B t_ii_end;\n                st-\u003Etripped = 0;\n                changed = 1;\n            }\n        }\n        t_mag = lm_max(time_s - st-\u003Et_state_enter, 0.0);\n        {\n            double v_slope = (st-\u003Eregime == 1) ? (s_e * (t_mag - max_on)) : (s_e * t_mag);\n            v_ramp_cmp = cfg-\u003Ea_cs_v_per_v * in_vals-\u003Ev_cs_diff \u002B v_slope;\n        }\n\n        in_mag = ((st-\u003Eregime == 3 \u0026\u0026 st-\u003Estate == 1 \u0026\u0026 st-\u003Etripped != 5) || (st-\u003Eregime == 1 \u0026\u0026 st-\u003Estate == 2) || (st-\u003Eregime == 2 \u0026\u0026 st-\u003Estate == 1 \u0026\u0026 st-\u003Etripped != 5)) ? 1 : 0;\n        if (dt \u003E LM_LEARN_MIN_DT_S \u0026\u0026 !changed \u0026\u0026 in_mag \u0026\u0026 t_mag \u003E LM_LEARN_MIN_TMAG_S) {\n            double slope_now = cfg-\u003Ea_cs_v_per_v * (in_vals-\u003Ev_cs_diff - st-\u003Eprev_vcs) / dt;\n            if (slope_now \u003E 0.0) {\n                st-\u003Elearned_dvcs_dt = slope_now;\n            }\n        }\n\n        if (st-\u003Eregime == 3 \u0026\u0026 st-\u003Estate == 1 \u0026\u0026 st-\u003Etripped != 5) {\n            int ocp_pos = (in_vals-\u003Ev_cs_diff \u003E= cfg-\u003Ev_cs_lim_v - LM_V_EPS) ? 1 : 0;\n            int cmp_hit = (v_ramp_cmp \u003E= v_cmd - LM_V_EPS) ? 1 : 0;\n            if (ocp_pos \u0026\u0026 in_vals-\u003Ev_vin \u003E= in_vals-\u003Ev_vout) {\n                st-\u003Et_state1_dur = 0.0;\n                st-\u003Estate = 3;\n                st-\u003Et_state_enter = time_s;\n                st-\u003Etripped = 4;\n                st-\u003Eocp_cycle = 1;\n                changed = 1;\n            } else if (ocp_pos || cmp_hit || tau \u003E= max_on - LM_T_EPS) {\n                if (ocp_pos) {\n                    st-\u003Eocp_cycle = 1;\n                }\n                st-\u003Et_state1_dur = tau;\n                st-\u003Estate = 2;\n                st-\u003Et_state_enter = time_s;\n                st-\u003Etripped = (ocp_pos || cmp_hit) ? 1 : 3;\n                changed = 1;\n            }\n        } else if (st-\u003Eregime == 3 \u0026\u0026 st-\u003Estate == 2) {\n            if (in_vals-\u003Ev_cs_diff \u003E= cfg-\u003Ev_cs_lim_v - LM_V_EPS \u0026\u0026 in_vals-\u003Ev_vin \u003E= in_vals-\u003Ev_vout) {\n                st-\u003Et_state1_dur = 0.0;\n                st-\u003Estate = 3;\n                st-\u003Et_state_enter = time_s;\n                st-\u003Etripped = 4;\n                st-\u003Eocp_cycle = 1;\n                changed = 1;\n            } else if (in_vals-\u003Ev_cs_diff \u003C= -cfg-\u003Ev_cs_lim_v \u002B LM_V_EPS \u0026\u0026 in_vals-\u003Ev_vout \u003E in_vals-\u003Ev_vin) {\n                st-\u003Estate = 1;\n                st-\u003Et_state_enter = time_s;\n                st-\u003Etripped = 5;\n                st-\u003Eocp_cycle = 1;\n                changed = 1;\n            }\n        } else if (st-\u003Eregime == 1 \u0026\u0026 st-\u003Estate == 2) {\n            int ocp_pos = (in_vals-\u003Ev_cs_diff \u003E= cfg-\u003Ev_cs_lim_v - LM_V_EPS) ? 1 : 0;\n            int cmp_hit = (v_ramp_cmp \u003E= v_cmd - LM_V_EPS \u0026\u0026 tau \u003E= LM_BUCK_BLANK_S - LM_T_EPS) ? 1 : 0;\n            if (ocp_pos || cmp_hit || tau \u003E= max_on - LM_T_EPS) {\n                if (ocp_pos) {\n                    st-\u003Eocp_cycle = 1;\n                }\n                st-\u003Etripped = (ocp_pos || cmp_hit) ? 1 : 3;\n                st-\u003Estate = 3;\n                st-\u003Et_state_enter = time_s;\n                changed = 1;\n            }\n        } else if (st-\u003Eregime == 2 \u0026\u0026 st-\u003Estate == 1 \u0026\u0026 st-\u003Etripped != 5) {\n            int ocp_pos = (in_vals-\u003Ev_cs_diff \u003E= cfg-\u003Ev_cs_lim_v - LM_V_EPS) ? 1 : 0;\n            int cmp_hit = (v_ramp_cmp \u003E= v_cmd - LM_V_EPS) ? 1 : 0;\n            if (ocp_pos || cmp_hit || tau \u003E= st-\u003Et_sw_cur - LM_BB_S1_GUARD_S - LM_T_EPS) {\n                if (ocp_pos) {\n                    st-\u003Eocp_cycle = 1;\n                }\n                st-\u003Et_state1_dur = t_mag;\n                st-\u003Estate = 3;\n                st-\u003Et_state_enter = time_s;\n                st-\u003Etripped = (ocp_pos || cmp_hit) ? 1 : 3;\n                changed = 1;\n            }\n        } else if (st-\u003Estate == 3) {\n            if (in_vals-\u003Ev_cs_diff \u003C= -cfg-\u003Ev_cs_lim_v \u002B LM_V_EPS) {\n                st-\u003Estate = 1;\n                st-\u003Et_state_enter = time_s;\n                st-\u003Etripped = 5;\n                st-\u003Eocp_cycle = 1;\n                changed = 1;\n            }\n        }\n\n        if (dcm \u0026\u0026 lm_is_tripped(st-\u003Etripped) \u0026\u0026 ((st-\u003Eregime == 3 \u0026\u0026 st-\u003Estate == 2) || st-\u003Estate == 3) \u0026\u0026 in_vals-\u003Ev_cs_diff \u003C= 0.0) {\n            st-\u003Estate = 0;\n            changed = 1;\n        }\n\n        lm_add_event(\u0026ev, st-\u003Et_clk \u002B st-\u003Et_sw_cur, time_s);\n        if (st-\u003Eregime == 2 \u0026\u0026 st-\u003Estate == 2 \u0026\u0026 st-\u003Etripped == 0) {\n            lm_add_event(\u0026ev, st-\u003Et_clk \u002B t_ii_end, time_s);\n            if (cfg-\u003El_est_h \u003E 0.0 \u0026\u0026 cfg-\u003Er_cs_est_ohm \u003E 0.0) {\n                double dv_s2 = cfg-\u003Er_cs_est_ohm * (in_vals-\u003Ev_vin - in_vals-\u003Ev_vout) / cfg-\u003El_est_h;\n                if (dv_s2 \u003E 0.0 \u0026\u0026 in_vals-\u003Ev_cs_diff \u003C cfg-\u003Ev_cs_lim_v) {\n                    lm_add_event(\u0026ev, time_s \u002B (cfg-\u003Ev_cs_lim_v - in_vals-\u003Ev_cs_diff) / dv_s2, time_s);\n                } else if (dv_s2 \u003C 0.0 \u0026\u0026 in_vals-\u003Ev_cs_diff \u003E -cfg-\u003Ev_cs_lim_v) {\n                    lm_add_event(\u0026ev, time_s \u002B (-cfg-\u003Ev_cs_lim_v - in_vals-\u003Ev_cs_diff) / dv_s2, time_s);\n                }\n            }\n        }\n        if (st-\u003Eregime == 3 \u0026\u0026 st-\u003Estate == 2) {\n            if (cfg-\u003El_est_h \u003E 0.0 \u0026\u0026 cfg-\u003Er_cs_est_ohm \u003E 0.0) {\n                double dv_s2 = cfg-\u003Er_cs_est_ohm * (in_vals-\u003Ev_vin - in_vals-\u003Ev_vout) / cfg-\u003El_est_h;\n                if (dv_s2 \u003E 0.0 \u0026\u0026 in_vals-\u003Ev_cs_diff \u003C cfg-\u003Ev_cs_lim_v) {\n                    lm_add_event(\u0026ev, time_s \u002B lm_max((cfg-\u003Ev_cs_lim_v - in_vals-\u003Ev_cs_diff) / dv_s2, LM_PRED_FLOOR_S), time_s);\n                } else if (dv_s2 \u003C 0.0 \u0026\u0026 in_vals-\u003Ev_cs_diff \u003E -cfg-\u003Ev_cs_lim_v) {\n                    lm_add_event(\u0026ev, time_s \u002B lm_max((-cfg-\u003Ev_cs_lim_v - in_vals-\u003Ev_cs_diff) / dv_s2, LM_PRED_FLOOR_S), time_s);\n                }\n            }\n        }\n        if (st-\u003Estate == 3 \u0026\u0026 cfg-\u003El_est_h \u003E 0.0 \u0026\u0026 cfg-\u003Er_cs_est_ohm \u003E 0.0 \u0026\u0026 in_vals-\u003Ev_vout \u003E 0.0 \u0026\u0026 in_vals-\u003Ev_cs_diff \u003E -cfg-\u003Ev_cs_lim_v) {\n            double dv_s3 = -cfg-\u003Er_cs_est_ohm * in_vals-\u003Ev_vout / cfg-\u003El_est_h;\n            if (dv_s3 \u003C 0.0) {\n                lm_add_event(\u0026ev, time_s \u002B lm_max((-cfg-\u003Ev_cs_lim_v - in_vals-\u003Ev_cs_diff) / dv_s3, LM_PRED_FLOOR_S), time_s);\n            }\n        }\n        if (st-\u003Eregime == 1 \u0026\u0026 st-\u003Estate == 2) {\n            lm_add_event(\u0026ev, st-\u003Et_clk \u002B LM_BUCK_BLANK_S, time_s);\n            lm_add_event(\u0026ev, st-\u003Et_clk \u002B max_on, time_s);\n        }\n        if (st-\u003Eregime == 3 \u0026\u0026 st-\u003Estate == 1) {\n            lm_add_event(\u0026ev, st-\u003Et_clk \u002B max_on, time_s);\n        }\n        if (st-\u003Eregime == 2 \u0026\u0026 st-\u003Estate == 1) {\n            lm_add_event(\u0026ev, st-\u003Et_clk \u002B st-\u003Et_sw_cur - LM_BB_S1_GUARD_S, time_s);\n        }\n        in_mag = ((st-\u003Eregime == 3 \u0026\u0026 st-\u003Estate == 1 \u0026\u0026 st-\u003Etripped != 5) || (st-\u003Eregime == 1 \u0026\u0026 st-\u003Estate == 2) || (st-\u003Eregime == 2 \u0026\u0026 st-\u003Estate == 1 \u0026\u0026 st-\u003Etripped != 5)) ? 1 : 0;\n        if (in_mag) {\n            double v_l = (st-\u003Estate == 1) ? in_vals-\u003Ev_vin : (in_vals-\u003Ev_vin - in_vals-\u003Ev_vout);\n            double dv_analytic = 0.0;\n            double dv_dt, m_total, margin, t_mag_now, v_slope_now;\n            if (cfg-\u003El_est_h \u003E 0.0) {\n                dv_analytic = cfg-\u003Ea_cs_v_per_v * cfg-\u003Er_cs_est_ohm * (v_l / cfg-\u003El_est_h);\n            }\n            t_mag_now = lm_max(time_s - st-\u003Et_state_enter, 0.0);\n            v_slope_now = (st-\u003Eregime == 1) ? (s_e * (t_mag_now - max_on)) : (s_e * t_mag_now);\n            dv_dt = (st-\u003Elearned_dvcs_dt \u003E LM_SLOPE_MIN_V_PER_S \u0026\u0026 t_mag_now \u003E LM_PRED_MIN_TMAG_S) ? st-\u003Elearned_dvcs_dt : dv_analytic;\n            m_total = dv_dt \u002B s_e;\n            margin = v_cmd - (cfg-\u003Ea_cs_v_per_v * in_vals-\u003Ev_cs_diff \u002B v_slope_now);\n            if (m_total \u003E LM_SLOPE_MIN_V_PER_S \u0026\u0026 margin \u003E 0.0) {\n                lm_add_event(\u0026ev, time_s \u002B lm_max(margin / m_total, LM_PRED_FLOOR_S), time_s);\n            }\n            if (cfg-\u003El_est_h \u003E 0.0 \u0026\u0026 cfg-\u003Er_cs_est_ohm \u003E 0.0 \u0026\u0026 v_l \u003E 0.0 \u0026\u0026 in_vals-\u003Ev_cs_diff \u003C cfg-\u003Ev_cs_lim_v) {\n                double dv_cs_raw = cfg-\u003Er_cs_est_ohm * (v_l / cfg-\u003El_est_h);\n                if (dv_cs_raw \u003E 0.0) {\n                    lm_add_event(\u0026ev, time_s \u002B lm_max((cfg-\u003Ev_cs_lim_v - in_vals-\u003Ev_cs_diff) / dv_cs_raw, LM_PRED_FLOOR_S), time_s);\n                }\n            }\n        }\n        if (dcm \u0026\u0026 lm_is_tripped(st-\u003Etripped) \u0026\u0026 ((st-\u003Eregime == 3 \u0026\u0026 st-\u003Estate == 2) || st-\u003Estate == 3) \u0026\u0026 in_vals-\u003Ev_cs_diff \u003E 0.0 \u0026\u0026 cfg-\u003El_est_h \u003E 0.0) {\n            double v_l_d = (st-\u003Estate == 3) ? -in_vals-\u003Ev_vout : (in_vals-\u003Ev_vin - in_vals-\u003Ev_vout);\n            double dvcs_dt = cfg-\u003Er_cs_est_ohm * v_l_d / cfg-\u003El_est_h;\n            if (dvcs_dt \u003C 0.0) {\n                lm_add_event(\u0026ev, time_s \u002B in_vals-\u003Ev_cs_diff / (-dvcs_dt), time_s);\n            }\n        }\n    }\n\n    ovp1_enabled = (st-\u003Eactive \u0026\u0026 st-\u003Ess_done \u0026\u0026 !st-\u003Epsm_mode) ? 1 : 0;\n    if (!ovp1_enabled) {\n        if (st-\u003Eovp1) {\n            st-\u003Eovp1 = 0;\n            changed = 1;\n        }\n        st-\u003Eovp1_pending = 0;\n    } else if (!st-\u003Eovp1) {\n        if (v_fb_eff \u003E cfg-\u003Eovp1_rise_frac * v_ref_eff) {\n            if (!st-\u003Eovp1_pending) {\n                st-\u003Eovp1_pending = 1;\n                st-\u003Et_ovp1_start = time_s;\n            }\n            if (time_s - st-\u003Et_ovp1_start \u003E= cfg-\u003Etd_ovp1_s - LM_T_EPS) {\n                st-\u003Eovp1 = 1;\n                st-\u003Eovp1_pending = 0;\n                changed = 1;\n            }\n        } else {\n            st-\u003Eovp1_pending = 0;\n        }\n    } else if (v_fb_eff \u003C cfg-\u003Eovp1_fall_frac * v_ref_eff) {\n        st-\u003Eovp1 = 0;\n        changed = 1;\n    }\n\n    if (!st-\u003Eactive || !st-\u003Ess_done) {\n        if (st-\u003Epg_ok) {\n            st-\u003Epg_ok = 0;\n            changed = 1;\n        }\n    } else if (!st-\u003Epg_ok \u0026\u0026 v_fb_eff \u003E= cfg-\u003Epg_rise_frac * v_ref_eff) {\n        st-\u003Epg_ok = 1;\n        changed = 1;\n    } else if (st-\u003Epg_ok \u0026\u0026 v_fb_eff \u003C cfg-\u003Epg_fall_frac * v_ref_eff) {\n        st-\u003Epg_ok = 0;\n        changed = 1;\n    }\n\n    if (st-\u003Euvlo_fall_pending) {\n        lm_add_event(\u0026ev, st-\u003Et_uvlo_fall_start \u002B cfg-\u003Etd_uvlo_s, time_s);\n    }\n    if (st-\u003Evdet_fall_pending) {\n        lm_add_event(\u0026ev, st-\u003Et_vdet_fall_start \u002B cfg-\u003Etd_uvlo_s, time_s);\n    }\n    if (st-\u003Eovp1_pending) {\n        lm_add_event(\u0026ev, st-\u003Et_ovp1_start \u002B cfg-\u003Etd_ovp1_s, time_s);\n    }\n    if (st-\u003Edtrk_active) {\n        lm_add_event(\u0026ev, st-\u003Edtrk_last_edge_t \u002B cfg-\u003Edtrk_timeout_s, time_s);\n    }\n    if (st-\u003Ehiccup_off) {\n        lm_add_event(\u0026ev, st-\u003Et_hiccup_end, time_s);\n    }\n    st-\u003Enext_ev_time = (ev \u003C 1e299) ? ev : -1.0;\n\n    if (st-\u003Eactive) {\n        double v_err = v_ref_eff - v_fb_eff;\n        i_ea = 0.0;\n        if (cfg-\u003Ei_ea_max_a \u003E 0.0) {\n            i_ea = cfg-\u003Ei_ea_max_a * tanh((cfg-\u003Egm_ea_s * v_err) / cfg-\u003Ei_ea_max_a);\n        }\n        if (in_vals-\u003Ev_comp \u003E cfg-\u003Ev_comp_hi_v - rolloff \u0026\u0026 i_ea \u003E 0.0) {\n            i_ea *= lm_clamp((cfg-\u003Ev_comp_hi_v - in_vals-\u003Ev_comp) / rolloff, 0.0, 1.0);\n        }\n        if (in_vals-\u003Ev_comp \u003C cfg-\u003Ev_comp_lo_v \u002B rolloff \u0026\u0026 i_ea \u003C 0.0) {\n            i_ea *= lm_clamp((in_vals-\u003Ev_comp - cfg-\u003Ev_comp_lo_v) / rolloff, 0.0, 1.0);\n        }\n        i_comp = i_ea;\n        if (in_vals-\u003Ev_comp \u003E cfg-\u003Ev_comp_hi_v) {\n            i_comp -= (in_vals-\u003Ev_comp - cfg-\u003Ev_comp_hi_v) / r_clamp;\n        } else if (in_vals-\u003Ev_comp \u003C cfg-\u003Ev_comp_lo_v) {\n            i_comp \u002B= (cfg-\u003Ev_comp_lo_v - in_vals-\u003Ev_comp) / r_clamp;\n        }\n    } else {\n        double v_scale = lm_max(cfg-\u003Ev_comp_lo_v, rolloff);\n        i_comp = (cfg-\u003Ei_ea_max_a \u003E 0.0) ? (-cfg-\u003Ei_ea_max_a * tanh(in_vals-\u003Ev_comp / v_scale)) : 0.0;\n    }\n\n    i_imon = 0.0;\n    if (st-\u003Ecl_en) {\n        if (st-\u003Eactive) {\n            double v_pol = st-\u003Eneg_ilim_polarity ? -in_vals-\u003Ev_isns_diff : in_vals-\u003Ev_isns_diff;\n            double err = v_pol - cfg-\u003Edv_isns_lim_v;\n            double i_im = 0.0;\n            if (cfg-\u003Ei_ilim_max_a \u003E 0.0) {\n                i_im = cfg-\u003Ei_ilim_max_a * tanh((cfg-\u003Egm_ilim_s * err) / cfg-\u003Ei_ilim_max_a);\n            }\n            if (in_vals-\u003Ev_imon \u003E cfg-\u003Ev_comp_hi_v - rolloff \u0026\u0026 i_im \u003E 0.0) {\n                i_im *= lm_clamp((cfg-\u003Ev_comp_hi_v - in_vals-\u003Ev_imon) / rolloff, 0.0, 1.0);\n            }\n            if (in_vals-\u003Ev_imon \u003C cfg-\u003Ev_comp_lo_v \u002B rolloff \u0026\u0026 i_im \u003C 0.0) {\n                i_im *= lm_clamp((in_vals-\u003Ev_imon - cfg-\u003Ev_comp_lo_v) / rolloff, 0.0, 1.0);\n            }\n            i_imon = i_im;\n            if (in_vals-\u003Ev_imon \u003E cfg-\u003Ev_comp_hi_v) {\n                i_imon -= (in_vals-\u003Ev_imon - cfg-\u003Ev_comp_hi_v) / r_clamp;\n            } else if (in_vals-\u003Ev_imon \u003C cfg-\u003Ev_comp_lo_v) {\n                i_imon \u002B= (cfg-\u003Ev_comp_lo_v - in_vals-\u003Ev_imon) / r_clamp;\n            }\n        } else {\n            double v_scale = lm_max(cfg-\u003Ev_comp_lo_v, rolloff);\n            i_imon = (cfg-\u003Ei_ilim_max_a \u003E 0.0) ? (-cfg-\u003Ei_ilim_max_a * tanh(in_vals-\u003Ev_imon / v_scale)) : 0.0;\n        }\n    } else if (st-\u003Een_on) {\n        double v_hi = in_vals-\u003Ev_vcc - LM_IMON_HEADROOM_V;\n        i_imon = cfg-\u003Egm_imon_s * lm_clamp(in_vals-\u003Ev_isns_diff, 0.0, LM_ISNS_MAX_V);\n        if (in_vals-\u003Ev_imon \u003E v_hi - rolloff \u0026\u0026 i_imon \u003E 0.0) {\n            i_imon *= lm_clamp((v_hi - in_vals-\u003Ev_imon) / rolloff, 0.0, 1.0);\n        }\n        if (in_vals-\u003Ev_imon \u003E v_hi) {\n            i_imon -= (in_vals-\u003Ev_imon - v_hi) / r_clamp;\n        }\n    }\n\n    if (st-\u003Eactive) {\n        i_ss = cfg-\u003Ei_ss_charge_a * lm_clamp((cfg-\u003Ev_ss_clamp_v - in_vals-\u003Ev_ss_atrk) / rolloff, 0.0, 1.0);\n    } else {\n        i_ss = 0.0;\n    }\n\n    supply = lm_max(in_vals-\u003Ev_vin, in_vals-\u003Ev_bias);\n    switching = (st-\u003Eactive \u0026\u0026 !st-\u003Eovp2) ? 1 : 0;\n    drv = lm_max(in_vals-\u003Ev_vcc, 0.0);\n    if (switching) {\n        if (st-\u003Estate == 1) {\n            v_ho1 = drv;\n            v_lo2 = drv;\n        } else if (st-\u003Estate == 2) {\n            v_ho1 = drv;\n            v_ho2 = drv;\n        } else if (st-\u003Estate == 3) {\n            v_lo1 = drv;\n            v_ho2 = drv;\n        }\n    }\n\n    if (!(st-\u003Euvlo_ok \u0026\u0026 st-\u003Evcc_ok)) {\n        fault |= LM51770_FAULT_UVLO;\n    }\n    if (!st-\u003Evdet_ok) {\n        fault |= LM51770_FAULT_VDET;\n    }\n    if (st-\u003Eovp1) {\n        fault |= LM51770_FAULT_OVP1;\n    }\n    if (st-\u003Eovp2) {\n        fault |= LM51770_FAULT_OVP2;\n    }\n    if (st-\u003Eocp_now || (st-\u003Eactive \u0026\u0026 st-\u003Eocp_cycle)) {\n        fault |= LM51770_FAULT_OCP;\n    }\n    if (st-\u003Eactive \u0026\u0026 !st-\u003Epg_ok) {\n        fault |= LM51770_FAULT_PG_BAD;\n    }\n\n    out_vals-\u003Ev_ho1 = v_ho1;\n    out_vals-\u003Ev_lo1 = v_lo1;\n    out_vals-\u003Ev_lo2 = v_lo2;\n    out_vals-\u003Ev_ho2 = v_ho2;\n    out_vals-\u003Ev_ho1_ll = v_ho1;\n    out_vals-\u003Ev_ho2_ll = v_ho2;\n    out_vals-\u003Ei_comp = i_comp;\n    out_vals-\u003Ei_imon = i_imon;\n    out_vals-\u003Ei_ss = i_ss;\n    out_vals-\u003Ei_uvlo_hyst = (st-\u003Een_on \u0026\u0026 !st-\u003Euvlo_ok) ? cfg-\u003Ei_uvlo_hyst_a : 0.0;\n    out_vals-\u003Ev_vcc_cmd = (supply \u003E LM_VCC_SUPPLY_MIN_V \u0026\u0026 st-\u003Een_on) ? lm_min(cfg-\u003Ev_vcc_nom_v, supply) : 0.0;\n    out_vals-\u003Enflt_pull_low = (st-\u003Eovp1 || st-\u003Eovp2 || (st-\u003Een_on \u0026\u0026 (!st-\u003Eactive || !st-\u003Epg_ok))) ? 1.0 : 0.0;\n    out_vals-\u003Eregime_id = st-\u003Eactive ? (double)st-\u003Eregime : 0.0;\n    out_vals-\u003Estate_id = switching ? (double)st-\u003Estate : 0.0;\n    out_vals-\u003Ef_sw_hz = st-\u003Eactive ? (1.0 / st-\u003Et_sw_cur) : lm_fsw_nom_hz(cfg, in_vals-\u003Ei_rt);\n    out_vals-\u003Efault_mask = (double)fault;\n    out_vals-\u003Ev_ref_eff = v_ref_eff;\n    out_vals-\u003Ev_comp_eff = v_comp_eff;\n    out_vals-\u003Ev_ipeak_clamp_lo = (st-\u003Ecl_en \u0026\u0026 st-\u003Eneg_ilim_polarity \u0026\u0026 st-\u003Eactive) ? in_vals-\u003Ev_imon : 0.0;\n    out_vals-\u003Ess_discharge = st-\u003Eactive ? 0.0 : 1.0;\n\n    st-\u003Eprev_time = time_s;\n    st-\u003Eprev_vcs = in_vals-\u003Ev_cs_diff;\n    return changed;\n}\n\ndouble lm51770_next_event_time(const Lm51770State* st, double time_s)\n{\n    if (st-\u003Enext_ev_time \u003E time_s \u002B LM_EV_EPS) {\n        return st-\u003Enext_ev_time;\n    }\n    return -1.0;\n}\nstatic const Lm51770Config LM_CFG = {\n    .v_ref_v = 1,\n    .gm_ea_s = 0.00059999999999999995,\n    .i_ea_max_a = 0.00014999999999999999,\n    .v_comp_lo_v = 0.23999999999999999,\n    .v_comp_hi_v = 1.25,\n    .v_comp_cl0_v = 0.745,\n    .a_cs_v_per_v = 10,\n    .v_cs_lim_v = 0.050000000000000003,\n    .gm_ilim_s = 0.00020000000000000001,\n    .gm_imon_s = 0.001,\n    .i_ilim_max_a = 0.00014999999999999999,\n    .dv_isns_lim_v = 0.050000000000000003,\n    .v_en_rise_v = 0.63,\n    .v_en_fall_v = 0.59999999999999998,\n    .v_uvlo_rise_v = 1.25,\n    .v_uvlo_fall_v = 1.2,\n    .i_uvlo_hyst_a = 5.0000000000000004e-06,\n    .td_uvlo_s = 3.0000000000000001e-05,\n    .v_vdet_rise_v = 3.3999999999999999,\n    .v_vdet_fall_v = 2.7000000000000002,\n    .v_vcc_nom_v = 5,\n    .v_vcc_uvlo_rise_v = 3.4500000000000002,\n    .v_vcc_uvlo_fall_v = 3.25,\n    .i_ss_charge_a = 1.0000000000000001e-05,\n    .v_ss_clamp_v = 5,\n    .v_rt_reg_v = 0.75,\n    .rt_gain_ohm_per_s = 30300000000,\n    .rt_offset_s = 2e-08,\n    .slope_gain_v_per_as = 50000000,\n    .drss_span_frac = 0.078,\n    .drss_lf_amp_frac = 0.058000000000000003,\n    .drss_hf_amp_frac = 0.02,\n    .drss_fmod_hz = 2000,\n    .v_dtrk_hi_v = 1.1899999999999999,\n    .v_dtrk_lo_v = 0.40999999999999998,\n    .fc_dtrk_lpf_hz = 35000,\n    .dtrk_timeout_s = 6.0000000000000002e-06,\n    .ovp1_rise_frac = 1.1000000000000001,\n    .ovp1_fall_frac = 1.05,\n    .td_ovp1_s = 1.0000000000000001e-05,\n    .v_ovp2_rise_v = 83.5,\n    .v_ovp2_fall_v = 80.5,\n    .pg_rise_frac = 0.94999999999999996,\n    .pg_fall_frac = 0.90000000000000002,\n    .v_mode_hi_v = 1.1899999999999999,\n    .v_mode_lo_v = 0.40999999999999998,\n    .v_ifb_sel_v = 2.5,\n    .r_clamp_ohm = 200,\n    .ea_rolloff_v = 0.0050000000000000001,\n    .l_est_h = 4.6999999999999999e-06,\n    .r_cs_est_ohm = 0.001,\n    .f_sw_default_hz = 200000,\n    .r_slope_default_ohm = 182000,\n    .r_cfg_default_ohm = 511,\n    .dtrk_init_lpf_v = 1,\n    .cfg_default_index = 1,\n    .init_steady_state = 1,\n    .sync_init_low = 0\n};\ntypedef struct {\n    Lm51770State st;\n} model_data;\nmodel_data data;\nvoid initialize() {\n    memset(\u0026data, 0, sizeof(data));\n    lm51770_init(\u0026data.st, \u0026LM_CFG);\n}\nvoid calculate_outputs(double* outputs, double* inputs, double time, double time_step) {\n    Lm51770Inputs in_vals;\n    Lm51770Outputs out_vals;\n    int changed;\n    memset(\u0026in_vals, 0, sizeof(in_vals));\n    memset(\u0026out_vals, 0, sizeof(out_vals));\n    in_vals.v_vin = inputs[0];\n    in_vals.v_bias = inputs[1];\n    in_vals.v_vout = inputs[2];\n    in_vals.v_vcc = inputs[3];\n    in_vals.v_en_uvlo = inputs[4];\n    in_vals.v_fb = inputs[5];\n    in_vals.v_comp = inputs[6];\n    in_vals.v_ss_atrk = inputs[7];\n    in_vals.v_dtrk = inputs[8];\n    in_vals.v_mode = inputs[9];\n    in_vals.v_sync = inputs[10];\n    in_vals.v_cs_diff = inputs[11];\n    in_vals.v_isns_diff = inputs[12];\n    in_vals.v_imon = inputs[13];\n    in_vals.i_rt = inputs[14];\n    in_vals.i_slope = inputs[15];\n    in_vals.i_cfg = inputs[16];\n    changed = lm51770_step(\u0026LM_CFG, \u0026data.st, \u0026in_vals, time, time_step, \u0026out_vals);\n    outputs[0] = out_vals.v_ho1;\n    outputs[1] = out_vals.v_lo1;\n    outputs[2] = out_vals.v_lo2;\n    outputs[3] = out_vals.v_ho2;\n    outputs[4] = out_vals.v_ho1_ll;\n    outputs[5] = out_vals.v_ho2_ll;\n    outputs[6] = out_vals.i_comp;\n    outputs[7] = out_vals.i_imon;\n    outputs[8] = out_vals.i_ss;\n    outputs[9] = out_vals.i_uvlo_hyst;\n    outputs[10] = out_vals.v_vcc_cmd;\n    outputs[11] = out_vals.nflt_pull_low;\n    outputs[12] = out_vals.regime_id;\n    outputs[13] = out_vals.state_id;\n    outputs[14] = out_vals.f_sw_hz;\n    outputs[15] = out_vals.fault_mask;\n    outputs[16] = out_vals.v_ref_eff;\n    outputs[17] = out_vals.v_comp_eff;\n    outputs[18] = out_vals.v_ipeak_clamp_lo;\n    outputs[19] = out_vals.ss_discharge;\n    if (changed) {\n        discontinuity_event();\n    }\n}\nvoid terminate() {\n}\ndouble next_discontinuity_event(double time, double time_step) {\n    double t_next;\n    (void)time_step;\n    t_next = lm51770_next_event_time(\u0026data.st, time);\n    if (t_next \u003E time) {\n        return t_next;\n    }\n    return SIMBA_EVENT_TIME_UNDEFINED;\n}\nvoid* snapshot(snapshot_mode mode, void* snapshot_ptr) {\n    model_data* model_data_ptr;\n    switch (mode) {\n        case SNAPSHOT_CREATE:\n            model_data_ptr = (model_data*)malloc(sizeof(model_data));\n            if (model_data_ptr == 0) return 0;\n            *model_data_ptr = data;\n            return (void*)model_data_ptr;\n        case SNAPSHOT_UPDATE:\n            model_data_ptr = (model_data*)snapshot_ptr;\n            *model_data_ptr = data;\n            return snapshot_ptr;\n        case SNAPSHOT_LOAD:\n            model_data_ptr = (model_data*)snapshot_ptr;\n            data = *model_data_ptr;\n            return snapshot_ptr;\n        case SNAPSHOT_DELETE:\n            free(snapshot_ptr);\n            return 0;\n    }\n    return 0;\n}\n",
               "Name": "IC_CORE",
@@ -1738,7 +1738,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "DRV_HO1",
-            "ID": "aaf7e573-f6fb-4294-aa82-65581e901691",
+            "ID": "d378d65d-69c2-4d4f-a31a-ddad9e818028",
             "Parameters": {
               "Name": "DRV_HO1"
             },
@@ -1766,7 +1766,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_HO1",
-            "ID": "940bff8f-6b72-46e6-9ac8-be6c3769915e",
+            "ID": "e010e2da-198e-40ed-9359-07a1e8ed6c13",
             "Parameters": {
               "Name": "R_HO1",
               "Value": "1.0"
@@ -1806,7 +1806,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "HO1",
-            "ID": "d3e57d79-e457-4bad-b374-04c3f18aa543",
+            "ID": "8341d295-8993-4c09-96b5-5f7839839513",
             "Parameters": {
               "Name": "HO1"
             },
@@ -1834,7 +1834,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "DRV_LO1",
-            "ID": "b1694671-933a-4359-bc8b-30357cc5c926",
+            "ID": "fb9e7599-dbdf-423a-ab43-81c05726f0da",
             "Parameters": {
               "Name": "DRV_LO1"
             },
@@ -1862,7 +1862,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_LO1",
-            "ID": "eba79963-cff8-45cd-a5db-a386781b3cc9",
+            "ID": "0e906607-c2c0-4640-a437-ebe5dfe7a5d5",
             "Parameters": {
               "Name": "R_LO1",
               "Value": "1.0"
@@ -1902,7 +1902,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "LO1",
-            "ID": "139ccf9b-87c4-4c6b-981d-94310543527a",
+            "ID": "00258be4-94a0-49f5-b513-72acd44132ad",
             "Parameters": {
               "Name": "LO1"
             },
@@ -1930,7 +1930,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "DRV_HO2",
-            "ID": "15cf9542-7cf6-4306-aee4-03bc6feeec78",
+            "ID": "bd3d49ac-c4ea-40eb-a1fd-c304b0fad154",
             "Parameters": {
               "Name": "DRV_HO2"
             },
@@ -1958,7 +1958,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_HO2",
-            "ID": "1c074e60-39e3-41fe-a6f8-68cb71b32773",
+            "ID": "b59659df-a17b-4377-b4c4-c85ebcaa7814",
             "Parameters": {
               "Name": "R_HO2",
               "Value": "1.0"
@@ -1998,7 +1998,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "HO2",
-            "ID": "41585713-2519-418c-b581-7eff6a801020",
+            "ID": "d5e1908c-a8aa-40e0-bd72-5201ac80d23b",
             "Parameters": {
               "Name": "HO2"
             },
@@ -2026,7 +2026,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "DRV_LO2",
-            "ID": "27c42089-97b0-4586-a0f9-0f7d021472f9",
+            "ID": "dccd00ae-8b39-4b04-9b14-ec7c126dd14e",
             "Parameters": {
               "Name": "DRV_LO2"
             },
@@ -2054,7 +2054,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_LO2",
-            "ID": "cdd1c8e6-3c1f-448b-8de9-ac17b855eb70",
+            "ID": "df2eac2c-c95d-4f45-80d6-fb3154be0021",
             "Parameters": {
               "Name": "R_LO2",
               "Value": "1.0"
@@ -2094,7 +2094,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "LO2",
-            "ID": "fb75de98-e69c-434f-b357-cbf39692376e",
+            "ID": "8ab07a66-2e5c-48c5-99eb-c3f2201b4631",
             "Parameters": {
               "Name": "LO2"
             },
@@ -2122,7 +2122,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "DRV_HO1_LL",
-            "ID": "95af5442-730a-4970-9b2a-3e6ac07cc82d",
+            "ID": "a3c83c31-27b8-4b6a-8243-8214de5dd91d",
             "Parameters": {
               "Name": "DRV_HO1_LL"
             },
@@ -2150,7 +2150,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_HO1_LL",
-            "ID": "e264b2a7-8389-4232-8f39-43948b7b9b67",
+            "ID": "0eec23f6-5899-4f05-adf1-2787dd9420a7",
             "Parameters": {
               "Name": "R_HO1_LL",
               "Value": "1.0"
@@ -2190,7 +2190,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "HO1_LL",
-            "ID": "00f1cbfc-004b-4158-a6bf-ca2e0018ede5",
+            "ID": "690e878e-4205-42fe-96d7-168f5017d422",
             "Parameters": {
               "Name": "HO1_LL"
             },
@@ -2218,7 +2218,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "DRV_HO2_LL",
-            "ID": "66e27f7a-b13a-4a1b-8d98-f0ff0e4d4aea",
+            "ID": "582c1a32-a6e0-47a2-b83c-198b23e68fe6",
             "Parameters": {
               "Name": "DRV_HO2_LL"
             },
@@ -2246,7 +2246,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_HO2_LL",
-            "ID": "96018260-b432-4a6e-b8a8-a49793c0b439",
+            "ID": "d336106a-f62c-44dd-bff9-35648eaf56a6",
             "Parameters": {
               "Name": "R_HO2_LL",
               "Value": "1.0"
@@ -2286,7 +2286,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "HO2_LL",
-            "ID": "88f7fc97-53ae-4f49-a113-d89de1021965",
+            "ID": "a7284ebf-3c81-475a-8031-ed525a804694",
             "Parameters": {
               "Name": "HO2_LL"
             },
@@ -2314,7 +2314,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "CCS_COMP",
-            "ID": "471162a3-ed93-4480-93ec-f5246523bc1a",
+            "ID": "bd4f1114-2d33-437d-a576-375d896409ec",
             "Parameters": {
               "Name": "CCS_COMP"
             },
@@ -2342,7 +2342,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "CCS_IMON",
-            "ID": "e1aac624-b276-4459-b2e0-c8c3a5cbd73a",
+            "ID": "6db28a8b-3fef-4321-b263-723997fe8e11",
             "Parameters": {
               "Name": "CCS_IMON"
             },
@@ -2370,7 +2370,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "CCS_SS",
-            "ID": "d94a3d38-2808-47d1-8263-e3c7d0608b4b",
+            "ID": "a1bd6d2f-7331-4df3-aefc-635bd257985b",
             "Parameters": {
               "Name": "CCS_SS"
             },
@@ -2398,7 +2398,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "CCS_UVLO",
-            "ID": "f9774990-470f-498f-8953-59787b3a21cf",
+            "ID": "69098570-99f0-4074-af39-f12476fe115b",
             "Parameters": {
               "Name": "CCS_UVLO"
             },
@@ -2426,7 +2426,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "BUF_IMON_CL",
-            "ID": "b877fbd5-088a-4f36-ac09-0ae27e7f422d",
+            "ID": "a7db68e9-ffd4-4c27-a7ca-f1ed693417fa",
             "Parameters": {
               "Name": "BUF_IMON_CL"
             },
@@ -2454,7 +2454,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_IMON_CL",
-            "ID": "0e3b7dc2-f48a-4d64-863c-cd8f372bbaa4",
+            "ID": "ceea394c-b07d-4f2e-af35-dfdce9bd3269",
             "Parameters": {
               "Name": "R_IMON_CL",
               "Value": "200.0"
@@ -2494,7 +2494,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "D_IMON_CL",
-            "ID": "65cc2f37-058f-4b8e-a256-d9408dd81393",
+            "ID": "eb4eeaa7-194d-47cf-a4e2-bf13034256ce",
             "Parameters": {
               "Name": "D_IMON_CL",
               "Rd": "5.0",
@@ -2546,7 +2546,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "LDO_VCC",
-            "ID": "30651e80-2da1-47e0-b833-0c014da53a4f",
+            "ID": "f7f48877-cde2-414f-a2ac-8cbb13186b28",
             "Parameters": {
               "Name": "LDO_VCC"
             },
@@ -2574,7 +2574,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_VCC_LDO",
-            "ID": "7ccee21c-9051-4302-8399-db3f4973615f",
+            "ID": "376191d6-ef5a-4bc5-8ee5-ee9552d73694",
             "Parameters": {
               "Name": "R_VCC_LDO",
               "Value": "1.0"
@@ -2614,7 +2614,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "VCC",
-            "ID": "d94245ce-9ca5-4b70-8570-7a84c8fcf01f",
+            "ID": "7153f91a-9296-4656-af13-9585e2cb8eb6",
             "Parameters": {
               "Name": "VCC"
             },
@@ -2642,7 +2642,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "D_BST1",
-            "ID": "910c3b5b-f4a3-4913-a6c3-0512f82d08ff",
+            "ID": "d7485e19-d52b-43c3-9fc2-a6b1aa5cd9f8",
             "Parameters": {
               "Name": "D_BST1",
               "Rd": "2.0",
@@ -2694,7 +2694,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "HB1",
-            "ID": "16b69b34-bee0-4a51-936d-11fd8bbec280",
+            "ID": "fb043778-d91f-4adf-bdcc-5fd55c260454",
             "Parameters": {
               "Name": "HB1"
             },
@@ -2722,7 +2722,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "D_BST2",
-            "ID": "3f8bca2a-c2c0-4c3c-a5c0-f202f03c757b",
+            "ID": "6282bd20-5573-4f87-a9f7-1cbadd86f4a0",
             "Parameters": {
               "Name": "D_BST2",
               "Rd": "2.0",
@@ -2774,7 +2774,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "HB2",
-            "ID": "c6b083b4-e464-48ad-835f-b9ce0f02e4f3",
+            "ID": "17fb1873-db3b-487f-9762-dfb045e942d6",
             "Parameters": {
               "Name": "HB2"
             },
@@ -2802,7 +2802,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "S_SS_DISCH",
-            "ID": "52349019-9ba0-439a-83fd-cf6366b7c675",
+            "ID": "b2575d79-3c58-4860-afb7-13d3a3427c07",
             "Parameters": {
               "Name": "S_SS_DISCH",
               "OffValue": "0.4",
@@ -2866,7 +2866,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "S_NFLT",
-            "ID": "408f27b7-ae8c-4596-803f-6f13c1332abd",
+            "ID": "b35cdb22-c6d9-4a0f-ae06-3884fa8c2e05",
             "Parameters": {
               "Name": "S_NFLT",
               "OffValue": "0.4",
@@ -2930,7 +2930,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_NFLT_OFF",
-            "ID": "89bcc857-222c-43f2-85d9-2c61e617975a",
+            "ID": "960ee448-791f-44e2-91c9-a162ec6aaf7c",
             "Parameters": {
               "Name": "R_NFLT_OFF",
               "Value": "10000000.0"
@@ -2970,7 +2970,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "nFLT",
-            "ID": "fc67700d-84f2-483d-9ce6-87d2630a58fc",
+            "ID": "eaee4d86-01b3-49ef-86aa-2cb6cbe9f37c",
             "Parameters": {
               "Name": "nFLT"
             },
@@ -2998,7 +2998,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "SC_REGIME",
-            "ID": "3e256b3a-4cb1-4718-a4f5-4b65301279c0",
+            "ID": "fc1ca1e3-f961-4be4-823a-097ef2c41ba9",
             "Parameters": {
               "Name": "SC_REGIME",
               "SamplingTime": "0.0"
@@ -3040,7 +3040,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "SC_STATE",
-            "ID": "abe94758-3e71-4856-aee7-3938b77979fe",
+            "ID": "63f5c751-d034-4bf7-b584-c9a096c3e8b3",
             "Parameters": {
               "Name": "SC_STATE",
               "SamplingTime": "0.0"
@@ -3082,7 +3082,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "SC_FSW",
-            "ID": "bebc9e6a-5881-4d49-b503-946e03701933",
+            "ID": "ad62fa1f-60bc-4481-bd95-3c17ba978069",
             "Parameters": {
               "Name": "SC_FSW",
               "SamplingTime": "0.0"
@@ -3124,7 +3124,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "SC_FAULT",
-            "ID": "d8649384-d4d6-4728-b9f4-94fd37b96218",
+            "ID": "3968e477-5722-4e15-ba02-e5d7e55868ca",
             "Parameters": {
               "Name": "SC_FAULT",
               "SamplingTime": "0.0"
@@ -3166,7 +3166,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "SC_VREF",
-            "ID": "79692c03-f94d-454f-bf0a-707e8754ff49",
+            "ID": "9bc6539f-5d2d-4800-8601-59e8570c31a8",
             "Parameters": {
               "Name": "SC_VREF",
               "SamplingTime": "0.0"
@@ -3208,7 +3208,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "SC_VCOMP_EFF",
-            "ID": "e81266bf-e7d3-46e7-8521-e1b9c31a677d",
+            "ID": "09199e87-5215-46d1-bc75-ab91a7f5e271",
             "Parameters": {
               "Name": "SC_VCOMP_EFF",
               "SamplingTime": "0.0"
@@ -3250,7 +3250,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_vin",
-            "ID": "ec19eb8a-6da0-4737-97fd-f3ca3c1164cc",
+            "ID": "6dbc2903-4912-411c-8845-c0895ec569c6",
             "Parameters": {
               "Name": "pin_vin"
             },
@@ -3278,7 +3278,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_vin",
-            "ID": "056a7447-0444-4ea9-8cba-9684cdabbe32",
+            "ID": "31c9e000-c94c-40d6-9e20-c5926bfbe895",
             "Parameters": {
               "Name": "pin_vin"
             },
@@ -3306,7 +3306,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_bias",
-            "ID": "042157e6-d397-46af-b9ed-90571bedf19d",
+            "ID": "b3a34614-b08f-42fd-8ca5-a177b8acfa2e",
             "Parameters": {
               "Name": "pin_bias"
             },
@@ -3334,7 +3334,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_bias",
-            "ID": "64f535c8-5875-4290-90de-94e4faf25d14",
+            "ID": "a982a924-a3f4-4793-923e-300392415f44",
             "Parameters": {
               "Name": "pin_bias"
             },
@@ -3362,7 +3362,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_vout",
-            "ID": "f738bd90-75b4-44d5-8d3e-88d9894708de",
+            "ID": "ee163c4c-d3bf-495d-b8c6-9e04a714bc81",
             "Parameters": {
               "Name": "pin_vout"
             },
@@ -3390,7 +3390,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_vout",
-            "ID": "7c683718-ba79-4e7b-8420-c3b963473c11",
+            "ID": "320bd9da-16bc-4a1e-aab5-8e4a290a6aa1",
             "Parameters": {
               "Name": "pin_vout"
             },
@@ -3418,7 +3418,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_en_uvlo",
-            "ID": "5da07653-e702-4261-8587-38f018841733",
+            "ID": "15c19d44-8880-4437-af9c-614b5527da1b",
             "Parameters": {
               "Name": "pin_en_uvlo"
             },
@@ -3446,7 +3446,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_en_uvlo",
-            "ID": "8cdb5832-e7a7-4ab2-9f99-e3aa41009b0c",
+            "ID": "4e3b39f4-9591-47a2-90f4-4c5c0a3838aa",
             "Parameters": {
               "Name": "pin_en_uvlo"
             },
@@ -3474,7 +3474,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_en_uvlo",
-            "ID": "9290e677-2dfd-4a21-b221-d5d3c46bcf6f",
+            "ID": "9c031a14-b9c6-4db6-83a4-3df52567e45f",
             "Parameters": {
               "Name": "pin_en_uvlo"
             },
@@ -3502,7 +3502,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_ss_atrk",
-            "ID": "0e946be5-decf-4f28-954a-601ce58bcc45",
+            "ID": "0fc45390-8a94-4da5-8cd9-c837b3c56e61",
             "Parameters": {
               "Name": "pin_ss_atrk"
             },
@@ -3530,7 +3530,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_ss_atrk",
-            "ID": "20a53cd3-784a-4b31-b1a7-8bdfd0b1cc48",
+            "ID": "178585a3-619a-4797-91ee-fbc555476fef",
             "Parameters": {
               "Name": "pin_ss_atrk"
             },
@@ -3558,7 +3558,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_ss_atrk",
-            "ID": "e7fbb066-20f9-4a1a-8c5b-84569155f21c",
+            "ID": "145086f2-6d11-427a-9b93-22998db17f8a",
             "Parameters": {
               "Name": "pin_ss_atrk"
             },
@@ -3586,7 +3586,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_ss_atrk",
-            "ID": "e07ef847-aed6-45cc-a72e-5a240263bf61",
+            "ID": "49471561-eedb-441e-be27-769ccb862fb6",
             "Parameters": {
               "Name": "pin_ss_atrk"
             },
@@ -3614,7 +3614,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_dtrk",
-            "ID": "580525b4-cd0e-40fd-97b3-e612bfe0c33a",
+            "ID": "70ae1b9c-1705-4c0c-8fab-dd9b139d95e1",
             "Parameters": {
               "Name": "pin_dtrk"
             },
@@ -3642,7 +3642,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_dtrk",
-            "ID": "0a949c51-7ec8-40b8-a0c3-38041c9f0021",
+            "ID": "3a948d87-ae20-48d0-b889-81f8d2f235a0",
             "Parameters": {
               "Name": "pin_dtrk"
             },
@@ -3670,7 +3670,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_fb",
-            "ID": "da9d50c8-6b94-4064-ad0c-6569d5896cec",
+            "ID": "6abed1eb-9164-44d0-bb56-3c4779a52171",
             "Parameters": {
               "Name": "pin_fb"
             },
@@ -3698,7 +3698,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_fb",
-            "ID": "668b19ab-14cc-47aa-88b6-df787f5822aa",
+            "ID": "7e0ddf17-1bcb-4e57-882e-f9bf77c92e9c",
             "Parameters": {
               "Name": "pin_fb"
             },
@@ -3726,7 +3726,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_comp",
-            "ID": "d626b803-5d72-4b69-af09-66970617c245",
+            "ID": "aa8c4e84-de07-47e0-9ec9-e11c230384c0",
             "Parameters": {
               "Name": "pin_comp"
             },
@@ -3754,7 +3754,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_comp",
-            "ID": "2f189d75-4fdf-4db7-a385-8933dc3985d1",
+            "ID": "3adbd79c-a9b9-45e2-ae50-e1458e1701b1",
             "Parameters": {
               "Name": "pin_comp"
             },
@@ -3782,7 +3782,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_comp",
-            "ID": "9cbc1d93-9903-4316-b242-e4548c691624",
+            "ID": "8d6b63c7-c45e-4dfe-8792-50ead9707ad2",
             "Parameters": {
               "Name": "pin_comp"
             },
@@ -3810,7 +3810,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_comp",
-            "ID": "e2847f04-8092-4854-9a9e-ed53cdd8be33",
+            "ID": "27252646-7f91-4535-98da-7dc2292d7c8a",
             "Parameters": {
               "Name": "pin_comp"
             },
@@ -3838,7 +3838,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_imonout",
-            "ID": "d7036d26-fa6c-4fb8-bc3d-12113f693f5a",
+            "ID": "f4811ce0-93b2-406c-9bcd-d784ca66b042",
             "Parameters": {
               "Name": "pin_imonout"
             },
@@ -3866,7 +3866,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_imonout",
-            "ID": "4c108b42-5fda-489a-83a7-7ee8d633c6ec",
+            "ID": "dcd64689-36c0-44b1-935e-2980b2341396",
             "Parameters": {
               "Name": "pin_imonout"
             },
@@ -3894,7 +3894,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_imonout",
-            "ID": "c0056f8e-7db8-45d4-a0c3-f41e86801a02",
+            "ID": "d26d64ec-1f0b-4124-a16d-62ec976e4a19",
             "Parameters": {
               "Name": "pin_imonout"
             },
@@ -3922,7 +3922,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_rt",
-            "ID": "82c532cd-0222-4f41-a619-a11424037831",
+            "ID": "14dbab8f-e7d5-467a-8971-8bed59ff696f",
             "Parameters": {
               "Name": "pin_rt"
             },
@@ -3950,7 +3950,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_rt",
-            "ID": "f1bba6d9-e732-448e-bcc1-bb94a2acfdf6",
+            "ID": "75861914-a22c-4aa7-a991-582ad0c0a6e5",
             "Parameters": {
               "Name": "pin_rt"
             },
@@ -3978,7 +3978,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_slope",
-            "ID": "2066f381-47d9-49a0-b437-b51e98db94ca",
+            "ID": "47871317-2f15-4dbf-b3bf-9b9998bccbe0",
             "Parameters": {
               "Name": "pin_slope"
             },
@@ -4006,7 +4006,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_slope",
-            "ID": "54aa8bf7-9980-42d8-86b6-1fff4181f547",
+            "ID": "6c5427b7-2a5f-4e3e-a1e9-7b7cbc17c958",
             "Parameters": {
               "Name": "pin_slope"
             },
@@ -4034,7 +4034,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_cfg",
-            "ID": "875dc2d9-ebf4-4318-ad34-b055d3629c4a",
+            "ID": "540ba36f-fa44-4768-bd8b-4f957ace998d",
             "Parameters": {
               "Name": "pin_cfg"
             },
@@ -4062,7 +4062,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_cfg",
-            "ID": "d39c6da7-c06e-4487-84dd-d2a2bd3b4a5d",
+            "ID": "72b43af2-9299-4c4f-bf78-60462f0c1fff",
             "Parameters": {
               "Name": "pin_cfg"
             },
@@ -4090,7 +4090,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_mode",
-            "ID": "cc3c6adf-62f9-4365-8bdb-39aa7657943b",
+            "ID": "1532a4b4-bbdb-4119-8aff-a77dfbad8630",
             "Parameters": {
               "Name": "pin_mode"
             },
@@ -4118,7 +4118,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_mode",
-            "ID": "0b960689-1270-4f6f-8b85-a90c081c2b1d",
+            "ID": "6770c981-f5d9-4e9f-9436-fdf296784294",
             "Parameters": {
               "Name": "pin_mode"
             },
@@ -4146,7 +4146,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_sync",
-            "ID": "8446ab47-f854-4682-8346-8551867a131f",
+            "ID": "1839987c-295f-4b67-855d-9ca6fe0f0369",
             "Parameters": {
               "Name": "pin_sync"
             },
@@ -4174,7 +4174,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_sync",
-            "ID": "b1f08b66-a4b9-469b-befb-386136aabc4a",
+            "ID": "35dcba82-971e-4dd8-a38e-bc0a32277358",
             "Parameters": {
               "Name": "pin_sync"
             },
@@ -4202,7 +4202,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_csa",
-            "ID": "f5b1880f-ace6-466c-a583-ad54aa31f13f",
+            "ID": "ed836cbe-4ae7-4e60-89d3-5c450602217e",
             "Parameters": {
               "Name": "pin_csa"
             },
@@ -4230,7 +4230,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_csa",
-            "ID": "f07baae3-1891-4f22-b7bd-a52d8ef6ad3d",
+            "ID": "feeb10d0-cd41-4058-bcb9-a060e93fe9c8",
             "Parameters": {
               "Name": "pin_csa"
             },
@@ -4258,7 +4258,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_csb",
-            "ID": "24ea3580-cc90-4233-beef-bc7df5d1adcb",
+            "ID": "25d798cb-1aba-4b63-8381-56030454f9fb",
             "Parameters": {
               "Name": "pin_csb"
             },
@@ -4286,7 +4286,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_csb",
-            "ID": "4e5f43e7-4d9e-481c-b161-f831caf64c03",
+            "ID": "4e377c06-0832-468c-97bc-14d4e65d7dd4",
             "Parameters": {
               "Name": "pin_csb"
             },
@@ -4314,7 +4314,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_sw1",
-            "ID": "5d00bad8-6c5b-488e-877d-1f24f61c5fcb",
+            "ID": "62170e5c-f13b-4773-a19e-a0d2b979616a",
             "Parameters": {
               "Name": "pin_sw1"
             },
@@ -4342,7 +4342,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_sw1",
-            "ID": "4a06c460-0c8d-42cc-ba5a-432cc88c8700",
+            "ID": "3322cb38-7f84-4bc1-83f0-e5cb45e41885",
             "Parameters": {
               "Name": "pin_sw1"
             },
@@ -4370,7 +4370,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_sw2",
-            "ID": "70ea5d78-5a65-4bb8-baff-402ce44b9690",
+            "ID": "2917fc9d-31e2-497b-b6f9-6b51afefa665",
             "Parameters": {
               "Name": "pin_sw2"
             },
@@ -4398,7 +4398,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_sw2",
-            "ID": "7e19da3b-6c30-413b-8bdf-7669246b8241",
+            "ID": "ce15c748-43fc-48a7-8daa-4d69dfc17387",
             "Parameters": {
               "Name": "pin_sw2"
             },
@@ -4426,7 +4426,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_isnsp",
-            "ID": "57109133-5516-414d-ad25-1bea0efba3aa",
+            "ID": "3597567b-ff6c-4ff3-8900-119270ef9273",
             "Parameters": {
               "Name": "pin_isnsp"
             },
@@ -4454,7 +4454,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_isnsp",
-            "ID": "e0e6a956-e9fd-49b4-bd50-e45b6bf4ce46",
+            "ID": "618308d8-061b-4a86-b6f4-8026ecaf9699",
             "Parameters": {
               "Name": "pin_isnsp"
             },
@@ -4482,7 +4482,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_isnsn",
-            "ID": "88e1f107-cc37-4aa9-adeb-ea1de374b2ea",
+            "ID": "720e72f8-f200-47ec-9814-0b08020e901a",
             "Parameters": {
               "Name": "pin_isnsn"
             },
@@ -4510,7 +4510,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_isnsn",
-            "ID": "49d832a7-5526-4791-ae89-e7a469799bb1",
+            "ID": "e66afcdb-88f0-49d2-aa22-af99b19f5add",
             "Parameters": {
               "Name": "pin_isnsn"
             },
@@ -4538,7 +4538,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "0a70c256-0417-40c1-bae6-ca1a5b566339",
+            "ID": "079db1e0-c1ab-4cc2-a3ae-ad14241623f3",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -4566,7 +4566,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "329de733-0c9e-467e-9cb7-40cb1df7d778",
+            "ID": "8b99e7e2-5286-4727-bc4c-0030f74b1137",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -4594,7 +4594,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "9607c84f-5a8a-4960-8692-91a4cf31a867",
+            "ID": "b31021d1-e4b6-4f14-a83c-048d51590fe4",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -4622,7 +4622,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "b6262c2f-f707-44eb-9193-a2e108a72db3",
+            "ID": "1308ddba-ceb8-48e3-ae69-ace7ff6d61d3",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -4650,7 +4650,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "6e4938ab-b6f3-4aa7-8371-30ca359070c1",
+            "ID": "77b87b3f-8b52-44fd-b1f8-2bb0095b1152",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -4678,7 +4678,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "850749ed-2a7f-44c0-a0af-8441b724f6b6",
+            "ID": "03146c6a-ff9d-42fa-bc25-0b673149f838",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -4706,7 +4706,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "0dae4162-cc7c-4d05-89ac-3a86fc2f4488",
+            "ID": "2ef0ec60-6980-4bfb-9c4c-5299c338791f",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -4734,7 +4734,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "2c7d1cb3-d32b-43e8-86b0-f01b08cd3989",
+            "ID": "4bf7ecdd-82c5-4521-baf5-910ba10b3f2d",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -4762,7 +4762,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "1cfb171b-046a-402e-a615-cca9b106d7ec",
+            "ID": "f45ac31c-3ba1-4cf1-82c0-a934cb35b45e",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -4790,7 +4790,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "dbd9e3bc-fad6-4064-847b-997db6065b02",
+            "ID": "e61ee51f-b151-43dd-87ea-c3922a01e716",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -4818,7 +4818,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "cf533dd9-5082-494a-b1a0-2ee0f33e60ed",
+            "ID": "29c53617-fee0-4a76-ad5a-b3333303fa6d",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -4846,7 +4846,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "9f047934-482c-4276-9dfc-4a478a5bbab5",
+            "ID": "1af04473-0823-4d00-8b56-a87cf674d74c",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -4874,7 +4874,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "71858af5-88e6-4a76-b7f1-3256febe5300",
+            "ID": "d6940eef-1539-45f9-b1c6-22327546d395",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -4902,7 +4902,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "02d151d8-8c99-4f8d-ba75-6ca804457ed8",
+            "ID": "ef70e0d4-97ea-48f8-9c7b-f31822c9c1f7",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -4930,7 +4930,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "7a46c55b-cdf2-4b8e-bda4-fe004ac30945",
+            "ID": "368fe13b-d598-4027-833f-fe78375751e1",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -4958,7 +4958,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "7e9302c4-7087-4e44-bf68-91f454f91b3a",
+            "ID": "599023ef-7d90-44a8-903d-307af68f1851",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -4986,7 +4986,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "62a1494e-7cae-46ad-9887-1358f77415d7",
+            "ID": "cd8dbb60-ddea-4920-9da6-c4d9a27c6414",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -5014,7 +5014,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "9b6bede2-cb86-447c-ab39-d5605d4253fa",
+            "ID": "796407d6-2a06-4d1d-8e08-1f391109fce8",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -5042,7 +5042,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "88fb39bc-bb1b-41bd-9e0b-e3e116e4a1d6",
+            "ID": "df8cc402-75fc-46d1-b53f-b06d7ec7b4b5",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -5070,7 +5070,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "51ca5b86-2f36-43a9-a7ec-569a18a5a7fd",
+            "ID": "e6328e82-03bb-4c60-bc3e-69b93b25dc9d",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -5098,7 +5098,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "e86cea71-2d65-47db-a501-13a7b433d25a",
+            "ID": "2f49be38-709a-4dcd-a38c-2113f2c4e469",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -5126,7 +5126,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "f87029bf-c810-4d52-93bd-8b75bee3422b",
+            "ID": "5e961058-bd2f-420a-82e1-5a2ed8e87662",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -5154,7 +5154,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "bfb3475a-b3ee-461e-81fc-7eeb904a91dd",
+            "ID": "bd2e86ac-ae4f-4167-b191-9b015a495b40",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -5182,7 +5182,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "45212ebc-f058-402c-abda-f8655319b4e8",
+            "ID": "c1098c7b-0c36-46ab-8a28-049a43839c9f",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -5210,7 +5210,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "8b6f32bb-a87d-40e6-ac8a-3ba899f9f0f2",
+            "ID": "b90d306c-e36e-4024-a394-dc63736bd3aa",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -5238,7 +5238,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_agnd",
-            "ID": "72778244-f6f7-49b9-86cb-5bd99d35c2f7",
+            "ID": "902506e6-af65-4f50-ac0f-c88744785544",
             "Parameters": {
               "Name": "pin_agnd"
             },
@@ -5266,7 +5266,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_pgnd",
-            "ID": "29dadc30-3dd9-4426-85c7-3c001d98da2c",
+            "ID": "c1a6d701-5dea-4c21-bfd6-bb8eec32812b",
             "Parameters": {
               "Name": "pin_pgnd"
             },
@@ -5294,7 +5294,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_pgnd",
-            "ID": "a8221d63-e077-4047-94c7-1663ec4bb222",
+            "ID": "b70b459a-be25-4940-9039-76c237c512e2",
             "Parameters": {
               "Name": "pin_pgnd"
             },
@@ -5322,7 +5322,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_pgnd",
-            "ID": "9ec4f285-b92a-4059-9611-dbe0d7051764",
+            "ID": "4d893ed4-84ce-4b18-8d22-4f516f646f94",
             "Parameters": {
               "Name": "pin_pgnd"
             },
@@ -5350,7 +5350,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_pgnd",
-            "ID": "f3dccba5-c435-4987-9c35-4b6b15e730b1",
+            "ID": "8a34a1a7-1c3a-44f0-abe2-2be3bd732bac",
             "Parameters": {
               "Name": "pin_pgnd"
             },
@@ -5378,7 +5378,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_vcc",
-            "ID": "48f83977-6211-4fe5-94ca-313783814636",
+            "ID": "feef7d63-9d30-4a9e-95e8-c74672202e30",
             "Parameters": {
               "Name": "pin_vcc"
             },
@@ -5406,7 +5406,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_vcc",
-            "ID": "148c53a7-8f4a-41f0-92df-67feebf99d64",
+            "ID": "bc1c10a2-0404-4b11-a52b-7620bc81114f",
             "Parameters": {
               "Name": "pin_vcc"
             },
@@ -5434,7 +5434,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_vcc",
-            "ID": "b1ff5e0a-dece-4827-9eff-641ec9ccc5f8",
+            "ID": "f8573c31-870d-4b58-9176-9224368d56c8",
             "Parameters": {
               "Name": "pin_vcc"
             },
@@ -5462,7 +5462,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_vcc",
-            "ID": "a3b7e521-a932-4507-ab27-9e331f712dc7",
+            "ID": "ae9ffb16-edac-4a70-96a9-a82583c43d75",
             "Parameters": {
               "Name": "pin_vcc"
             },
@@ -5490,7 +5490,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "pin_vcc",
-            "ID": "5815abb6-db46-4d32-a658-ca8ab1fba3d8",
+            "ID": "145edf0b-0ff1-4912-afab-4d3439fa13a9",
             "Parameters": {
               "Name": "pin_vcc"
             },
@@ -5518,7 +5518,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_vin",
-            "ID": "c27dc0be-176f-40d6-8446-17358ca84103",
+            "ID": "69b7c3f7-3d1c-45b3-aad8-1eb0be94f9ed",
             "Parameters": {
               "Name": "c_v_vin"
             },
@@ -5546,7 +5546,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_vin",
-            "ID": "947b6ee2-3ffb-46f1-8fd5-64649868ff1f",
+            "ID": "c7b6e5e5-2360-4db5-916b-5719b83698a8",
             "Parameters": {
               "Name": "c_v_vin"
             },
@@ -5574,7 +5574,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_bias",
-            "ID": "f70f999c-0275-4b71-8a19-5435aa17393e",
+            "ID": "c6ddf90a-31c5-40cb-882c-2580c1dc7deb",
             "Parameters": {
               "Name": "c_v_bias"
             },
@@ -5602,7 +5602,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_bias",
-            "ID": "8f25cff2-afec-4ec6-b1a0-fc9fd8cb0492",
+            "ID": "31febeab-982e-46a6-811b-1c84cec70b01",
             "Parameters": {
               "Name": "c_v_bias"
             },
@@ -5630,7 +5630,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_vout",
-            "ID": "ee30a2cf-da55-4b98-8221-0eb5a4134c25",
+            "ID": "982f7f93-5bbd-4e40-88d9-3f29b57497e1",
             "Parameters": {
               "Name": "c_v_vout"
             },
@@ -5658,7 +5658,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_vout",
-            "ID": "be6d7c85-c051-47af-996b-0e72aaac9ad4",
+            "ID": "04a8806e-0815-4618-89ee-609b244f5146",
             "Parameters": {
               "Name": "c_v_vout"
             },
@@ -5686,7 +5686,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_vcc",
-            "ID": "57b491e9-aa19-4260-8fa2-44e4674395c7",
+            "ID": "8e5cff2b-c5d3-428a-a7cd-07d022b163cd",
             "Parameters": {
               "Name": "c_v_vcc"
             },
@@ -5714,7 +5714,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_vcc",
-            "ID": "92ae1c3c-5ea6-48cd-94e6-2f4fea1a4ebc",
+            "ID": "1ba36d0b-ac98-4f71-856c-939883063dc1",
             "Parameters": {
               "Name": "c_v_vcc"
             },
@@ -5742,7 +5742,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_en_uvlo",
-            "ID": "011e966b-375d-4e9c-81b0-c654cafca046",
+            "ID": "8dca9afe-3d6c-442c-9ef2-0fb895fe4a15",
             "Parameters": {
               "Name": "c_v_en_uvlo"
             },
@@ -5770,7 +5770,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_en_uvlo",
-            "ID": "b1fd3ba0-71c6-4b63-b34f-ac3a637982e5",
+            "ID": "16f1a051-fd88-410f-a95c-47bb7a34b672",
             "Parameters": {
               "Name": "c_v_en_uvlo"
             },
@@ -5798,7 +5798,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_fb",
-            "ID": "407a3d49-8253-4e3f-b50c-38d879359535",
+            "ID": "81c757e3-8385-4dc7-a21a-86993ad1d3e4",
             "Parameters": {
               "Name": "c_v_fb"
             },
@@ -5826,7 +5826,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_fb",
-            "ID": "0b780017-d4e9-4fa7-931a-510402852f84",
+            "ID": "cc6b6ce4-13f9-41be-8145-123cd39d0397",
             "Parameters": {
               "Name": "c_v_fb"
             },
@@ -5854,7 +5854,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_comp",
-            "ID": "3cd83263-52c2-4baa-9bde-c0158edb7712",
+            "ID": "51596d2e-7c6d-4795-b7f6-e2586a0a4751",
             "Parameters": {
               "Name": "c_v_comp"
             },
@@ -5882,7 +5882,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_comp",
-            "ID": "0c50431a-0b69-4898-aa20-c9900f1030da",
+            "ID": "4197aaf5-2edd-4a9c-beb3-7825754018f5",
             "Parameters": {
               "Name": "c_v_comp"
             },
@@ -5910,7 +5910,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_ss_atrk",
-            "ID": "9f731534-48ba-4bac-963b-d5a791e478ca",
+            "ID": "0fa7c0e4-efb7-4610-9af3-878eae7a308b",
             "Parameters": {
               "Name": "c_v_ss_atrk"
             },
@@ -5938,7 +5938,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_ss_atrk",
-            "ID": "bd89a39b-5fed-4a8e-84fe-4da856b24231",
+            "ID": "13772569-553e-4cc4-b930-e3e26c03466a",
             "Parameters": {
               "Name": "c_v_ss_atrk"
             },
@@ -5966,7 +5966,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_dtrk",
-            "ID": "200e4f41-1043-4308-9a0b-83e1c693416c",
+            "ID": "82ad4142-db5b-4fa6-8d45-f34db7e26d70",
             "Parameters": {
               "Name": "c_v_dtrk"
             },
@@ -5994,7 +5994,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_dtrk",
-            "ID": "fe2f7253-24b3-41d9-a5e9-c9c1a2c045a1",
+            "ID": "79d5b4e0-00e3-49c2-a900-ed3276318185",
             "Parameters": {
               "Name": "c_v_dtrk"
             },
@@ -6022,7 +6022,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_mode",
-            "ID": "433e30a6-f78b-49a8-857f-f0ed581ba20b",
+            "ID": "26cb5b50-bcfe-4ff7-9f0c-8a257a2ede6d",
             "Parameters": {
               "Name": "c_v_mode"
             },
@@ -6050,7 +6050,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_mode",
-            "ID": "6f12e1fe-e8e5-4cf3-98cf-8be35179afc3",
+            "ID": "6756a980-7d35-4d8a-91b0-ef8eae3e89ec",
             "Parameters": {
               "Name": "c_v_mode"
             },
@@ -6078,7 +6078,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_sync",
-            "ID": "a9057ed9-2803-4f55-90ea-35909d0bf050",
+            "ID": "b536ca09-85ec-4203-a979-3ac2b300190d",
             "Parameters": {
               "Name": "c_v_sync"
             },
@@ -6106,7 +6106,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_sync",
-            "ID": "7b8345c9-6869-4673-b2be-6b78c2d091e4",
+            "ID": "437fc9d3-abd1-4b7e-8cc8-49d9d679c325",
             "Parameters": {
               "Name": "c_v_sync"
             },
@@ -6134,7 +6134,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_cs_diff",
-            "ID": "fb5b5f1f-1311-46e8-9aac-de2d5ea02031",
+            "ID": "8997b107-7936-4848-a45d-35e5ac718f65",
             "Parameters": {
               "Name": "c_v_cs_diff"
             },
@@ -6162,7 +6162,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_cs_diff",
-            "ID": "656ec5ec-2396-45f5-af00-d1b174fd9e2b",
+            "ID": "d8d0c2b2-445a-4e7a-9be2-b3cd4bb47182",
             "Parameters": {
               "Name": "c_v_cs_diff"
             },
@@ -6190,7 +6190,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_isns_diff",
-            "ID": "70e10947-a32c-40e8-80f3-f76759398645",
+            "ID": "9e6cbbb1-f37d-4ae9-a3fb-b02de8bf8660",
             "Parameters": {
               "Name": "c_v_isns_diff"
             },
@@ -6218,7 +6218,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_isns_diff",
-            "ID": "09ed57d2-4e84-4918-9a8b-abb39f198f9c",
+            "ID": "d442d9e6-3783-4c21-bb30-67977ea61381",
             "Parameters": {
               "Name": "c_v_isns_diff"
             },
@@ -6246,7 +6246,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_imon",
-            "ID": "bfb763a2-7909-41c5-b9e9-96eb3fe20468",
+            "ID": "798745d6-1aa5-4070-8a94-7a1c2e1bcc61",
             "Parameters": {
               "Name": "c_v_imon"
             },
@@ -6274,7 +6274,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_imon",
-            "ID": "c11d66aa-309b-454c-8b09-d0b54d348dae",
+            "ID": "effeeda1-d4c0-45b5-85a5-c5f30dd2e934",
             "Parameters": {
               "Name": "c_v_imon"
             },
@@ -6302,7 +6302,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_i_rt",
-            "ID": "49a8c768-b91c-4292-9cc4-37c6dbdf28ed",
+            "ID": "4794a769-4fb8-4d90-80da-d81dec4fdda3",
             "Parameters": {
               "Name": "c_i_rt"
             },
@@ -6330,7 +6330,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_i_rt",
-            "ID": "a0cbadee-1d59-461e-b47f-75ce975c842b",
+            "ID": "d66eb401-e7be-4e37-8d0d-8d1124db6460",
             "Parameters": {
               "Name": "c_i_rt"
             },
@@ -6358,7 +6358,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_i_slope",
-            "ID": "4bb6f124-479c-421f-978b-4784e0dcd994",
+            "ID": "6c63a681-4523-47ff-a9b5-39b49795b226",
             "Parameters": {
               "Name": "c_i_slope"
             },
@@ -6386,7 +6386,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_i_slope",
-            "ID": "2822b637-8e30-4b02-9608-fd743f09ac6d",
+            "ID": "5084bd97-986c-42d9-bfae-036b3c2fb20c",
             "Parameters": {
               "Name": "c_i_slope"
             },
@@ -6414,7 +6414,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_i_cfg",
-            "ID": "bd46f7a0-5317-46ad-9b48-7af4755becc5",
+            "ID": "2eb1d608-c589-43fb-ba4a-1e57f64a47f5",
             "Parameters": {
               "Name": "c_i_cfg"
             },
@@ -6442,7 +6442,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_i_cfg",
-            "ID": "5f01ab89-d7b9-4940-b9c7-c2fc6966317f",
+            "ID": "ba3791e9-7811-4ff8-a840-c9d7e7519695",
             "Parameters": {
               "Name": "c_i_cfg"
             },
@@ -6470,7 +6470,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_ho1",
-            "ID": "dd794583-28d1-443a-84cb-31a08c46fbb5",
+            "ID": "8ef6b021-2885-46a7-a6ad-8035da25613b",
             "Parameters": {
               "Name": "c_v_ho1"
             },
@@ -6498,7 +6498,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_ho1",
-            "ID": "475e7a45-b1f3-4db9-90ee-be6daf6e24fc",
+            "ID": "ac89fa4a-7887-48b2-b993-9e136f81397e",
             "Parameters": {
               "Name": "c_v_ho1"
             },
@@ -6526,7 +6526,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_lo1",
-            "ID": "cf59a3f2-4f34-44b4-896f-8987f3b6b09e",
+            "ID": "f72cb852-a32f-4f42-b5f4-b9548142b912",
             "Parameters": {
               "Name": "c_v_lo1"
             },
@@ -6554,7 +6554,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_lo1",
-            "ID": "c34e2e46-ae5c-4bec-b8a8-81d6c1e68cd7",
+            "ID": "e32ac6f8-f584-4361-be97-2764e2edbc2e",
             "Parameters": {
               "Name": "c_v_lo1"
             },
@@ -6582,7 +6582,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_lo2",
-            "ID": "90a079c0-57e8-48ce-8ba8-50d49a017ad0",
+            "ID": "c7719a2a-4860-4475-b8e7-934f794b5351",
             "Parameters": {
               "Name": "c_v_lo2"
             },
@@ -6610,7 +6610,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_lo2",
-            "ID": "8cd773b9-bfc9-4f14-8e2a-007e517766bf",
+            "ID": "14da8da9-64b6-4c94-a8a6-9ca954996e44",
             "Parameters": {
               "Name": "c_v_lo2"
             },
@@ -6638,7 +6638,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_ho2",
-            "ID": "e2fa0338-1283-4fca-85b8-9d84b8f591c5",
+            "ID": "35f57749-210a-48d3-80c1-069fdc66928b",
             "Parameters": {
               "Name": "c_v_ho2"
             },
@@ -6666,7 +6666,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_ho2",
-            "ID": "8613d990-d376-400b-b52a-3321e626b90b",
+            "ID": "d5590102-19bd-4299-949b-a59963f72dcb",
             "Parameters": {
               "Name": "c_v_ho2"
             },
@@ -6694,7 +6694,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_ho1_ll",
-            "ID": "1dd5a4c0-88d0-43da-95e8-cbbffff1bb78",
+            "ID": "339e941a-6fd6-4220-976d-bef40cef9bf9",
             "Parameters": {
               "Name": "c_v_ho1_ll"
             },
@@ -6722,7 +6722,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_ho1_ll",
-            "ID": "c9cfe311-d399-403d-99ea-76d5d9c1555b",
+            "ID": "7472b8d9-cab2-4963-9a25-48155c980d32",
             "Parameters": {
               "Name": "c_v_ho1_ll"
             },
@@ -6750,7 +6750,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_ho2_ll",
-            "ID": "74cbb9a6-23ad-406d-b2d9-4e806bbd7ea5",
+            "ID": "1c257ea4-0df0-47d9-99d6-d2fd7365671b",
             "Parameters": {
               "Name": "c_v_ho2_ll"
             },
@@ -6778,7 +6778,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_ho2_ll",
-            "ID": "d70ebbb1-208f-407e-aa2a-17ac5ca22b48",
+            "ID": "0118be06-b9f3-459a-bbe2-16a6b6cd4799",
             "Parameters": {
               "Name": "c_v_ho2_ll"
             },
@@ -6806,7 +6806,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_i_comp",
-            "ID": "a10256d3-bd36-439d-aad8-d4924947640b",
+            "ID": "6510d3a4-d220-4420-b223-0953f537147b",
             "Parameters": {
               "Name": "c_i_comp"
             },
@@ -6834,7 +6834,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_i_comp",
-            "ID": "4e230b57-b711-44f2-b399-b5218c680abb",
+            "ID": "330b6fac-ca61-4ff7-b413-6a33a597fabf",
             "Parameters": {
               "Name": "c_i_comp"
             },
@@ -6862,7 +6862,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_i_imon",
-            "ID": "0b474275-f0e0-46b0-be7a-75326430ca7a",
+            "ID": "f6e0c1d2-2baa-4d0e-a1da-f4ddb9b5abb2",
             "Parameters": {
               "Name": "c_i_imon"
             },
@@ -6890,7 +6890,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_i_imon",
-            "ID": "7733d462-40e9-4a68-9349-f51f75e1dcc6",
+            "ID": "5b7d45d5-b27a-42d6-8244-43a42ec0ab93",
             "Parameters": {
               "Name": "c_i_imon"
             },
@@ -6918,7 +6918,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_i_ss",
-            "ID": "666dbb4f-5a6a-4163-9a84-ccbb32abff66",
+            "ID": "1b7a922f-eb50-417d-b44a-97dbb535ab79",
             "Parameters": {
               "Name": "c_i_ss"
             },
@@ -6946,7 +6946,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_i_ss",
-            "ID": "3b6c2916-368a-45ae-871c-c0035b976396",
+            "ID": "5a8a17b4-7860-4db7-aeb9-e276aad2c361",
             "Parameters": {
               "Name": "c_i_ss"
             },
@@ -6974,7 +6974,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_i_uvlo_hyst",
-            "ID": "d740b453-299f-4aab-9328-506a126f4fae",
+            "ID": "b3359c90-1a89-4ff3-9c97-45dee3cbe665",
             "Parameters": {
               "Name": "c_i_uvlo_hyst"
             },
@@ -7002,7 +7002,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_i_uvlo_hyst",
-            "ID": "f4b73ae8-aa06-465d-8a1a-1a763332d86f",
+            "ID": "fcfd45be-4cf5-44b0-a2e1-d4f1798672f4",
             "Parameters": {
               "Name": "c_i_uvlo_hyst"
             },
@@ -7030,7 +7030,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_vcc_cmd",
-            "ID": "161d4e7f-c37e-4721-b4ca-ca5d0990f73c",
+            "ID": "536ea0d0-5b67-4a29-9d88-1dc5136e20d9",
             "Parameters": {
               "Name": "c_v_vcc_cmd"
             },
@@ -7058,7 +7058,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_vcc_cmd",
-            "ID": "d9502d35-6cf7-4271-9769-ac4b1676fe7c",
+            "ID": "93bc75cd-3815-468c-94fe-4e6d570299e8",
             "Parameters": {
               "Name": "c_v_vcc_cmd"
             },
@@ -7086,7 +7086,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_nflt_pull_low",
-            "ID": "97a56838-38c1-4392-8b11-8402e171f32e",
+            "ID": "04cbf6d5-cb6a-4160-b450-05c8b615994b",
             "Parameters": {
               "Name": "c_nflt_pull_low"
             },
@@ -7114,7 +7114,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_nflt_pull_low",
-            "ID": "5355b7cb-ea2b-4e02-a0d2-e271ee787696",
+            "ID": "390fa63f-cf94-4674-9ed8-63ca546b2563",
             "Parameters": {
               "Name": "c_nflt_pull_low"
             },
@@ -7142,7 +7142,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_regime_id",
-            "ID": "6f58c7eb-9770-433a-a057-45c1b8633860",
+            "ID": "11ee0ffd-e893-4800-ad22-b45dc20135d8",
             "Parameters": {
               "Name": "c_regime_id"
             },
@@ -7170,7 +7170,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_regime_id",
-            "ID": "be3f1adc-6139-4d53-acf6-d4de36ac16b2",
+            "ID": "6cac1e7c-38a7-4f33-919d-d0c988a5acee",
             "Parameters": {
               "Name": "c_regime_id"
             },
@@ -7198,7 +7198,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_state_id",
-            "ID": "1b1d4434-b305-4487-94ad-236946b2b158",
+            "ID": "088fc9fc-a43f-4a86-ba38-def1004cd10b",
             "Parameters": {
               "Name": "c_state_id"
             },
@@ -7226,7 +7226,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_state_id",
-            "ID": "baa5f868-3771-49cb-aa0f-538ae565825a",
+            "ID": "0d30e77b-cabe-45ed-8bda-a64a2895720d",
             "Parameters": {
               "Name": "c_state_id"
             },
@@ -7254,7 +7254,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_f_sw_hz",
-            "ID": "158e1350-765c-4464-a051-b8b949f98e50",
+            "ID": "7bbf63b9-2943-497d-baee-952e0ef9053f",
             "Parameters": {
               "Name": "c_f_sw_hz"
             },
@@ -7282,7 +7282,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_f_sw_hz",
-            "ID": "3a24cd04-3374-40eb-9a03-7083531b2fd7",
+            "ID": "fe0b7e2a-4eb9-4750-8f96-ba882ca76610",
             "Parameters": {
               "Name": "c_f_sw_hz"
             },
@@ -7310,7 +7310,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_fault_mask",
-            "ID": "5fb63c6a-d194-48db-aa50-517b252048f3",
+            "ID": "1d326432-607c-4b06-bce2-db7b35e140ee",
             "Parameters": {
               "Name": "c_fault_mask"
             },
@@ -7338,7 +7338,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_fault_mask",
-            "ID": "f54fc548-a3ce-480d-b729-bd1760013060",
+            "ID": "5a19e544-5b22-4b9a-856b-2f0637703017",
             "Parameters": {
               "Name": "c_fault_mask"
             },
@@ -7366,7 +7366,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_ref_eff",
-            "ID": "34f5a17e-8618-4424-bdbf-f3a3980adb81",
+            "ID": "58f6cf0f-56c4-45d0-9c3d-20ca8fcad740",
             "Parameters": {
               "Name": "c_v_ref_eff"
             },
@@ -7394,7 +7394,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_ref_eff",
-            "ID": "7fb3f2ab-cd99-4985-ab87-aee6a4cb8465",
+            "ID": "04fbd9fc-9a6b-44bf-89bb-cd8532846c92",
             "Parameters": {
               "Name": "c_v_ref_eff"
             },
@@ -7422,7 +7422,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_comp_eff",
-            "ID": "5f5a226b-3737-4f3f-b38e-1c8500250e7a",
+            "ID": "0c6863ed-1f47-4708-a1a7-0f4260e4c1b6",
             "Parameters": {
               "Name": "c_v_comp_eff"
             },
@@ -7450,7 +7450,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_comp_eff",
-            "ID": "1f719c5a-3b55-4e74-81e1-af1379a52bdf",
+            "ID": "8aaa04eb-39c8-4118-a26d-937871db0af9",
             "Parameters": {
               "Name": "c_v_comp_eff"
             },
@@ -7478,7 +7478,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_ipeak_clamp_lo",
-            "ID": "94706061-e904-4468-92bd-4a8beb787741",
+            "ID": "2bc94a46-7b14-462e-892c-ed2a5de5118c",
             "Parameters": {
               "Name": "c_v_ipeak_clamp_lo"
             },
@@ -7506,7 +7506,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_v_ipeak_clamp_lo",
-            "ID": "7d23298b-9f37-4640-92b9-7eefaaa9c99d",
+            "ID": "d05995e2-1cb1-4f73-8e49-04e005794096",
             "Parameters": {
               "Name": "c_v_ipeak_clamp_lo"
             },
@@ -7534,7 +7534,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_ss_discharge",
-            "ID": "808a704a-228f-410c-aca3-5be5530e93a4",
+            "ID": "6dba3812-d144-45a6-9147-56c6745b354e",
             "Parameters": {
               "Name": "c_ss_discharge"
             },
@@ -7562,7 +7562,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "c_ss_discharge",
-            "ID": "1401fc87-7abd-434c-a6a6-3f28f7e629b0",
+            "ID": "0e978438-6007-44af-8c8b-71b636acff8c",
             "Parameters": {
               "Name": "c_ss_discharge"
             },
@@ -9968,224 +9968,224 @@
           "ContentScale": 1,
           "Pins": [
             {
-              "DefinitionPinId": "f537ef37-a236-4aa7-917f-2f5c292ffb89",
+              "DefinitionPinId": "1ab84aa9-652d-4132-8aab-d7ee99c8bf58",
               "PinName": "VIN",
               "Direction": 180,
               "Location": "6 0",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "9c44e466-4aff-4f03-85e5-70f813a27192",
+              "DefinitionPinId": "12fa92f5-7933-4c2e-940f-5fcd4075e1ff",
               "PinName": "BIAS",
               "Direction": 180,
               "Location": "18 0",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "d5af48cc-bb14-4737-a123-7412d3f6d28b",
+              "DefinitionPinId": "6cfddcde-52b4-40e6-a418-2300a3a74395",
               "PinName": "VOUT",
               "Direction": 180,
               "Location": "23 0",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "64354b04-a981-4239-a4b4-7c73c2e6750e",
+              "DefinitionPinId": "a9a7c64d-27c6-4a93-a8bf-a6e3da7a7465",
               "PinName": "EN_UVLO",
               "Direction": 90,
               "Location": "0 6",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "82ab025c-e3f8-49b8-890a-86bee271d031",
+              "DefinitionPinId": "1fef7223-8df9-436e-91cd-b7627f80a4ff",
               "PinName": "SS_ATRK",
               "Direction": 90,
               "Location": "0 9",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "26ea9462-6e17-46f0-b8f5-af4daf5ebd22",
+              "DefinitionPinId": "7c60c6f2-51c3-4e9f-9122-caebcf6574a2",
               "PinName": "DTRK",
               "Direction": 90,
               "Location": "0 12",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "df8b6678-00cb-4fa3-8f73-ae89f9717642",
+              "DefinitionPinId": "31fec2f3-6ed2-47b6-ae20-0979eca9436b",
               "PinName": "FB",
               "Direction": 90,
               "Location": "0 15",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "2374a2ee-38cc-491e-a83a-a1a4c260c394",
+              "DefinitionPinId": "3c0106b5-080b-4caf-adc2-d6151606b575",
               "PinName": "COMP",
               "Direction": 90,
               "Location": "0 18",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "93bd8dbf-da6a-4ea6-a757-c12a5fbdd17f",
+              "DefinitionPinId": "ec5eff20-10f9-49ba-a9f2-05326f923ed8",
               "PinName": "IMONOUT",
               "Direction": 90,
               "Location": "0 21",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "26074a7e-a90d-47f2-977b-27745afaa09b",
+              "DefinitionPinId": "db633898-18b1-42aa-bda4-fef695443da1",
               "PinName": "RT",
               "Direction": 90,
               "Location": "0 24",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "796ebeea-7368-4723-81c0-0fd3dc43d1fe",
+              "DefinitionPinId": "3a18f8a1-f980-4647-9ec0-fdb785c458cc",
               "PinName": "SLOPE",
               "Direction": 90,
               "Location": "0 27",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "d06da9bc-f8d7-4342-86ac-5c9b4171e0c3",
+              "DefinitionPinId": "cbc6511f-8a35-418a-be3c-51ce6e8ee0c3",
               "PinName": "CFG",
               "Direction": 90,
               "Location": "0 30",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "f146959c-2de3-4597-94c9-94c9ae130fb3",
+              "DefinitionPinId": "5168aa2a-780f-4543-a672-8251d97d8c4a",
               "PinName": "MODE",
               "Direction": 90,
               "Location": "0 33",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "49d2dc0f-0fc0-4c6c-becc-08a535f89cd6",
+              "DefinitionPinId": "8e7ce3da-9c85-42f2-bf2c-967331107552",
               "PinName": "SYNC",
               "Direction": 90,
               "Location": "0 36",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "b2933bc3-84fd-4ce6-ad7b-62c558837b00",
+              "DefinitionPinId": "d7c54dd1-fc4b-4213-b7ea-f8a739184ec9",
               "PinName": "CSA",
               "Direction": 270,
               "Location": "28 4",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "5325a90f-9e9c-4495-8183-ed734fb5853d",
+              "DefinitionPinId": "e1ca1a7f-fa63-4532-8bc2-8d5115ac66ef",
               "PinName": "CSB",
               "Direction": 270,
               "Location": "28 7",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "45c154ac-a1c0-41d7-aa70-4056eacbe1cc",
+              "DefinitionPinId": "a6960543-9221-44a5-8972-c0ba52c7ce34",
               "PinName": "SW1",
               "Direction": 270,
               "Location": "28 16",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "954b888d-7c4c-4d6c-829b-86102c1711a9",
+              "DefinitionPinId": "18cb35d7-ca57-495a-ba15-9b78f1104b4c",
               "PinName": "SW2",
               "Direction": 270,
               "Location": "28 28",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "67e770ee-ffa5-44b7-ae28-59a3c1520ae0",
+              "DefinitionPinId": "5fb9b0ef-8c13-45f0-8b2e-0d3742677548",
               "PinName": "ISNSP",
               "Direction": 270,
               "Location": "28 34",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "86b8affb-fd0b-49d5-a3ca-cbc9bb024c86",
+              "DefinitionPinId": "e5f801cb-9baa-45de-9f33-350916b7671c",
               "PinName": "ISNSN",
               "Direction": 270,
               "Location": "28 37",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "cf3e8f57-9e25-4c09-9e82-6198a013325d",
+              "DefinitionPinId": "6e16d51f-1046-4ea6-bf96-8d33a7b9e9d6",
               "PinName": "AGND",
               "Direction": 0,
               "Location": "10 46",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "ace014f8-c57c-49b9-ab2f-d38fe5601b72",
+              "DefinitionPinId": "4fa76ac9-13a7-43dd-951b-be4030998985",
               "PinName": "PGND",
               "Direction": 0,
               "Location": "18 46",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "d3e57d79-e457-4bad-b374-04c3f18aa543",
+              "DefinitionPinId": "8341d295-8993-4c09-96b5-5f7839839513",
               "PinName": "HO1",
               "Direction": 270,
               "Location": "28 13",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "139ccf9b-87c4-4c6b-981d-94310543527a",
+              "DefinitionPinId": "00258be4-94a0-49f5-b513-72acd44132ad",
               "PinName": "LO1",
               "Direction": 270,
               "Location": "28 19",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "41585713-2519-418c-b581-7eff6a801020",
+              "DefinitionPinId": "d5e1908c-a8aa-40e0-bd72-5201ac80d23b",
               "PinName": "HO2",
               "Direction": 270,
               "Location": "28 25",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "fb75de98-e69c-434f-b357-cbf39692376e",
+              "DefinitionPinId": "8ab07a66-2e5c-48c5-99eb-c3f2201b4631",
               "PinName": "LO2",
               "Direction": 270,
               "Location": "28 31",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "00f1cbfc-004b-4158-a6bf-ca2e0018ede5",
+              "DefinitionPinId": "690e878e-4205-42fe-96d7-168f5017d422",
               "PinName": "HO1_LL",
               "Direction": 270,
               "Location": "28 40",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "88f7fc97-53ae-4f49-a113-d89de1021965",
+              "DefinitionPinId": "a7284ebf-3c81-475a-8031-ed525a804694",
               "PinName": "HO2_LL",
               "Direction": 270,
               "Location": "28 43",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "d94245ce-9ca5-4b70-8570-7a84c8fcf01f",
+              "DefinitionPinId": "7153f91a-9296-4656-af13-9585e2cb8eb6",
               "PinName": "VCC",
               "Direction": 180,
               "Location": "12 0",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "16b69b34-bee0-4a51-936d-11fd8bbec280",
+              "DefinitionPinId": "fb043778-d91f-4adf-bdcc-5fd55c260454",
               "PinName": "HB1",
               "Direction": 270,
               "Location": "28 10",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "c6b083b4-e464-48ad-835f-b9ce0f02e4f3",
+              "DefinitionPinId": "17fb1873-db3b-487f-9762-dfb045e942d6",
               "PinName": "HB2",
               "Direction": 270,
               "Location": "28 22",
               "ShowLabel": true
             },
             {
-              "DefinitionPinId": "fc67700d-84f2-483d-9ce6-87d2630a58fc",
+              "DefinitionPinId": "eaee4d86-01b3-49ef-86aa-2cb6cbe9f37c",
               "PinName": "nFLT",
               "Direction": 90,
               "Location": "0 39",
@@ -10194,7 +10194,7 @@
           ]
         }
       },
-      "SubcircuitDefinitionID": "d2ee24a2-0587-4ad8-a57f-21c19ba7ec0b",
+      "SubcircuitDefinitionID": "bfc8f02c-4cc2-4436-a4e8-12f06810fb07",
       "ParametersDisplayAttributes": {
         "Name": {
           "IsVisible": true,

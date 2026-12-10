@@ -1,10 +1,10 @@
 {
   "Designs": [
     {
-      "Id": "c11f2b0e-117b-4145-be1a-23da2f7535a9",
+      "Id": "2853b944-84c4-4d9b-90ec-336b667c0aea",
       "Name": "ol_buck_chop_ups_sscb_ol",
       "Circuit": {
-        "Id": "85f29019-a55a-45d2-a841-21a6978d8572",
+        "Id": "2a476a36-935d-486d-be76-b5376e6ef89c",
         "Devices": [
           {
             "LibraryName": "Ground",
@@ -15,7 +15,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND",
-            "ID": "b393bd40-041a-4b7f-b979-2cd5e344d9f6",
+            "ID": "ffa25885-1932-4a30-9605-0785cd466aa4",
             "Parameters": {
               "Name": "GND"
             },
@@ -43,7 +43,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_ISNS",
-            "ID": "ba2e516d-77c6-44cc-a890-67381b6a638d",
+            "ID": "6f61cb67-f98d-4279-a2af-412d449ae896",
             "Parameters": {
               "Name": "R_ISNS",
               "Value": "0.0015"
@@ -85,7 +85,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "C_IN",
-            "ID": "f3daf440-fb9b-45be-9753-58afcdc61cdb",
+            "ID": "0b8629bf-1bc8-46c7-a174-212f59bdede2",
             "Parameters": {
               "Name": "C_IN",
               "Value": "0.00022",
@@ -139,7 +139,7 @@
             "VF": true,
             "Disabled": false,
             "Name": "Q1_HO1",
-            "ID": "ae320324-12aa-4bec-98ad-ad2fc3f5297b",
+            "ID": "985e45cc-b933-48f4-8186-f682785fa27e",
             "Parameters": {
               "Name": "Q1_HO1",
               "OffValue": "0.4",
@@ -203,7 +203,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "Q2_LO1",
-            "ID": "9d2ef075-20cb-43cf-9f81-386a7f65900c",
+            "ID": "2291bd24-1af1-44a6-866a-e21240fbd6f0",
             "Parameters": {
               "Name": "Q2_LO1",
               "OffValue": "0.4",
@@ -267,7 +267,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_CS",
-            "ID": "686929e0-f66f-4e49-a6c1-251e12551f32",
+            "ID": "426faba6-931c-43f7-8486-84e07b5ab0ce",
             "Parameters": {
               "Name": "R_CS",
               "Value": "0.001"
@@ -307,7 +307,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "L1",
-            "ID": "ce1b7572-d218-4ecd-a17c-4d1218e39630",
+            "ID": "97722a20-1c9b-4a19-9f00-91a8513c8629",
             "Parameters": {
               "Iinit": "5.293079096045198",
               "Name": "L1",
@@ -361,7 +361,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "Q4_LO2",
-            "ID": "f440cecd-ab47-45a8-8762-97a650248bd8",
+            "ID": "bb7eea92-83d1-4826-a61f-5655c4791814",
             "Parameters": {
               "Name": "Q4_LO2",
               "OffValue": "0.4",
@@ -425,7 +425,7 @@
             "VF": true,
             "Disabled": false,
             "Name": "Q3_HO2",
-            "ID": "d358fd8c-a57d-448f-9258-9832b64e1758",
+            "ID": "c910e494-6f57-4ffa-adb1-b3d4d1f81d97",
             "Parameters": {
               "Name": "Q3_HO2",
               "OffValue": "0.4",
@@ -489,7 +489,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "D_ORING",
-            "ID": "ca1b7b36-4c3e-4dcf-850b-4979db06897f",
+            "ID": "b55eb6e5-20d7-48d4-be2d-a39421862ef7",
             "Parameters": {
               "Name": "D_ORING",
               "Rd": "0.001",
@@ -541,7 +541,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_COUT_ESR",
-            "ID": "e3392db7-a2e3-46e9-b84e-98182229ba02",
+            "ID": "d8ba23b8-6ff3-4b84-9e74-c98c5ad656c8",
             "Parameters": {
               "Name": "R_COUT_ESR",
               "Value": "0.0001"
@@ -581,7 +581,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "C_OUT",
-            "ID": "3f0ccf80-2752-45b9-9a92-a4c388de4ebc",
+            "ID": "db2ba704-d082-4256-a026-1038532e9bcc",
             "Parameters": {
               "Name": "C_OUT",
               "Value": "0.00174",
@@ -635,7 +635,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_BUS_DAMP",
-            "ID": "a49579ed-0273-44dd-a16d-231d2be22cde",
+            "ID": "03d138ff-0b2d-47c7-b50b-7f0923cde0eb",
             "Parameters": {
               "Name": "R_BUS_DAMP",
               "Value": "0.08"
@@ -675,7 +675,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "C_BUS_DAMP",
-            "ID": "ba8dd62f-55b6-4274-9379-03d82de02c10",
+            "ID": "4721493e-6829-4718-8ed4-cc7729e6db22",
             "Parameters": {
               "Name": "C_BUS_DAMP",
               "Value": "0.00066",
@@ -727,7 +727,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_AUX",
-            "ID": "8ff5c8c7-8bc4-468b-acd0-c9623fd066bf",
+            "ID": "add4d9a7-2264-4c2b-8631-c2c92c41f449",
             "Parameters": {
               "Name": "R_AUX",
               "Value": "115.2"
@@ -767,7 +767,7 @@
             "VF": true,
             "Disabled": false,
             "Name": "S_main",
-            "ID": "e834fd9a-cf1a-4f37-8d3a-c343b60c65f8",
+            "ID": "a67d20e7-53df-462e-bc6c-88c1b740c8cb",
             "Parameters": {
               "Name": "S_main",
               "OffValue": "0.4",
@@ -831,7 +831,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "D_free",
-            "ID": "31a64833-6f2b-476f-a6be-e1d592f7a9b2",
+            "ID": "89d3581b-913d-43d7-9986-0388201c7a47",
             "Parameters": {
               "Name": "D_free",
               "Rd": "0.0001",
@@ -883,7 +883,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "L_out",
-            "ID": "7ed74984-8fc6-4fc0-a1e8-2cad4872e37c",
+            "ID": "3c77999c-4932-4130-9174-74de2a608eb4",
             "Parameters": {
               "Iinit": "10.16949152542373",
               "Name": "L_out",
@@ -937,7 +937,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_dcr",
-            "ID": "ad6bfba4-484a-4efa-a381-16b363d8f69d",
+            "ID": "2bcca76a-a2a6-4fee-81d4-e178a2099eb2",
             "Parameters": {
               "Name": "R_dcr",
               "Value": "0.0001"
@@ -977,7 +977,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_cout_esr",
-            "ID": "883e337b-9aac-46c6-9f9b-6647d5400128",
+            "ID": "efe9bec4-b85f-4e0f-919c-5fb18984ef97",
             "Parameters": {
               "Name": "R_cout_esr",
               "Value": "0.0001"
@@ -1017,7 +1017,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "C_out",
-            "ID": "f1ada53e-b7ca-43a8-8ce9-f6517bad74f3",
+            "ID": "8f7c4386-daac-4ee6-b746-6f5a451bae48",
             "Parameters": {
               "Name": "C_out",
               "Value": "0.00054",
@@ -1071,7 +1071,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_base",
-            "ID": "a13eb469-8e49-4d41-bb59-73f2bfc44400",
+            "ID": "eb974fb2-e5e6-4810-8381-6731d1e1b06a",
             "Parameters": {
               "Name": "R_base",
               "Value": "1.18"
@@ -1111,7 +1111,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_shunt",
-            "ID": "915cad8a-d72a-4b3e-a53b-86fe307f184c",
+            "ID": "3d9ff560-77fc-44d9-8592-1861bfe48fe3",
             "Parameters": {
               "Name": "R_shunt",
               "Value": "0.0005"
@@ -1151,7 +1151,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_MAINS_OFF",
-            "ID": "694d1090-8d9b-4795-bccd-48effa771d5a",
+            "ID": "690c44e8-f776-4ed2-89fc-8fc9e6fe6a45",
             "Parameters": {
               "Name": "R_MAINS_OFF",
               "Value": "1000.0"
@@ -1191,7 +1191,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "V_BAT",
-            "ID": "c6946d4d-ca3d-4a58-994d-eeee49aeb149",
+            "ID": "b82f7504-1d7e-436f-a0cd-380137c18a4f",
             "Parameters": {
               "Name": "V_BAT",
               "Voltage": "24.0"
@@ -1231,7 +1231,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_BAT_INT",
-            "ID": "f0a1ef39-6c1f-41b5-a609-f09ebb9eeb55",
+            "ID": "44c6218c-7846-4e33-8ffd-936172dd2cd2",
             "Parameters": {
               "Name": "R_BAT_INT",
               "Value": "0.0005"
@@ -1271,7 +1271,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "S_fault",
-            "ID": "1e15364a-21b0-4d57-a1e8-2cc51ae377ad",
+            "ID": "e7900749-8af9-4d8f-a1a7-71aa1212989b",
             "Parameters": {
               "Name": "S_fault",
               "OffValue": "0.4",
@@ -1335,7 +1335,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "R_fault",
-            "ID": "9bd36fb6-5843-4dbc-9dfa-6d547731021b",
+            "ID": "7b291092-6e17-4a39-bac0-e5967a496b56",
             "Parameters": {
               "Name": "R_fault",
               "Value": "1000000000.0"
@@ -1375,7 +1375,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "PWL_fault",
-            "ID": "2cfd05dc-07f3-4417-aef0-b6523f76892a",
+            "ID": "9ba73aa3-034f-4f49-907a-692cf67f52f2",
             "Parameters": {
               "Name": "PWL_fault",
               "SamplingTime": "0.0",
@@ -1427,7 +1427,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "K_SBB_FREQ",
-            "ID": "2bad156a-85d6-4d51-a85c-0389ae987e62",
+            "ID": "5d0e8e30-113c-47a6-bb76-9218c1c42ef6",
             "Parameters": {
               "Name": "K_SBB_FREQ",
               "SamplingTime": "0.0",
@@ -1479,7 +1479,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "K_SBB_DBUCK",
-            "ID": "2090f408-1aca-4a24-9820-43a0bc0a98d9",
+            "ID": "4658994c-239c-49d9-bde1-ead912308ac1",
             "Parameters": {
               "Name": "K_SBB_DBUCK",
               "SamplingTime": "0.0",
@@ -1531,7 +1531,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "K_SBB_PHASE",
-            "ID": "01d04722-7799-4047-a750-01e212975856",
+            "ID": "0250a6e7-890a-4409-a618-3fe671017b07",
             "Parameters": {
               "Name": "K_SBB_PHASE",
               "SamplingTime": "0.0",
@@ -1583,7 +1583,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "PWM_SBB_BUCK",
-            "ID": "e15bab81-f990-42ae-83e0-a0d7d045b98c",
+            "ID": "6cda4a5d-ccaf-46e7-860c-5d201a616f2d",
             "Parameters": {
               "FallTime": "0",
               "MinimalFrequency": "1",
@@ -1659,7 +1659,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "NOT_SBB_BUCK",
-            "ID": "da96bd35-8581-4863-b98f-a89608933509",
+            "ID": "9d787feb-50f3-4e9d-b087-7c8488fe8f6e",
             "Parameters": {
               "Name": "NOT_SBB_BUCK",
               "SamplingTime": "0.0"
@@ -1699,7 +1699,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "K_SBB_DBOOST",
-            "ID": "5d68c939-775c-4399-82a4-2d4f6fccb9c6",
+            "ID": "0f64f88b-c8fe-4083-8fbd-b76945e6c44e",
             "Parameters": {
               "Name": "K_SBB_DBOOST",
               "SamplingTime": "0.0",
@@ -1751,7 +1751,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "PWM_SBB_BOOST",
-            "ID": "f20c2f5f-0255-4cb2-88b7-14a2314bb707",
+            "ID": "47aabe7f-2e97-4fbd-859c-993a0122523f",
             "Parameters": {
               "FallTime": "0",
               "MinimalFrequency": "1",
@@ -1827,7 +1827,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "NOT_SBB_BOOST",
-            "ID": "e46fdc1f-66aa-49bd-aa5d-fc6acc2325d6",
+            "ID": "af025d28-db02-4342-af98-c977b0950d79",
             "Parameters": {
               "Name": "NOT_SBB_BOOST",
               "SamplingTime": "0.0"
@@ -1867,7 +1867,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "K_BUCK_FREQ",
-            "ID": "578991a0-ddb8-4ff7-9f4d-7cca6ad61739",
+            "ID": "f47fb726-b932-4489-a3c2-d2173e0e04a8",
             "Parameters": {
               "Name": "K_BUCK_FREQ",
               "SamplingTime": "0.0",
@@ -1919,7 +1919,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "PWL_BUCK_DUTY",
-            "ID": "67a0a894-b00c-4bfd-a406-86a051d0e7ce",
+            "ID": "401f9d42-e09f-4080-83dc-e6a8f70b2ce5",
             "Parameters": {
               "Name": "PWL_BUCK_DUTY",
               "SamplingTime": "0.0",
@@ -1971,7 +1971,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "K_BUCK_PHASE",
-            "ID": "ef2c35c9-561f-41c0-8fab-688799c5ee02",
+            "ID": "d3ef3c3a-424a-4ac6-b90a-5c977ee96394",
             "Parameters": {
               "Name": "K_BUCK_PHASE",
               "SamplingTime": "0.0",
@@ -2023,7 +2023,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "PWM_BUCK_OCP",
-            "ID": "e0b4d90d-a419-4159-8b25-7aab00f36a6a",
+            "ID": "cc2a5797-1581-46de-9fa7-fa7116e9dcfb",
             "Parameters": {
               "FallTime": "0",
               "MinimalFrequency": "1",
@@ -2099,7 +2099,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_1",
-            "ID": "39c627f5-5588-461f-bffa-ac70f40b01de",
+            "ID": "0b275248-9ea1-4dcd-8b5f-c8bb334ce1b0",
             "Parameters": {
               "Name": "GND_1"
             },
@@ -2127,7 +2127,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_2",
-            "ID": "90185060-a93b-4c92-83d1-11931b896527",
+            "ID": "937e2dae-b31b-4005-bcbb-8f708b652940",
             "Parameters": {
               "Name": "GND_2"
             },
@@ -2155,7 +2155,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_3",
-            "ID": "c3db61ed-75b9-46b3-b88f-151b843b8505",
+            "ID": "6a3985a8-76a7-40f6-a353-c9bd680a6a0c",
             "Parameters": {
               "Name": "GND_3"
             },
@@ -2183,7 +2183,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_4",
-            "ID": "1fde0b27-3e24-4b3c-abf4-ef8082a86a55",
+            "ID": "63ee47c4-2b39-43c1-9a8b-0f83660ae418",
             "Parameters": {
               "Name": "GND_4"
             },
@@ -2211,7 +2211,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_5",
-            "ID": "911c1bd7-de8d-46e3-9de8-a5e29ef1085e",
+            "ID": "380852ee-30cb-4bef-8056-48f55ae8330b",
             "Parameters": {
               "Name": "GND_5"
             },
@@ -2239,7 +2239,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_6",
-            "ID": "3b1ddcf4-4a19-482d-ab08-ba7cf6a8f255",
+            "ID": "af5b4266-8e8d-4475-b3b8-d7fff6786e44",
             "Parameters": {
               "Name": "GND_6"
             },
@@ -2267,7 +2267,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_7",
-            "ID": "f979bdd0-7335-4368-80e5-4f2653bb25e3",
+            "ID": "295cc637-38ed-478e-8a3e-e08887dd3645",
             "Parameters": {
               "Name": "GND_7"
             },
@@ -2295,7 +2295,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_8",
-            "ID": "13c6848a-59f7-41a4-8f7d-f45defd7ef42",
+            "ID": "3ffe4f46-6dcc-47f4-b4a6-b212f868937b",
             "Parameters": {
               "Name": "GND_8"
             },
@@ -2323,7 +2323,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_9",
-            "ID": "fc241e4a-c79a-4b56-a825-a3292605909d",
+            "ID": "6e94590e-1a17-4811-8e43-33a356e471a1",
             "Parameters": {
               "Name": "GND_9"
             },
@@ -2351,7 +2351,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_10",
-            "ID": "6df9c550-6452-4f7e-9ac3-b63b425ab8eb",
+            "ID": "747df16a-2e85-4539-b99f-3612e7d33a6e",
             "Parameters": {
               "Name": "GND_10"
             },
@@ -2379,7 +2379,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "GND_11",
-            "ID": "6936e8ea-caa1-4ae2-8567-db500d5b9705",
+            "ID": "ed7bd36b-3553-4cc1-879f-8482baadd4a2",
             "Parameters": {
               "Name": "GND_11"
             },
@@ -2407,7 +2407,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "ol_ho1",
-            "ID": "beb8a7ef-e450-44ba-8010-e26ca52bbee5",
+            "ID": "f613ed7a-bd58-45a8-a8e1-243e10821ed6",
             "Parameters": {
               "Name": "ol_ho1"
             },
@@ -2435,7 +2435,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "ol_ho1",
-            "ID": "1705483d-c419-483f-b591-34385640b186",
+            "ID": "afd54ee0-f568-4c40-b829-2315ce8154af",
             "Parameters": {
               "Name": "ol_ho1"
             },
@@ -2463,7 +2463,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "ol_lo1",
-            "ID": "c30df74f-cb4b-413e-87f0-e4ba200b697a",
+            "ID": "298966ab-a7f9-411b-b2e7-5f665d0fcda1",
             "Parameters": {
               "Name": "ol_lo1"
             },
@@ -2491,7 +2491,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "ol_lo1",
-            "ID": "82cd0148-a4e8-4c9e-ab7b-633e5637a0e5",
+            "ID": "ba4232cd-1c86-4dae-a049-8d61bae82ab4",
             "Parameters": {
               "Name": "ol_lo1"
             },
@@ -2519,7 +2519,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "ol_lo2",
-            "ID": "05c1f66b-6b1b-492c-8e3c-af6d1a23364a",
+            "ID": "3bbf48d0-3085-47d5-b41e-eff9d218bc75",
             "Parameters": {
               "Name": "ol_lo2"
             },
@@ -2547,7 +2547,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "ol_lo2",
-            "ID": "3de579ad-1b5c-40fb-8ac3-0b617eb7b63e",
+            "ID": "c88a3c82-a80a-48bf-b32e-1525c28c1628",
             "Parameters": {
               "Name": "ol_lo2"
             },
@@ -2575,7 +2575,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "ol_ho2",
-            "ID": "bdc89752-5456-41d4-b1e9-9349a18f67d1",
+            "ID": "fe4dc20d-3de6-4676-a51a-63a6bc5ad510",
             "Parameters": {
               "Name": "ol_ho2"
             },
@@ -2603,7 +2603,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "ol_ho2",
-            "ID": "4c7bf967-63b5-424d-91f8-40ab2913d3b6",
+            "ID": "47be92b4-5bf1-4c56-a184-474b50547bf8",
             "Parameters": {
               "Name": "ol_ho2"
             },
@@ -2631,7 +2631,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "ol_buck_gate",
-            "ID": "5ebe08cd-24a5-45b4-be1f-ac32c826cb13",
+            "ID": "3775499c-96ec-44bc-a656-5feb1a1ec159",
             "Parameters": {
               "Name": "ol_buck_gate"
             },
@@ -2659,7 +2659,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "ol_buck_gate",
-            "ID": "a3dd665f-9b79-4555-8481-270c33161b61",
+            "ID": "063b6a59-651b-4ed5-be8c-480dcd611529",
             "Parameters": {
               "Name": "ol_buck_gate"
             },
@@ -2687,7 +2687,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "ol_sbb_freq",
-            "ID": "b4348a63-5eb5-464d-a247-920d91dd6151",
+            "ID": "5f7f0fde-e90e-4dd1-b654-88661948cca4",
             "Parameters": {
               "Name": "ol_sbb_freq"
             },
@@ -2715,7 +2715,7 @@
             "VF": false,
             "Disabled": false,
             "Name": "ol_sbb_freq",
-            "ID": "f018d294-3fc1-4da6-9444-8fca73adb891",
+            "ID": "294be129-9d97-489c-a7a6-94c10939ca59",
             "Parameters": {
               "Name": "ol_sbb_freq"
             },

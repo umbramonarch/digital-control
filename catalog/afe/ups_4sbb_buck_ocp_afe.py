@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Any
+
 from catalog.common import ORIENT_DOWN, ORIENT_HORIZ, RailCursor, fmt_c_double, piecewise_points
 from powersim.ir import CircuitBuilder, GateBus, Net, PowerBus, SenseBus
 from powersim.schema import ProjectSpec, ScenarioSpec, StageSpec
@@ -121,6 +123,305 @@ def _render_cv_ota(
         "}",
     ])
     return "\n".join([_C_HEAD, constants, _C_HELPERS, body, _C_EPILOGUE])
+
+
+def _pwl_vertex_matrix(
+    events: tuple[Any, ...] | list[Any],
+    initial_value: float,
+    edge_s: float,
+    end_time_s: float,
+    hold_extension_s: float,
+) -> list[list[float]]:
+    if events and (hasattr(events[0], "time_s") or isinstance(events[0], dict)):
+        return piecewise_points(initial_value, events, edge_s, end_time_s, hold_extension_s)
+    points = [[float(item[0]), float(item[1])] for item in events]
+    points.sort(key=lambda pt: pt[0])
+    if not points:
+        points = [[0.0, float(initial_value)]]
+    elif points[0][0] > 0.0:
+        points.insert(0, [0.0, float(initial_value)])
+    ordered: list[list[float]] = [points[0]]
+    for pt in points[1:]:
+        t_val = pt[0]
+        if t_val <= ordered[-1][0]:
+            t_val = ordered[-1][0] + float(edge_s)
+        ordered.append([t_val, pt[1]])
+    last_time, last_value = ordered[-1]
+    end_time = float(end_time_s) + float(hold_extension_s)
+    if last_time < end_time:
+        ordered.append([end_time, last_value])
+    return ordered
+
+
+def _foster_arrays(thermal_cfg: dict[str, Any], comp_id: str) -> tuple[list[float], list[float]]:
+    for comp in thermal_cfg["components"]:
+        if str(comp["id"]) == comp_id:
+            r_vals = [float(v) for v in comp["r_th"]]
+            c_vals = [float(v) for v in comp["c_th"]]
+            return r_vals, [r * c for r, c in zip(r_vals, c_vals)]
+    raise KeyError("missing thermal component " + comp_id)
+
+
+def _c_array(name: str, values: list[float]) -> str:
+    body = ", ".join(fmt_c_double(v) for v in values)
+    return "static const double " + name + "[" + str(len(values)) + "] = {" + body + "};"
+
+
+def _render_thermal_env_code(
+    spec: ProjectSpec,
+    profile: Any,
+    bat_series_ohm: float,
+    ina_gain: float,
+    inject_impedances: bool,
+    esr_center_scale: float,
+    bat_center_scale: float,
+) -> str:
+    thermal_cfg = spec.analysis["thermal"]
+    dm = thermal_cfg["dynamic_model"]
+    plant_extra = spec.plant.extra
+    elec = spec.electrical
+    mos_r, mos_tau = _foster_arrays(thermal_cfg, "S_MAIN_MOSFET")
+    dio_r, dio_tau = _foster_arrays(thermal_cfg, "D_FREE_SCHOTTKY")
+    sbb_r, sbb_tau = _foster_arrays(thermal_cfg, "Q1_HO1_HS")
+    n_mos = len(mos_r)
+    n_dio = len(dio_r)
+    n_sbb = len(sbb_r)
+
+    constants = _c_constants([
+        ("T_REF", float(dm["t_ref_c"])),
+        ("ESR_COLD_SLOPE", float(dm["esr_cold_slope_per_c"])),
+        ("ESR_HOT_SLOPE", float(dm["esr_hot_slope_per_c"])),
+        ("ESR_MIN_SCALE", float(dm["esr_min_scale"])),
+        ("ESR_MAX_SCALE", float(dm["esr_max_scale"])),
+        ("DSON_TEMPCO", float(dm["dson_tempco_per_c"])),
+        ("DSON_MIN_SCALE", float(dm["dson_min_scale"])),
+        ("DSON_MAX_SCALE", float(dm["dson_max_scale"])),
+        ("CU_TEMPCO", float(dm["cu_tempco_per_c"])),
+        ("BAT_COLD_SLOPE", float(dm["bat_cold_slope_per_c"])),
+        ("BAT_HOT_SLOPE", float(dm["bat_hot_slope_per_c"])),
+        ("BAT_MIN_SCALE", float(dm["bat_min_scale"])),
+        ("BAT_MAX_SCALE", float(dm["bat_max_scale"])),
+        ("ESR_CENTER_SCALE", float(esr_center_scale)),
+        ("BAT_CENTER_SCALE", float(bat_center_scale)),
+        ("DIODE_VF_TEMPCO", float(dm["diode_vf_tempco_v_per_c"])),
+        ("R_BUCK_DSON_BASE", float(profile.buck_switch_on_resistance_ohm)),
+        ("R_BUCK_DCR_BASE", float(profile.output_inductor_dcr_ohm)),
+        ("R_COUT_ESR_BASE", float(profile.output_capacitor_esr_ohm)),
+        ("R_CBUS_ESR_BASE", float(profile.bus_capacitor_esr_ohm)),
+        ("R_SBB_DSON_BASE", float(profile.switch_on_resistance_ohm)),
+        ("R_SBB_DCR_BASE", float(profile.inductor_dcr_ohm)),
+        ("R_BAT_BASE", float(bat_series_ohm)),
+        ("DIODE_VF_BASE", float(profile.diode_forward_voltage_v)),
+        ("DIODE_RD_BASE", float(profile.diode_resistance_ohm)),
+        ("BUCK_TRF_S", float(plant_extra["buck_mosfet_tr_tf_s"])),
+        ("BUCK_FSW_HZ", float(elec.buck_switching_frequency_hz)),
+        ("SBB_TRF_S", float(plant_extra["mosfet_tr_s"]) + float(plant_extra["mosfet_tf_s"])),
+        ("SBB_FSW_HZ", float(elec.switching_frequency_hz)),
+        ("INA_SCALE_INV", 1.0 / (float(ina_gain) * float(profile.battery_shunt_resistance_ohm))),
+    ])
+
+    arrays = "\n".join([
+        "#define N_MOS " + str(n_mos),
+        "#define N_DIO " + str(n_dio),
+        "#define N_SBB " + str(n_sbb),
+        _c_array("MOS_R", mos_r),
+        _c_array("MOS_TAU", mos_tau),
+        _c_array("DIO_R", dio_r),
+        _c_array("DIO_TAU", dio_tau),
+        _c_array("SBB_R", sbb_r),
+        _c_array("SBB_TAU", sbb_tau),
+    ])
+
+    if inject_impedances:
+        input_lines = [
+            "    double t_amb = inputs[0];",
+            "    double i_buck = inputs[1];",
+            "    double gate_v = inputs[2];",
+            "    double i_cout = inputs[3];",
+            "    double i_cbus = inputs[4];",
+            "    double i_sbb = inputs[5];",
+            "    double i_bat = inputs[6];",
+            "    double vbus_avg = inputs[7];",
+            "    double vout_avg = inputs[8];",
+        ]
+        loss_scale_lines = [
+            "        double mos_r_eff = R_BUCK_DSON_BASE * dson_scale_mos;",
+            "        double sbb_r_eff = R_SBB_DSON_BASE * dson_scale_sbb;",
+            "        double dio_vf_eff = fmax(0.0, DIODE_VF_BASE + DIODE_VF_TEMPCO * (tj_dio - T_REF));",
+        ]
+        output_lines = [
+            "    double dvf_dio = DIODE_VF_TEMPCO * (tj_dio - T_REF) * clamp_d(i_buck, 0.0, 1.0);",
+            "    double dv_buck = sw_on ? (((dson_scale_mos - 1.0) * R_BUCK_DSON_BASE + (cu_scale - 1.0) * R_BUCK_DCR_BASE) * i_buck) : ((cu_scale - 1.0) * R_BUCK_DCR_BASE * i_buck + dvf_dio);",
+            "    double dv_cout_esr = (esr_scale - ESR_CENTER_SCALE) * R_COUT_ESR_BASE * i_cout;",
+            "    double dv_cbus_esr = (esr_scale - ESR_CENTER_SCALE) * R_CBUS_ESR_BASE * i_cbus;",
+            "    double dv_sbb = (2.0 * (dson_scale_sbb - 1.0) * R_SBB_DSON_BASE + (cu_scale - 1.0) * R_SBB_DCR_BASE) * i_sbb;",
+            "    double dv_bat = (r_bat_scale - BAT_CENTER_SCALE) * R_BAT_BASE * i_bat;",
+            "    outputs[0] = dv_buck;",
+            "    outputs[1] = dv_cout_esr;",
+            "    outputs[2] = dv_cbus_esr;",
+            "    outputs[3] = dv_sbb;",
+            "    outputs[4] = dv_bat;",
+            "    outputs[5] = esr_scale;",
+            "    outputs[6] = dson_scale_mos;",
+            "    outputs[7] = r_bat_scale;",
+            "    outputs[8] = tj_mos;",
+            "    outputs[9] = tj_dio;",
+            "    outputs[10] = tj_sbb;",
+            "    outputs[11] = vbus_avg - vout_avg;",
+        ]
+    else:
+        input_lines = [
+            "    double t_amb = inputs[0];",
+            "    double i_buck = inputs[1];",
+            "    double gate_v = inputs[2];",
+            "    double ina_v = inputs[3];",
+            "    double vbus_avg = inputs[4];",
+            "    double vout_avg = inputs[5];",
+            "    double vbat_avg = inputs[6];",
+            "    double i_sbb = fabs(ina_v * INA_SCALE_INV) * fmax(1.0, vbus_avg / fmax(vbat_avg, 1.0));",
+        ]
+        loss_scale_lines = [
+            "        double mos_r_eff = R_BUCK_DSON_BASE * clamp_d(1.0 + DSON_TEMPCO * (tj_mos - t_amb), DSON_MIN_SCALE, DSON_MAX_SCALE);",
+            "        double sbb_r_eff = R_SBB_DSON_BASE * clamp_d(1.0 + DSON_TEMPCO * (tj_sbb - t_amb), DSON_MIN_SCALE, DSON_MAX_SCALE);",
+            "        double dio_vf_eff = fmax(0.0, DIODE_VF_BASE + DIODE_VF_TEMPCO * (tj_dio - t_amb));",
+        ]
+        output_lines = [
+            "    outputs[0] = esr_scale;",
+            "    outputs[1] = dson_scale_mos;",
+            "    outputs[2] = r_bat_scale;",
+            "    outputs[3] = tj_mos;",
+            "    outputs[4] = tj_dio;",
+            "    outputs[5] = tj_sbb;",
+            "    outputs[6] = vbus_avg - vout_avg;",
+        ]
+
+    body = "\n".join(
+        [
+            '#include "simba_library.h"',
+            "#include <stdlib.h>",
+            "#include <math.h>",
+            constants,
+            arrays,
+            "typedef struct {",
+            "    int initialized;",
+            "    int prev_sw_on;",
+            "    double last_time;",
+            "    double last_edge_time;",
+            "    double dT_mos[N_MOS];",
+            "    double dT_dio[N_DIO];",
+            "    double dT_sbb[N_SBB];",
+            "} model_data;",
+            "model_data data;",
+            "static double clamp_d(double v, double lo, double hi) {",
+            "    if (v < lo) return lo;",
+            "    if (v > hi) return hi;",
+            "    return v;",
+            "}",
+            "static double sum_arr(const double* a, int n) {",
+            "    int k;",
+            "    double s = 0.0;",
+            "    for (k = 0; k < n; ++k) s += a[k];",
+            "    return s;",
+            "}",
+            "static void step_foster(double* state, const double* r, const double* tau, int n, double p_w, double dt) {",
+            "    int k;",
+            "    for (k = 0; k < n; ++k) {",
+            "        if (tau[k] > 0.0) {",
+            "            double alpha = 1.0 - exp(-dt / tau[k]);",
+            "            state[k] += (p_w * r[k] - state[k]) * alpha;",
+            "        }",
+            "    }",
+            "}",
+            "void initialize() {",
+            "    int k;",
+            "    data.initialized = 0;",
+            "    data.prev_sw_on = 0;",
+            "    data.last_time = 0.0;",
+            "    data.last_edge_time = -1.0;",
+            "    for (k = 0; k < N_MOS; ++k) data.dT_mos[k] = 0.0;",
+            "    for (k = 0; k < N_DIO; ++k) data.dT_dio[k] = 0.0;",
+            "    for (k = 0; k < N_SBB; ++k) data.dT_sbb[k] = 0.0;",
+            "}",
+            "void calculate_outputs(double* outputs, double* inputs, double time, double time_step) {",
+            "    (void)time_step;",
+        ]
+        + input_lines
+        + [
+            "    int sw_on = (gate_v > 0.5) ? 1 : 0;",
+            "    double tj_mos = t_amb + sum_arr(data.dT_mos, N_MOS);",
+            "    double tj_dio = t_amb + sum_arr(data.dT_dio, N_DIO);",
+            "    double tj_sbb = t_amb + sum_arr(data.dT_sbb, N_SBB);",
+            "    double esr_raw = (t_amb < T_REF) ? (1.0 + ESR_COLD_SLOPE * (T_REF - t_amb)) : (1.0 + ESR_HOT_SLOPE * (t_amb - T_REF));",
+            "    double esr_scale = clamp_d(esr_raw, ESR_MIN_SCALE, ESR_MAX_SCALE);",
+            "    double bat_raw = (t_amb < T_REF) ? (1.0 + BAT_COLD_SLOPE * (T_REF - t_amb)) : (1.0 + BAT_HOT_SLOPE * (t_amb - T_REF));",
+            "    double r_bat_scale = clamp_d(bat_raw, BAT_MIN_SCALE, BAT_MAX_SCALE);",
+            "    double cu_scale = clamp_d(1.0 + CU_TEMPCO * (t_amb - T_REF), ESR_MIN_SCALE, DSON_MAX_SCALE);",
+            "    double dson_scale_mos = clamp_d(1.0 + DSON_TEMPCO * (tj_mos - T_REF), DSON_MIN_SCALE, DSON_MAX_SCALE);",
+            "    double dson_scale_sbb = clamp_d(1.0 + DSON_TEMPCO * (tj_sbb - T_REF), DSON_MIN_SCALE, DSON_MAX_SCALE);",
+            "    if (!data.initialized) {",
+            "        data.initialized = 1;",
+            "        data.last_time = time;",
+            "        data.prev_sw_on = sw_on;",
+            "        data.last_edge_time = -1.0;",
+            "    }",
+            "    double dt = time - data.last_time;",
+            "    if (dt > 0.0) {",
+            "        if (sw_on != data.prev_sw_on) {",
+            "            data.last_edge_time = time;",
+            "            data.prev_sw_on = sw_on;",
+            "        }",
+            "        int buck_sw = (data.last_edge_time >= 0.0 && (time - data.last_edge_time) < (2.0 / BUCK_FSW_HZ)) ? 1 : 0;",
+        ]
+        + loss_scale_lines
+        + [
+            "        double p_mos = (sw_on ? (i_buck * i_buck * mos_r_eff) : 0.0) + (buck_sw ? (0.5 * fmax(vbus_avg, 0.0) * fabs(i_buck) * BUCK_TRF_S * BUCK_FSW_HZ) : 0.0);",
+            "        double p_dio = (!sw_on && i_buck > 0.0) ? (dio_vf_eff * i_buck + i_buck * i_buck * DIODE_RD_BASE) : 0.0;",
+            "        double p_sbb = (i_sbb * i_sbb * sbb_r_eff) + ((fabs(i_sbb) > 0.5) ? (0.5 * fmax(vbus_avg, 0.0) * fabs(i_sbb) * SBB_TRF_S * SBB_FSW_HZ) : 0.0);",
+            "        step_foster(data.dT_mos, MOS_R, MOS_TAU, N_MOS, p_mos, dt);",
+            "        step_foster(data.dT_dio, DIO_R, DIO_TAU, N_DIO, p_dio, dt);",
+            "        step_foster(data.dT_sbb, SBB_R, SBB_TAU, N_SBB, p_sbb, dt);",
+            "        data.last_time = time;",
+            "        tj_mos = t_amb + sum_arr(data.dT_mos, N_MOS);",
+            "        tj_dio = t_amb + sum_arr(data.dT_dio, N_DIO);",
+            "        tj_sbb = t_amb + sum_arr(data.dT_sbb, N_SBB);",
+            "        dson_scale_mos = clamp_d(1.0 + DSON_TEMPCO * (tj_mos - T_REF), DSON_MIN_SCALE, DSON_MAX_SCALE);",
+            "        dson_scale_sbb = clamp_d(1.0 + DSON_TEMPCO * (tj_sbb - T_REF), DSON_MIN_SCALE, DSON_MAX_SCALE);",
+            "    }",
+        ]
+        + output_lines
+        + [
+            "}",
+            "void terminate() {}",
+            "double next_discontinuity_event(double time, double time_step) {",
+            "    (void)time;",
+            "    (void)time_step;",
+            "    return SIMBA_EVENT_TIME_UNDEFINED;",
+            "}",
+            "void* snapshot(snapshot_mode mode, void* snapshot_ptr) {",
+            "    model_data* model_data_ptr;",
+            "    switch (mode) {",
+            "        case SNAPSHOT_CREATE:",
+            "            model_data_ptr = (model_data*)malloc(sizeof(model_data));",
+            "            if (model_data_ptr == 0) return 0;",
+            "            *model_data_ptr = data;",
+            "            return (void*)model_data_ptr;",
+            "        case SNAPSHOT_UPDATE:",
+            "            model_data_ptr = (model_data*)snapshot_ptr;",
+            "            *model_data_ptr = data;",
+            "            return snapshot_ptr;",
+            "        case SNAPSHOT_LOAD:",
+            "            model_data_ptr = (model_data*)snapshot_ptr;",
+            "            data = *model_data_ptr;",
+            "            return snapshot_ptr;",
+            "        case SNAPSHOT_DELETE:",
+            "            free(snapshot_ptr);",
+            "            return 0;",
+            "    }",
+            "    return 0;",
+            "}",
+        ]
+    )
+    return body
 
 
 def _start_in_charge(scenario: ScenarioSpec) -> bool:
@@ -654,6 +955,148 @@ def build_ups_4sbb_buck_ocp_afe(
         builder.add_signal("raw_current", "SCOPE_raw_iL - Value", "A")
         builder.add_signal("hardware_oc_trip", "SCOPE_oc_trip - Value", "1")
         builder.add_signal("hardware_oc_release", "SCOPE_oc_release - Value", "1")
+
+    thermal_nets = power_bus.metadata.get("thermal_nets")
+    dyn_temp = thermal_nets is not None
+    therm_telem = bool(
+        getattr(scenario, "enable_thermal_telemetry", False)
+        or scenario.params.get("enable_thermal_telemetry", False)
+    )
+    if stage.include_power_diagnostics or dyn_temp or therm_telem:
+        builder.add_device("SCOPE_vbus_node", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": raw_vbus}, position=(216, 90), anchor_pin="In", section="afe")
+        builder.add_device("SCOPE_vout_node", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": raw_vout}, position=(216, 102), anchor_pin="In", section="afe")
+        builder.add_device("SCOPE_vbat_node", "control_scope", {"SamplingTime": sampling_zero}, pins={"In": raw_vbat}, position=(216, 114), anchor_pin="In", section="afe")
+        builder.add_signal("vbus_node_voltage", "SCOPE_vbus_node - Value", "V")
+        builder.add_signal("vout_node_voltage", "SCOPE_vout_node - Value", "V")
+        builder.add_signal("vbat_node_voltage", "SCOPE_vbat_node - Value", "V")
+
+    if dyn_temp or therm_telem:
+        ts_telem = 1.0 / float(elec.control_update_frequency_hz)
+        dm = spec.analysis["thermal"]["dynamic_model"]
+        t_amb_init = float(scenario.ambient_temp_c) if scenario.ambient_temp_c is not None else float(dm["t_ref_c"])
+        t_amb_events = scenario.ambient_temp_pwl_events or scenario.params.get("ambient_temp_pwl_events", ())
+        t_amb_net = builder.net("th_t_amb")
+        if t_amb_events:
+            t_amb_matrix = _pwl_vertex_matrix(
+                t_amb_events,
+                t_amb_init,
+                ctrl.event_edge_s,
+                scenario.end_time_s,
+                ctrl.piecewise_hold_extension_s,
+            )
+            builder.add_device(
+                "PWL_TAMB",
+                "piecewise_linear",
+                {"TimeValueMatrix": t_amb_matrix, "SamplingTime": sampling_zero},
+                pins={"Out": t_amb_net},
+                position=(138, 228),
+                anchor_pin="Out",
+                section="afe",
+            )
+        else:
+            builder.add_device(
+                "K_TAMB",
+                "constant",
+                {"Value": t_amb_init, "SamplingTime": sampling_zero},
+                pins={"Out": t_amb_net},
+                position=(138, 228),
+                anchor_pin="Out",
+                section="afe",
+            )
+
+        esr_scale_net = builder.net("th_esr_scale")
+        rdson_scale_net = builder.net("th_rdson_scale")
+        rbat_scale_net = builder.net("th_rbat_scale")
+        tj_mos_net = builder.net("th_tj_mosfet")
+        tj_dio_net = builder.net("th_tj_diode")
+        tj_sbb_net = builder.net("th_tj_sbb")
+        bus_drop_net = builder.net("th_bus_out_drop")
+        bat_series_ohm = float(power_bus.metadata.get("bat_series_ohm", profile.battery_internal_resistance_ohm))
+        esr_center = float(power_bus.metadata.get("thermal_esr_center", 1.0))
+        bat_center = float(power_bus.metadata.get("thermal_bat_center", 1.0))
+        therm_code = _render_thermal_env_code(
+            spec,
+            profile,
+            bat_series_ohm,
+            ina_gain,
+            inject_impedances=dyn_temp,
+            esr_center_scale=esr_center,
+            bat_center_scale=bat_center,
+        )
+
+        if dyn_temp:
+            therm_pins = {
+                "inputs[0]": t_amb_net,
+                "inputs[1]": raw_il,
+                "inputs[2]": gate_cmd,
+                "inputs[3]": thermal_nets["i_cout"],
+                "inputs[4]": thermal_nets["i_cbus"],
+                "inputs[5]": thermal_nets["i_sbb"],
+                "inputs[6]": thermal_nets["i_bat"],
+                "inputs[7]": avg_vbus,
+                "inputs[8]": avg_vout,
+                "outputs[0]": thermal_nets["dv_buck"],
+                "outputs[1]": thermal_nets["dv_cout_esr"],
+                "outputs[2]": thermal_nets["dv_cbus_esr"],
+                "outputs[3]": thermal_nets["dv_sbb"],
+                "outputs[4]": thermal_nets["dv_bat"],
+                "outputs[5]": esr_scale_net,
+                "outputs[6]": rdson_scale_net,
+                "outputs[7]": rbat_scale_net,
+                "outputs[8]": tj_mos_net,
+                "outputs[9]": tj_dio_net,
+                "outputs[10]": tj_sbb_net,
+                "outputs[11]": bus_drop_net,
+            }
+            n_in, n_out = 9, 12
+        else:
+            therm_pins = {
+                "inputs[0]": t_amb_net,
+                "inputs[1]": raw_il,
+                "inputs[2]": gate_cmd,
+                "inputs[3]": ina_out,
+                "inputs[4]": avg_vbus,
+                "inputs[5]": avg_vout,
+                "inputs[6]": avg_vbat,
+                "outputs[0]": esr_scale_net,
+                "outputs[1]": rdson_scale_net,
+                "outputs[2]": rbat_scale_net,
+                "outputs[3]": tj_mos_net,
+                "outputs[4]": tj_dio_net,
+                "outputs[5]": tj_sbb_net,
+                "outputs[6]": bus_drop_net,
+            }
+            n_in, n_out = 7, 7
+
+        builder.add_device(
+            "THERM_ENV",
+            "c_code",
+            {
+                "NumberOfInputs": n_in,
+                "NumberOfOutputs": n_out,
+                "SamplingTime": sampling_zero,
+                "Code": therm_code,
+            },
+            pins=therm_pins,
+            position=(162, 228),
+            section="afe",
+        )
+        builder.add_device("SCOPE_tamb", "control_scope", {"SamplingTime": ts_telem}, pins={"In": t_amb_net}, position=(208, 224), anchor_pin="In", section="afe")
+        builder.add_device("SCOPE_esr_scale", "control_scope", {"SamplingTime": ts_telem}, pins={"In": esr_scale_net}, position=(208, 230), anchor_pin="In", section="afe")
+        builder.add_device("SCOPE_rdson_scale", "control_scope", {"SamplingTime": ts_telem}, pins={"In": rdson_scale_net}, position=(208, 236), anchor_pin="In", section="afe")
+        builder.add_device("SCOPE_rbat_scale", "control_scope", {"SamplingTime": ts_telem}, pins={"In": rbat_scale_net}, position=(208, 242), anchor_pin="In", section="afe")
+        builder.add_device("SCOPE_tj_mosfet", "control_scope", {"SamplingTime": ts_telem}, pins={"In": tj_mos_net}, position=(234, 224), anchor_pin="In", section="afe")
+        builder.add_device("SCOPE_tj_diode", "control_scope", {"SamplingTime": ts_telem}, pins={"In": tj_dio_net}, position=(234, 230), anchor_pin="In", section="afe")
+        builder.add_device("SCOPE_tj_sbb", "control_scope", {"SamplingTime": ts_telem}, pins={"In": tj_sbb_net}, position=(234, 236), anchor_pin="In", section="afe")
+        builder.add_device("SCOPE_bus_out_drop", "control_scope", {"SamplingTime": ts_telem}, pins={"In": bus_drop_net}, position=(234, 242), anchor_pin="In", section="afe")
+        builder.add_signal("ambient_temp_c", "SCOPE_tamb - Value", "C", ts_telem)
+        builder.add_signal("esr_scale", "SCOPE_esr_scale - Value", "1", ts_telem)
+        builder.add_signal("r_dson_scale", "SCOPE_rdson_scale - Value", "1", ts_telem)
+        builder.add_signal("r_bat_scale", "SCOPE_rbat_scale - Value", "1", ts_telem)
+        builder.add_signal("tj_mosfet_c", "SCOPE_tj_mosfet - Value", "C", ts_telem)
+        builder.add_signal("tj_diode_c", "SCOPE_tj_diode - Value", "C", ts_telem)
+        builder.add_signal("tj_sbb_c", "SCOPE_tj_sbb - Value", "C", ts_telem)
+        builder.add_signal("bus_to_out_drop_v", "SCOPE_bus_out_drop - Value", "V", ts_telem)
 
     builder.add_scope("C_C2", ("Voltage",))
     builder.add_scope("R_FB_BOT", ("Voltage",))

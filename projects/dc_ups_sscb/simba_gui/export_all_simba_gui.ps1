@@ -16,15 +16,52 @@ if ($licCheck -notmatch "^VALID") {
 }
 
 $LibOut = "projects\dc_ups_sscb\simba_gui\libs"
-$Suites = @("open_loop", "smoke", "nonideal_smoke", "dvt", "stress_detailed")
+$Suites = @(
+    "open_loop",
+    "smoke",
+    "nonideal_smoke",
+    "dvt",
+    "stress_detailed",
+    "complete_mission_profile",
+    "temperature_effects",
+    "integrated_p1"
+)
 
 foreach ($suite in $Suites) {
-    $OutDir = "projects\dc_ups_sscb\simba_gui\$suite"
+    if ($suite -eq "complete_mission_profile") {
+        $OutDir = "projects\dc_ups_sscb\simba_gui\complete_mission_profile\int_complete_mission_profile_thermal"
+    } else {
+        $OutDir = "projects\dc_ups_sscb\simba_gui\$suite"
+    }
     Write-Host "`n[Export] dc_ups_sscb :: $suite -> $OutDir" -ForegroundColor Yellow
     .\psim export dc_ups_sscb --suite $suite --out $OutDir --lib-out $LibOut
     if ($LASTEXITCODE -ne 0) {
         Write-Error "Export failed for suite $suite (exit $LASTEXITCODE)"
         exit $LASTEXITCODE
+    }
+}
+
+$LmLib = Join-Path $LibOut "lm51770.jsimbalib"
+if (Test-Path $LmLib) {
+    Copy-Item -Force $LmLib (Join-Path $LibOut "PowerICs_4SBB.jsimbalib")
+}
+
+$PreviewMap = @{
+    "open_loop_ol_boost_pass.svg" = "projects\dc_ups_sscb\simba_gui\open_loop\ol_boost_pass\schematic.svg"
+    "smoke_s1_passthrough_charge.svg" = "projects\dc_ups_sscb\simba_gui\smoke\s1_passthrough_charge\schematic.svg"
+    "smoke_s7_compound_mains_drop_short.svg" = "projects\dc_ups_sscb\simba_gui\smoke\s7_compound_mains_drop_short\schematic.svg"
+    "nonideal_smoke_ni_compound_mains_drop_short_mcu.svg" = "projects\dc_ups_sscb\simba_gui\nonideal_smoke\ni_compound_mains_drop_short_mcu\schematic.svg"
+    "stress_detailed_sd_bolted_short_18v_bat.svg" = "projects\dc_ups_sscb\simba_gui\stress_detailed\sd_bolted_short_18v_bat\schematic.svg"
+    "complete_mission_profile_int_complete_mission_profile_thermal.svg" = "projects\dc_ups_sscb\simba_gui\complete_mission_profile\int_complete_mission_profile_thermal\schematic.svg"
+    "temperature_effects_temp_minus40c.svg" = "projects\dc_ups_sscb\simba_gui\temperature_effects\temp_minus40c\schematic.svg"
+    "temperature_effects_temp_85c.svg" = "projects\dc_ups_sscb\simba_gui\temperature_effects\temp_85c\schematic.svg"
+    "integrated_p1_int_multi_fault_ladder_50a_85a_145a_short_mains.svg" = "projects\dc_ups_sscb\simba_gui\integrated_p1\int_multi_fault_ladder_50a_85a_145a_short_mains\schematic.svg"
+    "integrated_p1_int_mains_brownout_sag_iec61000_4_29.svg" = "projects\dc_ups_sscb\simba_gui\integrated_p1\int_mains_brownout_sag_iec61000_4_29\schematic.svg"
+}
+New-Item -ItemType Directory -Force -Path "projects\dc_ups_sscb\simba_gui\schematics" | Out-Null
+foreach ($entry in $PreviewMap.GetEnumerator()) {
+    if (Test-Path $entry.Value) {
+        Copy-Item -Force $entry.Value (Join-Path "projects\dc_ups_sscb\simba_gui\schematics" $entry.Key)
     }
 }
 

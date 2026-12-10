@@ -72,6 +72,8 @@ def _render_ups_sil_code(
         fmt_c_double(adc_i_fs),
         fmt_c_double(adc_v_fs),
         str(pwm_bits),
+        fmt_c_double(prot.mains_present_hysteresis_v),
+        fmt_c_double(prot.recovery_pending_clear_time_s),
     ])
 
     simba_glue = "\n".join([

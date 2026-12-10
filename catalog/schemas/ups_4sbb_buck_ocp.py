@@ -141,6 +141,8 @@ class UpsProtectionSpec(BaseModel):
     buck_sync_loss_v: float
     vout_filter_alpha: float
     mains_present_threshold_v: float
+    mains_present_hysteresis_v: float = 0.0
+    recovery_pending_clear_time_s: float = 0.0
 
     @model_validator(mode="after")
     def _validate_protection(self) -> UpsProtectionSpec:
@@ -165,6 +167,10 @@ class UpsProtectionSpec(BaseModel):
         )
         if any(d <= 0.0 for d in durations):
             raise ValueError("all protection durations must be positive")
+        if self.mains_present_hysteresis_v < 0.0:
+            raise ValueError("mains_present_hysteresis_v must be non-negative")
+        if self.recovery_pending_clear_time_s < 0.0:
+            raise ValueError("recovery_pending_clear_time_s must be non-negative")
         if not (0.0 < self.maximum_duty <= 1.0):
             raise ValueError("maximum_duty must satisfy 0 < maximum_duty <= 1")
         if not (0.0 < self.vbus_droop_floor_v < self.vbus_droop_start_v):
@@ -297,11 +303,31 @@ class UpsComponentProfileSpec(BaseModel):
         return self
 
 
+class UpsFaultBranchSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    id: str
+    resistance_ohm: float
+    inductance_h: float | None = None
+    events: tuple[TimedEventSpec, ...] = ()
+
+    @model_validator(mode="after")
+    def _validate_branch(self) -> UpsFaultBranchSpec:
+        if not self.id.strip():
+            raise ValueError("fault branch id must be non-empty")
+        if self.resistance_ohm <= 0.0:
+            raise ValueError("fault branch resistance_ohm must be positive")
+        if self.inductance_h is not None and self.inductance_h < 0.0:
+            raise ValueError("fault branch inductance_h must be non-negative")
+        return self
+
+
 class UpsScenarioSpec(BaseScenarioSpec):
     mode: UpsOperatingMode = "discharge"
     bus_voltage_v: float | None = None
     battery_voltage_v: float | None = None
     base_load_ohm: float | None = None
+    battery_internal_resistance_ohm: float | None = None
     charge_voltage_target_v: float | None = None
     charge_current_limit_a: float | None = None
     initial_duty_buck: float = 1.0
@@ -315,6 +341,15 @@ class UpsScenarioSpec(BaseScenarioSpec):
     initial_buck_inductor_current_a: float = 0.0
     fault_resistance_ohm: float | None = None
     fault_inductance_h: float | None = None
+    fault_branches: tuple[UpsFaultBranchSpec, ...] = ()
+    vmains_pwl_events: tuple[TimedEventSpec, ...] = ()
+    load_capacitance_f: float | None = None
+    load_capacitance_esr_ohm: float = 0.0
+    initial_load_cap_voltage_v: float | None = None
+    ambient_temp_c: float | None = None
+    ambient_temp_pwl_events: tuple[TimedEventSpec, ...] = ()
+    enable_dynamic_temperature: bool = False
+    enable_thermal_telemetry: bool = False
     mode_events: tuple[TimedEventSpec, ...] = ()
     fault_events: tuple[TimedEventSpec, ...] = ()
     load_events: tuple[TimedEventSpec, ...] = ()
@@ -326,6 +361,15 @@ class UpsScenarioSpec(BaseScenarioSpec):
             raise ValueError("initial_duty_buck and initial_duty_boost must be within [0, 1]")
         if not (0.0 <= self.initial_buck_duty <= 1.0):
             raise ValueError("initial_buck_duty must be within [0, 1]")
+        if self.battery_internal_resistance_ohm is not None and self.battery_internal_resistance_ohm <= 0.0:
+            raise ValueError("battery_internal_resistance_ohm must be positive")
+        if self.load_capacitance_f is not None and self.load_capacitance_f <= 0.0:
+            raise ValueError("load_capacitance_f must be positive")
+        if self.load_capacitance_esr_ohm < 0.0:
+            raise ValueError("load_capacitance_esr_ohm must be non-negative")
+        branch_ids = [b.id for b in self.fault_branches]
+        if len(branch_ids) != len(set(branch_ids)):
+            raise ValueError("fault_branches ids must be unique")
         return self
 
 

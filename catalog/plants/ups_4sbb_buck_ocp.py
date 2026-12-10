@@ -80,6 +80,30 @@ def _sbb_inductor_start_current(
     return total_bus_i * max(1.0, init_vbus / init_vbat)
 
 
+def _is_dynamic_temp(scenario: ScenarioSpec) -> bool:
+    return bool(
+        getattr(scenario, "enable_dynamic_temperature", False)
+        or scenario.params.get("enable_dynamic_temperature", False)
+    )
+
+
+def _resolve_battery_internal_resistance(
+    spec: ProjectSpec,
+    stage: StageSpec,
+    scenario: ScenarioSpec,
+    profile: Any,
+) -> float:
+    if scenario.battery_internal_resistance_ohm is not None:
+        return float(scenario.battery_internal_resistance_ohm)
+    if scenario.mode == "bidirectional":
+        if stage.component_profile == "ideal_numeric":
+            return float(spec.control.extra["s10_r_bat_ohm"])
+        return float(profile.battery_internal_resistance_ohm)
+    if scenario.mode == "charge" and scenario.params.get("battery_cap_test_f") is not None:
+        return float(spec.control.extra["s07_r_bat_ohm"])
+    return float(profile.battery_internal_resistance_ohm)
+
+
 def _add_merged_vbus_bank(
     builder: CircuitBuilder,
     spec: ProjectSpec,
@@ -89,9 +113,15 @@ def _add_merged_vbus_bank(
     init_vbus: float,
     x_start: int,
     rail_y: int,
+    thermal_nets: dict[str, Any] | None = None,
+    esr_center_scale: float = 1.0,
 ) -> int:
     x_cur = int(x_start)
-    col_cout = ShuntColumn(x_cur, rail_y)
+    col_cout = (
+        ShuntColumn(x_cur, rail_y, drop=2, step_gap=1)
+        if thermal_nets is not None
+        else ShuntColumn(x_cur, rail_y)
+    )
     cout_top = vbus
     if float(profile.bus_capacitor_esr_ohm) > 0.0:
         cout_esr = builder.power("cout_esr")
@@ -99,10 +129,33 @@ def _add_merged_vbus_bank(
             builder,
             "R_COUT_ESR",
             "resistor",
-            {"Value": profile.bus_capacitor_esr_ohm},
+            {"Value": float(profile.bus_capacitor_esr_ohm) * float(esr_center_scale)},
             pins={"P": vbus, "N": cout_esr},
         )
         cout_top = cout_esr
+    if thermal_nets is not None:
+        ctrl = spec.control
+        cout_th_ip = builder.power("cout_th_ip")
+        cout_th_v = builder.power("cout_th_v")
+        col_cout.place_down(
+            builder,
+            "IP_CBUS_TH",
+            "current_probe",
+            {"Gain": float(ctrl.current_probe_gain), "SamplingTime": float(ctrl.continuous_sampling_time)},
+            pins={"P": cout_top, "N": cout_th_ip, "Out": thermal_nets["i_cbus"]},
+            height=4,
+            rotation=ORIENT_DOWN,
+        )
+        col_cout.place_down(
+            builder,
+            "V_TH_CBUS_ESR",
+            "controlled_voltage_source",
+            {},
+            pins={"P": cout_th_ip, "N": cout_th_v, "In": thermal_nets["dv_cbus_esr"]},
+            height=8,
+            rotation=ORIENT_HORIZ,
+        )
+        cout_top = cout_th_v
     col_cout.place_down(
         builder,
         "C_OUT",
@@ -110,7 +163,7 @@ def _add_merged_vbus_bank(
         {"Value": profile.bus_capacitance_f, "Vinit": init_vbus},
         pins={"P": cout_top, "N": gnd},
     )
-    x_cur += 10
+    x_cur += 12 if thermal_nets is not None else 10
     if float(profile.bus_damper_capacitance_f) > 0.0 and float(profile.bus_damper_resistance_ohm) > 0.0:
         col_damp = ShuntColumn(x_cur, rail_y)
         damp_mid = builder.power("vbus_damp_mid")
@@ -156,6 +209,8 @@ def _add_buck_ocp_stage(
     init_buck_i: float,
     x_start: int,
     rail_y: int,
+    thermal_nets: dict[str, Any] | None = None,
+    esr_center_scale: float = 1.0,
 ) -> tuple[Any, Any, Any, tuple[str, str], dict[str, int]]:
     ctrl = spec.control
     sampling_zero = float(ctrl.continuous_sampling_time)
@@ -426,21 +481,47 @@ def _add_buck_ocp_stage(
             {"Value": profile.output_inductance_h, "Iinit": init_buck_i},
             pins={"P": sw_ocp, "N": buck_ind_dcr},
         )
-    rail.place_series(
-        builder,
-        "R_dcr",
-        "resistor",
-        {"Value": profile.output_inductor_dcr_ohm},
-        pins={"P": buck_ind_dcr, "N": buck_ind_out},
-    )
+    if thermal_nets is not None:
+        buck_dcr_th = builder.power("buck_dcr_th")
+        rail.place_series(
+            builder,
+            "R_dcr",
+            "resistor",
+            {"Value": profile.output_inductor_dcr_ohm},
+            pins={"P": buck_ind_dcr, "N": buck_dcr_th},
+        )
+        rail.place_series(
+            builder,
+            "V_TH_BUCK",
+            "controlled_voltage_source",
+            {},
+            pins={"P": buck_dcr_th, "N": buck_ind_out, "In": thermal_nets["dv_buck"]},
+            anchor_pin="P",
+            width=8,
+            rotation=ORIENT_UP,
+        )
+    else:
+        rail.place_series(
+            builder,
+            "R_dcr",
+            "resistor",
+            {"Value": profile.output_inductor_dcr_ohm},
+            pins={"P": buck_ind_dcr, "N": buck_ind_out},
+        )
 
     x_shunt_start = rail.x
     has_shunt_l = float(profile.shunt_inductance_h) > 0.0
     shunt_span = 28 if has_shunt_l else 20
     rail.advance(shunt_span)
+    if thermal_nets is not None:
+        rail.advance(6)
 
     x_cout = rail.x
-    col_cout = ShuntColumn(x_cout, rail_y)
+    col_cout = (
+        ShuntColumn(x_cout, rail_y, drop=2, step_gap=1)
+        if thermal_nets is not None
+        else ShuntColumn(x_cout, rail_y)
+    )
     cout_top = buck_vout
     if float(profile.output_capacitor_esr_ohm) > 0.0:
         cout_esr = builder.power("buck_cout_esr")
@@ -448,7 +529,7 @@ def _add_buck_ocp_stage(
             builder,
             "R_cout_esr",
             "resistor",
-            {"Value": profile.output_capacitor_esr_ohm},
+            {"Value": float(profile.output_capacitor_esr_ohm) * float(esr_center_scale)},
             pins={"P": cout_top, "N": cout_esr},
         )
         cout_top = cout_esr
@@ -462,6 +543,28 @@ def _add_buck_ocp_stage(
             pins={"P": cout_top, "N": cout_esl},
         )
         cout_top = cout_esl
+    if thermal_nets is not None:
+        buck_cout_ip = builder.power("buck_cout_th_ip")
+        buck_cout_v = builder.power("buck_cout_th_v")
+        col_cout.place_down(
+            builder,
+            "IP_COUT_TH",
+            "current_probe",
+            {"Gain": i_gain, "SamplingTime": sampling_zero},
+            pins={"P": cout_top, "N": buck_cout_ip, "Out": thermal_nets["i_cout"]},
+            height=4,
+            rotation=ORIENT_DOWN,
+        )
+        col_cout.place_down(
+            builder,
+            "V_TH_COUT_ESR",
+            "controlled_voltage_source",
+            {},
+            pins={"P": buck_cout_ip, "N": buck_cout_v, "In": thermal_nets["dv_cout_esr"]},
+            height=8,
+            rotation=ORIENT_HORIZ,
+        )
+        cout_top = buck_cout_v
     col_cout.place_down(
         builder,
         "C_out",
@@ -470,7 +573,7 @@ def _add_buck_ocp_stage(
         pins={"P": cout_top, "N": gnd},
     )
 
-    x_rbase = x_cout + 10
+    x_rbase = x_cout + (12 if thermal_nets is not None else 10)
     col_base = ShuntColumn(x_rbase, rail_y)
     col_base.place_down(
         builder,
@@ -503,6 +606,38 @@ def _add_buck_ocp_stage(
             pins={"Anode": gnd, "Cathode": clamp_series},
         )
         x_next += 12
+
+    if scenario.load_capacitance_f is not None and float(scenario.load_capacitance_f) > 0.0:
+        cold_start = bool(scenario.params.get("cold_start", False))
+        if scenario.initial_load_cap_voltage_v is not None:
+            v_lcap_init = float(scenario.initial_load_cap_voltage_v)
+        elif cold_start or not scenario.initialize_from_operating_point:
+            v_lcap_init = 0.0
+        else:
+            v_lcap_init = init_buck_vout
+        col_lcap = ShuntColumn(x_next, rail_y)
+        lcap_top = buck_vout
+        if float(scenario.load_capacitance_esr_ohm) > 0.0:
+            lcap_esr = builder.power("load_cap_esr_mid")
+            col_lcap.place_down(
+                builder,
+                "R_load_cap_esr",
+                "resistor",
+                {"Value": float(scenario.load_capacitance_esr_ohm)},
+                pins={"P": buck_vout, "N": lcap_esr},
+            )
+            lcap_top = lcap_esr
+        col_lcap.place_down(
+            builder,
+            "C_load_ext",
+            "capacitor",
+            {"Value": float(scenario.load_capacitance_f), "Vinit": v_lcap_init},
+            pins={"P": lcap_top, "N": gnd},
+        )
+        if stage.include_power_diagnostics:
+            builder.add_scope("C_load_ext", ("Current",))
+            builder.add_signal("load_cap_current", "C_load_ext - Current", "A")
+        x_next += 10
 
     x_fault = x_next
 
@@ -749,6 +884,7 @@ def build_ups_4sbb_buck_ocp_ideal(
         metadata={
             "topology": "ups_4sbb_buck_ocp_ideal",
             "port_orientation": spec.electrical.port_orientation,
+            "bat_series_ohm": _resolve_battery_internal_resistance(spec, stage, scenario, profile),
             "layout": layout_meta,
         },
     )
@@ -791,9 +927,30 @@ def build_ups_4sbb_buck_ocp(
     lo2 = builder.power("lo2")
     ho2 = builder.power("ho2")
 
+    dyn_temp = _is_dynamic_temp(scenario)
+    bat_series_ohm = _resolve_battery_internal_resistance(spec, stage, scenario, profile)
+    thermal_nets: dict[str, Any] | None = None
+    esr_center_scale = 1.0
+    bat_center_scale = 1.0
+    if dyn_temp:
+        dm = spec.analysis["thermal"]["dynamic_model"]
+        esr_center_scale = 0.5 * (float(dm["esr_min_scale"]) + float(dm["esr_max_scale"]))
+        bat_center_scale = 0.5 * (float(dm["bat_min_scale"]) + float(dm["bat_max_scale"]))
+        thermal_nets = {
+            "dv_buck": builder.net("th_dv_buck"),
+            "dv_cout_esr": builder.net("th_dv_cout_esr"),
+            "dv_cbus_esr": builder.net("th_dv_cbus_esr"),
+            "dv_sbb": builder.net("th_dv_sbb"),
+            "dv_bat": builder.net("th_dv_bat"),
+            "i_cout": builder.net("th_i_cout"),
+            "i_cbus": builder.net("th_i_cbus"),
+            "i_sbb": builder.net("th_i_sbb"),
+            "i_bat": builder.net("th_i_bat"),
+        }
+
     builder.add_device("GND", "ground", pins={"G": gnd}, position=(4, rail_y + 18), anchor_pin="G", section="power")
 
-    rail = RailCursor(20, rail_y, series_gap=4)
+    rail = RailCursor(40 if dyn_temp else 20, rail_y, series_gap=4)
     if float(profile.bat_rp_on_resistance_ohm) > 0.0:
         rail.place_series(
             builder,
@@ -866,7 +1023,8 @@ def build_ups_4sbb_buck_ocp(
         pins={"P": sw1, "N": cs_l},
     )
 
-    l_bottom = sw2
+    l_end = builder.power("l1_th_ip_in") if thermal_nets is not None else sw2
+    l_bottom = l_end
     has_dcr = float(profile.inductor_dcr_ohm) > 0.0
     if has_dcr:
         l_mid = builder.power("l1_dcr_mid")
@@ -877,7 +1035,7 @@ def build_ups_4sbb_buck_ocp(
         "inductor",
         {"Value": profile.inductance_h, "Iinit": init_il},
         pins={"P": cs_l, "N": l_bottom},
-        gap_after=4 if has_dcr else 8,
+        gap_after=4 if (has_dcr or thermal_nets is not None) else 8,
     )
     if has_dcr:
         rail.place_series(
@@ -885,7 +1043,30 @@ def build_ups_4sbb_buck_ocp(
             "R_L1_DCR",
             "resistor",
             {"Value": profile.inductor_dcr_ohm},
-            pins={"P": l_bottom, "N": sw2},
+            pins={"P": l_bottom, "N": l_end},
+            gap_after=4 if thermal_nets is not None else 8,
+        )
+    if thermal_nets is not None:
+        ctrl = spec.control
+        sbb_th_v_in = builder.power("l1_th_v_in")
+        rail.place_series(
+            builder,
+            "IP_SBB_TH",
+            "current_probe",
+            {"Gain": float(ctrl.current_probe_gain), "SamplingTime": float(ctrl.continuous_sampling_time)},
+            pins={"P": l_end, "N": sbb_th_v_in, "Out": thermal_nets["i_sbb"]},
+            width=4,
+            gap_after=4,
+        )
+        rail.place_series(
+            builder,
+            "V_TH_SBB",
+            "controlled_voltage_source",
+            {},
+            pins={"P": sbb_th_v_in, "N": sw2, "In": thermal_nets["dv_sbb"]},
+            anchor_pin="P",
+            width=8,
+            rotation=ORIENT_UP,
             gap_after=8,
         )
 
@@ -922,7 +1103,18 @@ def build_ups_4sbb_buck_ocp(
         section="power",
     )
 
-    x_after_bus = _add_merged_vbus_bank(builder, spec, profile, vbus, gnd, init_vbus, x_oring + 8, rail_y)
+    x_after_bus = _add_merged_vbus_bank(
+        builder,
+        spec,
+        profile,
+        vbus,
+        gnd,
+        init_vbus,
+        x_oring + (12 if thermal_nets is not None else 8),
+        rail_y,
+        thermal_nets=thermal_nets,
+        esr_center_scale=esr_center_scale,
+    )
 
     sw_ocp, buck_ind_out, buck_vout, gate_target, buck_layout = _add_buck_ocp_stage(
         builder,
@@ -937,6 +1129,8 @@ def build_ups_4sbb_buck_ocp(
         init_buck_i,
         x_after_bus,
         rail_y,
+        thermal_nets=thermal_nets,
+        esr_center_scale=esr_center_scale,
     )
 
     builder.add_scope("L1", ("Current",))
@@ -950,7 +1144,7 @@ def build_ups_4sbb_buck_ocp(
 
     layout_meta = {
         "rail_y": rail_y,
-        "x_bat_end": 18,
+        "x_bat_end": 38 if dyn_temp else 18,
         "x_oring": x_oring,
         "y_mains": rail_y - 20,
         "x_sw1": x_sw1,
@@ -959,6 +1153,17 @@ def build_ups_4sbb_buck_ocp(
         "ic_y": _IC_POS[1],
     }
     layout_meta.update(buck_layout)
+
+    bus_meta: dict[str, Any] = {
+        "topology": "ups_4sbb_buck_ocp",
+        "port_orientation": spec.electrical.port_orientation,
+        "bat_series_ohm": bat_series_ohm,
+        "layout": layout_meta,
+    }
+    if thermal_nets is not None:
+        bus_meta["thermal_nets"] = thermal_nets
+        bus_meta["thermal_esr_center"] = esr_center_scale
+        bus_meta["thermal_bat_center"] = bat_center_scale
 
     return PowerBus(
         ports={"vbat": vbat, "vbus": vbus, "mains_in": mains_in, "vout": buck_vout},
@@ -991,9 +1196,5 @@ def build_ups_4sbb_buck_ocp(
             "buck_vout_v": init_buck_vout,
             "buck_il_a": init_buck_i,
         },
-        metadata={
-            "topology": "ups_4sbb_buck_ocp",
-            "port_orientation": spec.electrical.port_orientation,
-            "layout": layout_meta,
-        },
+        metadata=bus_meta,
     )

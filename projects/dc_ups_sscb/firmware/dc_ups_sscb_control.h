@@ -59,10 +59,13 @@ typedef struct {
     double adc_current_full_scale_a;
     double adc_voltage_full_scale_v;
     int pwm_bits;
+    double mains_present_hysteresis_v;
+    double recovery_pending_clear_time_s;
 } UpsOcpConfig;
 
 typedef struct {
     int primed;
+    int mains_present;
     int state;
     int phase;
     int fault_class;

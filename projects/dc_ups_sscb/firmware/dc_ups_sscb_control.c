@@ -18,6 +18,7 @@ static double ups_ocp_quantize(double value, double min_val, double max_val, int
 
 void ups_ocp_init(UpsOcpRegisters* regs) {
     regs->primed = 0;
+    regs->mains_present = 0;
     regs->state = OCP_STATE_NORMAL;
     regs->phase = OCP_PHASE_INACTIVE;
     regs->fault_class = 0;
@@ -63,6 +64,7 @@ UpsOcpOutputs ups_ocp_step(const UpsOcpConfig* cfg, UpsOcpRegisters* regs, UpsOc
     double total3;
     int phase_next;
     int state_next;
+    int rec_clear;
     double trip_t_next;
     double state_t_next;
     double rec_t_next;
@@ -101,6 +103,7 @@ UpsOcpOutputs ups_ocp_step(const UpsOcpConfig* cfg, UpsOcpRegisters* regs, UpsOc
         regs->prev_vbus_v = in.vbus_meas_v;
         regs->prev_vout_v = in.vout_meas_v;
         regs->vout_filt_v = in.vout_meas_v;
+        regs->mains_present = (in.v_mains_sense_v >= cfg->mains_present_threshold_v) ? 1 : 0;
         if (in.vbus_meas_v < cfg->minimum_input_voltage_v) {
             regs->state = OCP_STATE_SOFT_START;
             regs->duty = 0.0;
@@ -186,6 +189,8 @@ UpsOcpOutputs ups_ocp_step(const UpsOcpConfig* cfg, UpsOcpRegisters* regs, UpsOc
         phase_next = OCP_PHASE_INACTIVE;
     }
 
+    rec_clear = (cur_state == OCP_STATE_RECOVERY_PENDING && !trip && cfg->recovery_pending_clear_time_s > 0.0 && cur_state_t >= cfg->recovery_pending_clear_time_s) ? 1 : 0;
+
     if (fresh) {
         state_next = OCP_STATE_CLASSIFY;
     } else if (cur_state == OCP_STATE_NORMAL && in.vbus_meas_v < cfg->minimum_input_voltage_v) {
@@ -203,7 +208,11 @@ UpsOcpOutputs ups_ocp_step(const UpsOcpConfig* cfg, UpsOcpRegisters* regs, UpsOc
             state_next = OCP_STATE_SOFT_START;
         }
     } else if (active) {
-        if (phase_next == OCP_PHASE_COMPLETE) {
+        if (rec_clear) {
+            state_next = OCP_STATE_NORMAL;
+            phase_next = OCP_PHASE_INACTIVE;
+            class_next = 0;
+        } else if (phase_next == OCP_PHASE_COMPLETE) {
             state_next = OCP_STATE_LATCHOFF;
         } else if (cur_state == OCP_STATE_RECOVERY_PENDING) {
             state_next = trip ? phase_next : OCP_STATE_RECOVERY_PENDING;
@@ -224,7 +233,7 @@ UpsOcpOutputs ups_ocp_step(const UpsOcpConfig* cfg, UpsOcpRegisters* regs, UpsOc
         state_next = cur_state;
     }
 
-    trip_t_next = fresh ? 0.0 : (active ? (cur_trip_t + cfg->sample_period_s) : cur_trip_t);
+    trip_t_next = (fresh || rec_clear) ? 0.0 : (active ? (cur_trip_t + cfg->sample_period_s) : cur_trip_t);
     state_t_next = vbus_hold ? 0.0 : ((cur_state == state_next) ? (cur_state_t + cfg->sample_period_s) : 0.0);
     rec_t_next = (limiting && (cur_duty >= cfg->maximum_duty - cfg->duty_saturation_tolerance) && (in.i_meas_a < cfg->release_current_a))
         ? (cur_rec_t + cfg->sample_period_s)
@@ -239,7 +248,11 @@ UpsOcpOutputs ups_ocp_step(const UpsOcpConfig* cfg, UpsOcpRegisters* regs, UpsOc
         }
     }
 
-    mains_present = (in.v_mains_sense_v >= cfg->mains_present_threshold_v) ? 1 : 0;
+    if (regs->mains_present) {
+        mains_present = (in.v_mains_sense_v < cfg->mains_present_threshold_v) ? 0 : 1;
+    } else {
+        mains_present = (in.v_mains_sense_v >= (cfg->mains_present_threshold_v + cfg->mains_present_hysteresis_v)) ? 1 : 0;
+    }
     if (cfg->battery_foldback_enabled && !mains_present && limiting) {
         vbat_safe = fmax(in.vbat_meas_v, 1.0);
         p_sbb_avail = vbat_safe * cfg->sbb_inductor_ocp_wca_a * cfg->sbb_foldback_efficiency * cfg->sbb_foldback_margin_factor - cfg->aux_power_reserve_w;
@@ -306,6 +319,7 @@ UpsOcpOutputs ups_ocp_step(const UpsOcpConfig* cfg, UpsOcpRegisters* regs, UpsOc
     out.dtrk_sel = dtrk_sel;
     out.sync_active = sync_active;
 
+    regs->mains_present = mains_present;
     regs->state = state_next;
     regs->phase = phase_next;
     regs->fault_class = class_next;
