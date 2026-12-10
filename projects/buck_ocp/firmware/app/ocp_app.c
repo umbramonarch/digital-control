@@ -1,0 +1,117 @@
+#include "ocp_app.h"
+#include "../io/adc.h"
+#include "../io/pwm.h"
+#include "../classifier/classifier.h"
+#include "../current_loop/current_loop.h"
+#include "../soft_start/soft_start.h"
+
+static int is_limiting_state(int state) {
+    return state == OCP_STATE_PHASE1 || state == OCP_STATE_PHASE2 || state == OCP_STATE_PHASE3;
+}
+
+void ocp_init(OcpRegisters* regs) {
+    regs->primed = 0;
+    ocp_fsm_init(&regs->fsm);
+    regs->integrator = 0.0;
+    regs->duty = 0.0;
+    regs->prev_i_a = 0.0;
+    regs->prev_vin_v = 0.0;
+    regs->prev_vout_v = 0.0;
+}
+
+OcpOutputs ocp_step(const OcpConfig* cfg, OcpRegisters* regs, OcpInputs raw_in) {
+    OcpInputs in = raw_in;
+    OcpClassifierConfig cls_cfg;
+    OcpLoopConfig loop_cfg;
+    double i_att_a;
+    OcpInputBand band;
+    int prev_state;
+    int cur_state;
+    int limiting;
+    double iref_a;
+    double enable;
+    double duty_cmd;
+    OcpOutputs out;
+
+    in.i_meas_a = ocp_adc_quantize(raw_in.i_meas_a, 0.0, cfg->adc_current_full_scale_a, cfg->adc_bits, cfg->mcu_quantize_enabled);
+    in.vin_meas_v = ocp_adc_quantize(raw_in.vin_meas_v, 0.0, cfg->adc_voltage_full_scale_v, cfg->adc_bits, cfg->mcu_quantize_enabled);
+    in.vout_meas_v = ocp_adc_quantize(raw_in.vout_meas_v, 0.0, cfg->adc_voltage_full_scale_v, cfg->adc_bits, cfg->mcu_quantize_enabled);
+
+    if (!regs->primed) {
+        regs->prev_i_a = in.i_meas_a;
+        regs->prev_vin_v = in.vin_meas_v;
+        regs->prev_vout_v = in.vout_meas_v;
+        regs->primed = 1;
+    }
+
+    cls_cfg.trip_current_a = cfg->trip_current_a;
+    cls_cfg.release_current_a = cfg->release_current_a;
+    cls_cfg.class_one_current_a = cfg->class_one_current_a;
+    cls_cfg.class_two_current_a = cfg->class_two_current_a;
+    cls_cfg.class_voltage_floor_v = cfg->class_voltage_floor_v;
+    cls_cfg.output_capacitance_f = cfg->output_capacitance_f;
+    cls_cfg.sample_period_s = cfg->sample_period_s;
+
+    i_att_a = ocp_estimate_load_current(
+        &cls_cfg,
+        in.i_meas_a,
+        regs->prev_i_a,
+        in.vin_meas_v,
+        regs->prev_vin_v,
+        in.vout_meas_v,
+        regs->prev_vout_v
+    );
+    band = ocp_classify_band(&cls_cfg, in.i_meas_a, i_att_a, in.vout_meas_v);
+
+    prev_state = regs->fsm.state;
+    ocp_fsm_step(&regs->fsm, band, cfg->sample_period_s);
+    cur_state = regs->fsm.state;
+    limiting = is_limiting_state(cur_state);
+    iref_a = OCP_STATE_IREF_A[cur_state];
+    enable = OCP_STATE_PWM_ENABLED[cur_state] ? 1.0 : 0.0;
+
+    loop_cfg.kp = cfg->proportional_gain;
+    loop_cfg.ki = cfg->integral_gain;
+    loop_cfg.sample_period_s = cfg->sample_period_s;
+    loop_cfg.nominal_input_voltage_v = cfg->nominal_input_voltage_v;
+    loop_cfg.minimum_input_voltage_v = cfg->minimum_input_voltage_v;
+    loop_cfg.maximum_duty = cfg->maximum_duty;
+
+    if (limiting && cur_state != prev_state) {
+        regs->integrator = ocp_loop_preload_integrator(
+            &loop_cfg,
+            iref_a,
+            in.i_meas_a,
+            in.vin_meas_v,
+            in.vout_meas_v
+        );
+    }
+
+    if (!OCP_STATE_PWM_ENABLED[cur_state]) {
+        regs->integrator = 0.0;
+        duty_cmd = 0.0;
+    } else if (cur_state == OCP_STATE_SOFT_START) {
+        regs->integrator = 0.0;
+        duty_cmd = ocp_soft_start_duty(regs->fsm.state_ticks, cfg->sample_period_s, cfg->soft_start_duration_s, cfg->maximum_duty);
+    } else if (limiting) {
+        duty_cmd = ocp_loop_step(&loop_cfg, &regs->integrator, iref_a, in.i_meas_a, in.vin_meas_v, in.vout_meas_v);
+    } else {
+        regs->integrator = 0.0;
+        duty_cmd = cfg->maximum_duty;
+    }
+
+    duty_cmd = ocp_pwm_quantize(duty_cmd, cfg->maximum_duty, cfg->pwm_bits, cfg->mcu_quantize_enabled);
+    regs->duty = duty_cmd;
+    regs->prev_i_a = in.i_meas_a;
+    regs->prev_vin_v = in.vin_meas_v;
+    regs->prev_vout_v = in.vout_meas_v;
+
+    out.duty = duty_cmd;
+    out.enable = enable;
+    out.state = cur_state;
+    out.fault_class = regs->fsm.fault_class;
+    out.band = (int)band;
+    out.iref_a = iref_a;
+    out.i_att_a = i_att_a;
+    return out;
+}
