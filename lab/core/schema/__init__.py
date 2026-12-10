@@ -2,9 +2,9 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict
 from lab.core.starlark import eval_starlark_file
 from lab.core.schema.spec import SpecModel
-from lab.core.schema.components import ComponentsModel
-from lab.core.schema.scenarios import ScenariosModel
-from lab.core.schema.deck import DeckModel
+from lab.core.schema.components import ComponentProfile, ComponentsModel, SelectedPart
+from lab.core.schema.scenarios import OperatingCorner, ScenariosModel
+from lab.core.schema.deck import DeckModel, SlideSpec
 
 
 class ProjectBundle(BaseModel):

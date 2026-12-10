@@ -1,12 +1,13 @@
 import argparse
 import sys
-from lab.cli import check, verify
+from lab.cli import check, run, verify
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="lab")
     sub = parser.add_subparsers(dest="command", required=True)
     check.register(sub)
+    run.register(sub)
     verify.register(sub)
     args = parser.parse_args(argv)
     return int(args.handler(args))
