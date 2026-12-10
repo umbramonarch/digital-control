@@ -116,7 +116,7 @@ SCENARIOS = {
             "load_ohm": _NOM_R,
             "duty": 0.5,
             "temp_c": 25.0,
-            "end_time_s": 0.002,
+            "end_time_s": 0.005,
             "fault_start_s": None,
             "fault_ohm": None,
         },
