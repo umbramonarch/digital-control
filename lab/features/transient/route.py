@@ -1,5 +1,6 @@
 from pathlib import Path
 from typing import Any
+from lab.core.cache import code_fingerprint
 from lab.features.transient.contract import TransientRequest
 from lab.features.transient.service import run_transient_feature
 
@@ -14,9 +15,38 @@ def register_routes(app: Any, project_dir: Path) -> None:
     from starlette.responses import JSONResponse
     from starlette.routing import Route
 
+    root = Path(app.state.root)
+    code_paths = [
+        root / "lab" / "plugins" / "topology" / "buck_nonsync",
+        root / "lab" / "plugins" / "controller" / "c_firmware",
+        root / "lab" / "features" / "transient",
+        project_dir / "spec.star",
+        project_dir / "components.star",
+        project_dir / "firmware",
+    ]
+
     async def endpoint(request: Request) -> JSONResponse:
         body = await request.json() if request.method == "POST" else {}
+        client_key = str(body.pop("_client_key", "transient"))
         req = TransientRequest.model_validate(body)
-        return JSONResponse(run_transient_feature(project_dir, req).model_dump(mode="json"))
+        if request.method == "GET":
+            return JSONResponse(run_transient_feature(project_dir, req).model_dump(mode="json"))
+        jobs = request.app.state.jobs
+        job = jobs.submit(
+            feature="transient",
+            client_key=client_key,
+            module_name="lab.features.transient.service",
+            func_name="run_transient_worker",
+            project_dir=project_dir,
+            params=req.model_dump(mode="json"),
+            code_hash=code_fingerprint(code_paths),
+        )
+        return JSONResponse({
+            "job_id": job.job_id,
+            "state": job.state,
+            "cached": job.cached,
+            "result": job.result,
+            "error": job.error,
+        })
 
     app.routes.append(Route("/api/transient", endpoint, methods=["GET", "POST"]))

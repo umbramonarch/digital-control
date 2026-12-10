@@ -1,6 +1,6 @@
 import argparse
 import sys
-from lab.cli import check, export, run, verify
+from lab.cli import check, export, run, serve, verify
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -10,6 +10,7 @@ def main(argv: list[str] | None = None) -> int:
     run.register(sub)
     verify.register(sub)
     export.register(sub)
+    serve.register(sub)
     args = parser.parse_args(argv)
     return int(args.handler(args))
 

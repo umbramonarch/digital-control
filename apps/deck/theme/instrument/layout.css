@@ -1,0 +1,78 @@
+:root {
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --bg: #0b0f14;
+  --surface: #11161d;
+  --surface-alt: #151b23;
+  --border: #26303d;
+  --border-strong: #374151;
+  --ink: #e6edf3;
+  --muted: #8b949e;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --ok: #4ade80;
+  --ok-soft: rgba(74, 222, 128, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.16);
+  --plot-bg: #11161d;
+  --plot-grid: #1f2937;
+}
+
+.app-shell {
+  max-width: 1520px;
+  margin: 0 auto;
+  grid-template-columns: 1fr 1fr 310px;
+  grid-template-areas:
+    "header header header"
+    "nav nav nav"
+    "kpis kpis controls"
+    "primary secondary controls"
+    "status status controls";
+}
+
+.slot-header {
+  grid-area: header;
+}
+
+.slot-nav {
+  grid-area: nav;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.slot-controls {
+  grid-area: controls;
+  flex-direction: column;
+  align-items: stretch;
+  align-content: start;
+}
+
+.slot-controls .ctrl-group {
+  min-width: 0;
+  width: 100%;
+}
+
+.slot-kpis {
+  grid-area: kpis;
+}
+
+.slot-primary {
+  grid-area: primary;
+}
+
+.slot-secondary {
+  grid-area: secondary;
+}
+
+.slot-status {
+  grid-area: status;
+}
+
+.seg-btn.active {
+  color: #0b0f14;
+}
+
+.schem-box {
+  filter: invert(0.92) hue-rotate(180deg);
+}

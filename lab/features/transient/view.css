@@ -1,0 +1,19 @@
+.plot-box {
+  width: 100%;
+  min-height: 240px;
+}
+
+.schem-box {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+  overflow-x: auto;
+}
+
+.schem-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}

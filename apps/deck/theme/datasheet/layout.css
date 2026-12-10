@@ -1,0 +1,72 @@
+:root {
+  --font-sans: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --bg: #f4f4f4;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --border: #d0d5dd;
+  --border-strong: #8d8d8d;
+  --ink: #161616;
+  --muted: #525252;
+  --accent: #0f62fe;
+  --accent-soft: #edf5ff;
+  --ok: #198038;
+  --ok-soft: #defbe6;
+  --danger: #da1e28;
+  --danger-soft: #fff1f1;
+  --plot-bg: #ffffff;
+  --plot-grid: #e5e7eb;
+}
+
+.app-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  grid-template-columns: 1.12fr 1fr;
+  grid-template-areas:
+    "header header"
+    "nav nav"
+    "controls controls"
+    "kpis kpis"
+    "primary secondary"
+    "status status";
+}
+
+.slot-header {
+  grid-area: header;
+  border-radius: 2px;
+}
+
+.slot-nav {
+  grid-area: nav;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.slot-controls {
+  grid-area: controls;
+  border-radius: 2px;
+}
+
+.slot-kpis {
+  grid-area: kpis;
+}
+
+.slot-primary {
+  grid-area: primary;
+}
+
+.slot-secondary {
+  grid-area: secondary;
+}
+
+.slot-status {
+  grid-area: status;
+  border-radius: 2px;
+}
+
+.panel,
+.kpi-card,
+.nav-btn {
+  border-radius: 2px;
+}

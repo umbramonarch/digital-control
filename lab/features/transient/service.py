@@ -1,9 +1,15 @@
 from pathlib import Path
+from typing import Any
 from lab.core.schema import load_project
 from lab.core.signals import decimate_envelope, steady_window_stats
 from lab.core.simba import export_design, run_transient
 from lab.plugins.topology.buck_nonsync import build_buck_netlist, render_buck_svg
 from lab.features.transient.contract import TransientRequest, TransientResponse, WaveformTrace
+
+
+def run_transient_worker(project_dir: Path, params: dict[str, Any]) -> dict[str, Any]:
+    req = TransientRequest.model_validate(params)
+    return run_transient_feature(project_dir, req).model_dump(mode="json")
 
 
 def run_transient_feature(
@@ -21,7 +27,7 @@ def run_transient_feature(
     vin_v = req.vin_v if req.vin_v is not None else (preset.vin_v if preset else spec.input.nom_v)
     duty = req.duty if req.duty is not None else (preset.duty if preset else 0.5)
     temp_c = req.temp_c if req.temp_c is not None else spec.thermal.temperatures_c[0]
-    end_time_s = req.end_time_s if req.end_time_s is not None else (preset.end_time_s if preset else 0.002)
+    end_time_s = req.end_time_s if req.end_time_s is not None else (preset.end_time_s if preset else 0.005)
 
     if req.iout_a is not None:
         iout_a = req.iout_a

@@ -1,0 +1,138 @@
+export async function mount(ctx) {
+  const cfg = ctx.slide.config || {};
+  const control = cfg.control || "open_loop";
+  const parts = cfg.parts || "ideal";
+  let state = {
+    control,
+    parts,
+    vin_v: 24,
+    iout_a: 10.2,
+    duty: control === "open_loop" ? 0.5 : 0.98,
+    temp_c: parts === "selected" ? 70 : 25,
+  };
+
+  ctx.slots.controls.innerHTML = `
+    <div class="ctrl-group">
+      <label class="ctrl-label"><span>V_in</span><strong id="tr-vin-val">24 V</strong></label>
+      <input id="tr-vin" type="range" min="18" max="30" step="1" value="${state.vin_v}" />
+    </div>
+    <div class="ctrl-group">
+      <label class="ctrl-label"><span>I_load</span><strong id="tr-iout-val">${state.iout_a.toFixed(1)} A</strong></label>
+      <input id="tr-iout" type="range" min="5" max="120" step="1" value="${state.iout_a}" />
+    </div>
+    <div class="ctrl-group">
+      <label class="ctrl-label"><span>Duty</span><strong id="tr-duty-val">${state.duty.toFixed(2)}</strong></label>
+      <input id="tr-duty" type="range" min="0.1" max="0.98" step="0.02" value="${state.duty}" ${control === "open_loop" ? "" : "disabled"} />
+    </div>
+    <div class="ctrl-group">
+      <label class="ctrl-label"><span>T_amb</span></label>
+      <div class="seg-group" id="tr-temp">
+        <button type="button" class="seg-btn ${state.temp_c === 25 ? "active" : ""}" data-val="25">25 &deg;C</button>
+        <button type="button" class="seg-btn ${state.temp_c === 70 ? "active" : ""}" data-val="70">70 &deg;C</button>
+      </div>
+    </div>
+  `;
+
+  ctx.slots.primary.innerHTML = `
+    <div class="panel">
+      <div class="panel-head"><h3>SIMBA Switching Waveforms</h3><span class="tag" id="tr-sim-tag">SIMBA</span></div>
+      <div id="tr-plot-il" class="plot-box"></div>
+      <div id="tr-plot-v" class="plot-box"></div>
+    </div>
+  `;
+  ctx.slots.secondary.innerHTML = `
+    <div class="panel">
+      <div class="panel-head"><h3>DC-DC Buck Power Stage</h3><span class="tag">${escapeHtml(control)} / ${escapeHtml(parts)}</span></div>
+      <div id="tr-schematic" class="schem-box"></div>
+    </div>
+  `;
+
+  async function refresh() {
+    ctx.setStatus("Submitting live SIMBA simulation job...", "busy");
+    try {
+      const payload = { ...state, _client_key: ctx.slide.id };
+      const data = await ctx.api.runJob("/api/transient", payload, (ev) => {
+        if (ev.message) ctx.setStatus(ev.message, "busy");
+      });
+      if (!data || !data.ok) {
+        ctx.setStatus("SIMBA job failed: " + (data && data.error ? data.error : "unknown error"), "error");
+        return;
+      }
+      const m = data.metrics || {};
+      ctx.slots.kpis.innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">V_out Mean</div><div class="kpi-val">${(m.vout_mean_v || 0).toFixed(3)} V</div><div class="kpi-sub">Ripple ${((m.vout_ripple_v || 0) * 1000).toFixed(1)} mV</div></div>
+        <div class="kpi-card"><div class="kpi-label">I_L Mean</div><div class="kpi-val">${(m.il_mean_a || 0).toFixed(2)} A</div><div class="kpi-sub">Peak ${(m.il_peak_a || 0).toFixed(2)} A</div></div>
+        <div class="kpi-card"><div class="kpi-label">Delta i_L</div><div class="kpi-val">${(m.delta_il_a || 0).toFixed(2)} A</div><div class="kpi-sub">Switch peak ${(m.vsw_peak_v || 0).toFixed(1)} V</div></div>
+        <div class="kpi-card"><div class="kpi-label">SIMBA Solver</div><div class="kpi-val">${data.wall_time_s.toFixed(3)} s</div><div class="kpi-sub">${data.cached ? "Cache hit" : "Live run"}</div></div>
+      `;
+
+      const schem = ctx.slots.secondary.querySelector("#tr-schematic");
+      if (schem) schem.innerHTML = data.schematic_svg;
+
+      const il = data.traces.i_l;
+      const iq = data.traces.i_q;
+      const id = data.traces.i_d;
+      const vo = data.traces.v_out;
+      const vsw = data.traces.v_sw;
+
+      ctx.api.renderPlot(ctx.slots.primary.querySelector("#tr-plot-il"), [
+        { x: il.time_s.map((t) => t * 1000), y: il.values, name: "i_L (A)", type: "scatter", mode: "lines", line: { width: 1.8 } },
+        { x: iq.time_s.map((t) => t * 1000), y: iq.values, name: "i_Q (A)", type: "scatter", mode: "lines", line: { width: 1.1 } },
+        { x: id.time_s.map((t) => t * 1000), y: id.values, name: "i_D (A)", type: "scatter", mode: "lines", line: { width: 1.1 } },
+      ], {
+        title: { text: "Inductor, Switch & Diode Currents", font: { size: 13 } },
+        xaxis: { title: "Time (ms)" },
+        yaxis: { title: "Current (A)" },
+        height: 255,
+      });
+
+      ctx.api.renderPlot(ctx.slots.primary.querySelector("#tr-plot-v"), [
+        { x: vo.time_s.map((t) => t * 1000), y: vo.values, name: "V_out (V)", type: "scatter", mode: "lines", line: { width: 2.0 } },
+        { x: vsw.time_s.map((t) => t * 1000), y: vsw.values, name: "V_sw (V)", type: "scatter", mode: "lines", line: { width: 1.0 } },
+      ], {
+        title: { text: "Output & Switch-Node Voltages", font: { size: 13 } },
+        xaxis: { title: "Time (ms)" },
+        yaxis: { title: "Voltage (V)" },
+        height: 240,
+      });
+
+      ctx.setStatus(`SIMBA completed in ${data.wall_time_s.toFixed(3)} s`, "ok");
+    } catch (err) {
+      ctx.setStatus(`SIMBA error: ${err.message}`, "error");
+    }
+  }
+
+  const trigger = ctx.debounce(refresh, 300);
+  const vinEl = ctx.slots.controls.querySelector("#tr-vin");
+  const ioutEl = ctx.slots.controls.querySelector("#tr-iout");
+  const dutyEl = ctx.slots.controls.querySelector("#tr-duty");
+  vinEl.addEventListener("input", () => {
+    state.vin_v = Number(vinEl.value);
+    ctx.slots.controls.querySelector("#tr-vin-val").textContent = `${state.vin_v} V`;
+    trigger();
+  });
+  ioutEl.addEventListener("input", () => {
+    state.iout_a = Number(ioutEl.value);
+    ctx.slots.controls.querySelector("#tr-iout-val").textContent = `${state.iout_a.toFixed(1)} A`;
+    trigger();
+  });
+  dutyEl.addEventListener("input", () => {
+    state.duty = Number(dutyEl.value);
+    ctx.slots.controls.querySelector("#tr-duty-val").textContent = state.duty.toFixed(2);
+    trigger();
+  });
+  for (const btn of ctx.slots.controls.querySelectorAll("#tr-temp .seg-btn")) {
+    btn.addEventListener("click", () => {
+      for (const b of ctx.slots.controls.querySelectorAll("#tr-temp .seg-btn")) b.classList.remove("active");
+      btn.classList.add("active");
+      state.temp_c = Number(btn.dataset.val);
+      refresh();
+    });
+  }
+
+  await refresh();
+}
+
+function escapeHtml(txt) {
+  return String(txt).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}

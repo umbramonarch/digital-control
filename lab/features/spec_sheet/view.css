@@ -1,0 +1,88 @@
+.concept-list {
+  margin: 0 0 12px 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.prompt-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.prompt-item {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: var(--surface-alt);
+}
+
+.prompt-stage {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.prompt-text {
+  font-size: 12px;
+  margin: 2px 0;
+}
+
+.prompt-res {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ok);
+}
+
+.state-diagram {
+  width: 100%;
+}
+
+.sc-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sc-node rect {
+  fill: var(--surface-alt);
+  stroke: var(--border-strong);
+  stroke-width: 1.4;
+}
+
+.sc-node.sc-limit rect {
+  stroke: var(--accent);
+  fill: var(--accent-soft);
+}
+
+.sc-node.sc-off rect {
+  stroke: var(--danger);
+  fill: var(--danger-soft);
+}
+
+.sc-title {
+  text-anchor: middle;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.sc-sub {
+  text-anchor: middle;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--muted);
+}
+
+.sc-edge {
+  stroke: var(--muted);
+  stroke-width: 1.4;
+}
+
+.sc-arrow-head {
+  fill: var(--muted);
+}

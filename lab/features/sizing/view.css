@@ -1,0 +1,35 @@
+.eq-list {
+  display: grid;
+  gap: 8px;
+}
+
+.eq-row {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: var(--surface-alt);
+}
+
+.eq-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.eq-name {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.eq-val {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.eq-math {
+  overflow-x: auto;
+  padding: 2px 0;
+}
