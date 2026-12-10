@@ -1,5 +1,6 @@
 from pathlib import Path
 from lab.core.schema import load_project
+from lab.core.statechart import check_statechart, load_statechart
 
 
 def check_projects(root: Path) -> list[str]:
@@ -23,4 +24,16 @@ def check_projects(root: Path) -> list[str]:
             violations.append(f"projects: {proj.name}/spec.star contains forbidden comparator term")
         if bundle.deck.theme not in ("datasheet", "instrument", "workflow"):
             violations.append(f"projects: {proj.name}/deck.star has unknown theme {bundle.deck.theme}")
+        sc_file = proj / "statechart.star"
+        if sc_file.is_file():
+            try:
+                model = load_statechart(proj)
+            except Exception as exc:
+                violations.append(f"statechart: {proj.name}/statechart.star invalid: {exc}")
+                continue
+            res = check_statechart(model)
+            if not res.ok:
+                trace = " -> ".join(res.counterexample) if res.counterexample else "none"
+                for v in res.violations:
+                    violations.append(f"statechart: {proj.name}: {v} | counterexample: {trace}")
     return violations
