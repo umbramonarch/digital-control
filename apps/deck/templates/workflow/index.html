@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUCK OCP // 24V 20A — Workflow Rail</title>
+  <link rel="stylesheet" href="../../vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="deck-shell">
+    <aside class="rail" aria-label="Workflow Navigation">
+      <div class="rail-top">
+        <div class="rail-brand">
+          <div class="rail-kicker">CONTROL DECK // REV 1.4</div>
+          <div class="rail-title">BUCK OCP // 24V 20A</div>
+          <div class="rail-status">
+            <span class="status-dot"></span>
+            <span>SIL VERIFIED · 250 kHz</span>
+          </div>
+        </div>
+
+        <div class="rail-section-label">WORKFLOW STAGES</div>
+        <nav class="stage-list" id="stage-list" aria-label="Engineering Stages">
+          <button type="button" class="stage-item is-done" data-stage="01">
+            <span class="stage-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+                <circle cx="8" cy="8" r="6.5" fill="#ecfdf5" stroke="#047857" stroke-width="1.4"/>
+                <path d="M5 8.2L7 10.2L11.2 5.8" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="stage-num">01</span>
+            <span class="stage-name">Concept &amp; Spec</span>
+          </button>
+          <button type="button" class="stage-item is-done" data-stage="02">
+            <span class="stage-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+                <circle cx="8" cy="8" r="6.5" fill="#ecfdf5" stroke="#047857" stroke-width="1.4"/>
+                <path d="M5 8.2L7 10.2L11.2 5.8" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="stage-num">02</span>
+            <span class="stage-name">Sizing &amp; Losses</span>
+          </button>
+          <button type="button" class="stage-item is-done" data-stage="03">
+            <span class="stage-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+                <circle cx="8" cy="8" r="6.5" fill="#ecfdf5" stroke="#047857" stroke-width="1.4"/>
+                <path d="M5 8.2L7 10.2L11.2 5.8" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="stage-num">03</span>
+            <span class="stage-name">Open-Loop Ideal</span>
+          </button>
+          <button type="button" class="stage-item is-active" data-stage="04" aria-current="step">
+            <span class="stage-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+                <circle cx="8" cy="8" r="6.5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <circle cx="8" cy="8" r="2.8" fill="#1d4ed8"/>
+              </svg>
+            </span>
+            <span class="stage-num">04</span>
+            <span class="stage-name">Loop &amp; Bode</span>
+          </button>
+          <button type="button" class="stage-item is-pending" data-stage="05">
+            <span class="stage-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+                <circle cx="8" cy="8" r="6" stroke="#cbd5e1" stroke-width="1.4"/>
+              </svg>
+            </span>
+            <span class="stage-num">05</span>
+            <span class="stage-name">Closed-Loop Ideal</span>
+          </button>
+          <button type="button" class="stage-item is-pending" data-stage="06">
+            <span class="stage-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+                <circle cx="8" cy="8" r="6" stroke="#cbd5e1" stroke-width="1.4"/>
+              </svg>
+            </span>
+            <span class="stage-num">06</span>
+            <span class="stage-name">Component Selection</span>
+          </button>
+          <button type="button" class="stage-item is-pending" data-stage="07">
+            <span class="stage-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+                <circle cx="8" cy="8" r="6" stroke="#cbd5e1" stroke-width="1.4"/>
+              </svg>
+            </span>
+            <span class="stage-num">07</span>
+            <span class="stage-name">Closed-Loop Real</span>
+          </button>
+          <button type="button" class="stage-item is-pending" data-stage="08">
+            <span class="stage-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+                <circle cx="8" cy="8" r="6" stroke="#cbd5e1" stroke-width="1.4"/>
+              </svg>
+            </span>
+            <span class="stage-num">08</span>
+            <span class="stage-name">25/70 C Mission</span>
+          </button>
+          <button type="button" class="stage-item is-pending" data-stage="09">
+            <span class="stage-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+                <circle cx="8" cy="8" r="6" stroke="#cbd5e1" stroke-width="1.4"/>
+              </svg>
+            </span>
+            <span class="stage-num">09</span>
+            <span class="stage-name">Verification</span>
+          </button>
+        </nav>
+      </div>
+
+      <section class="provenance-card" aria-label="Prompt to Result Provenance">
+        <div class="provenance-header">
+          <span class="provenance-label">PROMPT &rarr; RESULT</span>
+          <span class="badge badge-pass" id="provenance-badge">PASS</span>
+        </div>
+        <div class="provenance-block">
+          <div class="provenance-key">PROMPT</div>
+          <div class="provenance-text">Tune PI across 18&ndash;30 V, 25/70 &deg;C; enforce PM &ge; 45&deg;, GM &ge; 12 dB.</div>
+        </div>
+        <div class="provenance-arrow" aria-hidden="true">
+          <svg viewBox="0 0 16 12" width="14" height="10" fill="none">
+            <path d="M8 1V10M8 10L4.5 6.5M8 10L11.5 6.5" stroke="#1d4ed8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="provenance-block">
+          <div class="provenance-key">RESULT</div>
+          <div class="provenance-mono" id="provenance-result">Kp 0.0135 &middot; Ki 180 s&#8315;&#185;<br>PM 61.8&deg; &middot; GM 14.6 dB</div>
+        </div>
+      </section>
+    </aside>
+
+    <main class="workspace">
+      <header class="slide-header">
+        <div class="header-top">
+          <div class="header-title-group">
+            <div class="stage-kicker" id="stage-kicker">STAGE 04 / 09 &middot; DIGITAL CURRENT LOOP</div>
+            <h1 class="stage-title" id="stage-title">04 &middot; Loop &amp; Bode</h1>
+            <p class="stage-summary" id="stage-summary">Tustin digital PI shaping of the average current-mode buck plant across input voltage, OCP load, and thermal corners.</p>
+          </div>
+
+          <div class="controls-bar" role="group" aria-label="Operating Corner Controls">
+            <label class="control-item" for="ctrl-vin">
+              <div class="control-head">
+                <span class="control-name">V<sub>in</sub></span>
+                <span class="control-value" id="val-vin">24.0 V</span>
+              </div>
+              <input id="ctrl-vin" type="range" min="18" max="30" step="0.5" value="24">
+            </label>
+
+            <label class="control-item" for="ctrl-iload">
+              <div class="control-head">
+                <span class="control-name">I<sub>load</sub></span>
+                <span class="control-value" id="val-iload">20 A</span>
+              </div>
+              <input id="ctrl-iload" type="range" min="5" max="120" step="5" value="20">
+            </label>
+
+            <div class="control-item">
+              <div class="control-head">
+                <span class="control-name">T<sub>amb</sub></span>
+              </div>
+              <div class="segmented" role="radiogroup" aria-label="Ambient Temperature">
+                <button type="button" class="seg-btn is-selected" data-tamb="25" aria-pressed="true">25 &deg;C</button>
+                <button type="button" class="seg-btn" data-tamb="70" aria-pressed="false">70 &deg;C</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn-reset" id="btn-reset">Nominal</button>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-tile">
+            <div class="kpi-top">
+              <span class="kpi-label">Delta i<sub>L</sub></span>
+              <span class="badge badge-pass" id="kpi-dil-badge">PASS</span>
+            </div>
+            <div class="kpi-value" id="kpi-dil-val">3.53 A</div>
+            <div class="kpi-sub" id="kpi-dil-sub">17.6% of 20 A &middot; &le; 6.0 A</div>
+          </div>
+
+          <div class="kpi-tile">
+            <div class="kpi-top">
+              <span class="kpi-label">PM</span>
+              <span class="badge badge-pass" id="kpi-pm-badge">PASS</span>
+            </div>
+            <div class="kpi-value" id="kpi-pm-val">61.8&deg;</div>
+            <div class="kpi-sub" id="kpi-pm-sub">f<sub>c</sub> 8.7 kHz &middot; &ge; 45&deg;</div>
+          </div>
+
+          <div class="kpi-tile">
+            <div class="kpi-top">
+              <span class="kpi-label">GM</span>
+              <span class="badge badge-pass" id="kpi-gm-badge">PASS</span>
+            </div>
+            <div class="kpi-value" id="kpi-gm-val">14.6 dB</div>
+            <div class="kpi-sub" id="kpi-gm-sub">f<sub>180</sub> 40.7 kHz &middot; &ge; 12 dB</div>
+          </div>
+
+          <div class="kpi-tile">
+            <div class="kpi-top">
+              <span class="kpi-label">t<sub>react</sub></span>
+              <span class="badge badge-pass" id="kpi-tr-badge">PASS</span>
+            </div>
+            <div class="kpi-value" id="kpi-tr-val">21.2 &mu;s</div>
+            <div class="kpi-sub" id="kpi-tr-sub">OCP clamp &middot; &le; 50 &mu;s</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="split-body">
+        <div class="left-panel">
+          <section class="card spec-card" aria-label="QUINT4 Specification Table">
+            <div class="card-header">
+              <span class="card-title">QUINT4 SPECIFICATION MATRIX</span>
+              <span class="card-tag">24V / 20A OCP</span>
+            </div>
+            <div class="table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr>
+                    <th>Parameter</th>
+                    <th>Condition</th>
+                    <th class="num">Value</th>
+                    <th class="gate">Gate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>V<sub>in</sub> Operating</td>
+                    <td class="cond">Continuous</td>
+                    <td class="num" id="spec-vin">24.0 V (18&ndash;30)</td>
+                    <td class="gate"><span class="badge badge-pass">PASS</span></td>
+                  </tr>
+                  <tr>
+                    <td>I<sub>nom</sub> / I<sub>SFB</sub></td>
+                    <td class="cond">25 &deg;C / 20 ms</td>
+                    <td class="num">20 A / 120 A</td>
+                    <td class="gate"><span class="badge badge-pass">PASS</span></td>
+                  </tr>
+                  <tr>
+                    <td>r<sub>eq</sub>(T<sub>amb</sub>)</td>
+                    <td class="cond" id="spec-req-cond">D = 0.500</td>
+                    <td class="num" id="spec-req-val">14.2 m&Omega;</td>
+                    <td class="gate"><span class="badge badge-pass">PASS</span></td>
+                  </tr>
+                  <tr>
+                    <td>f<sub>sw</sub> / T<sub>s</sub></td>
+                    <td class="cond">Sync Buck</td>
+                    <td class="num">250 kHz / 4.0 &mu;s</td>
+                    <td class="gate"><span class="badge badge-pass">PASS</span></td>
+                  </tr>
+                  <tr>
+                    <td>PI Gains</td>
+                    <td class="cond">Tustin Z-form</td>
+                    <td class="num">0.0135 / 180 s&#8315;&#185;</td>
+                    <td class="gate"><span class="badge badge-pass">PASS</span></td>
+                  </tr>
+                  <tr>
+                    <td>Phase Margin</td>
+                    <td class="cond">Target &ge; 45.0&deg;</td>
+                    <td class="num" id="spec-pm-val">61.8&deg;</td>
+                    <td class="gate"><span class="badge badge-pass" id="spec-pm-badge">PASS</span></td>
+                  </tr>
+                  <tr>
+                    <td>Gain Margin</td>
+                    <td class="cond">Target &ge; 12.0 dB</td>
+                    <td class="num" id="spec-gm-val">14.6 dB</td>
+                    <td class="gate"><span class="badge badge-pass" id="spec-gm-badge">PASS</span></td>
+                  </tr>
+                  <tr>
+                    <td>OCP Foldback</td>
+                    <td class="cond">SFB &rarr; Hold</td>
+                    <td class="num">120 &rarr; 60 &rarr; 30 A</td>
+                    <td class="gate"><span class="badge badge-pass">PASS</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card eq-card" aria-label="Analytical Model Equations">
+            <div class="card-header">
+              <span class="card-title">PLANT &amp; COMPENSATOR DERIVATION</span>
+              <span class="card-tag">S &rarr; Z DOMAIN</span>
+            </div>
+            <div class="eq-list">
+              <div class="eq-row">
+                <span class="eq-label">r<sub>eq</sub>(T)</span>
+                <div class="eq-math" id="eq-req"></div>
+              </div>
+              <div class="eq-row">
+                <span class="eq-label">G<sub>id</sub>(s)</span>
+                <div class="eq-math" id="eq-gid"></div>
+              </div>
+              <div class="eq-row">
+                <span class="eq-label">C(z)</span>
+                <div class="eq-math" id="eq-cz"></div>
+              </div>
+            </div>
+            <div class="eq-footer" id="eq-footer">
+              D = 0.500 &middot; r_eq(25 &deg;C) = 14.2 m&Omega; &middot; f_z = 2.12 kHz &middot; T_d = 6.0 &mu;s
+            </div>
+          </section>
+        </div>
+
+        <div class="right-panel">
+          <section class="card chart-card chart-transient" aria-label="Transient OCP Waveform">
+            <div class="card-header">
+              <div class="card-header-left">
+                <span class="card-title">TRANSIENT OCP WAVEFORM</span>
+                <span class="card-subtitle">120 A &rarr; 60 A &rarr; 30 A</span>
+              </div>
+              <span class="card-readout" id="transient-readout">I_init 20 A &middot; Peak 120.0 A &middot; t_react 21.2 &mu;s</span>
+            </div>
+            <div class="plot-host" id="transient-plot"></div>
+          </section>
+
+          <section class="card chart-card chart-bode" aria-label="Open-Loop Bode Plot">
+            <div class="card-header">
+              <div class="card-header-left">
+                <span class="card-title">OPEN-LOOP BODE RESPONSE</span>
+                <span class="card-subtitle">GM &ge; 12 dB &middot; PM &ge; 45&deg;</span>
+              </div>
+              <span class="card-readout" id="bode-readout">f_c 8.7 kHz (PM 61.8&deg;) &middot; f_180 40.7 kHz (GM 14.6 dB)</span>
+            </div>
+            <div class="plot-host" id="bode-plot"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/plotly/plotly.min.js"></script>
+  <script src="./preview.js"></script>
+</body>
+</html>

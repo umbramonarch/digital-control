@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOC-BUCK-OCP-24V20A — 24 V / 20 A Non-Synchronous Buck OCP</title>
+  <link rel="stylesheet" href="../../vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="sheet-shell">
+    <header class="ds-header">
+      <div class="ds-header-left">
+        <span class="doc-code">DOC-BUCK-OCP-24V20A</span>
+        <h1 class="doc-title">24 V / 20 A Non-Synchronous Buck OCP — Digital Control Design</h1>
+      </div>
+      <div class="ds-header-right">
+        <span class="slide-badge">SLIDE 04 / 09 — LOOP DESIGN &amp; TRANSIENT PREVIEW</span>
+        <span class="status-pill">OFFLINE READY</span>
+      </div>
+    </header>
+
+    <section class="param-bar" aria-label="Operating corner controls and live margins">
+      <div class="controls-group">
+        <div class="control-item">
+          <div class="control-head">
+            <label for="vin-slider">V<sub>in</sub></label>
+            <span class="mono-val" id="vin-readout">24.0 V</span>
+          </div>
+          <input id="vin-slider" type="range" min="18" max="30" step="0.5" value="24">
+        </div>
+
+        <div class="control-item">
+          <div class="control-head">
+            <label for="iload-slider">I<sub>load</sub></label>
+            <span class="mono-val" id="iload-readout">20 A</span>
+          </div>
+          <input id="iload-slider" type="range" min="5" max="120" step="1" value="20">
+        </div>
+
+        <div class="control-item control-toggle">
+          <span class="control-label">T<sub>amb</sub></span>
+          <div class="segmented" role="group" aria-label="Ambient temperature">
+            <button type="button" class="seg-btn active" data-temp="25" id="temp-25">25 °C</button>
+            <button type="button" class="seg-btn" data-temp="70" id="temp-70">70 °C</button>
+          </div>
+        </div>
+
+        <button type="button" class="reset-btn" id="reset-btn" title="Reset to nominal 24 V, 20 A, 25 °C">Nominal</button>
+      </div>
+
+      <div class="kpi-strip" aria-live="polite">
+        <div class="kpi-cell">
+          <span class="kpi-label">Δi<sub>L</sub></span>
+          <span class="kpi-value" id="kpi-ripple">--</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-label">r<sub>eq</sub>(T)</span>
+          <span class="kpi-value" id="kpi-req">--</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-label">PM (≥ 45°)</span>
+          <span class="kpi-value-row">
+            <span class="kpi-value" id="kpi-pm">--</span>
+            <span class="badge" id="badge-pm">--</span>
+          </span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-label">GM (≥ 12 dB)</span>
+          <span class="kpi-value-row">
+            <span class="kpi-value" id="kpi-gm">--</span>
+            <span class="badge" id="badge-gm">--</span>
+          </span>
+        </div>
+        <div class="kpi-cell kpi-cell-wide">
+          <span class="kpi-label">t<sub>react</sub> ≤ 1 ms</span>
+          <span class="kpi-value-row">
+            <span class="kpi-value" id="kpi-treact">--</span>
+            <span class="badge" id="badge-treact">--</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <main class="ds-grid">
+      <section class="ds-col">
+        <article class="card spec-card">
+          <div class="card-header">
+            <h2 class="card-title">Datasheet Parameters &amp; OCP Schedule</h2>
+            <span class="card-tag">REV 1.0</span>
+          </div>
+          <div class="table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>Condition / Tier</th>
+                  <th class="num-col">Specification</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Input Supply (V<sub>in</sub>)</td>
+                  <td>Continuous operating range</td>
+                  <td class="num-col">18 – 30 V DC (24 V nom)</td>
+                </tr>
+                <tr>
+                  <td>Output Pass-Through</td>
+                  <td>Steady-state duty ceiling</td>
+                  <td class="num-col">20 A cont. / D<sub>max</sub> = 0.98</td>
+                </tr>
+                <tr>
+                  <td>Power Stage LC</td>
+                  <td>Buck inductor / output cap</td>
+                  <td class="num-col">L = 22 µH / C<sub>out</sub> = 47 µF</td>
+                </tr>
+                <tr>
+                  <td>Switching / Control</td>
+                  <td>PWM carrier / digital ISR</td>
+                  <td class="num-col">f<sub>sw</sub> = 100 kHz / ISR 20 kHz</td>
+                </tr>
+                <tr>
+                  <td>PI Compensator</td>
+                  <td>Backward Euler (T<sub>s</sub> = 50 µs)</td>
+                  <td class="num-col">K<sub>p</sub> = 0.0058 / K<sub>i</sub> = 24.0 s<sup>−1</sup></td>
+                </tr>
+                <tr>
+                  <td>OCP Tier P1</td>
+                  <td>Peak current clamp</td>
+                  <td class="num-col">120 A / 15 ms</td>
+                </tr>
+                <tr>
+                  <td>OCP Tier P2</td>
+                  <td>Thermal foldback step</td>
+                  <td class="num-col">60 A / 30 ms</td>
+                </tr>
+                <tr>
+                  <td>OCP Tier P3 &amp; Latch</td>
+                  <td>Sustained limit &amp; trip</td>
+                  <td class="num-col">30 A / 500 ms · Latch 60 s</td>
+                </tr>
+                <tr>
+                  <td>Loop Targets</td>
+                  <td>All V<sub>in</sub>, I<sub>load</sub>, T<sub>amb</sub></td>
+                  <td class="num-col">PM ≥ 45° · GM ≥ 12 dB · t<sub>react</sub> ≤ 1 ms</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card eq-card">
+          <div class="card-header">
+            <h2 class="card-title">Analytical Plant &amp; Discrete Controller</h2>
+            <span class="card-tag" id="eq-corner-tag">24.0 V · 20 A · 25 °C</span>
+          </div>
+          <div class="eq-list">
+            <div class="eq-block">
+              <div class="eq-label">Equivalent Series Resistance r<sub>eq</sub>(T)</div>
+              <div class="eq-render" id="eq-req"></div>
+            </div>
+            <div class="eq-block">
+              <div class="eq-label">Duty-to-Inductor-Current Plant G<sub>id</sub>(s)</div>
+              <div class="eq-render" id="eq-gid"></div>
+            </div>
+            <div class="eq-block">
+              <div class="eq-label">Discrete PI Controller C(z)</div>
+              <div class="eq-render" id="eq-cz"></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="ds-col">
+        <article class="card plot-card">
+          <div class="card-header">
+            <h2 class="card-title">Time-Domain OCP Waveform (120 A → 60 A → 30 A)</h2>
+            <span class="card-tag" id="transient-meta">P1: 15 ms · P2: 30 ms · P3: 30 A</span>
+          </div>
+          <div class="plot-box" id="plot-transient"></div>
+        </article>
+
+        <article class="card plot-card">
+          <div class="card-header">
+            <h2 class="card-title">Open-Loop Bode Magnitude &amp; Phase (10 Hz – 50 kHz)</h2>
+            <span class="card-tag" id="bode-meta">f<sub>c</sub> = -- Hz · PM = --° · GM = -- dB</span>
+          </div>
+          <div class="plot-box" id="plot-bode"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/plotly/plotly.min.js"></script>
+  <script src="./preview.js"></script>
+</body>
+</html>

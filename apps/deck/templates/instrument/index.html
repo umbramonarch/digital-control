@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POWERSIM SCOPE // BUCK-OCP 24V-20A</title>
+  <link rel="stylesheet" href="../../vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="instrument-chassis">
+    <header class="status-bar">
+      <div class="status-left">
+        <div class="brand-block">
+          <span class="brand-pip"></span>
+          <span class="instrument-model">POWERSIM SCOPE // BUCK-OCP 24V-20A</span>
+        </div>
+        <button type="button" class="acq-badge is-running" id="acq-toggle" aria-pressed="true">
+          <span class="acq-led"></span>
+          <span id="acq-label">RUN / 100 kHz FSW / 20 kHz ISR</span>
+        </button>
+      </div>
+      <nav class="slide-tabs" aria-label="Presentation Slides">
+        <button type="button" class="slide-tab" data-slide="01">01 Concept</button>
+        <button type="button" class="slide-tab" data-slide="02">02 Plant</button>
+        <button type="button" class="slide-tab" data-slide="03">03 OCP FSM</button>
+        <button type="button" class="slide-tab is-active" data-slide="04">04 Bode &amp; Loop</button>
+        <button type="button" class="slide-tab" data-slide="05">05 Digital PI</button>
+        <button type="button" class="slide-tab" data-slide="06">06 C99 FW</button>
+        <button type="button" class="slide-tab" data-slide="07">07 Corners</button>
+        <button type="button" class="slide-tab" data-slide="08">08 C-SIL</button>
+        <button type="button" class="slide-tab" data-slide="09">09 Verify</button>
+      </nav>
+    </header>
+
+    <main class="instrument-workspace">
+      <section class="scope-screen">
+        <div class="measurement-strip">
+          <div class="meas-card ch1" id="card-ilpk">
+            <div class="meas-head">
+              <span class="meas-ch">CH1 iL_pk</span>
+              <span class="led-pill is-pass" id="led-ilpk"><span class="led-dot"></span><span class="led-text">PASS</span></span>
+            </div>
+            <div class="meas-val" id="val-ilpk">126.4 A</div>
+            <div class="meas-sub" id="sub-ilpk">LIM &lt; 140.0 A</div>
+          </div>
+
+          <div class="meas-card ch2" id="card-vout">
+            <div class="meas-head">
+              <span class="meas-ch">CH2 Vout</span>
+              <span class="led-pill is-pass" id="led-vout"><span class="led-dot"></span><span class="led-text">PASS</span></span>
+            </div>
+            <div class="meas-val" id="val-vout">12.00 V</div>
+            <div class="meas-sub" id="sub-vout">NOM 12.00 V ±2%</div>
+          </div>
+
+          <div class="meas-card ch3" id="card-treact">
+            <div class="meas-head">
+              <span class="meas-ch">CH3 treact</span>
+              <span class="led-pill is-pass" id="led-treact"><span class="led-dot"></span><span class="led-text">PASS</span></span>
+            </div>
+            <div class="meas-val" id="val-treact">24.5 us</div>
+            <div class="meas-sub" id="sub-treact">LIM &lt;= 50.0 us</div>
+          </div>
+
+          <div class="meas-card ch4" id="card-pm">
+            <div class="meas-head">
+              <span class="meas-ch">PM</span>
+              <span class="led-pill is-pass" id="led-pm"><span class="led-dot"></span><span class="led-text">PASS</span></span>
+            </div>
+            <div class="meas-val" id="val-pm">56.8 deg</div>
+            <div class="meas-sub" id="sub-pm">LIM &gt;= 45.0 deg</div>
+          </div>
+
+          <div class="meas-card ch4" id="card-gm">
+            <div class="meas-head">
+              <span class="meas-ch">GM</span>
+              <span class="led-pill is-pass" id="led-gm"><span class="led-dot"></span><span class="led-text">PASS</span></span>
+            </div>
+            <div class="meas-val" id="val-gm">14.2 dB</div>
+            <div class="meas-sub" id="sub-gm">LIM &gt;= 12.0 dB</div>
+          </div>
+        </div>
+
+        <div class="scopes-stack">
+          <div class="scope-bezel">
+            <div class="bezel-bar">
+              <div class="bezel-title-group">
+                <span class="bezel-tag">TIME DOMAIN</span>
+                <span class="bezel-title">3-Phase OCP Transient (120 A &rarr; 60 A &rarr; 30 A)</span>
+              </div>
+              <div class="bezel-meta">
+                <span class="ch-tag ch1">CH1 i_L</span>
+                <span class="ch-tag ch2">CH2 V_out</span>
+                <span class="ch-tag ch3">CH3 I_ref</span>
+                <span class="ch-tag ch4">CH4 Duty</span>
+                <span class="timebase-tag" id="transient-meta">5.0 ms/div | TRIG: EDGE OCP</span>
+              </div>
+            </div>
+            <div class="plot-surface" id="scope-transient"></div>
+          </div>
+
+          <div class="scope-bezel">
+            <div class="bezel-bar">
+              <div class="bezel-title-group">
+                <span class="bezel-tag">FREQ DOMAIN</span>
+                <span class="bezel-title">Open-Loop Bode L(jf) = G_id(s) C(z)</span>
+              </div>
+              <div class="bezel-meta">
+                <span class="ch-tag ch2">MAG (dB)</span>
+                <span class="ch-tag ch3">PHASE (deg)</span>
+                <span class="ch-tag ch4">LIMIT 12 dB / 45°</span>
+                <span class="timebase-tag" id="bode-meta">fc: 2.05 kHz | 100 Hz – 50 kHz</span>
+              </div>
+            </div>
+            <div class="plot-surface" id="scope-bode"></div>
+          </div>
+        </div>
+
+        <div class="math-bar" id="math-bar">
+          <div class="math-bar-header">
+            <div class="math-title-group">
+              <span class="bezel-tag">ANALYTIC MODEL</span>
+              <span class="math-corner-readout" id="math-corner-summary">T_amb = 25 °C | r_eq = 18.0 mOhm | Kp = 0.0075 | Ki = 14.5</span>
+            </div>
+            <button type="button" class="math-toggle-btn" id="math-toggle" aria-expanded="true">COLLAPSE MATH</button>
+          </div>
+          <div class="math-bar-grid" id="math-bar-grid">
+            <div class="math-cell">
+              <span class="math-cell-label">EQUIVALENT ESR</span>
+              <div class="math-katex" id="katex-req"></div>
+            </div>
+            <div class="math-cell">
+              <span class="math-cell-label">CURRENT PLANT</span>
+              <div class="math-katex" id="katex-gid"></div>
+            </div>
+            <div class="math-cell">
+              <span class="math-cell-label">20 kHz DIGITAL PI</span>
+              <div class="math-katex" id="katex-cz"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="setup-dock">
+        <div class="dock-header">
+          <span class="dock-title">TRIGGER &amp; SETUP</span>
+          <span class="dock-corner-badge" id="corner-badge">NOMINAL</span>
+        </div>
+
+        <div class="dock-section">
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="vin-slider" class="control-label">V_in BUS VOLTAGE</label>
+              <span class="control-value" id="vin-readout">24.0 V</span>
+            </div>
+            <input type="range" id="vin-slider" class="inst-slider ch2-slider" min="18" max="30" step="0.5" value="24">
+            <div class="slider-ticks">
+              <span>18 V</span>
+              <span>21 V</span>
+              <span>24 V</span>
+              <span>27 V</span>
+              <span>30 V</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="iload-slider" class="control-label">I_load PRE-FAULT</label>
+              <span class="control-value" id="iload-readout">20 A</span>
+            </div>
+            <input type="range" id="iload-slider" class="inst-slider ch1-slider" min="5" max="120" step="1" value="20">
+            <div class="slider-ticks">
+              <span>5 A</span>
+              <span>20 A</span>
+              <span>60 A</span>
+              <span>90 A</span>
+              <span>120 A</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <span class="control-label">T_amb THERMAL CORNER</span>
+              <span class="control-value" id="tamb-readout">25 °C</span>
+            </div>
+            <div class="segmented-group" role="group" aria-label="Ambient Temperature">
+              <button type="button" class="seg-btn is-active" data-tamb="25">25 °C</button>
+              <button type="button" class="seg-btn" data-tamb="70">70 °C</button>
+            </div>
+          </div>
+
+          <div class="preset-row">
+            <button type="button" class="preset-btn" data-vin="24" data-iload="20" data-tamb="25">NOM 24V</button>
+            <button type="button" class="preset-btn" data-vin="18" data-iload="20" data-tamb="70">LOW 18V/70°C</button>
+            <button type="button" class="preset-btn" data-vin="30" data-iload="20" data-tamb="25">HIGH 30V</button>
+            <button type="button" class="preset-btn" data-vin="24" data-iload="120" data-tamb="70">SFB 120A</button>
+          </div>
+        </div>
+
+        <div class="dock-section">
+          <div class="section-caption">CHANNEL DISPLAY</div>
+          <div class="channel-grid">
+            <button type="button" class="ch-toggle is-on ch1" data-ch="0" aria-pressed="true">
+              <span class="ch-swatch"></span>
+              <span class="ch-name">CH1 i_L</span>
+              <span class="ch-scale">25 A/div</span>
+            </button>
+            <button type="button" class="ch-toggle is-on ch2" data-ch="1" aria-pressed="true">
+              <span class="ch-swatch"></span>
+              <span class="ch-name">CH2 V_out</span>
+              <span class="ch-scale">4 V/div</span>
+            </button>
+            <button type="button" class="ch-toggle is-on ch3" data-ch="2" aria-pressed="true">
+              <span class="ch-swatch"></span>
+              <span class="ch-name">CH3 I_ref</span>
+              <span class="ch-scale">FSM STEP</span>
+            </button>
+            <button type="button" class="ch-toggle is-on ch4" data-ch="3" aria-pressed="true">
+              <span class="ch-swatch"></span>
+              <span class="ch-name">CH4 Duty</span>
+              <span class="ch-scale">20 %/div</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="dock-section dock-specs">
+          <div class="section-caption">
+            <span>QUINT4 SPEC REFERENCE</span>
+            <span class="spec-badge">24V-20A CLASS</span>
+          </div>
+          <table class="spec-table">
+            <tbody>
+              <tr>
+                <th>Input Bus V_in</th>
+                <td>18.0 – 30.0 V DC</td>
+              </tr>
+              <tr>
+                <th>Regulated Output</th>
+                <td>12.00 V / 20.0 A</td>
+              </tr>
+              <tr>
+                <th>SFB Pulse (CH3)</th>
+                <td>120 A / 15.0 ms</td>
+              </tr>
+              <tr>
+                <th>Power Boost</th>
+                <td>60 A / 5.0 s</td>
+              </tr>
+              <tr>
+                <th>Foldback Hold</th>
+                <td>30 A Continuous</td>
+              </tr>
+              <tr>
+                <th>Power Stage L / C</th>
+                <td>22 uH / 470 uF</td>
+              </tr>
+              <tr>
+                <th>PWM / Control ISR</th>
+                <td>100 kHz / 20 kHz</td>
+              </tr>
+              <tr>
+                <th>Stability Margins</th>
+                <td>GM &ge; 12 dB | PM &ge; 45°</td>
+              </tr>
+              <tr>
+                <th>OCP Reaction Time</th>
+                <td>&le; 50.0 us</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/plotly/plotly.min.js"></script>
+  <script src="./preview.js"></script>
+</body>
+</html>
