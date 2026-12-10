@@ -18,6 +18,8 @@ def build_buck_netlist(
     ac_sweep_cfg: dict[str, Any] | None = None,
     resolved_params: dict[str, float] | None = None,
     time_step_s: float | None = None,
+    fixed_time_step: bool = False,
+    initial_enable: float = 1.0,
     name: str = "buck_ocp",
 ) -> NetlistSpec:
     rp = resolved_params or {}
@@ -157,7 +159,7 @@ def build_buck_netlist(
             WireConnection([("R_shunt", "N"), ("CP_il", "P")]),
             WireConnection([("CP_il", "N"), (86, rail_y), (96, rail_y), ("R_load", "P")]),
         ])
-        _attach_firmware_control(devices, wires, signals, spec, firmware_code)
+        _attach_firmware_control(devices, wires, signals, spec, firmware_code, initial_enable)
     else:
         wires.append(WireConnection([("R_shunt", "N"), (86, rail_y), (96, rail_y), ("R_load", "P")]))
         wires.append(WireConnection([("PWM", "Out"), (46, ctrl_y + 3), ("Q_main", "Gate")]))
@@ -197,7 +199,7 @@ def build_buck_netlist(
         signals=signals,
         end_time_s=end_time_s,
         time_step_s=ts_step,
-        fixed_time_step=False,
+        fixed_time_step=fixed_time_step,
         ac_sweep=ac_sweep_cfg,
     )
 
@@ -208,6 +210,7 @@ def _attach_firmware_control(
     signals: list[SignalBinding],
     spec: SpecModel,
     firmware_code: str,
+    initial_enable: float = 1.0,
 ) -> None:
     ts = 1.0 / spec.control.control_hz
     tau_aa = 1.0 / (2 * math.pi * spec.control.anti_alias_hz)
@@ -230,7 +233,7 @@ def _attach_firmware_control(
             parameters={"NumberOfInputs": 3, "NumberOfOutputs": 6, "SamplingTime": ts, "Code": firmware_code},
         ),
         DevicePlacement("D_comp", "Memory", 98, 46, parameters={"InitialValue": 0.0, "SamplingTime": ts}),
-        DevicePlacement("D_en", "Memory", 98, 50, parameters={"InitialValue": 1.0, "SamplingTime": ts}),
+        DevicePlacement("D_en", "Memory", 98, 50, parameters={"InitialValue": initial_enable, "SamplingTime": ts}),
         DevicePlacement("TX_DUTY", "Control Input Connector Label", 108, 47, parameters={"Name": "sig_duty"}),
         DevicePlacement("TX_EN", "Control Input Connector Label", 108, 51, parameters={"Name": "sig_en"}),
         DevicePlacement("SCOPE_duty", "Control Scope", 108, 43, parameters={"SamplingTime": ts}, scopes=("Value",)),

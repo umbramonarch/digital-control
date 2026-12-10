@@ -1,0 +1,20 @@
+.mp-select {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border, currentColor);
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+}
+
+.mp-tables {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.mp-scroll {
+  max-height: 360px;
+  overflow-y: auto;
+}

@@ -21,7 +21,13 @@ _ORDERED_FILES = (
 )
 
 
-def amalgamate_for_simba(project_dir: Path, quantize: bool = False, parts: str = "ideal") -> str:
+def amalgamate_for_simba(
+    project_dir: Path,
+    quantize: bool = False,
+    parts: str = "ideal",
+    init_state: int = 0,
+    init_state_ticks: int = 0,
+) -> str:
     bundle = load_project(project_dir)
     body = _concat_firmware(project_dir / "firmware")
     cfg_init = _format_config(bundle, quantize, parts)
@@ -31,7 +37,7 @@ def amalgamate_for_simba(project_dir: Path, quantize: bool = False, parts: str =
         "#include <math.h>",
         body,
         cfg_init,
-        _simba_callbacks(),
+        _simba_callbacks(init_state, init_state_ticks),
     ])
 
 
@@ -130,7 +136,14 @@ def _format_config(bundle: ProjectBundle, quantize: bool, parts: str) -> str:
     return "static const OcpConfig CFG = {\n    " + ",\n    ".join(fields) + "\n};"
 
 
-def _simba_callbacks() -> str:
+def _simba_callbacks(init_state: int = 0, init_state_ticks: int = 0) -> str:
+    extra_init = ""
+    if init_state != 0 or init_state_ticks != 0:
+        extra_init = (
+            f"\n    data.regs.fsm.state = {int(init_state)};"
+            f"\n    data.regs.fsm.state_ticks = {int(init_state_ticks)};"
+            "\n    data.regs.primed = 1;"
+        )
     return """
 typedef struct {
     OcpRegisters regs;
@@ -139,7 +152,7 @@ typedef struct {
 model_data data;
 
 void initialize() {
-    ocp_init(&data.regs);
+    ocp_init(&data.regs);""" + extra_init + """
 }
 
 void calculate_outputs(double* outputs, double* inputs, double time, double time_step) {
