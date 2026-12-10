@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "powersim": {
-      "command": "uv",
-      "args": ["run", "--project", "D:/projects/digital-control", "powersim-mcp"],
-      "cwd": "D:/projects/digital-control"
-    }
-  }
-}

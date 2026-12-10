@@ -1,6 +1,0 @@
-{
-  "name": "powersim-mcp",
-  "displayName": "PowerSim Headless Hardware & Digital Control",
-  "version": "0.4.0",
-  "description": "Workspace-scoped MCP server exposing powersim.api tools (SIMBA, C-SIL, WCA, thermal, Zener/KiCad) and SEP-2640 hardware skills for digital-control."
-}
