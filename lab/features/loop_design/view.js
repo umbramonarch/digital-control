@@ -30,6 +30,7 @@ export async function mount(ctx) {
       <label class="ctrl-label"><span>Parts</span></label>
       <div class="seg-group" id="ld-prof">
         <button type="button" class="seg-btn active" data-val="reference_real">Real Loss</button>
+        <button type="button" class="seg-btn" data-val="selected">Selected BOM</button>
         <button type="button" class="seg-btn" data-val="ideal">Ideal</button>
       </div>
     </div>
