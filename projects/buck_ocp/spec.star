@@ -1,0 +1,73 @@
+SPEC = {
+    "schema_version": 1,
+    "id": "buck_ocp",
+    "topology": "buck_nonsync",
+    "input": {
+        "min_v": 18.0,
+        "nom_v": 24.0,
+        "max_v": 30.0,
+        "cin_f": 0.00108,
+    },
+    "output": {
+        "mode": "pass_through",
+        "max_duty": 0.98,
+        "nom_current_a": 20.0,
+        "nom_load_ohm": 1.18,
+        "soft_start_s": 0.003,
+    },
+    "protection": {
+        "trip_current_a": 30.0,
+        "release_current_a": 27.0,
+        "detection_window_s": 0.0001,
+        "class_one_current_a": 115.0,
+        "class_two_current_a": 55.0,
+        "class_voltage_floor_v": 0.2,
+        "phase_one": {
+            "current_a": 120.0,
+            "duration_s": 0.015,
+        },
+        "phase_two": {
+            "current_a": 60.0,
+            "duration_s": 0.030,
+        },
+        "phase_three": {
+            "current_a": 30.0,
+            "duration_s": 0.500,
+        },
+        "latch_off_s": 60.0,
+        "recovery_release_time_s": 0.001,
+        "short_test_resistance_ohm": 0.05,
+    },
+    "power_stage": {
+        "fsw_hz": 100000.0,
+        "l_out_h": 0.0000045,
+        "c_out_f": 0.00054,
+        "r_shunt_ohm": 0.0005,
+    },
+    "control": {
+        "control_hz": 20000.0,
+        "delay_samples": 1.5,
+        "adc_bits": 12,
+        "adc_current_fs_a": 250.0,
+        "adc_voltage_fs_v": 60.0,
+        "dpwm_bits": 11,
+        "shunt_amp_gain": 20.0,
+        "anti_alias_hz": 25000.0,
+        "duty_saturation_tolerance": 0.001,
+        "tuning": {
+            "kp": 0.0016,
+            "ki": 3.5,
+        },
+    },
+    "targets": {
+        "min_pm_deg": 45.0,
+        "min_gm_db": 12.0,
+        "max_reaction_s": 0.001,
+        "reaction_band_fraction": 0.10,
+    },
+    "thermal": {
+        "temperatures_c": [25.0, 70.0],
+        "rated_min_c": -40.0,
+        "rated_max_c": 85.0,
+    },
+}
