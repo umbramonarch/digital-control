@@ -1,11 +1,17 @@
 from pathlib import Path
 from typing import Any
 import numpy as np
+from lab.core.registry import get_plugin
 from lab.core.schema import load_project
 from lab.core.signals import decimate_envelope, steady_window_stats
 from lab.core.simba import export_design, run_transient
 from lab.features.transient.contract import TransientRequest, TransientResponse, WaveformTrace
 from lab.plugins.analysis.reaction_time import cycle_average_waveform, measure_waveform_reaction
+import lab.plugins.component.capacitor
+import lab.plugins.component.diode
+import lab.plugins.component.inductor
+import lab.plugins.component.mosfet
+import lab.plugins.component.shunt
 from lab.plugins.controller.c_firmware import amalgamate_for_simba
 from lab.plugins.topology.buck_nonsync import build_buck_netlist, render_buck_svg
 
@@ -57,6 +63,7 @@ def run_transient_feature(
         firmware_code = ""
         fault_label = "none"
 
+    resolved = _resolve_component_params(spec, profile, temp_c)
     netlist = build_buck_netlist(
         spec=spec,
         profile=profile,
@@ -68,6 +75,7 @@ def run_transient_feature(
         control_mode=req.control,
         firmware_code=firmware_code,
         fault_events=fault_events,
+        resolved_params=resolved,
         name=f"{bundle.name}_{req.control}_{req.parts}",
     )
 
@@ -156,6 +164,7 @@ def export_transient_slide(project_dir: Path, slide_id: str, out_dir: Path) -> d
         if control == "firmware"
         else (None, 0.0)
     )
+    resolved = _resolve_component_params(bundle.spec, profile, preset.temp_c)
     netlist = build_buck_netlist(
         spec=bundle.spec,
         profile=profile,
@@ -167,9 +176,18 @@ def export_transient_slide(project_dir: Path, slide_id: str, out_dir: Path) -> d
         control_mode=control,
         firmware_code=firmware_code,
         fault_events=fault_events,
+        resolved_params=resolved,
         name=f"{bundle.name}_{slide_id}",
     )
     return export_design(netlist, out_dir)
+
+
+def _resolve_component_params(spec: Any, profile: Any, temp_c: float) -> dict[str, float]:
+    merged: dict[str, float] = {}
+    for role in ("mosfet", "diode", "inductor", "capacitor", "shunt"):
+        fn = get_plugin("component", role)["evaluate"]
+        merged.update(fn(spec, profile, temp_c))
+    return merged
 
 
 def _build_fault_events(

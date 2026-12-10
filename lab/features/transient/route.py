@@ -19,6 +19,7 @@ def register_routes(app: Any, project_dir: Path) -> None:
     code_paths = [
         root / "lab" / "plugins" / "topology" / "buck_nonsync",
         root / "lab" / "plugins" / "controller" / "c_firmware",
+        root / "lab" / "plugins" / "component",
         root / "lab" / "features" / "transient",
         project_dir / "spec.star",
         project_dir / "components.star",

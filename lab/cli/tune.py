@@ -29,7 +29,8 @@ def run(args: argparse.Namespace) -> int:
         print(f"tune failed: {err}")
         return 1
 
-    corners, _ = build_regulating_corners(spec, bundle.components.profiles)
+    profile_names = [name for name in ("ideal", "reference_real", "selected") if name in bundle.components.profiles]
+    corners, _ = build_regulating_corners(spec, bundle.components.profiles, profile_names)
 
     def eval_rx(kp_val: float, ki_val: float) -> dict[str, Any]:
         return evaluate_averaged_reaction_suite(
@@ -46,6 +47,7 @@ def run(args: argparse.Namespace) -> int:
             ),
             kp_val,
             ki_val,
+            profile_names=profile_names,
         )
 
     tuned = tune_pi_grid(spec, corners, eval_rx)
