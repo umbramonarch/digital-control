@@ -24,17 +24,17 @@ OcpInputBand ocp_classify_band(
     double i_att_a,
     double vout_meas_v
 ) {
+    if (i_meas_a < cfg->release_current_a) {
+        return OCP_BAND_BELOW_RELEASE;
+    }
+    if (i_meas_a < cfg->trip_current_a) {
+        return OCP_BAND_HYSTERESIS;
+    }
     if (i_att_a >= cfg->class_one_current_a || vout_meas_v < cfg->class_voltage_floor_v) {
         return OCP_BAND_CLASS_1;
     }
     if (i_att_a >= cfg->class_two_current_a) {
         return OCP_BAND_CLASS_2;
     }
-    if (i_meas_a >= cfg->trip_current_a || i_att_a >= cfg->trip_current_a) {
-        return OCP_BAND_CLASS_3;
-    }
-    if (i_meas_a >= cfg->release_current_a) {
-        return OCP_BAND_HYSTERESIS;
-    }
-    return OCP_BAND_BELOW_RELEASE;
+    return OCP_BAND_CLASS_3;
 }

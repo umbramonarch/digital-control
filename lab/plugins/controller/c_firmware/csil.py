@@ -27,6 +27,13 @@ __declspec(dllexport) void* ocp_handle_create(
     double c_out_f,
     double kp,
     double ki,
+    double vout_ff_lead,
+    double vout_ff_dv_clamp_v,
+    double adc_desat_current_a,
+    double integ_duty_min,
+    double integ_duty_max,
+    double ff_diode_vf_v,
+    double ff_r_eq_ohm,
     double nom_vin_v,
     double min_vin_v,
     int quantize_enabled,
@@ -50,6 +57,13 @@ __declspec(dllexport) void* ocp_handle_create(
     h->cfg.output_capacitance_f = c_out_f;
     h->cfg.proportional_gain = kp;
     h->cfg.integral_gain = ki;
+    h->cfg.vout_ff_lead = vout_ff_lead;
+    h->cfg.vout_ff_dv_clamp_v = vout_ff_dv_clamp_v;
+    h->cfg.adc_desat_current_a = adc_desat_current_a;
+    h->cfg.integ_duty_min = integ_duty_min;
+    h->cfg.integ_duty_max = integ_duty_max;
+    h->cfg.ff_diode_vf_v = ff_diode_vf_v;
+    h->cfg.ff_r_eq_ohm = ff_r_eq_ohm;
     h->cfg.nominal_input_voltage_v = nom_vin_v;
     h->cfg.minimum_input_voltage_v = min_vin_v;
     h->cfg.mcu_quantize_enabled = quantize_enabled;
@@ -102,9 +116,25 @@ class ConformanceResult:
 
 
 class OcpSilDriver:
-    def __init__(self, dll_path: Path, bundle: ProjectBundle, quantize: bool = False) -> None:
+    def __init__(
+        self,
+        dll_path: Path,
+        bundle: ProjectBundle,
+        quantize: bool = False,
+        kp: float | None = None,
+        ki: float | None = None,
+        vf_ff: float = 0.0,
+        req_ff: float = 0.0,
+    ) -> None:
         self.lib = ctypes.CDLL(str(dll_path))
         self.lib.ocp_handle_create.argtypes = [
+            ctypes.c_double,
+            ctypes.c_double,
+            ctypes.c_double,
+            ctypes.c_double,
+            ctypes.c_double,
+            ctypes.c_double,
+            ctypes.c_double,
             ctypes.c_double,
             ctypes.c_double,
             ctypes.c_double,
@@ -152,8 +182,15 @@ class OcpSilDriver:
             s.output.max_duty,
             ts,
             s.power_stage.c_out_f,
-            s.control.tuning.kp,
-            s.control.tuning.ki,
+            kp if kp is not None else s.control.tuning.kp,
+            ki if ki is not None else s.control.tuning.ki,
+            s.control.tuning.vout_ff_lead,
+            s.control.tuning.vout_ff_dv_clamp_v,
+            s.control.tuning.adc_desat_current_a,
+            s.control.tuning.integ_duty_min,
+            s.control.tuning.integ_duty_max,
+            vf_ff,
+            req_ff,
             s.input.nom_v,
             s.input.min_v,
             1 if quantize else 0,

@@ -75,15 +75,15 @@ def classify_band(
     class2_a: float,
     v_floor_v: float,
 ) -> str:
+    if i_meas_a < release_a:
+        return "below_release"
+    if i_meas_a < trip_a:
+        return "hysteresis"
     if i_att_a >= class1_a or vout_v < v_floor_v:
         return "class_1"
     if i_att_a >= class2_a:
         return "class_2"
-    if i_meas_a >= trip_a or i_att_a >= trip_a:
-        return "class_3"
-    if i_meas_a >= release_a:
-        return "hysteresis"
-    return "below_release"
+    return "class_3"
 
 
 def _state_map(model: StatechartModel) -> dict[str, StateDef]:

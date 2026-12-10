@@ -21,10 +21,10 @@ _ORDERED_FILES = (
 )
 
 
-def amalgamate_for_simba(project_dir: Path, quantize: bool = False) -> str:
+def amalgamate_for_simba(project_dir: Path, quantize: bool = False, parts: str = "ideal") -> str:
     bundle = load_project(project_dir)
     body = _concat_firmware(project_dir / "firmware")
-    cfg_init = _format_config(bundle, quantize)
+    cfg_init = _format_config(bundle, quantize, parts)
     return "\n".join([
         '#include "simba_library.h"',
         "#include <stdlib.h>",
@@ -35,9 +35,14 @@ def amalgamate_for_simba(project_dir: Path, quantize: bool = False) -> str:
     ])
 
 
-def write_and_verify_amalgamation(project_dir: Path, out_dir: Path, quantize: bool = False) -> tuple[Path, str]:
+def write_and_verify_amalgamation(
+    project_dir: Path,
+    out_dir: Path,
+    quantize: bool = False,
+    parts: str = "ideal",
+) -> tuple[Path, str]:
     out_dir.mkdir(parents=True, exist_ok=True)
-    simba_c = amalgamate_for_simba(project_dir, quantize=quantize)
+    simba_c = amalgamate_for_simba(project_dir, quantize=quantize, parts=parts)
     out_path = out_dir / "ocp_amalgamated_simba.c"
     out_path.write_text(simba_c, encoding="utf-8")
 
@@ -47,7 +52,7 @@ def write_and_verify_amalgamation(project_dir: Path, out_dir: Path, quantize: bo
 
     bundle = load_project(project_dir)
     body = _concat_firmware(project_dir / "firmware")
-    cfg_init = _format_config(bundle, quantize)
+    cfg_init = _format_config(bundle, quantize, parts)
     host_src = "\n".join([
         "#include <stdlib.h>",
         "#include <math.h>",
@@ -83,9 +88,18 @@ def _concat_firmware(fw_dir: Path) -> str:
     return "\n\n".join(chunks)
 
 
-def _format_config(bundle: ProjectBundle, quantize: bool) -> str:
+def _format_config(bundle: ProjectBundle, quantize: bool, parts: str) -> str:
     s = bundle.spec
     ts = 1.0 / s.control.control_hz
+    vf_ff = 0.0
+    req_ff = 0.0
+    if parts != "ideal" and parts in bundle.components.profiles:
+        prof = bundle.components.profiles[parts]
+        vf_ff = 0.5 * (prof.diode_vf_25c_v + prof.diode_vf_70c_v)
+        r_on = 0.5 * (prof.rds_on_25c_ohm + prof.rds_on_70c_ohm)
+        r_d = 0.5 * (prof.diode_rd_25c_ohm + prof.diode_rd_70c_ohm)
+        req_ff = prof.l_dcr_25c_ohm + prof.r_shunt_ohm + 0.5 * r_on + 0.5 * r_d
+
     fields = [
         f"{s.protection.trip_current_a:.12g}",
         f"{s.protection.release_current_a:.12g}",
@@ -98,6 +112,13 @@ def _format_config(bundle: ProjectBundle, quantize: bool) -> str:
         f"{s.power_stage.c_out_f:.12g}",
         f"{s.control.tuning.kp:.12g}",
         f"{s.control.tuning.ki:.12g}",
+        f"{s.control.tuning.vout_ff_lead:.12g}",
+        f"{s.control.tuning.vout_ff_dv_clamp_v:.12g}",
+        f"{s.control.tuning.adc_desat_current_a:.12g}",
+        f"{s.control.tuning.integ_duty_min:.12g}",
+        f"{s.control.tuning.integ_duty_max:.12g}",
+        f"{vf_ff:.12g}",
+        f"{req_ff:.12g}",
         f"{s.input.nom_v:.12g}",
         f"{s.input.min_v:.12g}",
         "1" if quantize else "0",

@@ -76,6 +76,13 @@ OcpOutputs ocp_step(const OcpConfig* cfg, OcpRegisters* regs, OcpInputs raw_in) 
     loop_cfg.nominal_input_voltage_v = cfg->nominal_input_voltage_v;
     loop_cfg.minimum_input_voltage_v = cfg->minimum_input_voltage_v;
     loop_cfg.maximum_duty = cfg->maximum_duty;
+    loop_cfg.vout_ff_lead = cfg->vout_ff_lead;
+    loop_cfg.vout_ff_dv_clamp_v = cfg->vout_ff_dv_clamp_v;
+    loop_cfg.adc_desat_current_a = cfg->adc_desat_current_a;
+    loop_cfg.integ_duty_min = cfg->integ_duty_min;
+    loop_cfg.integ_duty_max = cfg->integ_duty_max;
+    loop_cfg.ff_diode_vf_v = cfg->ff_diode_vf_v;
+    loop_cfg.ff_r_eq_ohm = cfg->ff_r_eq_ohm;
 
     if (limiting && cur_state != prev_state) {
         regs->integrator = ocp_loop_preload_integrator(
@@ -94,7 +101,15 @@ OcpOutputs ocp_step(const OcpConfig* cfg, OcpRegisters* regs, OcpInputs raw_in) 
         regs->integrator = 0.0;
         duty_cmd = ocp_soft_start_duty(regs->fsm.state_ticks, cfg->sample_period_s, cfg->soft_start_duration_s, cfg->maximum_duty);
     } else if (limiting) {
-        duty_cmd = ocp_loop_step(&loop_cfg, &regs->integrator, iref_a, in.i_meas_a, in.vin_meas_v, in.vout_meas_v);
+        duty_cmd = ocp_loop_step(
+            &loop_cfg,
+            &regs->integrator,
+            iref_a,
+            in.i_meas_a,
+            in.vin_meas_v,
+            in.vout_meas_v,
+            regs->prev_vout_v
+        );
     } else {
         regs->integrator = 0.0;
         duty_cmd = cfg->maximum_duty;

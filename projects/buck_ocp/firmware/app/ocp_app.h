@@ -15,6 +15,13 @@ typedef struct {
     double output_capacitance_f;
     double proportional_gain;
     double integral_gain;
+    double vout_ff_lead;
+    double vout_ff_dv_clamp_v;
+    double adc_desat_current_a;
+    double integ_duty_min;
+    double integ_duty_max;
+    double ff_diode_vf_v;
+    double ff_r_eq_ohm;
     double nominal_input_voltage_v;
     double minimum_input_voltage_v;
     int mcu_quantize_enabled;

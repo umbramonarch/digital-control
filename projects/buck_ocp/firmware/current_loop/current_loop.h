@@ -8,6 +8,13 @@ typedef struct {
     double nominal_input_voltage_v;
     double minimum_input_voltage_v;
     double maximum_duty;
+    double vout_ff_lead;
+    double vout_ff_dv_clamp_v;
+    double adc_desat_current_a;
+    double integ_duty_min;
+    double integ_duty_max;
+    double ff_diode_vf_v;
+    double ff_r_eq_ohm;
 } OcpLoopConfig;
 
 double ocp_loop_preload_integrator(
@@ -24,7 +31,8 @@ double ocp_loop_step(
     double iref_a,
     double i_meas_a,
     double vin_meas_v,
-    double vout_meas_v
+    double vout_meas_v,
+    double prev_vout_v
 );
 
 #endif

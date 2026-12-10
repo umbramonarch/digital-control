@@ -1,3 +1,4 @@
+from typing import Any
 from lab.core.schema import ComponentProfile, SpecModel
 from lab.core.simba import DevicePlacement, NetlistSpec, SignalBinding, WireConnection
 
@@ -13,6 +14,7 @@ def build_buck_netlist(
     control_mode: str = "open_loop",
     firmware_code: str = "",
     fault_events: list[tuple[float, float]] | None = None,
+    ac_sweep_cfg: dict[str, Any] | None = None,
     name: str = "buck_ocp",
 ) -> NetlistSpec:
     temps = spec.thermal.temperatures_c
@@ -27,8 +29,8 @@ def build_buck_netlist(
     rail_y = 20
     gnd_y = 38
     vout_init = max(0.0, vin_v * duty)
-    il_init = vout_init / max(load_ohm, profile.r_shunt_ohm) if control_mode == "open_loop" else spec.output.nom_current_a
-    if control_mode == "firmware":
+    il_init = vout_init / max(load_ohm, profile.r_shunt_ohm) if control_mode == "open_loop" else 0.0
+    if control_mode in ("firmware", "ac_sweep"):
         vout_init = 0.0
         il_init = 0.0
 
@@ -152,7 +154,24 @@ def build_buck_netlist(
         SignalBinding("i_d", "D_free - Current", "A"),
     ]
 
-    if control_mode == "open_loop":
+    if control_mode == "ac_sweep" and ac_sweep_cfg is not None:
+        devices.extend([
+            DevicePlacement("K_DUTY", "Constant", 12, ctrl_y, parameters={"Value": duty, "SamplingTime": 0.0}),
+            DevicePlacement("AC_PERT", "AC Sweep Perturbation", 12, ctrl_y + 6, parameters={"SamplingTime": 0.0}),
+            DevicePlacement(
+                "SUM1",
+                "Sum",
+                24,
+                ctrl_y + 1,
+                parameters={"NumberOfInputs": 2, "Gains": "[1 1]", "SamplingTime": 0.0},
+            ),
+        ])
+        wires.extend([
+            WireConnection([("K_DUTY", "Out"), (20, ctrl_y + 2), (20, ctrl_y + 2), ("SUM1", "inputs[0]")]),
+            WireConnection([("AC_PERT", "Out"), (20, ctrl_y + 8), (20, ctrl_y + 4), ("SUM1", "inputs[1]")]),
+            WireConnection([("SUM1", "Out"), ("PWM", "DutyCycle")]),
+        ])
+    elif control_mode == "open_loop":
         devices.append(DevicePlacement("C_duty", "Constant", 24, ctrl_y + 1, parameters={"Value": duty}))
         devices.append(DevicePlacement("SCOPE_duty", "Control Scope", 44, ctrl_y + 13, parameters={"SamplingTime": 0.0}, scopes=("Value",)))
         wires.append(WireConnection([("C_duty", "Out"), ("PWM", "DutyCycle")]))
@@ -171,6 +190,7 @@ def build_buck_netlist(
         end_time_s=end_time_s,
         time_step_s=ts_step,
         fixed_time_step=False,
+        ac_sweep=ac_sweep_cfg,
     )
 
 

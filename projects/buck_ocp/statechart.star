@@ -13,7 +13,7 @@ STATECHART = {
         {"id": 1, "name": "hysteresis", "description": "27 A <= I_meas < 30 A"},
         {"id": 2, "name": "class_3", "description": "30 A <= I_att < 55 A"},
         {"id": 3, "name": "class_2", "description": "55 A <= I_att < 115 A"},
-        {"id": 4, "name": "class_1", "description": "I_att >= 115 A or Vout < 0.2 V"},
+        {"id": 4, "name": "class_1", "description": "I_meas >= 30 A and (I_att >= 115 A or Vout < 0.2 V)"},
     ],
     "states": [
         {
