@@ -8,6 +8,8 @@
   border-radius: 6px;
   padding: 8px 10px;
   background: var(--surface-alt);
+  min-width: 0;
+  overflow: hidden;
 }
 
 .eq-meta {
@@ -31,5 +33,6 @@
 
 .eq-math {
   overflow-x: auto;
+  max-width: 100%;
   padding: 2px 0;
 }

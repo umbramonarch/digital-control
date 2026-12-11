@@ -1,4 +1,12 @@
+from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field
+
+
+class LoadStepInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    label: str = "step"
+    load_ohm: float = Field(gt=0.0)
+    duration_s: float = Field(gt=0.0, le=200.0)
 
 
 class MissionRequest(BaseModel):
@@ -6,8 +14,13 @@ class MissionRequest(BaseModel):
     vin_v: float | None = Field(default=None, gt=0.0)
     parts: str = "selected"
     quantize: bool = True
+    load_mode: Literal["quint4_mission", "constant", "variable"] = "quint4_mission"
+    constant_load_ohm: float | None = Field(default=None, gt=0.0)
+    constant_duration_s: float = Field(default=0.060, gt=0.0, le=200.0)
+    constant_delay_s: float = Field(default=0.005, ge=0.0, le=5.0)
+    custom_steps: list[LoadStepInput] = Field(default_factory=list)
     temperatures_c: list[float] | None = None
-    overview_points: int = Field(default=2400, ge=200, le=10000)
+    overview_points: int = Field(default=3200, ge=200, le=12000)
     window_points: int = Field(default=1200, ge=200, le=5000)
 
 
@@ -70,6 +83,8 @@ class MissionResponse(BaseModel):
     vin_v: float
     parts: str
     quantize: bool
+    load_mode: str
+    load_schedule: list[dict[str, Any]]
     end_time_s: float
     wall_time_s: float
     cached: bool = False

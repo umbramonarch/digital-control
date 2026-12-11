@@ -12,6 +12,7 @@
   display: flex;
   flex-direction: column;
   gap: 3px;
+  min-width: 0;
 }
 
 .ld-step-head {
@@ -74,6 +75,7 @@
 
 .ld-eq-row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
@@ -81,10 +83,12 @@
   border: 1px solid var(--border);
   border-radius: 4px;
   background: var(--surface-alt);
+  min-width: 0;
 }
 
 .ld-eq-meta {
-  min-width: 190px;
+  min-width: 0;
+  flex: 1 1 160px;
 }
 
 .ld-eq-name {
@@ -99,6 +103,7 @@
 
 .ld-eq-math {
   overflow-x: auto;
+  max-width: 100%;
 }
 
 .ld-excl {

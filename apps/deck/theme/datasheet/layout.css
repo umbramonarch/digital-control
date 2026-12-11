@@ -21,7 +21,7 @@
 .app-shell {
   max-width: 1440px;
   margin: 0 auto;
-  grid-template-columns: 1.12fr 1fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   grid-template-areas:
     "header header"
     "nav nav"

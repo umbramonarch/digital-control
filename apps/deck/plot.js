@@ -23,6 +23,7 @@ export function restyleAllPlots() {
       "xaxis.gridcolor": cs.getPropertyValue("--plot-grid").trim(),
       "yaxis.gridcolor": cs.getPropertyValue("--plot-grid").trim(),
     });
+    window.Plotly.Plots.resize(el);
   }
 }
 

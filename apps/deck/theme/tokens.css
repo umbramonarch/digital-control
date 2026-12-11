@@ -189,6 +189,8 @@ body {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 10px 12px;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .kpi-label {
@@ -203,6 +205,7 @@ body {
   font-size: 20px;
   font-weight: 600;
   margin: 2px 0;
+  overflow-wrap: anywhere;
 }
 
 .kpi-sub {
@@ -224,6 +227,14 @@ body {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 12px 14px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
 }
 
 .panel-head {

@@ -1,0 +1,16 @@
+.vf-btn {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border, currentColor);
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.vf-scroll {
+  max-height: 260px;
+  overflow-y: auto;
+}

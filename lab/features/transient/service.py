@@ -106,11 +106,13 @@ def run_transient_feature(
         metrics["peak_i_a"] = peak_all
         metrics["final_state"] = final_state
         if iref_target > 0.0:
-            win_end = (
-                min(end_time_s - 1.0 / spec.control.control_hz, fault_start_s + spec.protection.detection_window_s + spec.protection.phase_one.duration_s)
-                if req.fault_type == "short"
-                else end_time_s - 1.0 / spec.control.control_hz
-            )
+            ts = 1.0 / spec.control.control_hz
+            if req.fault_type == "short":
+                win_end = min(end_time_s - ts, fault_start_s + spec.protection.detection_window_s + spec.protection.phase_one.duration_s)
+            elif req.fault_type == "85a":
+                win_end = min(end_time_s - ts, fault_start_s + spec.protection.detection_window_s + spec.protection.phase_two.duration_s)
+            else:
+                win_end = end_time_s - ts
             t_grid, i_avg = cycle_average_waveform(
                 signals["i_l"].time_s,
                 signals["i_l"].values,

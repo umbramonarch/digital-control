@@ -126,6 +126,9 @@ async function openSlide(slideId) {
       api: { fetchJson, runJob, renderPlot, renderMath },
       debounce,
       setStatus: (msg, level = "ok") => {
+        if (level === "busy") _setPhase("Requesting");
+        else if (level === "ok") _setPhase("Shown");
+        else if (level === "error") _setPhase("Error");
         slots.status.dataset.level = level;
         slots.status.innerHTML = `<span>${escapeHtml(msg)}</span><span class="mono">${escapeHtml(slide.id)} [${_activeTheme}]</span>`;
       },
