@@ -4,7 +4,7 @@
   border-radius: 5px;
   border: 1px solid var(--accent, currentColor);
   background: var(--accent, transparent);
-  color: #ffffff;
+  color: var(--on-accent, #ffffff);
   font-weight: 600;
   font-size: 12px;
   cursor: pointer;
@@ -58,7 +58,7 @@
 
 .mp-const-fields {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 10px;
 }
 
@@ -96,6 +96,14 @@
 
 .mp-step-wrap {
   max-height: 220px;
+}
+
+.mp-in-ohm {
+  min-width: 104px;
+}
+
+.mp-est-i {
+  white-space: nowrap;
 }
 
 .mp-tables {

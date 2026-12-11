@@ -51,11 +51,5 @@ DECK = {
             "feature": "mission_profile",
             "config": {"temperatures_c": [25.0, 70.0]},
         },
-        {
-            "id": "verification",
-            "title": "09 Verification Matrix",
-            "feature": "verification",
-            "config": {},
-        },
     ],
 }

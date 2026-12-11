@@ -1,3 +1,15 @@
+const _ACTIVE_STREAMS = new Set();
+
+export function closeActiveStreams() {
+  for (const stream of _ACTIVE_STREAMS) {
+    try {
+      stream.close();
+    } catch (_err) {
+    }
+  }
+  _ACTIVE_STREAMS.clear();
+}
+
 export async function fetchJson(url, opts = {}) {
   const init = {
     method: opts.method || "GET",
@@ -16,43 +28,110 @@ export async function fetchJson(url, opts = {}) {
 
 export function runJob(url, body, onProgress) {
   return new Promise(async (resolve, reject) => {
+    let settled = false;
+    const finish = (fn, val) => {
+      if (settled) return;
+      settled = true;
+      fn(val);
+    };
+
     try {
       const resp = await fetchJson(url, { method: "POST", body });
       if (resp.state === "Done" && resp.result) {
-        resolve({ ...resp.result, cached: Boolean(resp.cached) });
+        finish(resolve, { ...resp.result, cached: Boolean(resp.cached) });
         return;
       }
       if (resp.state === "Failed") {
-        reject(new Error(resp.error || "SIMBA job failed"));
+        finish(reject, new Error(resp.error || "SIMBA job failed"));
         return;
       }
+      if (resp.state === "Cancelled") {
+        finish(resolve, null);
+        return;
+      }
+
+      const pollUntilDone = async () => {
+        let netErrors = 0;
+        while (!settled) {
+          await new Promise((r) => setTimeout(r, 500));
+          if (settled) return;
+          try {
+            const poll = await fetchJson(`/api/jobs/${resp.job_id}`);
+            netErrors = 0;
+            if (onProgress && poll.message) onProgress(poll);
+            if (poll.state === "Done" && poll.result) {
+              finish(resolve, { ...poll.result, cached: Boolean(poll.cached) });
+              return;
+            }
+            if (poll.state === "Cancelled") {
+              finish(resolve, null);
+              return;
+            }
+            if (poll.state === "Failed") {
+              finish(reject, new Error(poll.error || "SIMBA job failed"));
+              return;
+            }
+          } catch (err) {
+            netErrors += 1;
+            if (netErrors >= 5) {
+              finish(reject, err);
+              return;
+            }
+          }
+        }
+      };
+
       const es = new EventSource(`/api/jobs/${resp.job_id}/events`);
-      es.addEventListener("progress", (e) => {
+      const tracked = {
+        close: () => {
+          es.close();
+          if (!settled) finish(resolve, null);
+        },
+      };
+      _ACTIVE_STREAMS.add(tracked);
+
+      const cleanupEs = () => {
+        es.close();
+        _ACTIVE_STREAMS.delete(tracked);
+      };
+
+      es.addEventListener("progress", async (e) => {
         const ev = JSON.parse(e.data);
         if (onProgress) onProgress(ev);
         if (ev.state === "Done") {
-          es.close();
-          resolve({ ...ev.result, cached: Boolean(ev.cached) });
-        } else if (ev.state === "Failed" || ev.state === "Cancelled") {
-          es.close();
-          reject(new Error(ev.error || ev.message || ev.state));
+          cleanupEs();
+          if (ev.result) {
+            finish(resolve, { ...ev.result, cached: Boolean(ev.cached) });
+          } else {
+            try {
+              const poll = await fetchJson(`/api/jobs/${resp.job_id}`);
+              if (poll.result) {
+                finish(resolve, { ...poll.result, cached: Boolean(poll.cached) });
+              } else {
+                finish(reject, new Error("missing job result"));
+              }
+            } catch (err) {
+              finish(reject, err);
+            }
+          }
+        } else if (ev.state === "Cancelled") {
+          cleanupEs();
+          finish(resolve, null);
+        } else if (ev.state === "Failed") {
+          cleanupEs();
+          finish(reject, new Error(ev.error || ev.message || ev.state));
         }
       });
-      es.onerror = async () => {
+
+      es.onerror = () => {
         es.close();
-        try {
-          const poll = await fetchJson(`/api/jobs/${resp.job_id}`);
-          if (poll.state === "Done" && poll.result) {
-            resolve({ ...poll.result, cached: Boolean(poll.cached) });
-          } else {
-            reject(new Error(poll.error || "SSE connection lost"));
-          }
-        } catch (err) {
-          reject(err);
+        _ACTIVE_STREAMS.delete(tracked);
+        if (!settled) {
+          pollUntilDone();
         }
       };
     } catch (err) {
-      reject(err);
+      finish(reject, err);
     }
   });
 }

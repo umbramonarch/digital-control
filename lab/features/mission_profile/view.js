@@ -1,9 +1,7 @@
 export async function mount(ctx) {
   let state = {
     vin_v: 24,
-    parts: "selected",
-    quantize: true,
-    load_mode: "quint4_mission",
+    load_mode: "variable",
     constant_load_ohm: 0.282353,
     constant_dur_val: 30,
     constant_dur_unit: "ms",
@@ -15,48 +13,21 @@ export async function mount(ctx) {
     ],
   };
 
-  const QUINT4_STEPS = [
-    { label: "nominal_start", load_ohm: 1.18, dur_val: 200, dur_unit: "ms" },
-    { label: "short_1", load_ohm: 0.05, dur_val: 555.1, dur_unit: "ms" },
-    { label: "latch_recover_1", load_ohm: 1.18, dur_val: 60.193, dur_unit: "s" },
-    { label: "overload_45a", load_ohm: 0.533333, dur_val: 510.1, dur_unit: "ms" },
-    { label: "latch_recover_2", load_ohm: 1.18, dur_val: 59.993, dur_unit: "s" },
-    { label: "overload_85a", load_ohm: 0.282353, dur_val: 540.1, dur_unit: "ms" },
-    { label: "latch_recover_3", load_ohm: 1.18, dur_val: 60.193, dur_unit: "s" },
-    { label: "short_2", load_ohm: 0.05, dur_val: 595.1, dur_unit: "ms" },
-  ];
-
   ctx.slots.controls.innerHTML = `
     <div class="ctrl-group">
       <label class="ctrl-label"><span>V_in</span><strong id="mp-vin-val">24 V</strong></label>
       <input id="mp-vin" type="range" min="18" max="30" step="1" value="24" />
     </div>
     <div class="ctrl-group">
-      <label class="ctrl-label"><span>Parts Profile</span></label>
-      <div class="seg-group" id="mp-parts">
-        <button type="button" class="seg-btn active" data-val="selected">Selected</button>
-        <button type="button" class="seg-btn" data-val="reference_real">Ref Real</button>
-        <button type="button" class="seg-btn" data-val="ideal">Ideal</button>
-      </div>
-    </div>
-    <div class="ctrl-group">
-      <label class="ctrl-label"><span>MCU Quantization</span></label>
-      <div class="seg-group" id="mp-quant">
-        <button type="button" class="seg-btn active" data-val="1">12b / 11b</button>
-        <button type="button" class="seg-btn" data-val="0">Float</button>
-      </div>
-    </div>
-    <div class="ctrl-group">
       <label class="ctrl-label"><span>Output Load Mode</span></label>
       <div class="seg-group" id="mp-mode">
-        <button type="button" class="seg-btn active" data-val="quint4_mission">QUINT4 Mission</button>
         <button type="button" class="seg-btn" data-val="constant">Constant Load</button>
-        <button type="button" class="seg-btn" data-val="variable">Variable Load</button>
+        <button type="button" class="seg-btn active" data-val="variable">Variable Load</button>
       </div>
     </div>
     <div class="ctrl-group">
-      <label class="ctrl-label"><span>Thermal Corners</span></label>
-      <span class="tag">Dual-Temp: 25 &deg;C &amp; 70 &deg;C</span>
+      <label class="ctrl-label"><span>Simulation Scope</span></label>
+      <span class="tag">Non-Ideal Selected + 20 kHz C99 | 25 &deg;C &amp; 70 &deg;C</span>
     </div>
     <div class="ctrl-group">
       <button type="button" id="mp-run" class="mp-run-btn">Run Live SIMBA (25 &deg;C &amp; 70 &deg;C)</button>
@@ -65,16 +36,19 @@ export async function mount(ctx) {
 
   ctx.slots.primary.innerHTML = `
     <div class="panel">
-      <div class="panel-head"><h3>Output Load Profile Designer</h3><span class="tag" id="mp-dur-tag">182.78 s</span></div>
+      <div class="panel-head"><h3>Output Load Profile Designer</h3><span class="tag" id="mp-dur-tag">65.0 ms</span></div>
       <div id="mp-designer"></div>
     </div>
     <div class="panel">
-      <div class="panel-head"><h3>Inductor Current i_L &mdash; 25 &deg;C vs 70 &deg;C</h3><span class="tag" id="mp-solver-tag">Live SIMBA Continuous</span></div>
-      <div id="mp-overview-plot" class="plot-box"></div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h3>Output Voltage V_out (25 &deg;C vs 70 &deg;C) &amp; FSM State</h3><span class="tag">Continuous Trace</span></div>
-      <div id="mp-vout-plot" class="plot-box"></div>
+      <div class="panel-head"><h3>Inductor Current &amp; Voltage Response</h3><span class="tag" id="mp-solver-tag">Live SIMBA</span></div>
+      <div class="plot-card">
+        <div class="plot-subhead">Inductor Current i_L &mdash; 25 &deg;C vs 70 &deg;C (+ I_ref)</div>
+        <div id="mp-overview-plot" class="plot-box"></div>
+      </div>
+      <div class="plot-card">
+        <div class="plot-subhead">Output Voltage V_out (25 &deg;C vs 70 &deg;C) &amp; FSM State</div>
+        <div id="mp-vout-plot" class="plot-box"></div>
+      </div>
     </div>
   `;
 
@@ -90,7 +64,7 @@ export async function mount(ctx) {
         </div>
       </div>
       <div class="panel">
-        <div class="panel-head"><h3>Simulation Verification &amp; Step Metrics</h3><span class="tag" id="mp-assert-tag">--</span></div>
+        <div class="panel-head"><h3>Step Verification &amp; OCP Telemetry</h3><span class="tag" id="mp-assert-tag">--</span></div>
         <div class="table-wrap mp-scroll">
           <table class="data-table">
             <thead><tr><th>Temp</th><th>Step / Phase</th><th>Check</th><th>Measured</th><th>Target</th><th>Status</th></tr></thead>
@@ -107,7 +81,6 @@ export async function mount(ctx) {
   }
 
   function totalDurationStr() {
-    if (state.load_mode === "quint4_mission") return "182.78 s";
     if (state.load_mode === "constant") {
       const s = (Math.max(0, Number(state.constant_delay_ms) || 0) / 1000.0) + toSec(state.constant_dur_val, state.constant_dur_unit);
       return s >= 1.0 ? `${s.toFixed(2)} s` : `${(s * 1000.0).toFixed(1)} ms`;
@@ -124,20 +97,6 @@ export async function mount(ctx) {
   function renderDesigner() {
     const box = ctx.slots.primary.querySelector("#mp-designer");
     updateDurTag();
-    if (state.load_mode === "quint4_mission") {
-      box.innerHTML = `
-        <div class="mp-des-bar">
-          <span class="muted">Full QUINT4 timeline: 200 ms nominal &rarr; Short 1 (120/60/30 A) &rarr; 60 s latch &rarr; 45 A (P3) &rarr; 60 s latch &rarr; 85 A (P2/P3) &rarr; 60 s latch &rarr; Short 2. Both 25 &deg;C and 70 &deg;C simulated in parallel.</span>
-          <button type="button" id="mp-clone-var" class="mp-sm-btn">Customize in Variable Mode</button>
-        </div>
-      `;
-      box.querySelector("#mp-clone-var").addEventListener("click", () => {
-        state.custom_steps = QUINT4_STEPS.map((s) => ({ ...s }));
-        setLoadMode("variable");
-      });
-      return;
-    }
-
     if (state.load_mode === "constant") {
       const estI = state.vin_v / Math.max(state.constant_load_ohm, 0.005);
       box.innerHTML = `
@@ -227,8 +186,8 @@ export async function mount(ctx) {
         <div class="mp-presets">
           <span class="muted">Templates:</span>
           <button type="button" class="mp-sm-btn" id="mp-tpl-fast">Fast 3-Fault (65 ms)</button>
-          <button type="button" class="mp-sm-btn" id="mp-tpl-light">Light + 85 A + Nom (80 ms)</button>
-          <button type="button" class="mp-sm-btn" id="mp-tpl-q4">Full QUINT4 (182.78 s)</button>
+          <button type="button" class="mp-sm-btn" id="mp-tpl-light">Light 10 A + 85 A + Nom (80 ms)</button>
+          <button type="button" class="mp-sm-btn" id="mp-tpl-tier">45 A + 85 A + Short (95 ms)</button>
         </div>
         <button type="button" class="mp-sm-btn" id="mp-add-step">+ Add Step</button>
       </div>
@@ -256,8 +215,13 @@ export async function mount(ctx) {
       ];
       renderDesigner();
     });
-    box.querySelector("#mp-tpl-q4").addEventListener("click", () => {
-      state.custom_steps = QUINT4_STEPS.map((s) => ({ ...s }));
+    box.querySelector("#mp-tpl-tier").addEventListener("click", () => {
+      state.custom_steps = [
+        { label: "nominal_20a", load_ohm: 1.18, dur_val: 15, dur_unit: "ms" },
+        { label: "overload_45a", load_ohm: 0.533333, dur_val: 25, dur_unit: "ms" },
+        { label: "overload_85a", load_ohm: 0.282353, dur_val: 35, dur_unit: "ms" },
+        { label: "short_005", load_ohm: 0.05, dur_val: 20, dur_unit: "ms" },
+      ];
       renderDesigner();
     });
     box.querySelector("#mp-add-step").addEventListener("click", () => {
@@ -311,8 +275,8 @@ export async function mount(ctx) {
   function buildRequestPayload() {
     const base = {
       vin_v: state.vin_v,
-      parts: state.parts,
-      quantize: state.quantize,
+      parts: "selected",
+      quantize: true,
       load_mode: state.load_mode,
       _client_key: ctx.slide.id,
     };
@@ -320,7 +284,7 @@ export async function mount(ctx) {
       base.constant_load_ohm = Number(state.constant_load_ohm);
       base.constant_duration_s = toSec(state.constant_dur_val, state.constant_dur_unit);
       base.constant_delay_s = Math.max(0, Number(state.constant_delay_ms) || 0) / 1000.0;
-    } else if (state.load_mode === "variable") {
+    } else {
       base.custom_steps = state.custom_steps.map((s) => ({
         label: s.label,
         load_ohm: Number(s.load_ohm),
@@ -352,35 +316,35 @@ export async function mount(ctx) {
 
     const ilTraces = [];
     if (t25 && t25.overview.i_l) {
-      ilTraces.push({ x: scaleX(t25.overview.i_l.time_s), y: t25.overview.i_l.values, name: "i_L 25 C (A)", type: "scatter", mode: "lines", line: { width: 1.6 } });
+      ilTraces.push({ x: scaleX(t25.overview.i_l.time_s), y: t25.overview.i_l.values, name: "i_L 25 C (A)", type: "scatter", mode: "lines", line: { width: 1.8 } });
     }
     if (t70 && t70.overview.i_l) {
-      ilTraces.push({ x: scaleX(t70.overview.i_l.time_s), y: t70.overview.i_l.values, name: "i_L 70 C (A)", type: "scatter", mode: "lines", line: { width: 1.3 } });
+      ilTraces.push({ x: scaleX(t70.overview.i_l.time_s), y: t70.overview.i_l.values, name: "i_L 70 C (A)", type: "scatter", mode: "lines", line: { width: 1.4 } });
     }
     if (baseT && baseT.overview.iref) {
-      ilTraces.push({ x: scaleX(baseT.overview.iref.time_s), y: baseT.overview.iref.values, name: "I_ref (A)", type: "scatter", mode: "lines", line: { width: 1.4, dash: "dash" } });
+      ilTraces.push({ x: scaleX(baseT.overview.iref.time_s), y: baseT.overview.iref.values, name: "I_ref (A)", type: "scatter", mode: "lines", line: { width: 1.5, dash: "dash" } });
     }
     ctx.api.renderPlot(ctx.slots.primary.querySelector("#mp-overview-plot"), ilTraces, {
       xaxis: { title: xTitle, rangeslider: { visible: true } },
       yaxis: { title: "Inductor Current (A)" },
-      margin: { t: 22, r: 20, b: 40, l: 58 },
+      height: 330,
     });
 
     const voTraces = [];
     if (t25 && t25.overview.v_out) {
-      voTraces.push({ x: scaleX(t25.overview.v_out.time_s), y: t25.overview.v_out.values, name: "V_out 25 C (V)", type: "scatter", mode: "lines", line: { width: 1.6 } });
+      voTraces.push({ x: scaleX(t25.overview.v_out.time_s), y: t25.overview.v_out.values, name: "V_out 25 C (V)", type: "scatter", mode: "lines", line: { width: 1.8 } });
     }
     if (t70 && t70.overview.v_out) {
-      voTraces.push({ x: scaleX(t70.overview.v_out.time_s), y: t70.overview.v_out.values, name: "V_out 70 C (V)", type: "scatter", mode: "lines", line: { width: 1.3 } });
+      voTraces.push({ x: scaleX(t70.overview.v_out.time_s), y: t70.overview.v_out.values, name: "V_out 70 C (V)", type: "scatter", mode: "lines", line: { width: 1.4 } });
     }
     if (baseT && baseT.overview.state) {
-      voTraces.push({ x: scaleX(baseT.overview.state.time_s), y: baseT.overview.state.values, name: "FSM State (0..7)", yaxis: "y2", type: "scatter", mode: "lines", line: { width: 1.3, dash: "dot" } });
+      voTraces.push({ x: scaleX(baseT.overview.state.time_s), y: baseT.overview.state.values, name: "FSM State (0..7)", yaxis: "y2", type: "scatter", mode: "lines", line: { width: 1.4, dash: "dot" } });
     }
     ctx.api.renderPlot(ctx.slots.primary.querySelector("#mp-vout-plot"), voTraces, {
       xaxis: { title: xTitle },
       yaxis: { title: "Output Voltage (V)" },
       yaxis2: { title: "FSM State", overlaying: "y", side: "right", range: [-0.5, 7.5], tickvals: [0, 1, 2, 3, 4, 5, 6, 7] },
-      margin: { t: 22, r: 52, b: 42, l: 58 },
+      height: 310,
     });
 
     const deltaBody = ctx.slots.secondary.querySelector("#mp-delta-body");
@@ -417,18 +381,18 @@ export async function mount(ctx) {
     try {
       const payload = buildRequestPayload();
       const data = await ctx.api.runJob("/api/mission_profile", payload, (ev) => {
-        if (ev.message) ctx.setStatus(ev.message, "busy");
+        if (ev.message && ctx.isActive()) ctx.setStatus(ev.message, "busy");
       });
-      if (!data) return;
+      if (!ctx.isActive() || !data) return;
       renderResults(data);
       ctx.setStatus(
         `${data.load_mode} ${data.ok ? "PASS" : "FAIL"} (${data.wall_time_s.toFixed(1)} s)`,
         data.ok ? "ok" : "error",
       );
     } catch (err) {
-      ctx.setStatus(String(err), "error");
+      if (ctx.isActive()) ctx.setStatus(String(err), "error");
     } finally {
-      if (runBtn) runBtn.disabled = false;
+      if (ctx.isActive() && runBtn) runBtn.disabled = false;
     }
   }
 
@@ -438,22 +402,6 @@ export async function mount(ctx) {
     state.vin_v = Number(vinInput.value);
     vinLbl.textContent = `${state.vin_v} V`;
     renderDesigner();
-  });
-
-  ctx.slots.controls.querySelectorAll("#mp-parts .seg-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      ctx.slots.controls.querySelectorAll("#mp-parts .seg-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      state.parts = btn.dataset.val;
-    });
-  });
-
-  ctx.slots.controls.querySelectorAll("#mp-quant .seg-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      ctx.slots.controls.querySelectorAll("#mp-quant .seg-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      state.quantize = btn.dataset.val === "1";
-    });
   });
 
   ctx.slots.controls.querySelectorAll("#mp-mode .seg-btn").forEach((btn) => {

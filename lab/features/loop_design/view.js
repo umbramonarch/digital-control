@@ -134,28 +134,28 @@ export async function mount(ctx) {
       });
     }
 
+    const magHead = ctx.slots.primary.querySelector("#ld-mag-head");
+    if (magHead) magHead.textContent = `Magnitude Bode — ${lastData.corner_id}`;
     const fMin = f[0];
     const fMax = f[f.length - 1];
     ctx.api.renderPlot(ctx.slots.primary.querySelector("#ld-plot-mag"), magTraces, {
-      title: { text: `Magnitude Bode — ${lastData.corner_id}`, font: { size: 13 } },
       xaxis: { title: "Frequency (Hz)", type: "log" },
       yaxis: { title: "Magnitude (dB)" },
       shapes: [
         { type: "line", x0: fMin, x1: fMax, y0: 0, y1: 0, line: { width: 1, dash: "dash", color: "#64748b" } },
-        { type: "line", x0: fMin, x1: fMax, y0: -12, y1: -12, line: { width: 1, dash: "dot", color: "#da1e28" } },
+        { type: "line", x0: fMin, x1: fMax, y0: -12, y1: -12, line: { width: 1, dash: "dot", color: "#e05d53" } },
       ],
-      height: 255,
+      height: 310,
     });
 
     ctx.api.renderPlot(ctx.slots.primary.querySelector("#ld-plot-ph"), phTraces, {
-      title: { text: "Phase Bode (Target PM >= 45 deg at 0 dB, GM >= 12 dB at -180 deg)", font: { size: 13 } },
       xaxis: { title: "Frequency (Hz)", type: "log" },
       yaxis: { title: "Phase (deg)" },
       shapes: [
-        { type: "line", x0: fMin, x1: fMax, y0: -180, y1: -180, line: { width: 1, dash: "dash", color: "#da1e28" } },
-        { type: "line", x0: fMin, x1: fMax, y0: -135, y1: -135, line: { width: 1, dash: "dot", color: "#198038" } },
+        { type: "line", x0: fMin, x1: fMax, y0: -180, y1: -180, line: { width: 1, dash: "dash", color: "#e05d53" } },
+        { type: "line", x0: fMin, x1: fMax, y0: -135, y1: -135, line: { width: 1, dash: "dot", color: "#3fb96c" } },
       ],
-      height: 245,
+      height: 295,
     });
 
     const acTag = ctx.slots.primary.querySelector("#ld-ac-tag");
@@ -172,6 +172,7 @@ export async function mount(ctx) {
     syncIrefButtons();
     ctx.setStatus("Computing digital loop Bode and 36-corner stability...", "busy");
     const data = await ctx.api.fetchJson("/api/loop_design", { method: "POST", body: state });
+    if (!ctx.isActive()) return;
     if (!data || !data.ok) {
       ctx.setStatus("Loop design request failed", "error");
       return;
@@ -230,8 +231,14 @@ export async function mount(ctx) {
       </div>
       <div class="panel">
         <div class="panel-head"><h3>Bode Plots &amp; SIMBA Plant AC Validation</h3><span class="tag" id="ld-ac-tag">Analytical + SIMBA ready</span></div>
-        <div id="ld-plot-mag" class="ld-plot"></div>
-        <div id="ld-plot-ph" class="ld-plot"></div>
+        <div class="plot-card">
+          <div class="plot-subhead" id="ld-mag-head">Magnitude Bode</div>
+          <div id="ld-plot-mag" class="ld-plot"></div>
+        </div>
+        <div class="plot-card">
+          <div class="plot-subhead">Phase Bode (Target PM &ge; 45&deg; at 0 dB, GM &ge; 12 dB at &minus;180&deg;)</div>
+          <div id="ld-plot-ph" class="ld-plot"></div>
+        </div>
       </div>
       <div class="panel">
         <div class="panel-head"><h3>Controller &amp; Plant Transfer Equations</h3><span class="tag">20 kHz / 1.5*Ts</span></div>
@@ -313,10 +320,10 @@ export async function mount(ctx) {
     try {
       const payload = { ...state, _client_key: ctx.slide.id };
       const res = await ctx.api.runJob("/api/loop_design/ac_sweep", payload, (ev) => {
-        if (ev.message && seq === acReqSeq) ctx.setStatus(ev.message, "busy");
+        if (ev.message && seq === acReqSeq && ctx.isActive()) ctx.setStatus(ev.message, "busy");
       });
-      if (seq !== acReqSeq) return;
-      if (!res || !res.ok) {
+      if (!ctx.isActive() || seq !== acReqSeq || !res) return;
+      if (!res.ok) {
         ctx.setStatus("SIMBA AC sweep failed", "error");
         return;
       }
@@ -327,9 +334,9 @@ export async function mount(ctx) {
         "ok",
       );
     } catch (err) {
-      if (seq === acReqSeq) ctx.setStatus("SIMBA AC sweep error: " + String(err), "error");
+      if (ctx.isActive() && seq === acReqSeq) ctx.setStatus("SIMBA AC sweep error: " + String(err), "error");
     } finally {
-      if (btn) btn.disabled = false;
+      if (ctx.isActive() && btn) btn.disabled = false;
     }
   }
 

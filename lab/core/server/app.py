@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 from sse_starlette.sse import EventSourceResponse
 from starlette.applications import Starlette
+from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import FileResponse, JSONResponse, Response
 from starlette.routing import Mount, Route
@@ -102,6 +103,9 @@ def create_app(root: Path, project_name: str) -> Starlette:
     async def index_endpoint(request: Request) -> Response:
         return FileResponse(deck_dir / "index.html")
 
+    async def favicon_endpoint(_request: Request) -> Response:
+        return Response(status_code=204)
+
     @contextlib.asynccontextmanager
     async def lifespan(_app: Starlette):
         try:
@@ -113,6 +117,7 @@ def create_app(root: Path, project_name: str) -> Starlette:
         lifespan=lifespan,
         routes=[
             Route("/", index_endpoint, methods=["GET"]),
+            Route("/favicon.ico", favicon_endpoint, methods=["GET"]),
             Route("/api/deck", deck_endpoint, methods=["GET"]),
             Route("/api/jobs/log", job_log_endpoint, methods=["GET"]),
             Route("/api/jobs/{job_id}", job_status_endpoint, methods=["GET"]),
@@ -120,6 +125,8 @@ def create_app(root: Path, project_name: str) -> Starlette:
             Route("/features/{feature}/{asset}", feature_asset_endpoint, methods=["GET"]),
         ],
     )
+
+    app.add_middleware(BaseHTTPMiddleware, dispatch=_no_store_dispatch)
     app.state.jobs = jobs
     app.state.project_dir = project_dir
     app.state.root = root
@@ -130,3 +137,11 @@ def create_app(root: Path, project_name: str) -> Starlette:
 
     app.routes.append(Mount("/", StaticFiles(directory=str(deck_dir), html=True), name="deck"))
     return app
+
+
+async def _no_store_dispatch(request: Any, call_next: Any) -> Any:
+    response = await call_next(request)
+    path = request.url.path
+    if path == "/" or (not path.startswith("/vendor/") and path.endswith((".js", ".css", ".html"))):
+        response.headers["Cache-Control"] = "no-store"
+    return response

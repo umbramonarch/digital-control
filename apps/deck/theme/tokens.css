@@ -9,6 +9,7 @@
   --ink: #161616;
   --muted: #525252;
   --accent: #0f62fe;
+  --on-accent: #ffffff;
   --accent-soft: #edf5ff;
   --ok: #198038;
   --ok-soft: #defbe6;
@@ -158,6 +159,8 @@ body {
 
 .seg-group {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   border: 1px solid var(--border-strong);
   border-radius: 4px;
   overflow: hidden;
@@ -167,7 +170,7 @@ body {
   border: 0;
   background: var(--surface-alt);
   color: var(--ink);
-  padding: 4px 10px;
+  padding: 5px 10px;
   font-size: 12px;
   font-family: var(--font-mono);
   cursor: pointer;
@@ -175,12 +178,12 @@ body {
 
 .seg-btn.active {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 .slot-kpis {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 10px;
 }
 
@@ -235,6 +238,37 @@ body {
   overflow-x: auto;
   overflow-y: hidden;
   max-width: 100%;
+}
+
+.plot-card {
+  margin-bottom: 12px;
+}
+
+.plot-card:last-child {
+  margin-bottom: 0;
+}
+
+.plot-subhead {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 6px 0;
+}
+
+.plot-box {
+  width: 100%;
+  min-height: 280px;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
 }
 
 .panel-head {

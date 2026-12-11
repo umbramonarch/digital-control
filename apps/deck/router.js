@@ -1,12 +1,13 @@
-import { fetchJson, runJob } from "/api.js";
-import { renderPlot, restyleAllPlots } from "/plot.js";
-import { renderMath } from "/math.js";
+import { closeActiveStreams, fetchJson, runJob } from "/api.js?v=2";
+import { renderPlot, restyleAllPlots } from "/plot.js?v=2";
+import { renderMath } from "/math.js?v=2";
 
 const THEMES = ["datasheet", "instrument", "workflow"];
 let _deck = null;
 let _activeSlideId = null;
 let _activeTheme = "datasheet";
 let _slidePhase = "Idle";
+let _mountToken = 0;
 
 async function boot() {
   _deck = await fetchJson("/api/deck");
@@ -40,8 +41,8 @@ async function setTheme(themeId, restylePlots = true) {
   localStorage.setItem("deck_theme", themeId);
   document.documentElement.dataset.theme = themeId;
   const link = document.getElementById("theme-css");
-  link.href = `/theme/${themeId}/layout.css`;
-  const mod = await import(`/theme/${themeId}/layout.js`);
+  link.href = `/theme/${themeId}/layout.css?v=2`;
+  const mod = await import(`/theme/${themeId}/layout.js?v=2`);
   mod.activate(document.getElementById("app-shell"));
   const sel = document.getElementById("theme-select");
   if (sel) sel.value = themeId;
@@ -87,6 +88,11 @@ function stepSlide(delta) {
 }
 
 async function openSlide(slideId) {
+  closeActiveStreams();
+  _mountToken += 1;
+  const token = _mountToken;
+  const isActive = () => token === _mountToken;
+
   const slide = _deck.slides.find((s) => s.id === slideId) || _deck.slides[0];
   _activeSlideId = slide.id;
   _setPhase("Requesting");
@@ -114,18 +120,21 @@ async function openSlide(slideId) {
   const featCss = document.createElement("link");
   featCss.rel = "stylesheet";
   featCss.dataset.featureCss = slide.feature;
-  featCss.href = `/features/${slide.feature}/view.css`;
+  featCss.href = `/features/${slide.feature}/view.css?v=2`;
   document.head.appendChild(featCss);
 
   try {
     _setPhase("Rendering");
-    const viewMod = await import(`/features/${slide.feature}/view.js`);
+    const viewMod = await import(`/features/${slide.feature}/view.js?v=2`);
+    if (!isActive()) return;
     await viewMod.mount({
       slide,
       slots,
+      isActive,
       api: { fetchJson, runJob, renderPlot, renderMath },
       debounce,
       setStatus: (msg, level = "ok") => {
+        if (!isActive()) return;
         if (level === "busy") _setPhase("Requesting");
         else if (level === "ok") _setPhase("Shown");
         else if (level === "error") _setPhase("Error");
@@ -133,9 +142,10 @@ async function openSlide(slideId) {
         slots.status.innerHTML = `<span>${escapeHtml(msg)}</span><span class="mono">${escapeHtml(slide.id)} [${_activeTheme}]</span>`;
       },
     });
-    _setPhase("Shown");
+    if (isActive() && _slidePhase === "Rendering") _setPhase("Shown");
   } catch (err) {
-    _setPhase("Stale");
+    if (!isActive()) return;
+    _setPhase("Error");
     slots.primary.innerHTML = `<div class="panel"><div class="panel-head"><h3>${escapeHtml(slide.title)}</h3><span class="tag">${escapeHtml(slide.feature)}</span></div><p class="muted">Feature module unavailable: ${escapeHtml(err.message)}</p></div>`;
     slots.status.dataset.level = "error";
     slots.status.textContent = err.message;
@@ -161,4 +171,4 @@ function escapeHtml(txt) {
   return String(txt).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 
-window.addEventListener("DOMContentLoaded", boot);
+boot();

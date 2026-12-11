@@ -34,6 +34,7 @@ export async function mount(ctx) {
   async function refresh() {
     ctx.setStatus("Computing power-stage sizing and losses...", "busy");
     const data = await ctx.api.fetchJson("/api/sizing", { method: "POST", body: state });
+    if (!ctx.isActive()) return;
     if (!data || !data.ok) {
       ctx.setStatus("Sizing request failed", "error");
       return;

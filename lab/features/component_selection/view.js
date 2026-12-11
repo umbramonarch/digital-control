@@ -22,6 +22,7 @@ export async function mount(ctx) {
   async function refresh() {
     ctx.setStatus("Evaluating verified power-stage BOM and losses...", "busy");
     const data = await ctx.api.fetchJson("/api/component_selection", { method: "POST", body: state });
+    if (!ctx.isActive()) return;
     if (!data || !data.ok) {
       ctx.setStatus("Component selection request failed", "error");
       return;
@@ -79,7 +80,10 @@ export async function mount(ctx) {
       </div>
       <div class="panel">
         <div class="panel-head"><h3>Loss Breakdown (25 &deg;C vs 70 &deg;C)</h3><span class="tag">${state.vin_v} V / ${state.iout_a} A</span></div>
-        <div id="cs-loss-plot" class="cs-plot"></div>
+        <div class="plot-card">
+          <div class="plot-subhead">Power Loss Breakdown at ${state.vin_v} V, ${state.iout_a} A</div>
+          <div id="cs-loss-plot" class="cs-plot"></div>
+        </div>
       </div>
     `;
 
@@ -125,9 +129,8 @@ export async function mount(ctx) {
     }
     ctx.api.renderPlot(ctx.slots.primary.querySelector("#cs-loss-plot"), traces, {
       barmode: "group",
-      title: { text: `Power Loss Breakdown at ${state.vin_v} V, ${state.iout_a} A`, font: { size: 13 } },
       yaxis: { title: "Loss (W)" },
-      height: 260,
+      height: 310,
     });
 
     ctx.setStatus("Component BOM & loss breakdown updated", "ok");

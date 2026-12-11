@@ -1,21 +1,24 @@
 :root {
+  color-scheme: dark;
   --font-sans: "Inter", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
-  --bg: #0b0f14;
-  --surface: #11161d;
-  --surface-alt: #151b23;
-  --border: #26303d;
-  --border-strong: #374151;
-  --ink: #e6edf3;
-  --muted: #8b949e;
-  --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.14);
-  --ok: #4ade80;
-  --ok-soft: rgba(74, 222, 128, 0.14);
-  --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.16);
-  --plot-bg: #11161d;
-  --plot-grid: #1f2937;
+  --bg: #141618;
+  --surface: #1b1e21;
+  --surface-alt: #23272b;
+  --border: #2f343a;
+  --border-strong: #454c54;
+  --ink: #e8eaed;
+  --muted: #9aa2ac;
+  --accent: #4c8bf5;
+  --on-accent: #ffffff;
+  --accent-soft: rgba(76, 139, 245, 0.14);
+  --ok: #3fb96c;
+  --ok-soft: rgba(63, 185, 108, 0.14);
+  --danger: #e05d53;
+  --danger-soft: rgba(224, 93, 83, 0.16);
+  --warn: #d49b35;
+  --plot-bg: #181b1e;
+  --plot-grid: rgba(232, 234, 237, 0.09);
 }
 
 .app-shell {
@@ -70,9 +73,22 @@
 }
 
 .seg-btn.active {
-  color: #0b0f14;
+  color: var(--on-accent);
+}
+
+select,
+option,
+input {
+  background-color: var(--surface-alt);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.katex {
+  color: var(--ink);
 }
 
 .schem-box {
-  filter: invert(0.92) hue-rotate(180deg);
+  background: #f3f4f6;
+  filter: invert(0.91) hue-rotate(180deg) brightness(0.95);
 }

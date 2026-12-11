@@ -50,8 +50,14 @@ export async function mount(ctx) {
   ctx.slots.primary.innerHTML = `
     <div class="panel">
       <div class="panel-head"><h3>SIMBA Switching Waveforms</h3><span class="tag" id="tr-sim-tag">SIMBA</span></div>
-      <div id="tr-plot-il" class="plot-box"></div>
-      <div id="tr-plot-v" class="plot-box"></div>
+      <div class="plot-card">
+        <div class="plot-subhead">${isClosed ? "Closed-Loop Current Limiting &amp; Switch / Diode Currents" : "Inductor, Switch &amp; Diode Currents"}</div>
+        <div id="tr-plot-il" class="plot-box"></div>
+      </div>
+      <div class="plot-card">
+        <div class="plot-subhead">${isClosed ? "Output / Switch Voltages &amp; Duty Cycle" : "Output &amp; Switch-Node Voltages"}</div>
+        <div id="tr-plot-v" class="plot-box"></div>
+      </div>
     </div>
   `;
   ctx.slots.secondary.innerHTML = `
@@ -68,10 +74,11 @@ export async function mount(ctx) {
     try {
       const payload = { ...state, _client_key: ctx.slide.id };
       const data = await ctx.api.runJob("/api/transient", payload, (ev) => {
-        if (ev.message) ctx.setStatus(ev.message, "busy");
+        if (ev.message && ctx.isActive()) ctx.setStatus(ev.message, "busy");
       });
-      if (!data || !data.ok) {
-        ctx.setStatus("SIMBA job failed: " + (data && data.error ? data.error : "unknown error"), "error");
+      if (!ctx.isActive() || !data) return;
+      if (!data.ok) {
+        ctx.setStatus("SIMBA job failed: " + (data.error || "unknown error"), "error");
         return;
       }
       const m = data.metrics || {};
@@ -122,10 +129,9 @@ export async function mount(ctx) {
       }
 
       ctx.api.renderPlot(ctx.slots.primary.querySelector("#tr-plot-il"), currentTraces, {
-        title: { text: isClosed ? "Closed-Loop Current Limiting & Switch/Diode Currents" : "Inductor, Switch & Diode Currents", font: { size: 13 } },
         xaxis: { title: "Time (ms)" },
         yaxis: { title: "Current (A)" },
-        height: 255,
+        height: 310,
       });
 
       const voltTraces = [
@@ -146,11 +152,10 @@ export async function mount(ctx) {
       }
 
       ctx.api.renderPlot(ctx.slots.primary.querySelector("#tr-plot-v"), voltTraces, {
-        title: { text: isClosed ? "Output / Switch Voltages & Duty" : "Output & Switch-Node Voltages", font: { size: 13 } },
         xaxis: { title: "Time (ms)" },
         yaxis: { title: "Voltage (V)" },
         yaxis2: { title: "Duty (%)", overlaying: "y", side: "right", range: [0, 105] },
-        height: 240,
+        height: 290,
       });
 
       ctx.setStatus(`SIMBA completed in ${data.wall_time_s.toFixed(3)} s`, "ok");

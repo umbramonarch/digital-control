@@ -1,6 +1,7 @@
 export async function mount(ctx) {
   ctx.setStatus("Loading specification and statechart...", "busy");
   const data = await ctx.api.fetchJson("/api/spec_sheet", { method: "POST", body: {} });
+  if (!ctx.isActive()) return;
   if (!data || !data.ok) {
     ctx.setStatus("Failed to load spec_sheet data", "error");
     return;
@@ -79,14 +80,14 @@ export async function mount(ctx) {
 
 function renderStateSvg(states, edges) {
   const pos = {
-    SoftStart: [85, 55],
-    Normal: [275, 55],
-    Detect: [465, 55],
-    Classify: [465, 165],
-    Phase1: [115, 275],
-    Phase2: [290, 275],
-    Phase3: [465, 275],
-    Latched: [290, 385],
+    SoftStart: [85, 72],
+    Normal: [275, 72],
+    Detect: [465, 72],
+    Classify: [465, 182],
+    Phase1: [115, 292],
+    Phase2: [290, 292],
+    Phase3: [465, 292],
+    Latched: [290, 402],
   };
   const boxes = states.map((s) => {
     const [cx, cy] = pos[s.name] || [100, 100];
@@ -109,6 +110,15 @@ function renderStateSvg(states, edges) {
     const a = pos[e.from_state];
     const b = pos[e.to_state];
     if (!a || !b) return "";
+    if (e.from_state === "SoftStart" && e.to_state === "Detect") {
+      return `<path d="M ${a[0]} ${a[1] - 24} Q 275 8 ${b[0]} ${b[1] - 26}" fill="none" class="sc-edge" marker-end="url(#sc-arrow)"></path>`;
+    }
+    if (e.from_state === "Detect" && e.to_state === "Normal") {
+      return `<path d="M ${a[0] - 68} ${a[1] + 10} Q 370 108 ${b[0] + 70} ${b[1] + 10}" fill="none" class="sc-edge" marker-end="url(#sc-arrow)"></path>`;
+    }
+    if (e.from_state === "Normal" && e.to_state === "Detect") {
+      return `<line x1="${a[0] + 68}" y1="${a[1] - 6}" x2="${b[0] - 70}" y2="${b[1] - 6}" class="sc-edge" marker-end="url(#sc-arrow)"></line>`;
+    }
     const dx = b[0] - a[0];
     const dy = b[1] - a[1];
     const len = Math.hypot(dx, dy) || 1;
@@ -122,7 +132,7 @@ function renderStateSvg(states, edges) {
   }).join("");
 
   return `
-    <svg viewBox="0 0 560 435" class="sc-svg" role="img" aria-label="Buck OCP Statechart">
+    <svg viewBox="0 0 560 448" class="sc-svg" role="img" aria-label="Buck OCP Statechart">
       <defs>
         <marker id="sc-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
           <polygon points="0 0, 8 3, 0 6" class="sc-arrow-head"></polygon>
