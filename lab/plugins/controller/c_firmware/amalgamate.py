@@ -93,12 +93,14 @@ def _format_config(bundle: ProjectBundle, quantize: bool, parts: str) -> str:
     ts = 1.0 / s.control.control_hz
     vf_ff = 0.0
     req_ff = 0.0
+    rcable_ff = 0.0
     if parts != "ideal" and parts in bundle.components.profiles:
         prof = bundle.components.profiles[parts]
         vf_ff = 0.5 * (prof.diode_vf_25c_v + prof.diode_vf_70c_v)
         r_on = 0.5 * (prof.rds_on_25c_ohm + prof.rds_on_70c_ohm)
         r_d = 0.5 * (prof.diode_rd_25c_ohm + prof.diode_rd_70c_ohm)
         req_ff = prof.l_dcr_25c_ohm + prof.r_shunt_ohm + 0.5 * r_on + 0.5 * r_d
+        rcable_ff = prof.cable_r_ohm
 
     fields = [
         f"{s.protection.trip_current_a:.12g}",
@@ -109,6 +111,7 @@ def _format_config(bundle: ProjectBundle, quantize: bool, parts: str) -> str:
         f"{s.output.soft_start_s:.12g}",
         f"{s.output.max_duty:.12g}",
         f"{ts:.12g}",
+        f"{s.power_stage.l_out_h:.12g}",
         f"{s.power_stage.c_out_f:.12g}",
         f"{s.control.tuning.kp:.12g}",
         f"{s.control.tuning.ki:.12g}",
@@ -119,6 +122,7 @@ def _format_config(bundle: ProjectBundle, quantize: bool, parts: str) -> str:
         f"{s.control.tuning.integ_duty_max:.12g}",
         f"{vf_ff:.12g}",
         f"{req_ff:.12g}",
+        f"{rcable_ff:.12g}",
         f"{s.input.nom_v:.12g}",
         f"{s.input.min_v:.12g}",
         "1" if quantize else "0",

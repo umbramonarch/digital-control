@@ -12,6 +12,7 @@ typedef struct {
     double soft_start_duration_s;
     double maximum_duty;
     double sample_period_s;
+    double output_inductance_h;
     double output_capacitance_f;
     double proportional_gain;
     double integral_gain;
@@ -22,6 +23,7 @@ typedef struct {
     double integ_duty_max;
     double ff_diode_vf_v;
     double ff_r_eq_ohm;
+    double ff_r_cable_ohm;
     double nominal_input_voltage_v;
     double minimum_input_voltage_v;
     int mcu_quantize_enabled;
@@ -36,6 +38,12 @@ typedef struct {
     OcpFsmRegs fsm;
     double integrator;
     double duty;
+    double prev_duty;
+    double prev_enable;
+    double prev_prev_enable;
+    double i_est_a;
+    double prev_i_est_a;
+    int pullback_active;
     double prev_i_a;
     double prev_vin_v;
     double prev_vout_v;

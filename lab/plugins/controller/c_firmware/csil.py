@@ -24,6 +24,7 @@ __declspec(dllexport) void* ocp_handle_create(
     double soft_start_s,
     double max_duty,
     double sample_period_s,
+    double l_out_h,
     double c_out_f,
     double kp,
     double ki,
@@ -34,6 +35,7 @@ __declspec(dllexport) void* ocp_handle_create(
     double integ_duty_max,
     double ff_diode_vf_v,
     double ff_r_eq_ohm,
+    double ff_r_cable_ohm,
     double nom_vin_v,
     double min_vin_v,
     int quantize_enabled,
@@ -54,6 +56,7 @@ __declspec(dllexport) void* ocp_handle_create(
     h->cfg.soft_start_duration_s = soft_start_s;
     h->cfg.maximum_duty = max_duty;
     h->cfg.sample_period_s = sample_period_s;
+    h->cfg.output_inductance_h = l_out_h;
     h->cfg.output_capacitance_f = c_out_f;
     h->cfg.proportional_gain = kp;
     h->cfg.integral_gain = ki;
@@ -64,6 +67,7 @@ __declspec(dllexport) void* ocp_handle_create(
     h->cfg.integ_duty_max = integ_duty_max;
     h->cfg.ff_diode_vf_v = ff_diode_vf_v;
     h->cfg.ff_r_eq_ohm = ff_r_eq_ohm;
+    h->cfg.ff_r_cable_ohm = ff_r_cable_ohm;
     h->cfg.nominal_input_voltage_v = nom_vin_v;
     h->cfg.minimum_input_voltage_v = min_vin_v;
     h->cfg.mcu_quantize_enabled = quantize_enabled;
@@ -125,9 +129,12 @@ class OcpSilDriver:
         ki: float | None = None,
         vf_ff: float = 0.0,
         req_ff: float = 0.0,
+        rcable_ff: float = 0.0,
     ) -> None:
         self.lib = ctypes.CDLL(str(dll_path))
         self.lib.ocp_handle_create.argtypes = [
+            ctypes.c_double,
+            ctypes.c_double,
             ctypes.c_double,
             ctypes.c_double,
             ctypes.c_double,
@@ -181,6 +188,7 @@ class OcpSilDriver:
             s.output.soft_start_s,
             s.output.max_duty,
             ts,
+            s.power_stage.l_out_h,
             s.power_stage.c_out_f,
             kp if kp is not None else s.control.tuning.kp,
             ki if ki is not None else s.control.tuning.ki,
@@ -191,6 +199,7 @@ class OcpSilDriver:
             s.control.tuning.integ_duty_max,
             vf_ff,
             req_ff,
+            rcable_ff,
             s.input.nom_v,
             s.input.min_v,
             1 if quantize else 0,
