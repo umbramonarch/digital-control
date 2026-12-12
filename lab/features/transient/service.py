@@ -45,7 +45,7 @@ def run_transient_feature(
         end_time_s = req.end_time_s if req.end_time_s is not None else (preset.end_time_s if preset else 0.060)
         load_ohm = spec.output.nom_load_ohm
         iout_a = vin_v * duty / load_ohm
-        fault_events, iref_target = _build_fault_events(spec, vin_v, req.fault_type, fault_start_s)
+        fault_events, iref_target = _build_fault_events(spec, vin_v, req.fault_type, fault_start_s, end_time_s)
         firmware_code = amalgamate_for_simba(project_dir, quantize=req.quantize, parts=req.parts)
         fault_label = req.fault_type
     else:
@@ -112,7 +112,7 @@ def run_transient_feature(
             elif req.fault_type == "85a":
                 win_end = min(end_time_s - ts, fault_start_s + spec.protection.detection_window_s + spec.protection.phase_two.duration_s)
             else:
-                win_end = end_time_s - ts
+                win_end = min(end_time_s - ts, fault_start_s + spec.protection.detection_window_s + spec.protection.phase_three.duration_s)
             t_grid, i_avg = cycle_average_waveform(
                 signals["i_l"].time_s,
                 signals["i_l"].values,
@@ -162,7 +162,7 @@ def export_transient_slide(project_dir: Path, slide_id: str, out_dir: Path) -> d
     firmware_code = amalgamate_for_simba(project_dir, quantize=False, parts=parts) if control == "firmware" else ""
     preset_fault_start = preset.fault_start_s if preset.fault_start_s is not None else 0.005
     fault_events, _ = (
-        _build_fault_events(bundle.spec, preset.vin_v, "short", preset_fault_start)
+        _build_fault_events(bundle.spec, preset.vin_v, "short", preset_fault_start, preset.end_time_s)
         if control == "firmware"
         else (None, 0.0)
     )
@@ -197,28 +197,40 @@ def _build_fault_events(
     vin_v: float,
     fault_type: str,
     fault_start_s: float,
+    end_time_s: float = 0.0,
 ) -> tuple[list[dict[str, Any]] | None, float]:
     if fault_type == "none":
         return None, 0.0
+    p1 = spec.protection.phase_one.duration_s
+    p2 = spec.protection.phase_two.duration_s
+    p3 = spec.protection.phase_three.duration_s
     if fault_type == "short":
         r_target = spec.protection.short_test_resistance_ohm
         iref = spec.protection.phase_one.current_a
+        phase_total_s = p1 + p2 + p3
     elif fault_type == "85a":
         i_85 = spec.protection.phase_two.current_a + spec.output.nom_current_a + 5
         r_target = vin_v / i_85
         iref = spec.protection.phase_two.current_a
+        phase_total_s = p2 + p3
     elif fault_type == "45a":
         i_45 = spec.protection.phase_three.current_a + spec.output.nom_current_a - 5
         r_target = vin_v / i_45
         iref = spec.protection.phase_three.current_a
+        phase_total_s = p3
     else:
         raise KeyError("unknown fault_type: " + fault_type)
 
     t_edge = max(0.0, fault_start_s - 1e-7)
+    events = [(0.0, 0.0), (t_edge, 0.0), (fault_start_s, 1.0)]
+    if end_time_s > 1.0:
+        t_clear = fault_start_s + spec.protection.detection_window_s + phase_total_s + 0.010
+        if t_clear < end_time_s - 0.001:
+            events.extend([(t_clear - 1e-7, 1.0), (t_clear, 0.0)])
     return [
         {
             "name": f"flt_{fault_type}",
             "r_target_ohm": r_target,
-            "events": [(0.0, 0.0), (t_edge, 0.0), (fault_start_s, 1.0)],
+            "events": events,
         }
     ], iref

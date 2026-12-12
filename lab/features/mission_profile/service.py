@@ -177,6 +177,8 @@ def _run_temp_task(
     base_load_ohm, branches, end_time_s, schedule_rows = _resolve_load_plan(bundle, req_dict)
     load_mode = str(req_dict.get("load_mode", "quint4_mission"))
     overview_points = int(req_dict.get("overview_points", 3200))
+    if float(end_time_s) > 2.0:
+        overview_points = max(overview_points, 6000)
     window_points = int(req_dict.get("window_points", 1200))
 
     netlist = build_buck_netlist(
@@ -285,6 +287,31 @@ def _run_temp_task(
         assertions.extend(custom_res["assertions"])
         worst_rx_ms = float(custom_res["worst_rx_ms"])
         binding_case = str(custom_res["binding_case"])
+        for l_idx, (_, exit_idx) in enumerate(latch_pairs):
+            t_exit = float(st_t[exit_idx])
+            z_start = max(0.0, t_exit - 0.005)
+            z_end = min(float(end_time_s), t_exit + 0.025)
+            rec_points = max(window_points, 1600)
+            rec_traces: dict[str, dict[str, Any]] = {}
+            for key in ("i_l", "v_out", "state", "enable", "iref"):
+                sig = sigs[key]
+                st_arr = np.asarray(sig.time_s)
+                sv_arr = np.asarray(sig.values)
+                mask = (st_arr >= z_start) & (st_arr <= z_end)
+                dt_t, dt_v = decimate_envelope(st_arr[mask], sv_arr[mask], rec_points)
+                rec_traces[key] = {
+                    "unit": sig.unit,
+                    "time_s": [float(x) for x in dt_t],
+                    "values": [float(y) for y in dt_v],
+                }
+            windows.append({
+                "id": f"recovery_{l_idx + 1}",
+                "label": f"60 s Latch Exit & 3 ms Soft-Start Recovery #{l_idx + 1}",
+                "fault_time_s": t_exit,
+                "t_start_s": float(z_start),
+                "t_end_s": float(z_end),
+                "traces": rec_traces,
+            })
         all_passed = bool(assertions) and all(a["passed"] for a in assertions)
 
     return {

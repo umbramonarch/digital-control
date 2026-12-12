@@ -3,6 +3,76 @@
   min-height: 240px;
 }
 
+.tr-dur-custom {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.tr-dur-custom input,
+.tr-dur-custom select,
+.tr-time-inputs input {
+  min-width: 0;
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong, currentColor);
+  background: var(--surface, transparent);
+  color: var(--ink, inherit);
+  font-size: 12px;
+}
+
+.tr-dur-custom input {
+  width: 74px;
+  flex: 1 1 auto;
+}
+
+.tr-dur-custom select {
+  width: 54px;
+}
+
+.tr-time-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--border, currentColor);
+  border-radius: 5px;
+  background: var(--surface-alt, transparent);
+}
+
+.tr-time-inputs,
+.tr-zoom-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.tr-time-inputs input {
+  width: 72px;
+}
+
+.tr-sm-btn {
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong, currentColor);
+  background: var(--surface, transparent);
+  color: var(--ink, inherit);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tr-sm-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .schem-box {
   width: 100%;
   background: #ffffff;

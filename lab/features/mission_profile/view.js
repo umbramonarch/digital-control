@@ -12,6 +12,9 @@ export async function mount(ctx) {
       { label: "short_005", load_ohm: 0.05, dur_val: 25, dur_unit: "ms" },
     ],
   };
+  let lastData = null;
+  let showingRecoveryWin = false;
+  let syncingPlots = false;
 
   ctx.slots.controls.innerHTML = `
     <div class="ctrl-group">
@@ -41,6 +44,21 @@ export async function mount(ctx) {
     </div>
     <div class="panel">
       <div class="panel-head"><h3>Inductor Current &amp; Voltage Response</h3><span class="tag" id="mp-solver-tag">Live SIMBA</span></div>
+      <div class="mp-time-bar">
+        <div class="mp-time-inputs">
+          <span class="muted">X-Axis (<span id="mp-xunit">ms</span>):</span>
+          <input id="mp-tmin" type="number" step="any" placeholder="min" />
+          <span class="muted">to</span>
+          <input id="mp-tmax" type="number" step="any" placeholder="max" />
+          <button type="button" id="mp-apply-x" class="mp-sm-btn">Apply</button>
+          <button type="button" id="mp-full-x" class="mp-sm-btn">Full</button>
+        </div>
+        <div class="mp-zoom-presets">
+          <button type="button" id="mp-z-first" class="mp-sm-btn">First Step</button>
+          <button type="button" id="mp-z-latch" class="mp-sm-btn">60 s Latch</button>
+          <button type="button" id="mp-z-rec" class="mp-sm-btn">Recovery Zoom</button>
+        </div>
+      </div>
       <div class="plot-card">
         <div class="plot-subhead">Inductor Current i_L &mdash; 25 &deg;C vs 70 &deg;C (+ I_ref)</div>
         <div id="mp-overview-plot" class="plot-box"></div>
@@ -188,6 +206,7 @@ export async function mount(ctx) {
           <button type="button" class="mp-sm-btn" id="mp-tpl-fast">Fast 3-Fault (65 ms)</button>
           <button type="button" class="mp-sm-btn" id="mp-tpl-light">Light 10 A + 85 A + Nom (80 ms)</button>
           <button type="button" class="mp-sm-btn" id="mp-tpl-tier">45 A + 85 A + Short (95 ms)</button>
+          <button type="button" class="mp-sm-btn" id="mp-tpl-latch">60 s Latch &amp; Recovery (61.2 s)</button>
         </div>
         <button type="button" class="mp-sm-btn" id="mp-add-step">+ Add Step</button>
       </div>
@@ -221,6 +240,14 @@ export async function mount(ctx) {
         { label: "overload_45a", load_ohm: 0.533333, dur_val: 25, dur_unit: "ms" },
         { label: "overload_85a", load_ohm: 0.282353, dur_val: 35, dur_unit: "ms" },
         { label: "short_005", load_ohm: 0.05, dur_val: 20, dur_unit: "ms" },
+      ];
+      renderDesigner();
+    });
+    box.querySelector("#mp-tpl-latch").addEventListener("click", () => {
+      state.custom_steps = [
+        { label: "nominal_20a", load_ohm: 1.18, dur_val: 15, dur_unit: "ms" },
+        { label: "short_005", load_ohm: 0.05, dur_val: 560, dur_unit: "ms" },
+        { label: "nominal_recover", load_ohm: 1.18, dur_val: 60.6, dur_unit: "s" },
       ];
       renderDesigner();
     });
@@ -294,11 +321,157 @@ export async function mount(ctx) {
     return base;
   }
 
-  function renderResults(data) {
+  function formatNum(v) {
+    return Number(v).toPrecision(5).replace(/\.?0+$/, "") || "0";
+  }
+
+  function updateTimeInputs(x0, x1) {
+    const inMin = ctx.slots.primary.querySelector("#mp-tmin");
+    const inMax = ctx.slots.primary.querySelector("#mp-tmax");
+    if (inMin) inMin.value = formatNum(x0);
+    if (inMax) inMax.value = formatNum(x1);
+  }
+
+  function bindPlotSync() {
+    const elIl = ctx.slots.primary.querySelector("#mp-overview-plot");
+    const elV = ctx.slots.primary.querySelector("#mp-vout-plot");
+    if (!elIl || !elV || !window.Plotly) return;
+    const pairs = [
+      [elIl, elV],
+      [elV, elIl],
+    ];
+    for (const [src, dst] of pairs) {
+      if (src.dataset.mpSynced) continue;
+      src.dataset.mpSynced = "1";
+      src.on("plotly_relayout", (ev) => {
+        if (syncingPlots || !ev || !lastData) return;
+        const useMs = lastData.end_time_s <= 2.0 && !showingRecoveryWin;
+        const fullMax = showingRecoveryWin ? (lastData._recEnd || lastData.end_time_s) : (useMs ? lastData.end_time_s * 1000.0 : lastData.end_time_s);
+        const fullMin = showingRecoveryWin ? (lastData._recStart || 0.0) : 0.0;
+        if (ev["xaxis.autorange"]) {
+          syncingPlots = true;
+          Promise.resolve(window.Plotly.relayout(dst, { "xaxis.autorange": true })).finally(() => {
+            syncingPlots = false;
+          });
+          updateTimeInputs(fullMin, fullMax);
+        } else if (ev["xaxis.range[0]"] !== undefined && ev["xaxis.range[1]"] !== undefined) {
+          const x0 = Number(ev["xaxis.range[0]"]);
+          const x1 = Number(ev["xaxis.range[1]"]);
+          const curR = dst.layout && dst.layout.xaxis && dst.layout.xaxis.range;
+          if (curR && Math.abs(curR[0] - x0) < 1e-9 && Math.abs(curR[1] - x1) < 1e-9) {
+            updateTimeInputs(x0, x1);
+            return;
+          }
+          syncingPlots = true;
+          Promise.resolve(window.Plotly.relayout(dst, { "xaxis.range": [x0, x1] })).finally(() => {
+            syncingPlots = false;
+          });
+          updateTimeInputs(x0, x1);
+        }
+      });
+    }
+  }
+
+  function plotTraceBundle(t25Map, t70Map, baseMap, useMs, minX, maxX) {
+    const scaleX = (arr) => (useMs ? arr.map((t) => t * 1000.0) : arr);
+    const xTitle = useMs ? "Time (ms)" : "Simulation Time (s)";
+    const xUnitEl = ctx.slots.primary.querySelector("#mp-xunit");
+    if (xUnitEl) xUnitEl.textContent = useMs ? "ms" : "s";
+
+    const ilTraces = [];
+    if (t25Map && t25Map.i_l) {
+      ilTraces.push({ x: scaleX(t25Map.i_l.time_s), y: t25Map.i_l.values, name: "i_L 25 C (A)", type: "scatter", mode: "lines", line: { width: 1.8 } });
+    }
+    if (t70Map && t70Map.i_l) {
+      ilTraces.push({ x: scaleX(t70Map.i_l.time_s), y: t70Map.i_l.values, name: "i_L 70 C (A)", type: "scatter", mode: "lines", line: { width: 1.4 } });
+    }
+    if (baseMap && baseMap.iref) {
+      ilTraces.push({ x: scaleX(baseMap.iref.time_s), y: baseMap.iref.values, name: "I_ref (A)", type: "scatter", mode: "lines", line: { width: 1.5, dash: "dash" } });
+    }
+    ctx.api.renderPlot(ctx.slots.primary.querySelector("#mp-overview-plot"), ilTraces, {
+      xaxis: { title: xTitle, rangeslider: { visible: true } },
+      yaxis: { title: "Inductor Current (A)" },
+      height: 330,
+    });
+
+    const voTraces = [];
+    if (t25Map && t25Map.v_out) {
+      voTraces.push({ x: scaleX(t25Map.v_out.time_s), y: t25Map.v_out.values, name: "V_out 25 C (V)", type: "scatter", mode: "lines", line: { width: 1.8 } });
+    }
+    if (t70Map && t70Map.v_out) {
+      voTraces.push({ x: scaleX(t70Map.v_out.time_s), y: t70Map.v_out.values, name: "V_out 70 C (V)", type: "scatter", mode: "lines", line: { width: 1.4 } });
+    }
+    if (baseMap && baseMap.state) {
+      voTraces.push({ x: scaleX(baseMap.state.time_s), y: baseMap.state.values, name: "FSM State (0..7)", yaxis: "y2", type: "scatter", mode: "lines", line: { width: 1.4, dash: "dot" } });
+    }
+    ctx.api.renderPlot(ctx.slots.primary.querySelector("#mp-vout-plot"), voTraces, {
+      xaxis: { title: xTitle },
+      yaxis: { title: "Output Voltage (V)" },
+      yaxis2: { title: "FSM State", overlaying: "y", side: "right", range: [-0.5, 7.5], tickvals: [0, 1, 2, 3, 4, 5, 6, 7] },
+      height: 310,
+    });
+    bindPlotSync();
+    updateTimeInputs(minX, maxX);
+  }
+
+  function renderOverviewPlots(data) {
+    showingRecoveryWin = false;
     const t25 = data.temperatures.find((t) => Math.round(t.temp_c) === 25);
     const t70 = data.temperatures.find((t) => Math.round(t.temp_c) === 70);
     const baseT = t25 || t70 || data.temperatures[0];
+    const useMs = data.end_time_s <= 2.0;
+    plotTraceBundle(
+      t25 ? t25.overview : null,
+      t70 ? t70.overview : null,
+      baseT ? baseT.overview : null,
+      useMs,
+      0.0,
+      useMs ? data.end_time_s * 1000.0 : data.end_time_s,
+    );
+  }
+
+  function applyXRange(x0, x1) {
+    if (!lastData || !window.Plotly) return;
+    if (showingRecoveryWin) {
+      renderOverviewPlots(lastData);
+    }
+    const elIl = ctx.slots.primary.querySelector("#mp-overview-plot");
+    const elV = ctx.slots.primary.querySelector("#mp-vout-plot");
+    if (!elIl || !elV) return;
+    const useMs = lastData.end_time_s <= 2.0;
+    const fullMax = useMs ? lastData.end_time_s * 1000.0 : lastData.end_time_s;
+    syncingPlots = true;
+    if (x0 === null || x1 === null) {
+      Promise.all([
+        window.Plotly.relayout(elIl, { "xaxis.autorange": true }),
+        window.Plotly.relayout(elV, { "xaxis.autorange": true }),
+      ]).finally(() => {
+        syncingPlots = false;
+      });
+      updateTimeInputs(0.0, fullMax);
+    } else {
+      Promise.all([
+        window.Plotly.relayout(elIl, { "xaxis.range": [x0, x1] }),
+        window.Plotly.relayout(elV, { "xaxis.range": [x0, x1] }),
+      ]).finally(() => {
+        syncingPlots = false;
+      });
+      updateTimeInputs(x0, x1);
+    }
+  }
+
+  function renderResults(data) {
+    lastData = data;
+    const t25 = data.temperatures.find((t) => Math.round(t.temp_c) === 25);
+    const t70 = data.temperatures.find((t) => Math.round(t.temp_c) === 70);
     const passCnt = data.assertions.filter((a) => a.passed).length;
+    const hasLatch = (t25 && t25.latches_verified > 0) || (t70 && t70.latches_verified > 0);
+    const recWin = (data.windows || []).find((w) => String(w.id).startsWith("recovery_"));
+
+    const zLatch = ctx.slots.primary.querySelector("#mp-z-latch");
+    const zRec = ctx.slots.primary.querySelector("#mp-z-rec");
+    if (zLatch) zLatch.disabled = !(data.end_time_s > 2.0);
+    if (zRec) zRec.disabled = !(recWin || hasLatch);
 
     const solverTag = ctx.slots.primary.querySelector("#mp-solver-tag");
     if (solverTag) solverTag.textContent = `SIMBA ${data.end_time_s.toFixed(3)} s (${data.cached ? "Cache" : "Live"})`;
@@ -310,42 +483,7 @@ export async function mount(ctx) {
       <div class="kpi-card"><div class="kpi-label">SIMBA Solver Time</div><div class="kpi-val">${data.wall_time_s.toFixed(1)} s</div><div class="kpi-sub">${data.cached ? "Cache hit" : "Live 25 & 70 C"}</div></div>
     `;
 
-    const useMs = data.end_time_s <= 2.0;
-    const scaleX = (arr) => (useMs ? arr.map((t) => t * 1000.0) : arr);
-    const xTitle = useMs ? "Time (ms)" : "Simulation Time (s)";
-
-    const ilTraces = [];
-    if (t25 && t25.overview.i_l) {
-      ilTraces.push({ x: scaleX(t25.overview.i_l.time_s), y: t25.overview.i_l.values, name: "i_L 25 C (A)", type: "scatter", mode: "lines", line: { width: 1.8 } });
-    }
-    if (t70 && t70.overview.i_l) {
-      ilTraces.push({ x: scaleX(t70.overview.i_l.time_s), y: t70.overview.i_l.values, name: "i_L 70 C (A)", type: "scatter", mode: "lines", line: { width: 1.4 } });
-    }
-    if (baseT && baseT.overview.iref) {
-      ilTraces.push({ x: scaleX(baseT.overview.iref.time_s), y: baseT.overview.iref.values, name: "I_ref (A)", type: "scatter", mode: "lines", line: { width: 1.5, dash: "dash" } });
-    }
-    ctx.api.renderPlot(ctx.slots.primary.querySelector("#mp-overview-plot"), ilTraces, {
-      xaxis: { title: xTitle, rangeslider: { visible: true } },
-      yaxis: { title: "Inductor Current (A)" },
-      height: 330,
-    });
-
-    const voTraces = [];
-    if (t25 && t25.overview.v_out) {
-      voTraces.push({ x: scaleX(t25.overview.v_out.time_s), y: t25.overview.v_out.values, name: "V_out 25 C (V)", type: "scatter", mode: "lines", line: { width: 1.8 } });
-    }
-    if (t70 && t70.overview.v_out) {
-      voTraces.push({ x: scaleX(t70.overview.v_out.time_s), y: t70.overview.v_out.values, name: "V_out 70 C (V)", type: "scatter", mode: "lines", line: { width: 1.4 } });
-    }
-    if (baseT && baseT.overview.state) {
-      voTraces.push({ x: scaleX(baseT.overview.state.time_s), y: baseT.overview.state.values, name: "FSM State (0..7)", yaxis: "y2", type: "scatter", mode: "lines", line: { width: 1.4, dash: "dot" } });
-    }
-    ctx.api.renderPlot(ctx.slots.primary.querySelector("#mp-vout-plot"), voTraces, {
-      xaxis: { title: xTitle },
-      yaxis: { title: "Output Voltage (V)" },
-      yaxis2: { title: "FSM State", overlaying: "y", side: "right", range: [-0.5, 7.5], tickvals: [0, 1, 2, 3, 4, 5, 6, 7] },
-      height: 310,
-    });
+    renderOverviewPlots(data);
 
     const deltaBody = ctx.slots.secondary.querySelector("#mp-delta-body");
     deltaBody.innerHTML = (data.thermal_delta || []).map((row) => `
@@ -409,6 +547,40 @@ export async function mount(ctx) {
   });
 
   ctx.slots.controls.querySelector("#mp-run").addEventListener("click", () => refresh());
+
+  ctx.slots.primary.querySelector("#mp-apply-x").addEventListener("click", () => {
+    const x0 = Number(ctx.slots.primary.querySelector("#mp-tmin").value);
+    const x1 = Number(ctx.slots.primary.querySelector("#mp-tmax").value);
+    if (Number.isFinite(x0) && Number.isFinite(x1) && x1 > x0) {
+      applyXRange(x0, x1);
+    }
+  });
+  ctx.slots.primary.querySelector("#mp-full-x").addEventListener("click", () => applyXRange(null, null));
+  ctx.slots.primary.querySelector("#mp-z-first").addEventListener("click", () => {
+    if (!lastData) return;
+    const useMs = lastData.end_time_s <= 2.0;
+    const tEnd = (lastData.load_schedule && lastData.load_schedule.length > 0) ? lastData.load_schedule[0].t_end_s : 0.025;
+    applyXRange(0.0, (useMs ? tEnd * 1000.0 : tEnd) * 1.1);
+  });
+  ctx.slots.primary.querySelector("#mp-z-latch").addEventListener("click", () => {
+    if (!lastData || lastData.end_time_s <= 2.0) return;
+    applyXRange(0.0, lastData.end_time_s);
+  });
+  ctx.slots.primary.querySelector("#mp-z-rec").addEventListener("click", () => {
+    if (!lastData) return;
+    const recWin = (lastData.windows || []).find((w) => String(w.id).startsWith("recovery_"));
+    if (recWin && recWin.traces_by_temp) {
+      showingRecoveryWin = true;
+      lastData._recStart = recWin.t_start_s;
+      lastData._recEnd = recWin.t_end_s;
+      const t25w = recWin.traces_by_temp["25C"] || null;
+      const t70w = recWin.traces_by_temp["70C"] || null;
+      const basew = t25w || t70w;
+      plotTraceBundle(t25w, t70w, basew, false, recWin.t_start_s, recWin.t_end_s);
+      return;
+    }
+    applyXRange(Math.max(0.0, lastData.end_time_s - 0.8), lastData.end_time_s);
+  });
 
   renderDesigner();
   await refresh();

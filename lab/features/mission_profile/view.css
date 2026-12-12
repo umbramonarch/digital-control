@@ -26,6 +26,44 @@
   cursor: pointer;
 }
 
+.mp-sm-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mp-time-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--border, currentColor);
+  border-radius: 5px;
+  background: var(--surface-alt, transparent);
+}
+
+.mp-time-inputs,
+.mp-zoom-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.mp-time-inputs input {
+  width: 72px;
+  min-width: 0;
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong, currentColor);
+  background: var(--surface, transparent);
+  color: var(--ink, inherit);
+  font-size: 12px;
+}
+
 .mp-del-btn {
   padding: 2px 7px;
   border-radius: 4px;
