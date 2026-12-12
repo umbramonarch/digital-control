@@ -563,7 +563,9 @@ def _verify_latch_interval(
         ss_end += 1
     ss_ticks = ss_end - exit_idx
     ss_ms = ss_ticks * ts * 1000.0
-    recovery_ok = 58 <= ss_ticks <= 61
+    expected_ss = int(round(spec.output.soft_start_s / ts))
+    tol_ss = max(2, int(round(0.00015 / ts)))
+    recovery_ok = (expected_ss - tol_ss) <= ss_ticks <= (expected_ss + tol_ss)
 
     tag = f"{int(temp_c)}c"
     assertions = [
@@ -596,7 +598,7 @@ def _verify_latch_interval(
             "episode": f"recovery_{latch_num}",
             "description": f"3 ms soft-start recovery after latch #{latch_num}",
             "measured": f"{ss_ms:.2f} ms ({ss_ticks} ticks)",
-            "target": "2.90..3.05 ms (58..61 ticks)",
+            "target": f"{(expected_ss - tol_ss) * ts * 1000.0:.2f}..{(expected_ss + tol_ss) * ts * 1000.0:.2f} ms ({expected_ss - tol_ss}..{expected_ss + tol_ss} ticks)",
             "passed": recovery_ok,
             "detail": f"t_ss_start={t_exit:.5f}s",
         },

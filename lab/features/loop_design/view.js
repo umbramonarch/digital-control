@@ -241,7 +241,7 @@ export async function mount(ctx) {
         </div>
       </div>
       <div class="panel">
-        <div class="panel-head"><h3>Controller &amp; Plant Transfer Equations</h3><span class="tag">20 kHz / 1.5*Ts</span></div>
+        <div class="panel-head"><h3>Controller &amp; Plant Transfer Equations</h3><span class="tag">100 kHz / 1.5*Ts</span></div>
         <div class="ld-eq-list">${eqRows}</div>
         <div class="ld-quant-bar">
           <span>ADC LSB: <strong class="mono">${(data.adc_lsb_a * 1000).toFixed(1)} mA</strong></span>

@@ -30,7 +30,7 @@ def run_spec_sheet(project_dir: Path, req: SpecSheetRequest) -> SpecSheetRespons
 
     concept = [
         "Pass-through buck stage runs at D = 0.98 for minimal conduction drop at 20 A nominal load.",
-        "Digital current sensing (20 kHz ISR) classifies faults within 100 us without an analog comparator.",
+        f"Digital current sensing ({s.control.control_hz / 1000:.0f} kHz ISR) classifies faults within {s.protection.detection_window_s * 1e6:.0f} us without an analog comparator.",
         "Three-tier current limiting (120 A / 60 A / 30 A) mirrors QUINT4-UPS SFB behavior, followed by a 60 s PWM-off latch and 3 ms soft-start.",
         "Statechart invariants are formally checked before C99 firmware table generation and proved 1:1 against C-SIL.",
     ]

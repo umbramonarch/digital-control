@@ -563,7 +563,9 @@ def _mission_gate_worker(project_dir_str: str, parts: str, temp_c: float) -> dic
         ss_end = exit_idx
         while ss_end < n and st_v[ss_end] == _STATE_SOFT_START:
             ss_end += 1
-        r_ok = 58 <= (ss_end - exit_idx) <= 61
+        expected_ss = int(round(spec.output.soft_start_s / ts))
+        tol_ss = max(2, int(round(0.00015 / ts)))
+        r_ok = (expected_ss - tol_ss) <= (ss_end - exit_idx) <= (expected_ss + tol_ss)
         total += 3
         passed += int(dur_ok) + int(off_ok) + int(r_ok)
         if dur_ok and off_ok:

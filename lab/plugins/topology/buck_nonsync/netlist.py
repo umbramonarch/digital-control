@@ -123,7 +123,7 @@ def build_buck_netlist(
     ctrl_y = 48
     phi_deg = spec.control.pwm_carrier_phase_deg if control_mode == "firmware" else 0.0
     is_fw = control_mode == "firmware"
-    pwm_off_f = spec.control.control_hz / 4
+    pwm_off_f = spec.power_stage.fsw_hz / 100
     pwm_min_f = pwm_off_f if is_fw else spec.power_stage.fsw_hz
     c_fsw_val = (spec.power_stage.fsw_hz - pwm_off_f) if is_fw else spec.power_stage.fsw_hz
     c_fsw_x = 10 if is_fw else 24

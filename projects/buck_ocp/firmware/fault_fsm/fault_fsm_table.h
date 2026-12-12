@@ -3,8 +3,8 @@
 
 #define OCP_STATE_COUNT 8
 #define OCP_BAND_COUNT 5
-#define OCP_DETECT_TICKS 2
-#define OCP_SAMPLE_PERIOD_S 5e-05
+#define OCP_DETECT_TICKS 10
+#define OCP_SAMPLE_PERIOD_S 1e-05
 
 typedef enum {
     OCP_STATE_SOFT_START = 0,
@@ -33,7 +33,7 @@ typedef struct {
 
 static const int OCP_STATE_PWM_ENABLED[OCP_STATE_COUNT] = {1, 1, 1, 1, 1, 1, 1, 0};
 static const double OCP_STATE_IREF_A[OCP_STATE_COUNT] = {0.0, 0.0, 0.0, 0.0, 120.0, 60.0, 30.0, 0.0};
-static const double OCP_STATE_DURATION_S[OCP_STATE_COUNT] = {0.003, 0, 0.0001, 5e-05, 0.015, 0.03, 0.5, 60};
+static const double OCP_STATE_DURATION_S[OCP_STATE_COUNT] = {0.003, 0, 0.0001, 1e-05, 0.015, 0.03, 0.5, 60};
 
 static const OcpFsmCell OCP_FSM_TABLE[OCP_STATE_COUNT][OCP_BAND_COUNT] = {
     {{1, 1, 0}, {1, 1, 0}, {2, 0, 0}, {2, 0, 0}, {2, 0, 0}},

@@ -27,7 +27,7 @@ export async function mount(ctx) {
     </div>
     <div class="ctrl-group">
       <label class="ctrl-label"><span>Simulation Scope</span></label>
-      <span class="tag">Non-Ideal Selected + 20 kHz C99 | 25 &deg;C &amp; 70 &deg;C</span>
+      <span class="tag">Non-Ideal Selected + 100 kHz C99 | 25 &deg;C &amp; 70 &deg;C</span>
     </div>
     <div class="ctrl-group">
       <button type="button" id="mp-run" class="mp-run-btn">Run Live SIMBA (25 &deg;C &amp; 70 &deg;C)</button>

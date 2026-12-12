@@ -278,19 +278,19 @@ def _build_workflow_steps(
         WorkflowStepItem(
             index=4,
             title="Anti-Alias Filter H_aa(s)",
-            detail="Shunt sense conditioning pole attenuating switching noise above 25 kHz",
+            detail=f"Shunt sense conditioning pole attenuating switching noise above {spec.control.anti_alias_hz / 1000:.0f} kHz",
             value=f"{spec.control.anti_alias_hz / 1000:.0f} kHz",
         ),
         WorkflowStepItem(
             index=5,
             title="Digital Delay Budget",
-            detail="ZOH half-period plus 1-sample ISR computation delay inside 20 kHz loop",
+            detail=f"ZOH half-period plus 1-sample ISR computation delay inside {spec.control.control_hz / 1000:.0f} kHz loop",
             value=f"{t_delay_us:.0f} us ({spec.control.delay_samples:.1f}*Ts)",
         ),
         WorkflowStepItem(
             index=6,
             title="Predictive Voltage FF & Desat",
-            detail="Slew-limited predictive Vout FF (+/-0.5 V step) plus ISR duty blanking above 240 A ADC saturation",
+            detail=f"Slew-limited predictive Vout FF (+/-{spec.control.tuning.vout_ff_dv_clamp_v:.1f} V step) plus ISR duty blanking above {spec.control.tuning.adc_desat_current_a:.0f} A ADC saturation",
             value=f"k_dv={spec.control.tuning.vout_ff_lead:.2f}",
         ),
         WorkflowStepItem(

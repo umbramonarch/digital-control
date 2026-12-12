@@ -42,7 +42,7 @@ def compile_dll(
             return None, "missing source file: " + str(src)
         hasher.update(src.read_bytes())
     for inc in sorted(include_dirs):
-        for hdr in sorted(inc.glob("*.h")):
+        for hdr in sorted(inc.rglob("*.h")):
             hasher.update(hdr.read_bytes())
     hasher.update(shim_source.encode("utf-8"))
     hasher.update(str(compiler).encode("utf-8"))

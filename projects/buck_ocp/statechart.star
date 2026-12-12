@@ -201,7 +201,7 @@ STATECHART = {
     ],
     "invariants": {
         "min_latch_off_s": SPEC["protection"]["latch_off_s"],
-        "max_detect_classify_ticks": 3,
+        "max_detect_classify_ticks": _DET_TICKS + 1,
         "required_states": [
             "SoftStart",
             "Normal",
